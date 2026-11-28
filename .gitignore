@@ -42,3 +42,5 @@ repo/
 ### Project docs ###
 docs/
 CLAUDE.md
+bin/
+.eclipse/
