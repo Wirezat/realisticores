@@ -52,6 +52,11 @@ public final class LevelTerrainProbe implements TerrainProbe {
     }
 
     @Override
+    public Optional<Holder<Biome>> biome(int x, int y, int z) {
+        return Optional.of(biomeAt(x, y, z));
+    }
+
+    @Override
     public int seaLevel() {
         return generator.getSeaLevel();
     }

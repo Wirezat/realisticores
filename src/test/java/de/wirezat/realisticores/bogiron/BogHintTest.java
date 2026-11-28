@@ -33,4 +33,19 @@ class BogHintTest {
         double two = share(i -> HINT.pieces(SEED, i % 200, i / 200, 2) > 0);
         assertTrue(one > two && two > 0.0, one + " " + two);
     }
+
+    @Test
+    void piecesReachFour() {
+        assertTrue(share(i -> HINT.pieces(SEED, i % 200, i / 200, 0) == 4) > 0.0);
+    }
+
+    @Test
+    void sheenShareMatchesConfig() {
+        assertEquals(0.3, share(i -> HINT.sheen(SEED, (i % 200) * 37, (i / 200) * 41)), 0.05);
+    }
+
+    @Test
+    void ochreShareMatchesConfig() {
+        assertEquals(0.5, share(i -> HINT.ochreSoil(SEED, (i % 200) * 37, (i / 200) * 41, 1)), 0.06);
+    }
 }

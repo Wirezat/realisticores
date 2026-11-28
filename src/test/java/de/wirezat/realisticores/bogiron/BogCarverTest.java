@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.bogiron;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.mojang.serialization.Lifecycle;
@@ -54,7 +55,7 @@ class BogCarverTest {
         BogIronParams params = new BogIronParams(d.lowland(),
                 new BogIronParams.CrustParams(1.0, d.crust().wavelength(), depth, depth.max() == 0 ? 1.0 : 0.0,
                         d.crust().depthWavelength(), new IntRange(1, 1), 2),
-                new BogIronParams.LakeParams(1.0, d.lake().wavelength(), 4, 2),
+                new BogIronParams.LakeParams(1.0, 4, 2),
                 new BogIronParams.RichnessParams(1.0, 1.0, 512.0), d.surface());
         return new BogCarver(params, minerals);
     }
@@ -127,6 +128,11 @@ class BogCarverTest {
         carver(new IntRange(1, 1), minerals(MOD + "bog_iron_ore")).carve(chunk, SEED, SEA);
         assertEquals(List.of(ModBlocks.COALY_DIRT.get().defaultBlockState(),
                 ModBlocks.COALY_DIRT.get().defaultBlockState()), column(chunk, 5, 5, 62, 63));
+        for (int x = 0; x < 16; x++) {
+            for (int z = 0; z < 16; z++) {
+                assertTrue(chunk.getBlockState(new BlockPos(x, 64, z)).is(Blocks.GRASS_BLOCK), "ochre over coal soil");
+            }
+        }
     }
 
     @Test
@@ -152,5 +158,41 @@ class BogCarverTest {
         for (BlockState state : column(chunk, 5, 5, 58, 59)) {
             assertTrue(state.is(Blocks.MUD) || state.is(ModBlocks.MUD_PYRITE_ORE.get()), state.toString());
         }
+    }
+
+    @Test
+    void disabledLakeOreKeepsBed() {
+        List<ActiveMineral> minerals = new ArrayList<>(minerals(MOD + "bog_iron_ore"));
+        minerals.set(2, mineral("lake_iron", "LAKE_BED", 1.0, ""));
+        ProtoChunk chunk = chunk(Blocks.SAND, Blocks.SAND, 3, Blocks.SAND);
+        carver(new IntRange(1, 1), minerals).carve(chunk, SEED, SEA);
+        int sand = 0;
+        for (int x = 0; x < 16; x++) {
+            sand += chunk.getBlockState(new BlockPos(x, 60, 5)).is(Blocks.SAND) ? 1 : 0;
+        }
+        assertTrue(sand > 8, "bed turned to mud: " + sand);
+    }
+
+    @Test
+    void overriddenCrustHasNoGrassCover() {
+        ProtoChunk chunk = chunk(Blocks.DIRT, Blocks.GRASS_BLOCK, 0, null);
+        carver(new IntRange(0, 0), minerals("minecraft:iron_ore")).carve(chunk, SEED, SEA);
+        assertTrue(chunk.getBlockState(new BlockPos(5, 64, 5)).is(Blocks.IRON_ORE));
+    }
+
+    @Test
+    void sandyLowlandCarriesCrust() {
+        ProtoChunk chunk = chunk(Blocks.SAND, Blocks.SAND, 0, null);
+        carver(new IntRange(1, 1), minerals(MOD + "bog_iron_ore")).carve(chunk, SEED, SEA);
+        assertTrue(chunk.getBlockState(new BlockPos(5, 63, 5)).is(ModBlocks.BOG_IRON_ORE.get()));
+    }
+
+    @Test
+    void hintsNeedCrustOrHost() {
+        BogCarver carver = carver(new IntRange(1, 1), minerals(MOD + "bog_iron_ore"));
+        assertTrue(carver.holdsCrust(ModBlocks.BOG_IRON_ORE.get().defaultBlockState()));
+        assertTrue(carver.holdsCrust(Blocks.DIRT.defaultBlockState()));
+        assertFalse(carver.holdsCrust(ModBlocks.COALY_DIRT.get().defaultBlockState()));
+        assertFalse(carver.holdsCrust(Blocks.STONE.defaultBlockState()));
     }
 }

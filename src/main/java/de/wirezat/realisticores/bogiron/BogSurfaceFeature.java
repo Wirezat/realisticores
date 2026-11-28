@@ -8,6 +8,7 @@ import de.wirezat.realisticores.worldgen.IntRange;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.QuartPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -36,13 +37,17 @@ public class BogSurfaceFeature extends Feature<NoneFeatureConfiguration> {
         BogCarver carver = BogIron.carver();
         return ChunkColumns.forEach(new ChunkPos(context.origin()), (localX, localZ, x, z) -> {
             Site site = site(level, x, z);
-            Optional<IntRange> crust = carver.field().crust(seed, x, z, site);
-            boolean lakeOre = carver.field().lakeBed(seed, x, z, site);
+            Optional<IntRange> crust = carver.field().crust(seed, x, z, site)
+                    .filter(found -> carver.holdsCrust(level.getBlockState(new BlockPos(x, found.max(), z))));
+            boolean lakeOre = crust.isEmpty() && carver.field().lakeBed(seed, x, z, site)
+                    && carver.holdsLakeOre(level.getBlockState(new BlockPos(x, site.groundY(), z)));
             if (site.waterDepth() == 0 && crust.isPresent()) {
                 return pieces(level, x, z, carver.hint().pieces(seed, x, z, site.groundY() - crust.get().max()));
             }
-            if (site.waterDepth() > 0 && (lakeOre || crust.isPresent()) && carver.hint().sheen(seed, x, z)) {
-                return sheen(level, new BlockPos(x, site.groundY() + site.waterDepth() + 1, z));
+            BlockPos surface = new BlockPos(x, site.groundY() + site.waterDepth() + 1, z);
+            if (site.waterDepth() > 0 && (lakeOre || crust.isPresent()) && carver.hint().sheen(seed, x, z)
+                    && !level.getBiome(surface).value().coldEnoughToSnow(surface)) {
+                return sheen(level, surface);
             }
             return site.waterDepth() == 0 && carver.hint().shorePieces(seed, x, z) && nextToLakeOre(level, seed, x, z)
                     && pieces(level, x, z, 1);
@@ -65,7 +70,8 @@ public class BogSurfaceFeature extends Feature<NoneFeatureConfiguration> {
         while (ground + water < top && level.getFluidState(pos.set(x, ground + water + 1, z)).isSource()) {
             water++;
         }
-        return Site.of(ground, level.getSeaLevel(), water, level.getBiome(pos.set(x, ground, z)));
+        return Site.of(ground, level.getSeaLevel(), water,
+                level.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(ground), QuartPos.fromBlock(z)));
     }
 
     /**
@@ -81,7 +87,9 @@ public class BogSurfaceFeature extends Feature<NoneFeatureConfiguration> {
         for (Direction side : Direction.Plane.HORIZONTAL) {
             int nx = x + side.getStepX();
             int nz = z + side.getStepZ();
-            if (BogIron.carver().field().lakeBed(seed, nx, nz, site(level, nx, nz))) {
+            Site site = site(level, nx, nz);
+            if (BogIron.carver().field().lakeBed(seed, nx, nz, site) && BogIron.carver()
+                    .holdsLakeOre(level.getBlockState(new BlockPos(nx, site.groundY(), nz)))) {
                 return true;
             }
         }

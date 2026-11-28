@@ -42,12 +42,11 @@ public record BogIronParams(LowlandParams lowland, CrustParams crust, LakeParams
     /**
      * Lake ore.
      *
-     * @param share share of the shallow lake bed with ore
-     * @param wavelength size of the ore patches in blocks
+     * @param share share of the shallow lake bed with ore, on the patches of the crust
      * @param maxDepth deepest water that still holds ore
      * @param mudDepth thickness of the lake mud below the ore
      */
-    public record LakeParams(double share, double wavelength, int maxDepth, int mudDepth) {
+    public record LakeParams(double share, int maxDepth, int mudDepth) {
     }
 
     /**
@@ -66,14 +65,16 @@ public record BogIronParams(LowlandParams lowland, CrustParams crust, LakeParams
      * @param looseDensity chance of loose pieces on a column right above the crust
      * @param looseMaxDepth deepest crust that still sheds pieces
      * @param soilFringe deepest crust that still stains the soil
+     * @param soilShare share of the columns over a shallow crust with stained soil
      * @param soilWavelength size of the stained soil patches in blocks
      * @param sheenDensity share of the ore columns under water with iron sheen
      * @param shoreDensity chance of a piece on a shore column next to lake ore
      * @param sheenRegrowDepth deepest still water over ore on which sheen regrows
      * @param sheenRegrowChance chance per random tick that sheen regrows
      */
-    public record SurfaceParams(double looseDensity, int looseMaxDepth, int soilFringe, double soilWavelength,
-            double sheenDensity, double shoreDensity, int sheenRegrowDepth, double sheenRegrowChance) {
+    public record SurfaceParams(double looseDensity, int looseMaxDepth, int soilFringe, double soilShare,
+            double soilWavelength, double sheenDensity, double shoreDensity, int sheenRegrowDepth,
+            double sheenRegrowChance) {
     }
 
     /**
@@ -84,7 +85,7 @@ public record BogIronParams(LowlandParams lowland, CrustParams crust, LakeParams
     public static BogIronParams defaults() {
         return new BogIronParams(new LowlandParams(4, 10, 2.0, 2),
                 new CrustParams(0.10, 24.0, new IntRange(1, 2), 0.10, 8.0, new IntRange(1, 2), 2),
-                new LakeParams(0.15, 16.0, 4, 2), new RichnessParams(0.3, 1.7, 512.0),
-                new SurfaceParams(0.02, 2, 2, 12.0, 0.3, 0.01, 4, 0.02));
+                new LakeParams(0.15, 4, 2), new RichnessParams(0.3, 1.7, 512.0),
+                new SurfaceParams(0.02, 2, 2, 0.5, 12.0, 0.3, 0.01, 4, 0.02));
     }
 }

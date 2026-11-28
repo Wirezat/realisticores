@@ -36,4 +36,9 @@ class SheenGrowthTest {
     void dryOreIsNoTarget() {
         assertEquals(OptionalInt.empty(), SheenGrowth.target(column(0, WATER), 4));
     }
+
+    @Test
+    void lavaIsNoTarget() {
+        assertEquals(OptionalInt.empty(), SheenGrowth.target(column(2, Blocks.LAVA.defaultBlockState()), 4));
+    }
 }

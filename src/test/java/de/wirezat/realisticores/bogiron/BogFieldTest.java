@@ -17,11 +17,11 @@ class BogFieldTest {
     private static final int SIDE = 200;
 
     private static Site land(int groundY) {
-        return new Site(groundY, SEA, 0, Climate.TEMPERATE, false, false);
+        return new Site(groundY, SEA, 0, Climate.TEMPERATE, false, false, false);
     }
 
     private static Site lake(int depth) {
-        return new Site(SEA - depth, SEA, depth, Climate.TEMPERATE, false, false);
+        return new Site(SEA - depth, SEA, depth, Climate.TEMPERATE, false, false, false);
     }
 
     private static double share(Predicate<int[]> hit) {
@@ -44,7 +44,7 @@ class BogFieldTest {
 
     @Test
     void dryClimateHasNoCrust() {
-        assertEquals(0.0, crustShare(new Site(64, SEA, 0, Climate.DRY, false, false)));
+        assertEquals(0.0, crustShare(new Site(64, SEA, 0, Climate.DRY, false, false, false)));
     }
 
     @Test
@@ -55,8 +55,8 @@ class BogFieldTest {
 
     @Test
     void wetBiomeReachesWetRise() {
-        assertTrue(crustShare(new Site(SEA + 10, SEA, 0, Climate.TEMPERATE, true, false)) > 0.0);
-        assertEquals(0.0, crustShare(new Site(SEA + 11, SEA, 0, Climate.TEMPERATE, true, false)));
+        assertTrue(crustShare(new Site(SEA + 10, SEA, 0, Climate.TEMPERATE, true, false, false)) > 0.0);
+        assertEquals(0.0, crustShare(new Site(SEA + 11, SEA, 0, Climate.TEMPERATE, true, false, false)));
     }
 
     @Test
@@ -94,7 +94,7 @@ class BogFieldTest {
 
     @Test
     void marshWaterCountsAsLand() {
-        Site marsh = new Site(SEA - 2, SEA, 2, Climate.TEMPERATE, true, false);
+        Site marsh = new Site(SEA - 2, SEA, 2, Climate.TEMPERATE, true, true, false);
         assertTrue(FIELD.marsh(marsh));
         assertTrue(crustShare(marsh) > 0.0);
         assertEquals(0.0, lakeShare(marsh));
@@ -105,9 +105,33 @@ class BogFieldTest {
         assertTrue(lakeShare(lake(4)) > 0.0);
         assertEquals(0.0, lakeShare(lake(5)));
         assertEquals(0.0, lakeShare(lake(0)));
-        assertEquals(0.0, lakeShare(new Site(SEA - 2, SEA, 2, Climate.OCEAN, false, false)));
-        assertEquals(0.0, lakeShare(new Site(SEA - 2, SEA, 2, Climate.TEMPERATE, false, true)));
+        assertEquals(0.0, lakeShare(new Site(SEA - 2, SEA, 2, Climate.OCEAN, false, false, false)));
+        assertEquals(0.0, lakeShare(new Site(SEA - 2, SEA, 2, Climate.TEMPERATE, false, false, true)));
         assertFalse(FIELD.marsh(lake(2)));
+    }
+
+    @Test
+    void shoreHasNoCrust() {
+        assertEquals(0.0, crustShare(new Site(64, SEA, 0, Climate.TEMPERATE, false, false, true)));
+    }
+
+    @Test
+    void lakeOreLiesWhereCrustWouldBe() {
+        for (int i = 0; i < SIDE * SIDE; i++) {
+            int x = (i % SIDE) * 97;
+            int z = (i / SIDE) * 89;
+            if (FIELD.crust(SEED, x, z, land(64)).isPresent()) {
+                assertTrue(FIELD.lakeBed(SEED, x, z, lake(2)), x + " " + z);
+            }
+        }
+    }
+
+    @Test
+    void riverWaterCarriesLakeOreNotCrust() {
+        Site river = new Site(SEA - 2, SEA, 2, Climate.TEMPERATE, true, false, false);
+        assertFalse(FIELD.marsh(river));
+        assertEquals(0.0, crustShare(river));
+        assertTrue(lakeShare(river) > 0.0);
     }
 
     @Test

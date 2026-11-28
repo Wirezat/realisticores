@@ -3,6 +3,7 @@ package de.wirezat.realisticores.bogiron;
 import java.util.OptionalInt;
 import java.util.function.IntFunction;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 
 /** Finds where iron sheen regrows above a bog iron block under still water. */
 public final class SheenGrowth {
@@ -18,7 +19,7 @@ public final class SheenGrowth {
      */
     public static OptionalInt target(IntFunction<BlockState> above, int maxDepth) {
         int k = 1;
-        while (k <= maxDepth && above.apply(k).getFluidState().isSource()) {
+        while (k <= maxDepth && above.apply(k).getFluidState().isSourceOfType(Fluids.WATER)) {
             k++;
         }
         return k > 1 && above.apply(k).isAir() ? OptionalInt.of(k) : OptionalInt.empty();

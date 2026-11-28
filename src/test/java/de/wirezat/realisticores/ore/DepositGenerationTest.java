@@ -87,7 +87,8 @@ class DepositGenerationTest {
                 for (int y = ground - 3; y < ground; y++) {
                     chunk.setBlockState(block.set(x, y, z), Blocks.DIRT.defaultBlockState(), false);
                 }
-                chunk.setBlockState(block.set(x, ground, z), Blocks.GRASS_BLOCK.defaultBlockState(), false);
+                chunk.setBlockState(block.set(x, ground, z), (ground < SEA_LEVEL ? Blocks.DIRT : Blocks.GRASS_BLOCK)
+                        .defaultBlockState(), false);
                 for (int y = ground + 1; y <= SEA_LEVEL; y++) {
                     chunk.setBlockState(block.set(x, y, z), Blocks.WATER.defaultBlockState(), false);
                 }

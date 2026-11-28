@@ -55,9 +55,7 @@ public final class BogIronConfig {
 
         b.comment("Lake ore in shallow lakes and rivers.").push("lake");
         Supplier<Double> lakeShare = decimal(b, "share", d.lake().share(), 0.0, 1.0,
-                "Share of the shallow lake bed with ore.");
-        Supplier<Double> lakeWavelength = decimal(b, "wavelength", d.lake().wavelength(), 1.0, 5000.0,
-                "Size of the ore patches in blocks.");
+                "Share of the shallow lake bed with ore; the ore lies on the patches of the crust.");
         Supplier<Integer> lakeMaxDepth = integer(b, "maxDepth", d.lake().maxDepth(), 1, 16,
                 "Deepest water that still holds ore.");
         Supplier<Integer> mudDepth = integer(b, "mudDepth", d.lake().mudDepth(), 0, 16,
@@ -81,10 +79,12 @@ public final class BogIronConfig {
                 "Deepest crust that still sheds pieces.");
         Supplier<Integer> soilFringe = integer(b, "soilFringe", s.soilFringe(), 0, 16,
                 "Deepest crust that still stains the soil with ochre.");
+        Supplier<Double> soilShare = decimal(b, "soilShare", s.soilShare(), 0.0, 1.0,
+                "Share of the columns over a shallow crust with ochre soil.");
         Supplier<Double> soilWavelength = decimal(b, "soilWavelength", s.soilWavelength(), 1.0, 5000.0,
                 "Size of the ochre soil patches in blocks.");
         Supplier<Double> sheenDensity = decimal(b, "sheenDensity", s.sheenDensity(), 0.0, 1.0,
-                "Share of the ore columns under water with iron sheen.");
+                "Share of the ore columns under water with iron sheen; none where the water freezes.");
         Supplier<Double> shoreDensity = decimal(b, "shoreDensity", s.shoreDensity(), 0.0, 1.0,
                 "Chance of a piece on a shore column next to lake ore.");
         Supplier<Integer> sheenRegrowDepth = integer(b, "sheenRegrowDepth", s.sheenRegrowDepth(), 1, 16,
@@ -101,13 +101,12 @@ public final class BogIronConfig {
                         new IntRange(minDepth.get(), maxDepth.get()).ordered(), outcropShare.get(),
                         depthWavelength.get(), new IntRange(minThickness.get(), maxThickness.get()).ordered(),
                         subsoilDepth.get()),
-                new BogIronParams.LakeParams(lakeShare.get(), lakeWavelength.get(), lakeMaxDepth.get(),
-                        mudDepth.get()),
+                new BogIronParams.LakeParams(lakeShare.get(), lakeMaxDepth.get(), mudDepth.get()),
                 new BogIronParams.RichnessParams(richMin.get(), Math.max(richMin.get(), richMax.get()),
                         richWavelength.get()),
                 new BogIronParams.SurfaceParams(looseDensity.get(), looseMaxDepth.get(), soilFringe.get(),
-                        soilWavelength.get(), sheenDensity.get(), shoreDensity.get(), sheenRegrowDepth.get(),
-                        sheenRegrowChance.get()));
+                        soilShare.get(), soilWavelength.get(), sheenDensity.get(), shoreDensity.get(),
+                        sheenRegrowDepth.get(), sheenRegrowChance.get()));
         SPEC = b.build();
     }
 

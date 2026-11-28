@@ -1,5 +1,9 @@
 package de.wirezat.realisticores.worldgen;
 
+import java.util.Optional;
+import net.minecraft.core.Holder;
+import net.minecraft.world.level.biome.Biome;
+
 /** Reads the terrain and climate of a world position without generating chunks. */
 public interface TerrainProbe {
     /**
@@ -36,4 +40,16 @@ public interface TerrainProbe {
      * @return Y of the sea surface
      */
     int seaLevel();
+
+    /**
+     * Gives the biome the generator places at a position.
+     *
+     * @param x world X
+     * @param y world Y
+     * @param z world Z
+     * @return the biome, empty for probes without a biome source
+     */
+    default Optional<Holder<Biome>> biome(int x, int y, int z) {
+        return Optional.empty();
+    }
 }

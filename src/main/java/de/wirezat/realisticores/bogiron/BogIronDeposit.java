@@ -60,7 +60,7 @@ public final class BogIronDeposit implements DepositType {
     }
 
     /**
-     * Walks square rings around a position until a column would hold crust or lake ore.
+     * Walks the edges of square rings around a position until a column would hold crust or lake ore.
      *
      * @param seed world seed
      * @param probe terrain source without biome tags, so the swamp bonus is left out
@@ -72,21 +72,35 @@ public final class BogIronDeposit implements DepositType {
     static Optional<BlockPos> nearest(long seed, TerrainProbe probe, int x, int z, int radius) {
         BogField field = BogIron.carver().field();
         for (int ring = 0; ring <= radius; ring += SEARCH_STEP) {
-            for (int dx = -ring; dx <= ring; dx += SEARCH_STEP) {
-                for (int dz = -ring; dz <= ring; dz += SEARCH_STEP) {
-                    if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) {
-                        continue;
-                    }
-                    int ground = probe.terrainHeight(x + dx, z + dz);
-                    Site site = new Site(ground, probe.seaLevel(), Math.max(0, probe.seaLevel() - ground),
-                            probe.climate(x + dx, z + dz), false, false);
-                    if (field.crust(seed, x + dx, z + dz, site).isPresent()
-                            || field.lakeBed(seed, x + dx, z + dz, site)) {
-                        return Optional.of(new BlockPos(x + dx, 0, z + dz));
-                    }
+            int side = Math.max(1, ring / SEARCH_STEP * 2);
+            for (int k = 0; k < side * 4; k++) {
+                int edge = k / side;
+                int along = -ring + (k % side) * SEARCH_STEP;
+                int dx = edge == 0 ? along : edge == 1 ? ring : edge == 2 ? -along : -ring;
+                int dz = edge == 0 ? -ring : edge == 1 ? along : edge == 2 ? ring : -along;
+                if (hit(field, seed, probe, x + dx, z + dz)) {
+                    return Optional.of(new BlockPos(x + dx, 0, z + dz));
                 }
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * Tells whether a column would hold crust or lake ore, judged without the generated chunk.
+     *
+     * @param field the field rule
+     * @param seed world seed
+     * @param probe terrain source
+     * @param x world X
+     * @param z world Z
+     * @return true if the column holds ore whether it lies dry or under shallow water
+     */
+    private static boolean hit(BogField field, long seed, TerrainProbe probe, int x, int z) {
+        int ground = probe.terrainHeight(x, z);
+        int water = Math.max(0, probe.seaLevel() - ground);
+        Site site = probe.biome(x, ground, z).map(biome -> Site.of(ground, probe.seaLevel(), water, biome))
+                .orElseGet(() -> new Site(ground, probe.seaLevel(), water, probe.climate(x, z), false, false, false));
+        return field.crust(seed, x, z, site).isPresent() || field.lakeBed(seed, x, z, site);
     }
 }

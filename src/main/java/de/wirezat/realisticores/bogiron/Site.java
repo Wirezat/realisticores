@@ -14,9 +14,11 @@ import net.neoforged.neoforge.common.Tags;
  * @param waterDepth number of water blocks above the ground, 0 on dry land
  * @param climate climate class of the biome
  * @param wetBiome true in swamps, mangrove swamps and rivers
+ * @param swamp true in swamps and mangrove swamps, where shallow water counts as marsh land
  * @param shore true on beaches
  */
-public record Site(int groundY, int seaLevel, int waterDepth, Climate climate, boolean wetBiome, boolean shore) {
+public record Site(int groundY, int seaLevel, int waterDepth, Climate climate, boolean wetBiome, boolean swamp,
+        boolean shore) {
     /**
      * Describes a column of a generated world from its biome.
      *
@@ -27,7 +29,8 @@ public record Site(int groundY, int seaLevel, int waterDepth, Climate climate, b
      * @return the column
      */
     public static Site of(int groundY, int seaLevel, int waterDepth, Holder<Biome> biome) {
-        return new Site(groundY, seaLevel, waterDepth, Climate.of(biome),
-                biome.is(Tags.Biomes.IS_SWAMP) || biome.is(BiomeTags.IS_RIVER), biome.is(BiomeTags.IS_BEACH));
+        boolean swamp = biome.is(Tags.Biomes.IS_SWAMP);
+        return new Site(groundY, seaLevel, waterDepth, Climate.of(biome), swamp || biome.is(BiomeTags.IS_RIVER), swamp,
+                biome.is(BiomeTags.IS_BEACH));
     }
 }

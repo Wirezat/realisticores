@@ -25,7 +25,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /** Writes bog iron crusts with their clay layer, ochre soil and lake ore with its lake mud into a chunk. */
 public final class BogCarver {
     private static final Set<Block> CRUST_HOSTS = Set.of(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT,
-            Blocks.MUD, Blocks.PODZOL, Blocks.ROOTED_DIRT, Blocks.CLAY);
+            Blocks.MUD, Blocks.PODZOL, Blocks.ROOTED_DIRT, Blocks.CLAY, Blocks.SAND);
     private static final Set<Block> BED_HOSTS = Set.of(Blocks.CLAY, Blocks.SAND, Blocks.GRAVEL, Blocks.MUD,
             Blocks.DIRT);
 
@@ -66,6 +66,29 @@ public final class BogCarver {
     }
 
     /**
+     * Tells whether a block can be the top of a crust the carver wrote.
+     *
+     * @param state block at the top of the crust
+     * @return true for the crust ores, their replacement and the hosts a switched-off crust leaves
+     */
+    public boolean holdsCrust(BlockState state) {
+        return CRUST_HOSTS.contains(state.getBlock()) || state.is(ModBlocks.GRASSY_BOG_IRON_ORE.get())
+                || block("bog_iron", "CRUST").filter(crust -> state.is(crust.getBlock())).isPresent();
+    }
+
+    /**
+     * Tells whether a block can be the top of a lake bed the carver wrote.
+     *
+     * @param state top block of the lake bed
+     * @return true for lake ore, wad, their replacements, lake mud and the beds a switched-off ore leaves
+     */
+    public boolean holdsLakeOre(BlockState state) {
+        return BED_HOSTS.contains(state.getBlock())
+                || block("lake_iron", "LAKE_BED").filter(ore -> state.is(ore.getBlock())).isPresent()
+                || block("wad", "LAKE_BED").filter(ore -> state.is(ore.getBlock())).isPresent();
+    }
+
+    /**
      * Writes every bog iron column of a chunk.
      *
      * @param chunk the chunk after its surface is built
@@ -77,7 +100,8 @@ public final class BogCarver {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         return ChunkColumns.forEach(chunk.getPos(), (localX, localZ, x, z) -> {
             Site site = site(chunk, pos, localX, localZ, x, z, seaLevel);
-            return crust(chunk, pos, seed, x, z, site) || lakeBed(chunk, pos, seed, x, z, site);
+            return field.crust(seed, x, z, site).map(crust -> crust(chunk, pos, seed, x, z, site, crust))
+                    .orElseGet(() -> lakeBed(chunk, pos, seed, x, z, site));
         });
     }
 
@@ -109,22 +133,22 @@ public final class BogCarver {
     /**
      * Writes the crust of a column, the clay layer below it and the ochre soil above it.
      *
-     * @return true if the column has a crust
+     * @param crust Y range of the crust from the field rule
+     * @return true if the column held a host for the crust
      */
-    private boolean crust(ChunkAccess chunk, BlockPos.MutableBlockPos pos, long seed, int x, int z, Site site) {
-        Optional<IntRange> crust = field.crust(seed, x, z, site);
-        if (crust.isEmpty()) {
-            return false;
-        }
+    private boolean crust(ChunkAccess chunk, BlockPos.MutableBlockPos pos, long seed, int x, int z, Site site,
+            IntRange crust) {
         Optional<BlockState> crustBlock = block("bog_iron", "CRUST");
-        boolean crustOn = minerals.containsKey("bog_iron") && minerals.get("bog_iron").enabled();
-        int y = crust.get().max();
-        for (; y >= crust.get().min() && CRUST_HOSTS.contains(chunk.getBlockState(pos.set(x, y, z)).getBlock());
-                y--) {
+        boolean grassCover = crustBlock.filter(state -> state.is(ModBlocks.BOG_IRON_ORE.get())).isPresent();
+        int y = crust.max();
+        for (; y >= crust.min() && CRUST_HOSTS.contains(chunk.getBlockState(pos.set(x, y, z)).getBlock()); y--) {
             boolean grass = chunk.getBlockState(pos).is(Blocks.GRASS_BLOCK);
-            Optional<BlockState> block = grass && crustOn
+            Optional<BlockState> block = grass && grassCover
                     ? Optional.of(ModBlocks.GRASSY_BOG_IRON_ORE.get().defaultBlockState()) : crustBlock;
             block.ifPresent(state -> chunk.setBlockState(pos, state, false));
+        }
+        if (y == crust.max()) {
+            return false;
         }
         for (int k = 0; k < params.crust().subsoilDepth(); k++, y--) {
             BlockState old = chunk.getBlockState(pos.set(x, y, z));
@@ -133,7 +157,7 @@ public final class BogCarver {
             }
             chunk.setBlockState(pos, roll(seed, x, y, z, "SUBSOIL", Blocks.CLAY, "siderite", "vivianite"), false);
         }
-        if (site.waterDepth() == 0 && hint.ochreSoil(seed, x, z, site.groundY() - crust.get().max())) {
+        if (site.waterDepth() == 0 && hint.ochreSoil(seed, x, z, site.groundY() - crust.max())) {
             BlockState top = chunk.getBlockState(pos.set(x, site.groundY(), z));
             if (top.is(Blocks.GRASS_BLOCK)) {
                 chunk.setBlockState(pos, ModBlocks.OCHRE_GRASS_BLOCK.get().defaultBlockState(), false);
@@ -147,18 +171,19 @@ public final class BogCarver {
     /**
      * Writes lake ore into the top of a lake bed and lake mud below it.
      *
-     * @return true if the column holds lake ore
+     * @return true if the column held a lake bed for the ore
      */
     private boolean lakeBed(ChunkAccess chunk, BlockPos.MutableBlockPos pos, long seed, int x, int z, Site site) {
         if (!field.lakeBed(seed, x, z, site)) {
             return false;
         }
         int y = site.groundY();
-        if (BED_HOSTS.contains(chunk.getBlockState(pos.set(x, y, z)).getBlock())) {
-            BlockState ore = roll(seed, x, y, z, "LAKE_BED", Blocks.MUD, "wad");
-            chunk.setBlockState(pos, ore.is(Blocks.MUD) ? block("lake_iron", "LAKE_BED")
-                    .orElse(Blocks.MUD.defaultBlockState()) : ore, false);
+        BlockState bed = chunk.getBlockState(pos.set(x, y, z));
+        if (!BED_HOSTS.contains(bed.getBlock())) {
+            return false;
         }
+        BlockState ore = roll(seed, x, y, z, "LAKE_BED", bed.getBlock(), "wad");
+        chunk.setBlockState(pos, ore != bed ? ore : block("lake_iron", "LAKE_BED").orElse(bed), false);
         for (int k = 1; k <= params.lake().mudDepth(); k++) {
             if (!BED_HOSTS.contains(chunk.getBlockState(pos.set(x, y - k, z)).getBlock())) {
                 break;

@@ -1,7 +1,6 @@
 package de.wirezat.realisticores.bogiron;
 
 import de.wirezat.realisticores.worldgen.SplitMix64;
-import de.wirezat.realisticores.worldgen.ValueNoise;
 
 /** Decides where bog iron shows on the surface: ochre soil, loose pieces and iron sheen. */
 public final class BogHint {
@@ -30,14 +29,15 @@ public final class BogHint {
      * @param x world X
      * @param z world Z
      * @param crustDepth blocks from the surface block to the top of the crust
-     * @return true in patches over a crust 1 to {@code soilFringe} blocks deep, thinning out with depth
+     * @return true on {@code soilShare} of the columns over a crust 1 block deep, in patches, fewer deeper down
+     *         to {@code soilFringe}
      */
     public boolean ochreSoil(long seed, int x, int z, int crustDepth) {
         if (crustDepth < 1 || crustDepth > params.soilFringe()) {
             return false;
         }
         double kept = 1.0 - (crustDepth - 1) / (double) params.soilFringe();
-        return ValueNoise.sample2(seed ^ SOIL_SALT, x, z, params.soilWavelength()) > 0.0
+        return NoiseRank.rank(seed ^ SOIL_SALT, x, z, params.soilWavelength()) < params.soilShare()
                 && new SplitMix64(SplitMix64.hash(seed ^ FRINGE_SALT, x, z)).nextDouble() < kept;
     }
 
@@ -59,7 +59,7 @@ public final class BogHint {
             return 0;
         }
         double roll = random.nextDouble();
-        return roll < 0.8 ? 1 : roll < 0.95 ? 2 : 3;
+        return roll < 0.7 ? 1 : roll < 0.9 ? 2 : roll < 0.97 ? 3 : 4;
     }
 
     /**
@@ -68,10 +68,10 @@ public final class BogHint {
      * @param seed world seed
      * @param x world X
      * @param z world Z
-     * @return true in connected patches covering about {@code sheenDensity} of the columns
+     * @return true in connected patches covering {@code sheenDensity} of the columns
      */
     public boolean sheen(long seed, int x, int z) {
-        return (ValueNoise.sample2(seed ^ SHEEN_SALT, x, z, SHEEN_WAVELENGTH) + 1.0) / 2.0 < params.sheenDensity();
+        return NoiseRank.rank(seed ^ SHEEN_SALT, x, z, SHEEN_WAVELENGTH) < params.sheenDensity();
     }
 
     /**

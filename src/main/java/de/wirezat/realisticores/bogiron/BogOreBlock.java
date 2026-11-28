@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.bogiron;
 
 import de.wirezat.realisticores.ModBlocks;
+import java.util.OptionalInt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -27,8 +28,10 @@ public class BogOreBlock extends DropExperienceBlock {
         if (random.nextDouble() >= surface.sheenRegrowChance()) {
             return;
         }
-        SheenGrowth.target(k -> level.getBlockState(pos.above(k)), surface.sheenRegrowDepth())
-                .ifPresent(k -> level.setBlock(pos.above(k), ModBlocks.IRON_SHEEN.get().defaultBlockState(),
-                        Block.UPDATE_ALL));
+        BlockState sheen = ModBlocks.IRON_SHEEN.get().defaultBlockState();
+        OptionalInt target = SheenGrowth.target(k -> level.getBlockState(pos.above(k)), surface.sheenRegrowDepth());
+        if (target.isPresent() && sheen.canSurvive(level, pos.above(target.getAsInt()))) {
+            level.setBlock(pos.above(target.getAsInt()), sheen, Block.UPDATE_ALL);
+        }
     }
 }
