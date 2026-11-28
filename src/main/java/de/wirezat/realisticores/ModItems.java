@@ -4,6 +4,7 @@ import de.wirezat.realisticores.indicator.PanItem;
 import de.wirezat.realisticores.survey.MapTargets;
 import de.wirezat.realisticores.survey.TrailMapItem;
 import java.util.Collection;
+import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -33,6 +34,12 @@ public final class ModItems {
     public static final DeferredItem<Item> MOLYBDENITE = ITEMS.registerSimpleItem("molybdenite");
     public static final DeferredItem<Item> CHALCOCITE = ITEMS.registerSimpleItem("chalcocite");
     public static final DeferredItem<Item> TOURMALINE = ITEMS.registerSimpleItem("tourmaline");
+    public static final DeferredItem<Item> RAW_LIMONITE = ITEMS.registerSimpleItem("raw_limonite");
+    public static final DeferredItem<Item> OCHRE = ITEMS.registerSimpleItem("ochre");
+    public static final DeferredItem<Item> WAD = ITEMS.registerSimpleItem("wad");
+    public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");
+    public static final DeferredItem<Item> PYRITE_STRIKER = ITEMS.register("pyrite_striker",
+            () -> new FlintAndSteelItem(new Item.Properties().durability(16)));
     public static final DeferredItem<Item> KIMBERLITE_MAP = ITEMS.register("kimberlite_map",
             () -> new TrailMapItem(new Item.Properties().stacksTo(1), MapTargets::kimberlite,
                     "item.realisticores.kimberlite_map.filled"));

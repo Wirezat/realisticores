@@ -59,10 +59,25 @@ final class Resources {
      * @param maxDrops most items one block drops before fortune; at least one
      * @param tags common block and item tags without the {@code c:} namespace, such as {@code ores/coal}
      * @param tier tool tier the block needs
+     * @param tool tool that mines it
      * @param carved true if cave carvers may cut through it
      */
     record Ore(DeferredBlock<? extends Block> block, ItemLike drop, int maxDrops, List<String> tags, Tier tier,
-            boolean carved) {
+            Tool tool, boolean carved) {
+        /**
+         * Creates an ore mined with a pickaxe.
+         *
+         * @param block the ore block
+         * @param drop item dropped without silk touch, multiplied by fortune
+         * @param maxDrops most items one block drops before fortune; at least one
+         * @param tags common block and item tags without the {@code c:} namespace
+         * @param tier tool tier the block needs
+         * @param carved true if cave carvers may cut through it
+         */
+        Ore(DeferredBlock<? extends Block> block, ItemLike drop, int maxDrops, List<String> tags, Tier tier,
+                boolean carved) {
+            this(block, drop, maxDrops, tags, tier, Tool.PICKAXE, carved);
+        }
     }
 
     /**
@@ -115,10 +130,19 @@ final class Resources {
             new Resource(ModItems.CHALCOCITE, List.of("raw_materials/chalcocite", "raw_materials/copper"),
                     ModBlocks.CHALCOCITE_BLOCK, "raw_chalcocite", Tier.STONE, null),
             new Resource(ModItems.TOURMALINE, List.of("gems/tourmaline"), ModBlocks.TOURMALINE_BLOCK, "tourmaline",
-                    Tier.IRON, new Trim("tourmaline", "#77828F", 0.3F, List.of())));
+                    Tier.IRON, new Trim("tourmaline", "#77828F", 0.3F, List.of())),
+            new Resource(ModItems.RAW_LIMONITE, List.of("raw_materials/limonite", "raw_materials/iron"),
+                    ModBlocks.RAW_LIMONITE_BLOCK, "raw_limonite", Tier.STONE, null),
+            new Resource(ModItems.OCHRE, List.of("raw_materials/ochre"), ModBlocks.OCHRE_BLOCK, "ochre", Tier.ANY,
+                    null),
+            new Resource(ModItems.WAD, List.of("raw_materials/wad", "raw_materials/manganese"), ModBlocks.WAD_BLOCK,
+                    "wad", Tier.ANY, null),
+            new Resource(ModItems.VIVIANITE, List.of("raw_materials/vivianite"), ModBlocks.VIVIANITE_BLOCK,
+                    "vivianite", Tier.ANY, null));
 
     private static final List<String> IRONSTONE = List.of("ores/siderite", "ores/iron");
     private static final List<String> CHALCOPYRITE = List.of("ores/chalcopyrite", "ores/copper");
+    private static final List<String> LIMONITE = List.of("ores/limonite", "ores/iron");
 
     static final List<Ore> ORES = List.of(
             new Ore(ModBlocks.PERIDOT_ORE, ModItems.PERIDOT, 1, List.of("ores/peridot"), Tier.STONE, true),
@@ -153,7 +177,16 @@ final class Resources {
             new Ore(ModBlocks.PHYLLIC_PYRITE_ORE, ModItems.PYRITE, 2, List.of("ores/pyrite"), Tier.STONE, true),
             new Ore(ModBlocks.MOLYBDENITE_ORE, ModItems.MOLYBDENITE, 1, List.of("ores/molybdenite"), Tier.IRON,
                     true),
-            new Ore(ModBlocks.GOSSAN_GOLD_ORE, Items.GOLD_NUGGET, 6, List.of("ores/gold"), Tier.STONE, true));
+            new Ore(ModBlocks.GOSSAN_GOLD_ORE, Items.GOLD_NUGGET, 6, List.of("ores/gold"), Tier.STONE, true),
+            new Ore(ModBlocks.BOG_IRON_ORE, ModItems.RAW_LIMONITE, 1, LIMONITE, Tier.ANY, Tool.SHOVEL, true),
+            new Ore(ModBlocks.LAKE_IRON_ORE, ModItems.RAW_LIMONITE, 1, LIMONITE, Tier.ANY, Tool.SHOVEL, true),
+            new Ore(ModBlocks.WAD_ORE, ModItems.WAD, 1, List.of("ores/wad", "ores/manganese"), Tier.ANY, Tool.SHOVEL,
+                    true),
+            new Ore(ModBlocks.CLAY_IRONSTONE_ORE, ModItems.RAW_SIDERITE, 1, IRONSTONE, Tier.ANY, Tool.SHOVEL, true),
+            new Ore(ModBlocks.VIVIANITE_ORE, ModItems.VIVIANITE, 1, List.of("ores/vivianite"), Tier.ANY,
+                    Tool.SHOVEL, true),
+            new Ore(ModBlocks.MUD_PYRITE_ORE, ModItems.PYRITE, 1, List.of("ores/pyrite"), Tier.ANY, Tool.SHOVEL,
+                    true));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -179,6 +212,8 @@ final class Resources {
             new Rock(ModBlocks.LIGNITIC_DIRT, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.COALY_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.LIGNITIC_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
+            new Rock(ModBlocks.OCHRE_DIRT, Tool.SHOVEL, Tier.ANY, false),
+            new Rock(ModBlocks.OCHRE_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.CRYSTAL_PRESS, Tool.PICKAXE, Tier.STONE, false));
 
     /**
@@ -193,6 +228,7 @@ final class Resources {
                 ModBlocks.RAW_SIDERITE_BLOCK, ModBlocks.RAW_URANIUM_BLOCK, ModBlocks.SAL_AMMONIAC_BLOCK,
                 ModBlocks.MALACHITE_BLOCK, ModBlocks.AZURITE_BLOCK, ModBlocks.CHALCOPYRITE_BLOCK,
                 ModBlocks.MOLYBDENITE_BLOCK, ModBlocks.CHALCOCITE_BLOCK,
-                ModBlocks.TOURMALINE_BLOCK);
+                ModBlocks.TOURMALINE_BLOCK, ModBlocks.RAW_LIMONITE_BLOCK, ModBlocks.OCHRE_BLOCK, ModBlocks.WAD_BLOCK,
+                ModBlocks.VIVIANITE_BLOCK);
     }
 }

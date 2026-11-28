@@ -25,7 +25,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModTabs {
     private static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RealisticOres.MOD_ID);
-    private static final List<String> SECTIONS = List.of("prospecting", "kimberlite", "coal", "porphyry");
+    private static final List<String> SECTIONS = List.of("prospecting", "kimberlite", "coal", "porphyry",
+            "bog_iron");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main",
             () -> CreativeModeTab.builder()
@@ -93,6 +94,11 @@ public final class ModTabs {
                 ModItems.AZURITE, ModItems.MOLYBDENITE, ModItems.TOURMALINE, ModBlocks.CHALCOPYRITE_BLOCK,
                 ModBlocks.CHALCOCITE_BLOCK, ModBlocks.MALACHITE_BLOCK, ModBlocks.AZURITE_BLOCK,
                 ModBlocks.MOLYBDENITE_BLOCK, ModBlocks.TOURMALINE_BLOCK));
+        sections.put("bog_iron", stacks(ModBlocks.OCHRE_DIRT, ModBlocks.OCHRE_GRASS_BLOCK, ModBlocks.BOG_IRON_ORE,
+                ModBlocks.LAKE_IRON_ORE, ModBlocks.WAD_ORE, ModBlocks.CLAY_IRONSTONE_ORE, ModBlocks.VIVIANITE_ORE,
+                ModBlocks.MUD_PYRITE_ORE, ModItems.RAW_LIMONITE, ModItems.OCHRE, ModItems.WAD, ModItems.VIVIANITE,
+                ModBlocks.RAW_LIMONITE_BLOCK, ModBlocks.OCHRE_BLOCK, ModBlocks.WAD_BLOCK, ModBlocks.VIVIANITE_BLOCK,
+                ModItems.PYRITE_STRIKER));
         return sections;
     }
 

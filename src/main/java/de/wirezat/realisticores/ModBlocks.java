@@ -209,6 +209,43 @@ public final class ModBlocks {
             props -> new CoalyGrassBlock(LIGNITIC_DIRT, 0x8A6C3A, props),
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.PODZOL));
 
+    public static final DeferredBlock<Block> BOG_IRON_ORE = registerOre("bog_iron_ore", "bog_iron",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT).mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(1.0F, 1.0F).sound(SoundType.GRAVEL));
+    public static final DeferredBlock<Block> LAKE_IRON_ORE = registerOre("lake_iron_ore", "lake_iron",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).mapColor(MapColor.TERRACOTTA_BROWN)
+                    .strength(0.8F, 1.0F).sound(SoundType.GRAVEL));
+    public static final DeferredBlock<Block> WAD_ORE = registerOre("wad_ore", "wad",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).mapColor(MapColor.COLOR_BLACK)
+                    .strength(0.8F, 1.0F).sound(SoundType.MUD));
+    public static final DeferredBlock<Block> CLAY_IRONSTONE_ORE = register("clay_ironstone_ore",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).mapColor(MapColor.TERRACOTTA_BROWN)
+                    .strength(1.2F, 1.0F).sound(SoundType.GRAVEL));
+    public static final DeferredBlock<Block> VIVIANITE_ORE = registerOre("vivianite_ore", "vivianite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).mapColor(MapColor.COLOR_BLUE)
+                    .strength(0.8F, 1.0F).sound(SoundType.GRAVEL));
+    public static final DeferredBlock<Block> MUD_PYRITE_ORE = registerOre("mud_pyrite_ore", "pyrite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).mapColor(MapColor.COLOR_GRAY)
+                    .strength(0.8F, 1.0F).sound(SoundType.MUD));
+    public static final DeferredBlock<Block> RAW_LIMONITE_BLOCK = register("raw_limonite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.TERRACOTTA_BROWN));
+    public static final DeferredBlock<Block> OCHRE_BLOCK = register("ochre_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.COLOR_YELLOW));
+    public static final DeferredBlock<Block> WAD_BLOCK = register("wad_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.COLOR_BLACK));
+    public static final DeferredBlock<Block> VIVIANITE_BLOCK = register("vivianite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.COLOR_BLUE));
+    public static final DeferredBlock<CoalPiecesBlock> LIMONITE_PIECES =
+            registerPieces("limonite_pieces", MapColor.TERRACOTTA_BROWN, ModItems.RAW_LIMONITE);
+    public static final DeferredBlock<CoalyDirtBlock> OCHRE_DIRT = withItem("ochre_dirt", CoalyDirtBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.COLOR_ORANGE));
+    public static final DeferredBlock<CoalyGrassBlock> OCHRE_GRASS_BLOCK = withItem("ochre_grass_block",
+            props -> new CoalyGrassBlock(OCHRE_DIRT, 0x9A8A3A, props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.COLOR_ORANGE));
+    public static final DeferredBlock<Block> IRON_SHEEN = BLOCKS.registerBlock("iron_sheen", Block::new,
+            BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.GLASS).instabreak().noCollission()
+                    .noOcclusion().pushReaction(PushReaction.DESTROY));
+
     public static final DeferredBlock<CrystalPressBlock> CRYSTAL_PRESS = withItem("crystal_press",
             CrystalPressBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE)
                     .lightLevel(state -> state.getValue(CrystalPressBlock.LIT) ? 13 : 0));
@@ -307,7 +344,8 @@ public final class ModBlocks {
      * @return one block per coal item that can be laid down
      */
     public static List<CoalPiecesBlock> coalPieces() {
-        return Stream.of(COAL_PIECES, LIGNITE_PIECES, ANTHRACITE_PIECES).map(DeferredBlock::get).toList();
+        return Stream.of(COAL_PIECES, LIGNITE_PIECES, ANTHRACITE_PIECES, LIMONITE_PIECES).map(DeferredBlock::get)
+                .toList();
     }
 
     /**
@@ -316,6 +354,7 @@ public final class ModBlocks {
      * @return one grass block per coaly soil
      */
     public static List<CoalyGrassBlock> coalyGrass() {
-        return Stream.of(COALY_GRASS_BLOCK, LIGNITIC_GRASS_BLOCK).map(DeferredBlock::get).toList();
+        return Stream.of(COALY_GRASS_BLOCK, LIGNITIC_GRASS_BLOCK, OCHRE_GRASS_BLOCK).map(DeferredBlock::get)
+                .toList();
     }
 }

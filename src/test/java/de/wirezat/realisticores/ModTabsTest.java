@@ -1,6 +1,7 @@
 package de.wirezat.realisticores;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.stream.Stream;
@@ -18,6 +19,14 @@ class ModTabsTest {
                 .map(holder -> (Item) holder.get()).toList();
         assertEquals(registered.stream().sorted(ModTabsTest::byId).toList(),
                 shown.stream().sorted(ModTabsTest::byId).toList());
+    }
+
+    @Test
+    void bogIronSectionHoldsItsFinds() {
+        List<Item> bogIron = ModTabs.sections(VanillaRegistries.createLookup()).get("bog_iron").stream()
+                .map(ItemStack::getItem).toList();
+        assertTrue(bogIron.containsAll(List.of(ModItems.RAW_LIMONITE.get(), ModBlocks.BOG_IRON_ORE.asItem(),
+                ModItems.PYRITE_STRIKER.get())));
     }
 
     private static int byId(Item a, Item b) {
