@@ -42,14 +42,16 @@ public class BogSurfaceFeature extends Feature<NoneFeatureConfiguration> {
             boolean lakeOre = crust.isEmpty() && carver.field().lakeBed(seed, x, z, site)
                     && carver.holdsLakeOre(level.getBlockState(new BlockPos(x, site.groundY(), z)));
             if (site.waterDepth() == 0 && crust.isPresent()) {
-                return pieces(level, x, z, carver.hint().pieces(seed, x, z, site.groundY() - crust.get().max()));
+                return carver.oreOn("bog_iron")
+                        && pieces(level, x, z, carver.hint().pieces(seed, x, z, site.groundY() - crust.get().max()));
             }
             BlockPos surface = new BlockPos(x, site.groundY() + site.waterDepth() + 1, z);
             if (site.waterDepth() > 0 && (lakeOre || crust.isPresent()) && carver.hint().sheen(seed, x, z)
                     && !level.getBiome(surface).value().coldEnoughToSnow(surface)) {
                 return sheen(level, surface);
             }
-            return site.waterDepth() == 0 && carver.hint().shorePieces(seed, x, z) && nextToLakeOre(level, seed, x, z)
+            return site.waterDepth() == 0 && carver.oreOn("lake_iron") && carver.hint().shorePieces(seed, x, z)
+                    && nextToLakeOre(level, seed, x, z)
                     && pieces(level, x, z, 1);
         });
     }

@@ -4,23 +4,28 @@ import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.Deposit;
 import de.wirezat.realisticores.ore.DepositRegistry;
 import de.wirezat.realisticores.ore.DepositSetup;
+import de.wirezat.realisticores.ore.DepositSwitch;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.Deposits;
+import de.wirezat.realisticores.ore.Mineral;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Common config: which ores this mod places, which block each uses, and which natural ores are suppressed. */
+/** Common config: which deposits and ores this mod places, which block each uses, and which ores are suppressed. */
 public final class OreConfig {
     public static final ModConfigSpec SPEC;
 
     private static final ModConfigSpec.ConfigValue<List<? extends String>> SUPPRESSED_ORES;
-    private static final ModConfigSpec.ConfigValue<List<? extends String>> ENABLED_ORES;
+    private static final Map<String, ModConfigSpec.BooleanValue> DEPOSIT_ENABLED = new LinkedHashMap<>();
+    private static final Map<String, Map<String, ModConfigSpec.BooleanValue>> ORE_ENABLED = new LinkedHashMap<>();
     private static final ModConfigSpec.ConfigValue<List<? extends String>> ORE_OVERRIDES;
     private static final ModConfigSpec.IntValue COMMAND_SEARCH_LIMIT;
     private static final DepositRegistry REGISTRY = DepositRegistry.load();
@@ -31,7 +36,7 @@ public final class OreConfig {
      * Config values resolved against the shipped ore data.
      *
      * @param matcher natural ore generation to suppress: the configured list plus the tag of every enabled ore
-     * @param active ids of the deposits with at least one enabled ore
+     * @param active ids of the deposits that are switched on
      * @param minerals minerals of each active deposit with the block each one places, by deposit id
      */
     public record Resolved(OreMatcher matcher, Set<String> active, Map<String, List<ActiveMineral>> minerals) {
@@ -39,7 +44,7 @@ public final class OreConfig {
          * Tells whether a deposit generates.
          *
          * @param deposit deposit id
-         * @return true if at least one of its ores is enabled
+         * @return true if the deposit is switched on, whichever of its ores are
          */
         public boolean active(String deposit) {
             return active.contains(deposit);
@@ -65,15 +70,24 @@ public final class OreConfig {
                         "(e.g. #c:ores/peridot) is suppressed automatically.")
                 .defineListAllowEmpty("suppressedOres", List.of(), () -> "minecraft:iron_ore",
                         OreConfig::isValidSuppression);
-        ENABLED_ORES = builder
-                .comment("Ores this mod places in its deposits. A deposit generates as soon as at least one of",
-                        "its ores is enabled; with none of its ores enabled a deposit does not exist at all.")
-                .defineListAllowEmpty("enabledOres",
-                        List.copyOf(REGISTRY.ores().keySet()), () -> "peridot", OreConfig::isValidOreId);
         ORE_OVERRIDES = builder
                 .comment("Replaces the block placed for an ore, as ore=block, e.g. peridot=othermod:peridot_ore.")
                 .defineListAllowEmpty("oreBlockOverrides", List.of(), () -> "peridot=othermod:peridot_ore",
                         OreConfig::isValidOverride);
+        builder.comment("Which deposits generate and which ores each of them carries.",
+                "A deposit that is on always forms with its rocks and soils. An ore that is off is replaced by",
+                "the rock of its zone or its replacement block, so the deposit stays whole; hints that drop the",
+                "ore itself, like loose coal or limonite pieces, disappear with it.").push("deposits");
+        for (Deposit deposit : REGISTRY.deposits().values()) {
+            builder.push(deposit.id());
+            DEPOSIT_ENABLED.put(deposit.id(), builder.define("enabled", true));
+            Map<String, ModConfigSpec.BooleanValue> ores = new LinkedHashMap<>();
+            deposit.minerals().stream().map(Mineral::ore).distinct()
+                    .forEach(ore -> ores.put(ore, builder.define(ore, true)));
+            ORE_ENABLED.put(deposit.id(), ores);
+            builder.pop();
+        }
+        builder.pop();
         builder.comment("Settings of the operator command /locate realisticores.").push("command");
         COMMAND_SEARCH_LIMIT = builder
                 .comment("Largest search radius in blocks; coal basins are searched up to 100000.")
@@ -155,7 +169,11 @@ public final class OreConfig {
                 fractions.put(type.id(), type.minerals().fractions());
                 replacements.put(type.id(), type.minerals().replacements());
             }
-            resolved = resolve(REGISTRY, SUPPRESSED_ORES.get(), ENABLED_ORES.get(), ORE_OVERRIDES.get(), fractions,
+            Map<String, DepositSwitch> switches = new HashMap<>();
+            DEPOSIT_ENABLED.forEach((deposit, enabled) -> switches.put(deposit, new DepositSwitch(enabled.get(),
+                    ORE_ENABLED.get(deposit).entrySet().stream().filter(ore -> ore.getValue().get())
+                            .map(Map.Entry::getKey).collect(Collectors.toSet()))));
+            resolved = resolve(REGISTRY, SUPPRESSED_ORES.get(), switches, ORE_OVERRIDES.get(), fractions,
                     replacements);
             cachedResolved = resolved;
         }
@@ -177,39 +195,41 @@ public final class OreConfig {
     }
 
     /**
-     * Resolves the config of all deposits against the ore data.
+     * Resolves the config values against the ore data.
      *
-     * @param registry the ores and deposits
+     * @param registry the shipped ores and deposits
      * @param suppressed configured ore generation to suppress
-     * @param enabled ids of the enabled ores
-     * @param overrides entries {@code ore=block} that replace an ore's block
-     * @param fractions configured ore shares by deposit id, then ore id
-     * @param replacements configured replacement blocks by deposit id, then ore id
+     * @param switches deposit and ore switches by deposit id; deposits without an entry are off
+     * @param overrides configured ore=block replacements of the default ore blocks
+     * @param fractions configured ore shares by deposit and ore id
+     * @param replacements configured blocks for disabled ores by deposit and ore id
      * @return the resolved setup
      */
     static Resolved resolve(DepositRegistry registry, List<? extends String> suppressed,
-            List<? extends String> enabled, List<? extends String> overrides,
+            Map<String, DepositSwitch> switches, List<? extends String> overrides,
             Map<String, Map<String, Double>> fractions, Map<String, Map<String, String>> replacements) {
-        Set<String> enabledOres = new HashSet<>(enabled);
         Map<String, String> overrideBlocks = new HashMap<>();
         for (String entry : overrides) {
             int split = entry.indexOf('=');
             overrideBlocks.put(entry.substring(0, split), entry.substring(split + 1));
         }
+        Set<String> active = new HashSet<>();
+        Set<String> enabledOres = new HashSet<>();
+        Map<String, List<ActiveMineral>> minerals = new HashMap<>();
+        for (Deposit deposit : registry.deposits().values()) {
+            DepositSwitch on = switches.get(deposit.id());
+            if (on == null || !on.enabled()) {
+                continue;
+            }
+            active.add(deposit.id());
+            enabledOres.addAll(on.ores());
+            minerals.put(deposit.id(), DepositSetup.activeMinerals(deposit, registry, on.ores(), overrideBlocks,
+                    fractions.getOrDefault(deposit.id(), Map.of()), replacements.getOrDefault(deposit.id(), Map.of())));
+        }
         List<String> suppressedEntries = new ArrayList<>(suppressed);
         enabledOres.stream()
                 .filter(id -> registry.ores().containsKey(id))
                 .forEach(id -> suppressedEntries.add("#" + registry.ores().get(id).tag()));
-        Set<String> active = new HashSet<>();
-        Map<String, List<ActiveMineral>> minerals = new HashMap<>();
-        for (Deposit deposit : registry.deposits().values()) {
-            if (DepositSetup.isActive(deposit, enabledOres)) {
-                active.add(deposit.id());
-                minerals.put(deposit.id(), DepositSetup.activeMinerals(deposit, registry, enabledOres, overrideBlocks,
-                        fractions.getOrDefault(deposit.id(), Map.of()),
-                        replacements.getOrDefault(deposit.id(), Map.of())));
-            }
-        }
         return new Resolved(new OreMatcher(suppressedEntries), Set.copyOf(active), Map.copyOf(minerals));
     }
 }

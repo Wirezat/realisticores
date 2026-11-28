@@ -19,12 +19,6 @@ class DepositSetupTest {
             Map.of("pipe", DEPOSIT));
 
     @Test
-    void depositIsActiveWhenAtLeastOneOfItsOresIsEnabled() {
-        assertTrue(DepositSetup.isActive(DEPOSIT, Set.of("peridot")));
-        assertFalse(DepositSetup.isActive(DEPOSIT, Set.of("graphite")));
-    }
-
-    @Test
     void onlyEnabledOresArePlacedAndOverridesReplaceTheDefaultBlock() {
         List<ActiveMineral> active = DepositSetup.activeMinerals(DEPOSIT, REGISTRY, Set.of("peridot"),
                 Map.of("peridot", "other:peridot_ore"), Map.of(), Map.of());
@@ -53,9 +47,11 @@ class DepositSetupTest {
     }
 
     @Test
-    void depositWithoutEnabledOrePlacesNothingEvenWithReplacements() {
-        assertTrue(DepositSetup.activeMinerals(DEPOSIT, REGISTRY, Set.of("graphite"), Map.of(), Map.of(),
-                Map.of("diamond", "mod:breccia")).isEmpty());
+    void depositWithoutEnabledOrePlacesItsReplacements() {
+        List<ActiveMineral> placed = DepositSetup.activeMinerals(DEPOSIT, REGISTRY, Set.of(), Map.of(), Map.of(),
+                Map.of("diamond", "mod:breccia"));
+        assertEquals(1, placed.size());
+        assertFalse(placed.get(0).enabled());
     }
 
     @Test

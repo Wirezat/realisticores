@@ -11,35 +11,21 @@ public final class DepositSetup {
     }
 
     /**
-     * Checks whether a deposit is active.
-     *
-     * @param deposit the deposit
-     * @param enabledOres ids of the ores switched on in the config
-     * @return true if at least one of the deposit's ores is enabled
-     */
-    public static boolean isActive(Deposit deposit, Set<String> enabledOres) {
-        return deposit.minerals().stream().anyMatch(mineral -> enabledOres.contains(mineral.ore()));
-    }
-
-    /**
      * Lists the minerals an active deposit places: enabled ores with their block, disabled ores with their
      * replacement.
      *
      * @param deposit the deposit
      * @param registry source of the default blocks
-     * @param enabledOres ids of the ores switched on in the config
+     * @param enabledOres ids of the ores switched on for this deposit
      * @param overrides block ids by ore id that replace the default blocks
      * @param fractions ore shares by ore id that replace the shipped shares
      * @param replacements block ids by ore id placed instead of a disabled ore; empty or missing keeps the rock
-     * @return minerals to place, empty if the deposit is inactive; ores unknown to the registry are skipped
+     * @return minerals to place; ores unknown to the registry and disabled ores without replacement are skipped
      */
     public static List<ActiveMineral> activeMinerals(Deposit deposit, DepositRegistry registry,
             Set<String> enabledOres, Map<String, String> overrides, Map<String, Double> fractions,
             Map<String, String> replacements) {
         List<ActiveMineral> active = new ArrayList<>();
-        if (!isActive(deposit, enabledOres)) {
-            return List.of();
-        }
         for (Mineral mineral : deposit.minerals()) {
             OreDefinition ore = registry.ores().get(mineral.ore());
             if (ore == null) {

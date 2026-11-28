@@ -195,4 +195,11 @@ class BogCarverTest {
         assertFalse(carver.holdsCrust(ModBlocks.COALY_DIRT.get().defaultBlockState()));
         assertFalse(carver.holdsCrust(Blocks.STONE.defaultBlockState()));
     }
+
+    @Test
+    void piecesFollowTheirOre() {
+        BogCarver carver = carver(new IntRange(1, 1), minerals(""));
+        assertFalse(carver.oreOn("bog_iron"));
+        assertTrue(carver.oreOn("lake_iron"));
+    }
 }

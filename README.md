@@ -140,7 +140,7 @@ A **seed crystal** speeds the press up: bort (8 uses, double speed) or a natural
 
 Configs live in `config/realisticores/` and reload while the game runs; changes apply to newly generated chunks. Every value is documented in the files themselves.
 
-- **`main.toml`** decides which ores are on (`enabledOres`, all by default). A deposit generates as long as one of its ores is on. A switched-off ore is replaced by plain rock, so the deposit itself stays whole: with only `peridot` on, kimberlite pipes still form, just without diamonds.
+- **`main.toml`** has a section per deposit under `[deposits]`: `enabled` switches the deposit, and one switch per ore decides which ores it carries (all on by default). A deposit that is on always forms with its rocks and soils; a switched-off ore is replaced by plain rock, so the deposit stays whole: with diamonds off, kimberlite pipes still form, just without diamonds. Ores shared by several deposits, like pyrite or siderite, are switched per deposit.
 - **One file per deposit** sets its shape, size, rarity and how much of each zone becomes ore.
 
 ## Commands

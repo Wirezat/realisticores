@@ -66,6 +66,16 @@ public final class BogCarver {
     }
 
     /**
+     * Tells whether an ore of the deposit is switched on.
+     *
+     * @param ore ore id
+     * @return true if the ore places itself rather than a replacement
+     */
+    public boolean oreOn(String ore) {
+        return minerals.containsKey(ore) && minerals.get(ore).enabled();
+    }
+
+    /**
      * Tells whether a block can be the top of a crust the carver wrote.
      *
      * @param state block at the top of the crust

@@ -39,7 +39,7 @@ public final class MineralConfig {
                                 + " ore."));
             }
             ModConfigSpec.ConfigValue<String> replacement = builder.comment("Block placed instead of " + mineral.ore()
-                    + " ore while " + mineral.ore() + " is not in enabledOres; empty keeps the rock of the zone.")
+                    + " ore while " + mineral.ore() + " is off in main.toml; empty keeps the rock of the zone.")
                     .define(key + "Replacement", defaultReplacements.getOrDefault(mineral.ore(), ""),
                             MineralConfig::isValidReplacement);
             config.replacements.put(mineral.ore(), replacement::get);
