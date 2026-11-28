@@ -1,12 +1,12 @@
 <h1 align="center">RealisticOres</h1>
 
 <p align="center">
-  <img src=".github/assets/items.png" alt="Natural diamond, peridot, pyrope, chromite, ilmenite, graphite, bort, anthracite, lignite, raw uranium, pyrite, sal ammoniac, raw siderite, malachite, azurite, chalcopyrite, chalcocite, molybdenite, tourmaline and the iron pan" width="600">
+  <img src=".github/assets/items.png" alt="Natural diamond, peridot, pyrope, chromite, ilmenite, graphite, bort, anthracite, lignite, raw uranium, pyrite, sal ammoniac, raw siderite, malachite, azurite, chalcopyrite, chalcocite, molybdenite, tourmaline, raw limonite, ochre, wad, vivianite, the pyrite striker and the iron pan" width="600">
 </p>
 
 <p align="center">
   <strong>Ores sit in deposits that form the way the real ones do.</strong><br>
-  Diamonds in kimberlite pipes, coal in sedimentary basins, copper in porphyry. Read the land, pan the rivers, follow the trail.
+  Diamonds in kimberlite pipes, coal in sedimentary basins, copper in porphyry, early iron in wet lowlands. Read the land, pan the rivers, follow the trail.
 </p>
 
 <p align="center">
@@ -25,6 +25,7 @@ Vanilla ores come as scattered blobs that tell you nothing. In RealisticOres an 
 - **[Kimberlite pipes](#kimberlite-pipes)**: carrot-shaped volcanic pipes with craters, five kimberlite facies and a peridotite rim. Diamond, bort, graphite and peridot, with rich, poor and barren pipes.
 - **[Coal basins](#coal-basins)**: layered basins of hard coal, lignite or anthracite, with sandstone and uranium roll fronts, pyritic black shale, clay ironstone and burning seams.
 - **[Porphyry copper](#porphyry-copper)**: groups of deposits on high ground, with a rusty gossan cap, a weathered and enriched top, alteration shells around a porphyry stock, breccia vents and dikes.
+- **[Bog iron](#bog-iron)**: the first iron, as a crust under the sod of wet lowlands and as lake ore in shallow lakes, with ochre, wad and vivianite as pigments and pyrite for striking fire.
 - **[Prospecting](#prospecting)**: pan sediment for indicator minerals, follow their trail upstream, buy a map to the nearest deposit.
 - **[Crystal press](#crystal-press)**: press graphite into synthetic diamond, faster and richer with the right catalyst and a seed crystal.
 - **[Plays well with others](#compatibility)**: enabled ores suppress same-tagged ores of vanilla and other mods; every resource carries `c:` tags and a storage block; gems and ornamental stones are armor trim materials.
@@ -91,6 +92,23 @@ Erosion has cut each deposit to a different depth. Slightly eroded ones still hi
 
 All copper ores count as copper for other mods (`c:ores/copper`) and smelt to copper ingots; gossan gold drops gold nuggets. None of them suppresses vanilla copper or gold.
 
+### Bog iron
+
+<img src=".github/assets/bog_iron.png" alt="Ochre dirt, bog iron ore, clay ironstone ore, vivianite ore, lake iron ore, wad ore, mud pyrite ore" width="496">
+
+Where iron-rich groundwater meets air just below the surface, it precipitates as limonite. Bog iron forms in wet lowland close to sea level: meadows, river plains, swamps and mangroves, in any climate except dry ones. It is spread over the land rather than gathered at sites: almost every wet lowland has some, every patch is small, and some regions are richer than others.
+
+| Form | Where | Ores |
+| --- | --- | --- |
+| Crust | 1 to 2 blocks under the sod, at rare outcrops on the surface; in swamps, mangroves and rivers also under up to 2 blocks of water | bog iron ore, grassy bog iron ore at outcrops |
+| Clay layer | below the crust | clay ironstone, vivianite |
+| Lake ore | top block of the bed of shallow lakes and rivers, up to 4 blocks deep, in lake mud | lake iron ore, wad |
+| Lake mud | below the lake ore | pyrite |
+
+The crust shows itself: ochre dirt and ochre grass stain the soil above it, limonite pieces lie on the ground, and a faint iridescent iron sheen floats on the water over lake ore and swamp crust. The sheen regrows on still water above bog iron or lake iron ore, even ore you sink yourself.
+
+Bog iron, lake iron ore and grassy bog iron ore are dug with a shovel and drop raw limonite, which counts as iron (`c:raw_materials/iron`) and smelts to iron ingots. Every find has a use without other mods: ochre makes yellow dye and, smelted, red dye; wad makes black dye and tints glass purple; vivianite makes blue dye; pyrite and flint make a pyrite striker that lights fires like flint and steel. Wad also counts as manganese for other mods (`c:raw_materials/manganese`).
+
 ## Prospecting
 
 Kimberlite pipes shed **indicator minerals** that rivers and erosion carry away from the pipe. Each travels a different distance, so what you find tells you how close you are:
@@ -137,7 +155,7 @@ Configs live in `config/realisticores/` and reload while the game runs; changes 
 
 ## Commands
 
-`/locate realisticores <target>` finds the nearest deposit, like the vanilla locate command. Targets: `kimberlite_pipe`, `hard_coal`, `lignite`, `anthracite`, `porphyry`. A deposit that is switched off is reported as not found.
+`/locate realisticores <target>` finds the nearest deposit, like the vanilla locate command. Targets: `kimberlite_pipe`, `hard_coal`, `lignite`, `anthracite`, `porphyry`, `bog_iron`. A deposit that is switched off is reported as not found.
 
 ## Compatibility
 
