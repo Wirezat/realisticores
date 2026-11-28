@@ -18,6 +18,10 @@
     "#c:storage_blocks/raw_chalcopyrite",
     "#c:storage_blocks/raw_molybdenite",
     "#c:storage_blocks/raw_chalcocite",
-    "#c:storage_blocks/tourmaline"
+    "#c:storage_blocks/tourmaline",
+    "#c:storage_blocks/raw_limonite",
+    "#c:storage_blocks/ochre",
+    "#c:storage_blocks/wad",
+    "#c:storage_blocks/vivianite"
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:blue_dye_from_vivianite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vivianite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:vivianite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vivianite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:blue_dye_from_vivianite"
+    ]
+  }
+}

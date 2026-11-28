@@ -2,6 +2,10 @@
   "values": [
     "realisticores:shale_ironstone_ore",
     "realisticores:mudstone_ironstone_ore",
-    "realisticores:blackband_ironstone"
+    "realisticores:blackband_ironstone",
+    "realisticores:bog_iron_ore",
+    "realisticores:grassy_bog_iron_ore",
+    "realisticores:lake_iron_ore",
+    "realisticores:clay_ironstone_ore"
   ]
 }

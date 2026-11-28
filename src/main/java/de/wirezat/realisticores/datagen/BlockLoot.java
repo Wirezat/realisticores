@@ -6,11 +6,13 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.coal.CoalPiecesBlock;
 import java.util.Map;
 import java.util.Set;
+import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -24,12 +26,14 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
+import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 /** Loot tables of all blocks of the mod. */
 final class BlockLoot extends BlockLootSubProvider {
     private static final float BLACKBAND_COAL_CHANCE = 0.25F;
+    private static final float OCHRE_CHANCE = 0.15F;
 
     /**
      * Creates the provider.
@@ -45,12 +49,17 @@ final class BlockLoot extends BlockLootSubProvider {
         Resources.RESOURCES.forEach(resource -> dropSelf(resource.block().get()));
         Resources.ROCKS.stream().map(rock -> rock.block().get())
                 .filter(block -> block != ModBlocks.COALY_GRASS_BLOCK.get()
-                        && block != ModBlocks.LIGNITIC_GRASS_BLOCK.get())
+                        && block != ModBlocks.LIGNITIC_GRASS_BLOCK.get() && block != ModBlocks.OCHRE_DIRT.get()
+                        && block != ModBlocks.OCHRE_GRASS_BLOCK.get())
                 .forEach(this::dropSelf);
         add(ModBlocks.COALY_GRASS_BLOCK.get(),
                 block -> createSingleItemTableWithSilkTouch(block, ModBlocks.COALY_DIRT.get()));
         add(ModBlocks.LIGNITIC_GRASS_BLOCK.get(),
                 block -> createSingleItemTableWithSilkTouch(block, ModBlocks.LIGNITIC_DIRT.get()));
+        add(ModBlocks.OCHRE_DIRT.get(), block -> createSingleItemTable(block).withPool(ochre()));
+        add(ModBlocks.OCHRE_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
+                ModBlocks.OCHRE_DIRT.get()).withPool(ochre()));
+        add(ModBlocks.IRON_SHEEN.get(), noDrop());
         Set<Block> special = Set.of(ModBlocks.BURNING_COAL_SEAM.get(), ModBlocks.BURNING_LIGNITE_SEAM.get(),
                 ModBlocks.BLACKBAND_IRONSTONE.get());
         Resources.ORES.stream().filter(ore -> !special.contains(ore.block().get()))
@@ -67,6 +76,19 @@ final class BlockLoot extends BlockLootSubProvider {
         for (CoalPiecesBlock pieces : ModBlocks.coalPieces()) {
             add(pieces, this::pieces);
         }
+    }
+
+    /**
+     * Builds the extra pool of ochre soil: one ochre now and then when dug with a shovel.
+     *
+     * @return pool dropping one ochre with {@code OCHRE_CHANCE}, only for shovels without silk touch
+     */
+    private LootPool.Builder ochre() {
+        return LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(ModItems.OCHRE.get()))
+                .when(doesNotHaveSilkTouch())
+                .when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.SHOVELS)))
+                .when(LootItemRandomChanceCondition.randomChance(OCHRE_CHANCE));
     }
 
     /**

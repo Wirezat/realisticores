@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_limonite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:raw_limonite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:raw_limonite_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_limonite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:raw_limonite_block"
+    ]
+  }
+}

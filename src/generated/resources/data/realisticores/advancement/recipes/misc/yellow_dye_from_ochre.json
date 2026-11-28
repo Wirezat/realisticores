@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ochre": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:ochre"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:yellow_dye_from_ochre"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ochre"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:yellow_dye_from_ochre"
+    ]
+  }
+}

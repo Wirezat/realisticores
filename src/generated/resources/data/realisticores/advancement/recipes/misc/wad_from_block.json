@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:wad_from_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wad_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:wad_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wad_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:wad_from_block"
+    ]
+  }
+}

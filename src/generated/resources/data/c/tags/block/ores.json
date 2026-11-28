@@ -18,6 +18,10 @@
     "#c:ores/chalcopyrite",
     "#c:ores/chalcocite",
     "#c:ores/molybdenite",
-    "#c:ores/gold"
+    "#c:ores/gold",
+    "#c:ores/limonite",
+    "#c:ores/wad",
+    "#c:ores/manganese",
+    "#c:ores/vivianite"
   ]
 }

@@ -57,9 +57,13 @@ final class Recipes extends RecipeProvider {
                     id(getItemName(resource.item()) + "_from_block").toString(), null);
         }
         Ingredient ironstone = Ingredient.of(ModBlocks.SHALE_IRONSTONE_ORE, ModBlocks.MUDSTONE_IRONSTONE_ORE,
-                ModBlocks.BLACKBAND_IRONSTONE);
+                ModBlocks.BLACKBAND_IRONSTONE, ModBlocks.CLAY_IRONSTONE_ORE);
         smelt(output, ironstone, Items.IRON_INGOT, "ironstone_ore", ModBlocks.SHALE_IRONSTONE_ORE);
         smelt(output, Ingredient.of(ModItems.RAW_SIDERITE), Items.IRON_INGOT, "raw_siderite", ModItems.RAW_SIDERITE);
+        smelt(output, Ingredient.of(ModItems.RAW_LIMONITE), Items.IRON_INGOT, "raw_limonite", ModItems.RAW_LIMONITE);
+        smelt(output, Ingredient.of(ModBlocks.BOG_IRON_ORE, ModBlocks.GRASSY_BOG_IRON_ORE, ModBlocks.LAKE_IRON_ORE),
+                Items.IRON_INGOT, "bog_iron_ore", ModBlocks.BOG_IRON_ORE);
+        bogIronUses(output);
         Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
                 ModBlocks.LEACHED_CHALCOPYRITE_ORE, ModBlocks.POTASSIC_CHALCOPYRITE_ORE,
                 ModBlocks.PHYLLIC_CHALCOPYRITE_ORE, ModBlocks.BRECCIA_CHALCOPYRITE_ORE, ModBlocks.CHALCOCITE_ORE);
@@ -119,6 +123,49 @@ final class Recipes extends RecipeProvider {
                 .requires(ItemTags.COALS)
                 .unlockedBy("has_coal", has(ItemTags.COALS))
                 .save(vanilla, ResourceLocation.withDefaultNamespace("fire_charge"));
+    }
+
+    /**
+     * Adds the uses of the bog iron finds: ochre, wad and vivianite as pigments, wad tinting glass, pyrite for fire.
+     *
+     * @param output recipe sink
+     */
+    private static void bogIronUses(RecipeOutput output) {
+        dye(output, ModItems.OCHRE, Items.YELLOW_DYE, 1);
+        dye(output, ModItems.WAD, Items.BLACK_DYE, 1);
+        dye(output, ModItems.VIVIANITE, Items.BLUE_DYE, 2);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.OCHRE), RecipeCategory.MISC, Items.RED_DYE, 0.1F,
+                        SMELTING_TIME)
+                .unlockedBy("has_ochre", has(ModItems.OCHRE))
+                .save(output, id("red_dye_from_smelting_ochre"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.PURPLE_STAINED_GLASS, 8)
+                .define('G', Items.GLASS)
+                .define('W', ModItems.WAD)
+                .pattern("GGG")
+                .pattern("GWG")
+                .pattern("GGG")
+                .unlockedBy("has_wad", has(ModItems.WAD))
+                .save(output, id("purple_stained_glass_from_wad"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.PYRITE_STRIKER)
+                .requires(ModItems.PYRITE)
+                .requires(Items.FLINT)
+                .unlockedBy("has_pyrite", has(ModItems.PYRITE))
+                .save(output);
+    }
+
+    /**
+     * Adds a shapeless recipe turning a pigment into a vanilla dye.
+     *
+     * @param output recipe sink
+     * @param pigment mineral item
+     * @param dye vanilla dye it makes
+     * @param count number of dyes from one pigment
+     */
+    private static void dye(RecipeOutput output, ItemLike pigment, ItemLike dye, int count) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, dye, count)
+                .requires(pigment)
+                .unlockedBy("has_" + getItemName(pigment), has(pigment))
+                .save(output, id(getItemName(dye) + "_from_" + getItemName(pigment)));
     }
 
     /**

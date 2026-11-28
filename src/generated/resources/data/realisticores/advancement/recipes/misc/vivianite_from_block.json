@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:vivianite_from_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_vivianite_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:vivianite_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_vivianite_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:vivianite_from_block"
+    ]
+  }
+}

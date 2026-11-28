@@ -1,10 +1,19 @@
 {
   "values": [
+    "realisticores:bog_iron_ore",
+    "realisticores:grassy_bog_iron_ore",
+    "realisticores:lake_iron_ore",
+    "realisticores:wad_ore",
+    "realisticores:clay_ironstone_ore",
+    "realisticores:vivianite_ore",
+    "realisticores:mud_pyrite_ore",
     "realisticores:weathered_kimberlite",
     "realisticores:fireclay",
     "realisticores:coaly_dirt",
     "realisticores:lignitic_dirt",
     "realisticores:coaly_grass_block",
-    "realisticores:lignitic_grass_block"
+    "realisticores:lignitic_grass_block",
+    "realisticores:ochre_dirt",
+    "realisticores:ochre_grass_block"
   ]
 }
