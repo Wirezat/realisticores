@@ -1,5 +1,7 @@
 package de.wirezat.realisticores;
 
+import de.wirezat.realisticores.bogiron.BogOreBlock;
+import de.wirezat.realisticores.bogiron.IronSheenBlock;
 import de.wirezat.realisticores.coal.BurningSeamBlock;
 import de.wirezat.realisticores.coal.CoalPiecesBlock;
 import de.wirezat.realisticores.coal.CoalyDirtBlock;
@@ -209,13 +211,13 @@ public final class ModBlocks {
             props -> new CoalyGrassBlock(LIGNITIC_DIRT, 0x8A6C3A, props),
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.PODZOL));
 
-    public static final DeferredBlock<Block> BOG_IRON_ORE = registerOre("bog_iron_ore", "bog_iron",
+    public static final DeferredBlock<BogOreBlock> BOG_IRON_ORE = registerBogOre("bog_iron_ore", "bog_iron",
             BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT).mapColor(MapColor.TERRACOTTA_ORANGE)
                     .strength(1.0F, 1.0F).sound(SoundType.GRAVEL));
     public static final DeferredBlock<Block> GRASSY_BOG_IRON_ORE = registerOre("grassy_bog_iron_ore", "bog_iron",
             BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT).mapColor(MapColor.GRASS).strength(1.0F, 1.0F)
                     .sound(SoundType.GRASS));
-    public static final DeferredBlock<Block> LAKE_IRON_ORE = registerOre("lake_iron_ore", "lake_iron",
+    public static final DeferredBlock<BogOreBlock> LAKE_IRON_ORE = registerBogOre("lake_iron_ore", "lake_iron",
             BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).mapColor(MapColor.TERRACOTTA_BROWN)
                     .strength(0.8F, 1.0F).sound(SoundType.GRAVEL));
     public static final DeferredBlock<Block> WAD_ORE = registerOre("wad_ore", "wad",
@@ -245,9 +247,9 @@ public final class ModBlocks {
     public static final DeferredBlock<CoalyGrassBlock> OCHRE_GRASS_BLOCK = withItem("ochre_grass_block",
             props -> new CoalyGrassBlock(OCHRE_DIRT, 0x9A8A3A, props),
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.COLOR_ORANGE));
-    public static final DeferredBlock<Block> IRON_SHEEN = BLOCKS.registerBlock("iron_sheen", Block::new,
-            BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.GLASS).instabreak().noCollission()
-                    .noOcclusion().pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<IronSheenBlock> IRON_SHEEN = BLOCKS.registerBlock("iron_sheen",
+            IronSheenBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.GLASS)
+                    .instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY));
 
     public static final DeferredBlock<CrystalPressBlock> CRYSTAL_PRESS = withItem("crystal_press",
             CrystalPressBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE)
@@ -294,6 +296,21 @@ public final class ModBlocks {
         OreDefinition ore = OreConfig.registry().ores().get(oreId);
         return withItem(name, props -> new DropExperienceBlock(UniformInt.of(ore.xpMin(), ore.xpMax()), props),
                 properties);
+    }
+
+    /**
+     * Registers a bog iron ore that lets iron sheen regrow above it, with its block item.
+     *
+     * @param name block id
+     * @param oreId ore id in the shipped ore data
+     * @param properties block properties
+     * @return the registered block
+     */
+    private static DeferredBlock<BogOreBlock> registerBogOre(String name, String oreId,
+            BlockBehaviour.Properties properties) {
+        OreDefinition ore = OreConfig.registry().ores().get(oreId);
+        return withItem(name, props -> new BogOreBlock(UniformInt.of(ore.xpMin(), ore.xpMax()), props),
+                properties.randomTicks());
     }
 
     /**
