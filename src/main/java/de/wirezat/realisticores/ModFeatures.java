@@ -1,5 +1,6 @@
 package de.wirezat.realisticores;
 
+import de.wirezat.realisticores.bogiron.BogSurfaceFeature;
 import de.wirezat.realisticores.coal.LooseCoalFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -13,6 +14,7 @@ public final class ModFeatures {
 
     static {
         FEATURES.register("loose_coal", LooseCoalFeature::new);
+        FEATURES.register("bog_surface", BogSurfaceFeature::new);
     }
 
     private ModFeatures() {

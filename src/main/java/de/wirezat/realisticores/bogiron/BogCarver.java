@@ -5,7 +5,6 @@ import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.BlockIds;
 import de.wirezat.realisticores.ore.MineralRoll;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
-import de.wirezat.realisticores.worldgen.Climate;
 import de.wirezat.realisticores.worldgen.IntRange;
 import java.util.List;
 import java.util.Map;
@@ -16,14 +15,12 @@ import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.QuartPos;
-import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.neoforge.common.Tags;
 
 /** Writes bog iron crusts with their clay layer, ochre soil and lake ore with its lake mud into a chunk. */
 public final class BogCarver {
@@ -106,8 +103,7 @@ public final class BogCarver {
         }
         Holder<Biome> biome = chunk.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(ground),
                 QuartPos.fromBlock(z));
-        return new Site(ground, seaLevel, water, Climate.of(biome),
-                biome.is(Tags.Biomes.IS_SWAMP) || biome.is(BiomeTags.IS_RIVER), biome.is(BiomeTags.IS_BEACH));
+        return Site.of(ground, seaLevel, water, biome);
     }
 
     /**
