@@ -27,6 +27,9 @@ final class SoilTint {
         for (CoalyGrassBlock block : ModBlocks.coalyGrass()) {
             event.register((state, level, pos, index) -> block.tint(), block);
         }
+        event.register((state, level, pos, index) -> level != null && pos != null
+                ? BiomeColors.getAverageGrassColor(level, pos) : GrassColor.getDefaultColor(),
+                ModBlocks.GRASSY_BOG_IRON_ORE.get());
         event.register((state, level, pos, index) -> plant(level, pos), Blocks.SHORT_GRASS, Blocks.FERN);
         event.register((state, level, pos, index) -> plant(level, root(state, pos)), Blocks.TALL_GRASS,
                 Blocks.LARGE_FERN);
@@ -41,6 +44,8 @@ final class SoilTint {
         for (CoalyGrassBlock block : ModBlocks.coalyGrass()) {
             event.register((stack, index) -> 0xFF000000 | block.tint(), block);
         }
+        event.register((stack, index) -> 0xFF000000 | GrassColor.getDefaultColor(),
+                ModBlocks.GRASSY_BOG_IRON_ORE.get());
     }
 
     /**

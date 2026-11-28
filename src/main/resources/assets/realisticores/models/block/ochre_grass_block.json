@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/grass_block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "particle": "realisticores:block/ochre_dirt",
+    "bottom": "realisticores:block/ochre_dirt",
+    "side": "realisticores:block/ochre_dirt"
+  }
+}

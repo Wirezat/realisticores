@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/ochre_dirt"
+      },
+      {
+        "model": "realisticores:block/ochre_dirt_1"
+      },
+      {
+        "model": "realisticores:block/ochre_dirt_2"
+      },
+      {
+        "model": "realisticores:block/ochre_dirt_3"
+      }
+    ]
+  }
+}

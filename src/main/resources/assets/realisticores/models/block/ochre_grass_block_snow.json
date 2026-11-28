@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/grass_block_snow",
+  "textures": {
+    "particle": "realisticores:block/ochre_dirt",
+    "bottom": "realisticores:block/ochre_dirt",
+    "side": "realisticores:block/ochre_grass_block_snow"
+  }
+}

@@ -151,5 +151,6 @@
   "item.realisticores.ochre": "Ocker",
   "item.realisticores.wad": "Wad",
   "item.realisticores.vivianite": "Vivianit",
-  "item.realisticores.pyrite_striker": "Pyrit-Feuerschläger"
+  "item.realisticores.pyrite_striker": "Pyrit-Feuerschläger",
+  "block.realisticores.grassy_bog_iron_ore": "Raseneisenerz mit Grasdecke"
 }

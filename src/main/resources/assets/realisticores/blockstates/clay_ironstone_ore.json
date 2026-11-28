@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/clay_ironstone_ore"
+      },
+      {
+        "model": "realisticores:block/clay_ironstone_ore_1"
+      },
+      {
+        "model": "realisticores:block/clay_ironstone_ore_2"
+      },
+      {
+        "model": "realisticores:block/clay_ironstone_ore_3"
+      }
+    ]
+  }
+}

@@ -212,6 +212,9 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> BOG_IRON_ORE = registerOre("bog_iron_ore", "bog_iron",
             BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT).mapColor(MapColor.TERRACOTTA_ORANGE)
                     .strength(1.0F, 1.0F).sound(SoundType.GRAVEL));
+    public static final DeferredBlock<Block> GRASSY_BOG_IRON_ORE = registerOre("grassy_bog_iron_ore", "bog_iron",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT).mapColor(MapColor.GRASS).strength(1.0F, 1.0F)
+                    .sound(SoundType.GRASS));
     public static final DeferredBlock<Block> LAKE_IRON_ORE = registerOre("lake_iron_ore", "lake_iron",
             BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).mapColor(MapColor.TERRACOTTA_BROWN)
                     .strength(0.8F, 1.0F).sound(SoundType.GRAVEL));

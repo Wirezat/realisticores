@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/vivianite_ore"
+      },
+      {
+        "model": "realisticores:block/vivianite_ore_1"
+      },
+      {
+        "model": "realisticores:block/vivianite_ore_2"
+      },
+      {
+        "model": "realisticores:block/vivianite_ore_3"
+      }
+    ]
+  }
+}

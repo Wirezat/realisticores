@@ -179,6 +179,7 @@ final class Resources {
                     true),
             new Ore(ModBlocks.GOSSAN_GOLD_ORE, Items.GOLD_NUGGET, 6, List.of("ores/gold"), Tier.STONE, true),
             new Ore(ModBlocks.BOG_IRON_ORE, ModItems.RAW_LIMONITE, 1, LIMONITE, Tier.ANY, Tool.SHOVEL, true),
+            new Ore(ModBlocks.GRASSY_BOG_IRON_ORE, ModItems.RAW_LIMONITE, 1, LIMONITE, Tier.ANY, Tool.SHOVEL, true),
             new Ore(ModBlocks.LAKE_IRON_ORE, ModItems.RAW_LIMONITE, 1, LIMONITE, Tier.ANY, Tool.SHOVEL, true),
             new Ore(ModBlocks.WAD_ORE, ModItems.WAD, 1, List.of("ores/wad", "ores/manganese"), Tier.ANY, Tool.SHOVEL,
                     true),

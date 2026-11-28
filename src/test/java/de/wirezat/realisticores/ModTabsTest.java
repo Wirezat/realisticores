@@ -26,6 +26,7 @@ class ModTabsTest {
         List<Item> bogIron = ModTabs.sections(VanillaRegistries.createLookup()).get("bog_iron").stream()
                 .map(ItemStack::getItem).toList();
         assertTrue(bogIron.containsAll(List.of(ModItems.RAW_LIMONITE.get(), ModBlocks.BOG_IRON_ORE.asItem(),
+                ModBlocks.GRASSY_BOG_IRON_ORE.asItem(),
                 ModItems.PYRITE_STRIKER.get())));
     }
 
