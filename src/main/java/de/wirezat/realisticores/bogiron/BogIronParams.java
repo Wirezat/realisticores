@@ -29,11 +29,14 @@ public record BogIronParams(LowlandParams lowland, CrustParams crust, LakeParams
      *
      * @param share share of the lowland columns with crust
      * @param wavelength size of the crust patches in blocks
-     * @param depth blocks from the surface to the top of the crust
+     * @param depth blocks from the surface to the top of the crust where it lies under the sod
+     * @param outcropShare share of the crust columns where the crust reaches the surface
+     * @param depthWavelength size of the patches of equal depth in blocks
      * @param thickness thickness of the crust in blocks
      * @param subsoilDepth thickness of the clay layer below the crust
      */
-    public record CrustParams(double share, double wavelength, IntRange depth, IntRange thickness, int subsoilDepth) {
+    public record CrustParams(double share, double wavelength, IntRange depth, double outcropShare,
+            double depthWavelength, IntRange thickness, int subsoilDepth) {
     }
 
     /**
@@ -80,7 +83,7 @@ public record BogIronParams(LowlandParams lowland, CrustParams crust, LakeParams
      */
     public static BogIronParams defaults() {
         return new BogIronParams(new LowlandParams(4, 10, 2.0, 2),
-                new CrustParams(0.10, 24.0, new IntRange(0, 2), new IntRange(1, 2), 2),
+                new CrustParams(0.10, 24.0, new IntRange(1, 2), 0.10, 8.0, new IntRange(1, 2), 2),
                 new LakeParams(0.15, 16.0, 4, 2), new RichnessParams(0.3, 1.7, 512.0),
                 new SurfaceParams(0.02, 2, 2, 12.0, 0.3, 0.01, 4, 0.02));
     }

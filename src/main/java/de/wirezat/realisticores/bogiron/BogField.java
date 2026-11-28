@@ -17,6 +17,7 @@ public final class BogField {
     private static final long RICH_SALT = 0x424F4752494348L;
     private static final long DEPTH_SALT = 0x424F474445505448L;
     private static final long THICK_SALT = 0x424F47544849434BL;
+    private static final long OUTCROP_SALT = 0x424F474F555443L;
 
     private final BogIronParams params;
     private final double[] noiseValues;
@@ -66,7 +67,8 @@ public final class BogField {
         if (rank(seed ^ CRUST_SALT, x, z, crust.wavelength()) >= share) {
             return Optional.empty();
         }
-        int top = site.groundY() - pick(crust.depth(), seed ^ DEPTH_SALT, x, z);
+        boolean outcrop = rank(seed ^ OUTCROP_SALT, x, z, crust.depthWavelength()) < crust.outcropShare();
+        int top = site.groundY() - (outcrop ? 0 : pick(crust.depth(), seed ^ DEPTH_SALT, x, z));
         return Optional.of(new IntRange(top - pick(crust.thickness(), seed ^ THICK_SALT, x, z) + 1, top));
     }
 
@@ -122,7 +124,7 @@ public final class BogField {
      */
     private int pick(IntRange range, long seed, int x, int z) {
         int span = range.max() - range.min() + 1;
-        return range.clamp(range.min() + (int) (rank(seed, x, z, params.crust().wavelength()) * span));
+        return range.clamp(range.min() + (int) (rank(seed, x, z, params.crust().depthWavelength()) * span));
     }
 
     /**

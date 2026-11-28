@@ -38,9 +38,13 @@ public final class BogIronConfig {
         Supplier<Double> crustWavelength = decimal(b, "wavelength", d.crust().wavelength(), 1.0, 5000.0,
                 "Size of the crust patches in blocks.");
         Supplier<Integer> minDepth = integer(b, "minDepth", d.crust().depth().min(), 0, 16,
-                "Fewest blocks from the surface to the top of the crust; 0 is the surface block itself.");
+                "Fewest blocks from the surface to the top of the crust under the sod.");
         Supplier<Integer> maxDepth = integer(b, "maxDepth", d.crust().depth().max(), 0, 16,
-                "Most blocks from the surface to the top of the crust.");
+                "Most blocks from the surface to the top of the crust under the sod.");
+        Supplier<Double> outcropShare = decimal(b, "outcropShare", d.crust().outcropShare(), 0.0, 1.0,
+                "Share of the crust columns where the crust reaches the surface and replaces the top block.");
+        Supplier<Double> depthWavelength = decimal(b, "depthWavelength", d.crust().depthWavelength(), 1.0, 5000.0,
+                "Size of the patches of equal crust depth and of the outcrops in blocks.");
         Supplier<Integer> minThickness = integer(b, "minThickness", d.crust().thickness().min(), 1, 16,
                 "Thinnest crust in blocks.");
         Supplier<Integer> maxThickness = integer(b, "maxThickness", d.crust().thickness().max(), 1, 16,
@@ -94,8 +98,9 @@ public final class BogIronConfig {
         PARAMS = () -> new BogIronParams(
                 new BogIronParams.LowlandParams(rise.get(), wetRise.get(), wetBonus.get(), marshDepth.get()),
                 new BogIronParams.CrustParams(crustShare.get(), crustWavelength.get(),
-                        new IntRange(minDepth.get(), maxDepth.get()).ordered(),
-                        new IntRange(minThickness.get(), maxThickness.get()).ordered(), subsoilDepth.get()),
+                        new IntRange(minDepth.get(), maxDepth.get()).ordered(), outcropShare.get(),
+                        depthWavelength.get(), new IntRange(minThickness.get(), maxThickness.get()).ordered(),
+                        subsoilDepth.get()),
                 new BogIronParams.LakeParams(lakeShare.get(), lakeWavelength.get(), lakeMaxDepth.get(),
                         mudDepth.get()),
                 new BogIronParams.RichnessParams(richMin.get(), Math.max(richMin.get(), richMax.get()),

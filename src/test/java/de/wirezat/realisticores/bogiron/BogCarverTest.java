@@ -52,7 +52,8 @@ class BogCarverTest {
     private static BogCarver carver(IntRange depth, List<ActiveMineral> minerals) {
         BogIronParams d = BogIronParams.defaults();
         BogIronParams params = new BogIronParams(d.lowland(),
-                new BogIronParams.CrustParams(1.0, d.crust().wavelength(), depth, new IntRange(1, 1), 2),
+                new BogIronParams.CrustParams(1.0, d.crust().wavelength(), depth, depth.max() == 0 ? 1.0 : 0.0,
+                        d.crust().depthWavelength(), new IntRange(1, 1), 2),
                 new BogIronParams.LakeParams(1.0, d.lake().wavelength(), 4, 2),
                 new BogIronParams.RichnessParams(1.0, 1.0, 512.0), d.surface());
         return new BogCarver(params, minerals);

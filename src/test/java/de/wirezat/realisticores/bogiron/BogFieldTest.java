@@ -74,6 +74,20 @@ class BogFieldTest {
     }
 
     @Test
+    void crustReachesTheSurfaceOnlyAtOutcrops() {
+        int crust = 0;
+        int outcrop = 0;
+        for (int i = 0; i < SIDE * SIDE; i++) {
+            Optional<IntRange> found = FIELD.crust(SEED, (i % SIDE) * 97, (i / SIDE) * 89, land(64));
+            if (found.isPresent()) {
+                crust++;
+                outcrop += found.get().max() == 64 ? 1 : 0;
+            }
+        }
+        assertEquals(0.10, (double) outcrop / crust, 0.04);
+    }
+
+    @Test
     void crustShareMatchesConfig() {
         assertEquals(0.10, crustShare(land(64)), 0.03);
     }
