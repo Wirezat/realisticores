@@ -1,0 +1,103 @@
+package de.wirezat.realisticores.bogiron;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import de.wirezat.realisticores.worldgen.Climate;
+import de.wirezat.realisticores.worldgen.IntRange;
+import java.util.Optional;
+import java.util.function.Predicate;
+import org.junit.jupiter.api.Test;
+
+class BogFieldTest {
+    private static final BogField FIELD = new BogField(BogIronParams.defaults());
+    private static final long SEED = 7L;
+    private static final int SEA = 63;
+    private static final int SIDE = 200;
+
+    private static Site land(int groundY) {
+        return new Site(groundY, SEA, 0, Climate.TEMPERATE, false, false);
+    }
+
+    private static Site lake(int depth) {
+        return new Site(SEA - depth, SEA, depth, Climate.TEMPERATE, false, false);
+    }
+
+    private static double share(Predicate<int[]> hit) {
+        int hits = 0;
+        for (int i = 0; i < SIDE * SIDE; i++) {
+            if (hit.test(new int[] {(i % SIDE) * 97, (i / SIDE) * 89})) {
+                hits++;
+            }
+        }
+        return (double) hits / (SIDE * SIDE);
+    }
+
+    private static double crustShare(Site site) {
+        return share(p -> FIELD.crust(SEED, p[0], p[1], site).isPresent());
+    }
+
+    private static double lakeShare(Site site) {
+        return share(p -> FIELD.lakeBed(SEED, p[0], p[1], site));
+    }
+
+    @Test
+    void dryClimateHasNoCrust() {
+        assertEquals(0.0, crustShare(new Site(64, SEA, 0, Climate.DRY, false, false)));
+    }
+
+    @Test
+    void crustOnlyUpToRiseAboveSea() {
+        assertTrue(crustShare(land(SEA + 4)) > 0.0);
+        assertEquals(0.0, crustShare(land(SEA + 5)));
+    }
+
+    @Test
+    void wetBiomeReachesWetRise() {
+        assertTrue(crustShare(new Site(SEA + 10, SEA, 0, Climate.TEMPERATE, true, false)) > 0.0);
+        assertEquals(0.0, crustShare(new Site(SEA + 11, SEA, 0, Climate.TEMPERATE, true, false)));
+    }
+
+    @Test
+    void crustLiesZeroToTwoBelowGroundAndIsOneOrTwoThick() {
+        Site site = land(64);
+        for (int i = 0; i < SIDE * SIDE; i++) {
+            Optional<IntRange> crust = FIELD.crust(SEED, (i % SIDE) * 97, (i / SIDE) * 89, site);
+            if (crust.isPresent()) {
+                int depth = 64 - crust.get().max();
+                int thick = crust.get().max() - crust.get().min() + 1;
+                assertTrue(depth >= 0 && depth <= 2, "depth " + depth);
+                assertTrue(thick >= 1 && thick <= 2, "thickness " + thick);
+            }
+        }
+    }
+
+    @Test
+    void crustShareMatchesConfig() {
+        assertEquals(0.10, crustShare(land(64)), 0.03);
+    }
+
+    @Test
+    void marshWaterCountsAsLand() {
+        Site marsh = new Site(SEA - 2, SEA, 2, Climate.TEMPERATE, true, false);
+        assertTrue(FIELD.marsh(marsh));
+        assertTrue(crustShare(marsh) > 0.0);
+        assertEquals(0.0, lakeShare(marsh));
+    }
+
+    @Test
+    void lakeBedNeedsShallowInlandWater() {
+        assertTrue(lakeShare(lake(4)) > 0.0);
+        assertEquals(0.0, lakeShare(lake(5)));
+        assertEquals(0.0, lakeShare(lake(0)));
+        assertEquals(0.0, lakeShare(new Site(SEA - 2, SEA, 2, Climate.OCEAN, false, false)));
+        assertEquals(0.0, lakeShare(new Site(SEA - 2, SEA, 2, Climate.TEMPERATE, false, true)));
+        assertFalse(FIELD.marsh(lake(2)));
+    }
+
+    @Test
+    void lakeShareMatchesConfig() {
+        assertEquals(0.15, lakeShare(lake(2)), 0.04);
+    }
+}
