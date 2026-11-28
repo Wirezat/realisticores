@@ -146,6 +146,7 @@ Configs live in `config/realisticores/` and reload while the game runs; changes 
 - **`oreBlockOverrides`** places another mod's block instead of this mod's ore while the ore is enabled, e.g. `peridot=othermod:peridot_ore`.
 - **Tags.** Every resource carries the common `c:` tags (`c:ores/*`, `c:gems/*`, `c:raw_materials/*`, `c:storage_blocks/*`). Gems and ornamental stones (natural diamond, peridot, pyrope, malachite, azurite, pyrite) are armor trim materials; raw ores and coals are not, as in vanilla.
 - **JEI and EMI** show the crystal press recipes. JEI also shows, under Prospecting, which grains each deposit sheds and how far they travel. Both are optional.
+- **Creative tab.** One tab with a subtab per section: Prospecting, Kimberlite Pipe, Coal Basin and Porphyry Copper. The subtabs come from [Fractal](https://github.com/DaFuqs/Fractal), which ships inside the jar, so there is nothing extra to install.
 
 ## Building from source
 
