@@ -20,16 +20,6 @@
 
 Vanilla ores come as scattered blobs that tell you nothing. In RealisticOres an ore belongs to a **deposit**: a body of rock with zones, a shape and a story you can read from the surface. Find the deposit and you find the ore. Every deposit and every ore can be switched in the config.
 
-## Highlights
-
-- **[Kimberlite pipes](#kimberlite-pipes)**: carrot-shaped volcanic pipes with craters, five kimberlite facies and a peridotite rim. Diamond, bort, graphite and peridot, with rich, poor and barren pipes.
-- **[Coal basins](#coal-basins)**: layered basins of hard coal, lignite or anthracite, with sandstone and uranium roll fronts, pyritic black shale, clay ironstone and burning seams.
-- **[Porphyry copper](#porphyry-copper)**: groups of deposits on high ground, with a rusty gossan cap, a weathered and enriched top, alteration shells around a porphyry stock, breccia vents and dikes.
-- **[Bog iron](#bog-iron)**: the first iron, as a crust under the sod of wet lowlands and as lake ore in shallow lakes, with ochre, wad and vivianite as pigments and pyrite for striking fire.
-- **[Prospecting](#prospecting)**: pan sediment for indicator minerals, follow their trail upstream, buy a map to the nearest deposit.
-- **[Crystal press](#crystal-press)**: press graphite into synthetic diamond, faster and richer with the right catalyst and a seed crystal.
-- **[Plays well with others](#compatibility)**: enabled ores suppress same-tagged ores of vanilla and other mods; every resource carries `c:` tags and a storage block; gems and ornamental stones are armor trim materials.
-
 ## Deposits
 
 ### Kimberlite pipes
