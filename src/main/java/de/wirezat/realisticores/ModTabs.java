@@ -1,39 +1,125 @@
 package de.wirezat.realisticores;
 
+import de.dafuqs.fractal.api.CreativeSubTab;
+import de.dafuqs.fractal.interfaces.ICreativeTabParent;
 import de.wirezat.realisticores.indicator.PanEnchantments;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.EnchantedBookItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-/** Registry of the mod's creative tab. */
+/** Registry of the mod's creative tab and its subtabs, one per section. */
 public final class ModTabs {
     private static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RealisticOres.MOD_ID);
+    private static final List<String> SECTIONS = List.of("prospecting", "kimberlite", "coal", "porphyry");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main",
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + RealisticOres.MOD_ID))
                     .icon(() -> new ItemStack(ModItems.NATURAL_DIAMOND.get()))
                     .displayItems((parameters, output) -> {
-                        ModBlocks.blockItems().forEach(item -> output.accept(item.get()));
-                        ModItems.items().forEach(item -> output.accept(item.get()));
-                        parameters.holders().lookupOrThrow(Registries.ENCHANTMENT).get(PanEnchantments.TRAIL_SENSE)
-                                .ifPresent(enchantment -> {
-                                    for (int level = 1; level <= enchantment.value().getMaxLevel(); level++) {
-                                        output.accept(EnchantedBookItem.createForEnchantment(
-                                                new EnchantmentInstance(enchantment, level)));
-                                    }
-                                });
+                        for (CreativeSubTab child : ((ICreativeTabParent) ModTabs.MAIN.get()).fractal$getChildren()) {
+                            child.buildContents(parameters);
+                            output.acceptAll(child.getDisplayItems());
+                        }
                     })
                     .build());
 
     private ModTabs() {
+    }
+
+    /**
+     * Adds one Fractal subtab per section to the main tab.
+     */
+    public static void registerSubTabs() {
+        for (String key : SECTIONS) {
+            new CreativeSubTab.Builder(MAIN.get(), ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, key),
+                    Component.translatable("itemGroup." + RealisticOres.MOD_ID + "." + key))
+                    .entries((parameters, output) -> output.acceptAll(sections(parameters.holders()).get(key)))
+                    .build();
+        }
+    }
+
+    /**
+     * Lists the items of each section: prospecting tools, then one section per deposit with rocks, ores,
+     * resources and storage blocks.
+     *
+     * @param holders registry lookup for the enchanted books
+     * @return items per section key, in tab order
+     */
+    static Map<String, List<ItemStack>> sections(HolderLookup.Provider holders) {
+        Map<String, List<ItemStack>> sections = new LinkedHashMap<>();
+        List<ItemStack> prospecting = new ArrayList<>(stacks(ModItems.IRON_PAN, ModItems.KIMBERLITE_MAP,
+                ModItems.PORPHYRY_MAP, ModBlocks.CRYSTAL_PRESS));
+        prospecting.addAll(trailSenseBooks(holders));
+        sections.put("prospecting", prospecting);
+        sections.put("kimberlite", stacks(ModBlocks.KIMBERLITE, ModBlocks.KIMBERLITE_BRECCIA,
+                ModBlocks.VOLCANICLASTIC_KIMBERLITE, ModBlocks.WEATHERED_KIMBERLITE, ModBlocks.SERPENTINIZED_KIMBERLITE,
+                ModBlocks.PERIDOTITE, ModBlocks.KIMBERLITE_DIAMOND_ORE, ModBlocks.KIMBERLITE_BORT_ORE,
+                ModBlocks.KIMBERLITE_GRAPHITE_ORE, ModBlocks.PERIDOT_ORE, ModItems.NATURAL_DIAMOND, ModItems.BORT,
+                ModItems.GRAPHITE, ModItems.PERIDOT, ModItems.PYROPE, ModItems.CHROMITE, ModItems.ILMENITE,
+                ModBlocks.NATURAL_DIAMOND_BLOCK, ModBlocks.BORT_BLOCK, ModBlocks.GRAPHITE_BLOCK,
+                ModBlocks.PERIDOT_BLOCK, ModBlocks.PYROPE_BLOCK, ModBlocks.CHROMITE_BLOCK, ModBlocks.ILMENITE_BLOCK));
+        sections.put("coal", stacks(ModBlocks.SHALE, ModBlocks.BLACK_SHALE, ModBlocks.MUDSTONE, ModBlocks.FIRECLAY,
+                ModBlocks.CLINKER, ModBlocks.RUST_STAINED_SHALE, ModBlocks.COALY_DIRT, ModBlocks.COALY_GRASS_BLOCK,
+                ModBlocks.LIGNITIC_DIRT, ModBlocks.LIGNITIC_GRASS_BLOCK, ModBlocks.COAL_SEAM, ModBlocks.LIGNITE_SEAM,
+                ModBlocks.ANTHRACITE_SEAM, ModBlocks.BURNING_COAL_SEAM, ModBlocks.BURNING_LIGNITE_SEAM,
+                ModBlocks.SHALE_IRONSTONE_ORE, ModBlocks.MUDSTONE_IRONSTONE_ORE, ModBlocks.BLACKBAND_IRONSTONE,
+                ModBlocks.SANDSTONE_URANIUM_ORE, ModBlocks.BLACK_SHALE_PYRITE_ORE, ModBlocks.SAL_AMMONIAC_CRUST,
+                ModItems.LIGNITE, ModItems.ANTHRACITE, ModItems.RAW_SIDERITE, ModItems.RAW_URANIUM, ModItems.PYRITE,
+                ModItems.SAL_AMMONIAC, ModBlocks.LIGNITE_BLOCK, ModBlocks.ANTHRACITE_BLOCK,
+                ModBlocks.RAW_SIDERITE_BLOCK, ModBlocks.RAW_URANIUM_BLOCK, ModBlocks.PYRITE_BLOCK,
+                ModBlocks.SAL_AMMONIAC_BLOCK));
+        sections.put("porphyry", stacks(ModBlocks.PORPHYRY, ModBlocks.POTASSIC_PORPHYRY, ModBlocks.PHYLLIC_ROCK,
+                ModBlocks.PROPYLITE, ModBlocks.BLEACHED_PORPHYRY, ModBlocks.GOSSAN, ModBlocks.TOURMALINE_BRECCIA,
+                ModBlocks.POTASSIC_CHALCOPYRITE_ORE, ModBlocks.PHYLLIC_CHALCOPYRITE_ORE,
+                ModBlocks.BRECCIA_CHALCOPYRITE_ORE, ModBlocks.LEACHED_CHALCOPYRITE_ORE, ModBlocks.PHYLLIC_PYRITE_ORE,
+                ModBlocks.MOLYBDENITE_ORE, ModBlocks.CHALCOCITE_ORE, ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
+                ModBlocks.GOSSAN_GOLD_ORE, ModItems.CHALCOPYRITE, ModItems.CHALCOCITE, ModItems.MALACHITE,
+                ModItems.AZURITE, ModItems.MOLYBDENITE, ModItems.TOURMALINE, ModBlocks.CHALCOPYRITE_BLOCK,
+                ModBlocks.CHALCOCITE_BLOCK, ModBlocks.MALACHITE_BLOCK, ModBlocks.AZURITE_BLOCK,
+                ModBlocks.MOLYBDENITE_BLOCK, ModBlocks.TOURMALINE_BLOCK));
+        return sections;
+    }
+
+    /**
+     * Turns items into single stacks.
+     *
+     * @param items items in display order
+     * @return one stack per item
+     */
+    private static List<ItemStack> stacks(ItemLike... items) {
+        return Arrays.stream(items).map(ItemStack::new).toList();
+    }
+
+    /**
+     * Gives one enchanted book per level of trail sense.
+     *
+     * @param holders registry lookup
+     * @return the books, empty if the enchantment is missing
+     */
+    private static List<ItemStack> trailSenseBooks(HolderLookup.Provider holders) {
+        List<ItemStack> books = new ArrayList<>();
+        holders.lookupOrThrow(Registries.ENCHANTMENT).get(PanEnchantments.TRAIL_SENSE).ifPresent(enchantment -> {
+            for (int level = 1; level <= enchantment.value().getMaxLevel(); level++) {
+                books.add(EnchantedBookItem.createForEnchantment(new EnchantmentInstance(enchantment, level)));
+            }
+        });
+        return books;
     }
 
     /**

@@ -12,6 +12,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
@@ -38,6 +39,7 @@ public class RealisticOres {
         ModBlocks.register(modBus);
         ModItems.register(modBus);
         ModTabs.register(modBus);
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ModTabs::registerSubTabs));
         ModFeatures.register(modBus);
         ModPress.register(modBus);
         ModPan.register(modBus);

@@ -26,3 +26,10 @@ config="${mod_id}.mixins.json"
     versionRange="${minecraft_version_range}"
     ordering="NONE"
     side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="fractal"
+    type="required"
+    versionRange="[1.8.0,)"
+    ordering="NONE"
+    side="BOTH"

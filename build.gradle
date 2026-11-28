@@ -70,12 +70,17 @@ repositories {
         url = 'https://maven.terraformersmc.com/releases/'
         content { includeGroup 'dev.emi' }
     }
+    maven {
+        url = 'https://maven.is-immensely.gay/releases/'
+        content { includeGroup 'de.dafuqs' }
+    }
 }
 
 dependencies {
     compileOnly "mezz.jei:jei-1.21.1-common-api:19.76.1.481"
     compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.76.1.481"
     compileOnly "dev.emi:emi-neoforge:1.1.24+1.21.1"
+    jarJar(implementation("de.dafuqs:Fractal:1.8.0+1.21.1-neoforge"))
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
