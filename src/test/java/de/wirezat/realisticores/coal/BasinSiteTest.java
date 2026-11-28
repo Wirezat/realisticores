@@ -29,6 +29,11 @@ class BasinSiteTest {
             public boolean hasPrecipitation(int x, int y, int z) {
                 return true;
             }
+
+            @Override
+            public int seaLevel() {
+                return 63;
+            }
         }, RELIEF);
     }
 

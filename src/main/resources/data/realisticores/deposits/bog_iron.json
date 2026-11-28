@@ -1,0 +1,12 @@
+{
+  "minerals": [
+    {"ore": "bog_iron", "zones": ["CRUST"], "fraction": 1.0},
+    {"ore": "wad", "zones": ["LAKE_BED"], "fraction": 0.08},
+    {"ore": "lake_iron", "zones": ["LAKE_BED"], "fraction": 1.0},
+    {"ore": "siderite", "zones": ["SUBSOIL"], "fraction": 0.04,
+     "blocks": {"SUBSOIL": "realisticores:clay_ironstone_ore"}},
+    {"ore": "vivianite", "zones": ["SUBSOIL"], "fraction": 0.01},
+    {"ore": "pyrite", "zones": ["LAKE_MUD"], "fraction": 0.03,
+     "blocks": {"LAKE_MUD": "realisticores:mud_pyrite_ore"}}
+  ]
+}

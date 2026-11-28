@@ -30,6 +30,11 @@ class PlumeTest {
             public boolean hasPrecipitation(int x, int y, int z) {
                 return true;
             }
+
+            @Override
+            public int seaLevel() {
+                return 63;
+            }
         };
     }
 
@@ -48,6 +53,11 @@ class PlumeTest {
             @Override
             public boolean hasPrecipitation(int x, int y, int z) {
                 return true;
+            }
+
+            @Override
+            public int seaLevel() {
+                return 63;
             }
         };
     }

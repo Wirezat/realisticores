@@ -24,6 +24,7 @@ import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.junit.jupiter.api.Test;
 
@@ -50,6 +51,11 @@ class DepositGenerationTest {
         public boolean hasPrecipitation(int x, int y, int z) {
             return true;
         }
+
+        @Override
+        public int seaLevel() {
+            return SEA_LEVEL;
+        }
     };
 
     private static void bindGroundTags() {
@@ -70,6 +76,7 @@ class DepositGenerationTest {
 
     private static ProtoChunk flatChunk(ChunkPos pos, Registry<Biome> biomes) {
         ProtoChunk chunk = new ProtoChunk(pos, UpgradeData.EMPTY, LevelHeightAccessor.create(-64, 384), biomes, null);
+        chunk.setPersistedStatus(ChunkStatus.SURFACE);
         BlockPos.MutableBlockPos block = new BlockPos.MutableBlockPos();
         for (int x = pos.getMinBlockX(); x <= pos.getMaxBlockX(); x++) {
             for (int z = pos.getMinBlockZ(); z <= pos.getMaxBlockZ(); z++) {
@@ -77,7 +84,13 @@ class DepositGenerationTest {
                 for (int y = -64; y < ground; y++) {
                     chunk.setBlockState(block.set(x, y, z), Blocks.STONE.defaultBlockState(), false);
                 }
+                for (int y = ground - 3; y < ground; y++) {
+                    chunk.setBlockState(block.set(x, y, z), Blocks.DIRT.defaultBlockState(), false);
+                }
                 chunk.setBlockState(block.set(x, ground, z), Blocks.GRASS_BLOCK.defaultBlockState(), false);
+                for (int y = ground + 1; y <= SEA_LEVEL; y++) {
+                    chunk.setBlockState(block.set(x, y, z), Blocks.WATER.defaultBlockState(), false);
+                }
             }
         }
         Heightmap.primeHeightmaps(chunk, EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG));

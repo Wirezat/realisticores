@@ -152,5 +152,6 @@
   "item.realisticores.wad": "Wad",
   "item.realisticores.vivianite": "Vivianite",
   "item.realisticores.pyrite_striker": "Pyrite Striker",
-  "block.realisticores.grassy_bog_iron_ore": "Grassy Bog Iron Ore"
+  "block.realisticores.grassy_bog_iron_ore": "Grassy Bog Iron Ore",
+  "command.realisticores.locate.bog_iron": "Bog Iron"
 }

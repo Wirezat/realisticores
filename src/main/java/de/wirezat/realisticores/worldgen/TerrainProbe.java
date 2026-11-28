@@ -29,4 +29,11 @@ public interface TerrainProbe {
      * @return true for biomes with rain or snow, false for dry biomes
      */
     boolean hasPrecipitation(int x, int y, int z);
+
+    /**
+     * Gives the sea level of the world.
+     *
+     * @return Y of the sea surface
+     */
+    int seaLevel();
 }

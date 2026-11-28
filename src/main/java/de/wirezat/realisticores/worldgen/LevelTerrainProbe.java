@@ -52,6 +52,11 @@ public final class LevelTerrainProbe implements TerrainProbe {
     }
 
     @Override
+    public int seaLevel() {
+        return generator.getSeaLevel();
+    }
+
+    @Override
     public boolean hasPrecipitation(int x, int y, int z) {
         return biomeAt(x, y, z).value().hasPrecipitation();
     }
