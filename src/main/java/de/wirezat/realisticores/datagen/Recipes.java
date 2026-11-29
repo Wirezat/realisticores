@@ -40,6 +40,8 @@ final class Recipes extends RecipeProvider {
     private static final float GRAPHITE_EXPERIENCE = 0.2F;
     private static final int GRAPHITE_TIME = 800;
     private static final int LEAN_NUGGETS = 5;
+    private static final int SAL_AMMONIAC_BONE_MEAL = 2;
+    private static final float BRICK_EXPERIENCE = 0.3F;
 
     /**
      * Creates the provider.
@@ -66,6 +68,7 @@ final class Recipes extends RecipeProvider {
         smelt(output, Ingredient.of(ModBlocks.BOG_IRON_ORE, ModBlocks.GRASSY_BOG_IRON_ORE, ModBlocks.LAKE_IRON_ORE),
                 Items.IRON_INGOT, "bog_iron_ore", ModBlocks.BOG_IRON_ORE);
         bogIronUses(output);
+        coalBasinUses(output);
         ironFormationUses(output);
         Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
                 ModBlocks.LEACHED_CHALCOPYRITE_ORE, ModBlocks.POTASSIC_CHALCOPYRITE_ORE,
@@ -126,6 +129,31 @@ final class Recipes extends RecipeProvider {
                 .requires(ItemTags.COALS)
                 .unlockedBy("has_coal", has(ItemTags.COALS))
                 .save(vanilla, ResourceLocation.withDefaultNamespace("fire_charge"));
+    }
+
+    /**
+     * Adds the uses of the coal basin finds: uranium tinting glass, sal ammoniac as fertilizer, fireclay fired to
+     * bricks.
+     *
+     * @param output recipe sink
+     */
+    private static void coalBasinUses(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.LIME_STAINED_GLASS, 8)
+                .define('G', Items.GLASS)
+                .define('U', ModItems.RAW_URANIUM)
+                .pattern("GGG")
+                .pattern("GUG")
+                .pattern("GGG")
+                .unlockedBy("has_raw_uranium", has(ModItems.RAW_URANIUM))
+                .save(output, id("lime_stained_glass_from_raw_uranium"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.BONE_MEAL, SAL_AMMONIAC_BONE_MEAL)
+                .requires(ModItems.SAL_AMMONIAC)
+                .unlockedBy("has_sal_ammoniac", has(ModItems.SAL_AMMONIAC))
+                .save(output, id("bone_meal_from_sal_ammoniac"));
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.FIRECLAY), RecipeCategory.BUILDING_BLOCKS,
+                        Items.BRICKS, BRICK_EXPERIENCE, SMELTING_TIME)
+                .unlockedBy("has_fireclay", has(ModBlocks.FIRECLAY))
+                .save(output, id("bricks_from_smelting_fireclay"));
     }
 
     /**

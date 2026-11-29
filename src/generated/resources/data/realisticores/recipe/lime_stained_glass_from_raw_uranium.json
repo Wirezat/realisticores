@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "U": {
+      "item": "realisticores:raw_uranium"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GUG",
+    "GGG"
+  ],
+  "result": {
+    "count": 8,
+    "id": "minecraft:lime_stained_glass"
+  }
+}

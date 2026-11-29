@@ -13,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -50,16 +51,19 @@ final class BlockLoot extends BlockLootSubProvider {
         Resources.ROCKS.stream().map(rock -> rock.block().get())
                 .filter(block -> block != ModBlocks.COALY_GRASS_BLOCK.get()
                         && block != ModBlocks.LIGNITIC_GRASS_BLOCK.get() && block != ModBlocks.OCHRE_DIRT.get()
-                        && block != ModBlocks.OCHRE_GRASS_BLOCK.get() && block != ModBlocks.RED_GRASS_BLOCK.get())
+                        && block != ModBlocks.OCHRE_GRASS_BLOCK.get() && block != ModBlocks.RED_GRASS_BLOCK.get()
+                        && block != ModBlocks.RUST_STAINED_SHALE.get())
                 .forEach(this::dropSelf);
         add(ModBlocks.COALY_GRASS_BLOCK.get(),
                 block -> createSingleItemTableWithSilkTouch(block, ModBlocks.COALY_DIRT.get()));
         add(ModBlocks.LIGNITIC_GRASS_BLOCK.get(),
                 block -> createSingleItemTableWithSilkTouch(block, ModBlocks.LIGNITIC_DIRT.get()));
-        add(ModBlocks.OCHRE_DIRT.get(), block -> createSingleItemTable(block).withPool(ochre()));
+        add(ModBlocks.OCHRE_DIRT.get(), block -> createSingleItemTable(block).withPool(ochre(ItemTags.SHOVELS)));
         add(ModBlocks.OCHRE_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
-                ModBlocks.OCHRE_DIRT.get()).withPool(ochre()));
+                ModBlocks.OCHRE_DIRT.get()).withPool(ochre(ItemTags.SHOVELS)));
         add(ModBlocks.IRON_SHEEN.get(), noDrop());
+        add(ModBlocks.RUST_STAINED_SHALE.get(), block -> createSingleItemTable(block)
+                .withPool(ochre(ItemTags.PICKAXES)));
         add(ModBlocks.RED_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
                 ModBlocks.RED_EARTH.get()));
         Set<Block> special = Set.of(ModBlocks.BURNING_COAL_SEAM.get(), ModBlocks.BURNING_LIGNITE_SEAM.get(),
@@ -81,15 +85,16 @@ final class BlockLoot extends BlockLootSubProvider {
     }
 
     /**
-     * Builds the extra pool of ochre soil: one ochre now and then when dug with a shovel.
+     * Builds the extra pool of a block stained with ochre: one ochre now and then.
      *
-     * @return pool dropping one ochre with {@code OCHRE_CHANCE}, only for shovels without silk touch
+     * @param tools tools that bring the ochre out
+     * @return pool dropping one ochre with {@code OCHRE_CHANCE}, only for those tools without silk touch
      */
-    private LootPool.Builder ochre() {
+    private LootPool.Builder ochre(TagKey<Item> tools) {
         return LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
                 .add(LootItem.lootTableItem(ModItems.OCHRE.get()))
                 .when(doesNotHaveSilkTouch())
-                .when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.SHOVELS)))
+                .when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(tools)))
                 .when(LootItemRandomChanceCondition.randomChance(OCHRE_CHANCE));
     }
 

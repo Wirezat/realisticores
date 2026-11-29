@@ -60,6 +60,8 @@ What else lies in a basin, and how to read it:
 
 Sandstone, black shale and seam fires are part of every basin, whether or not their ores are switched on.
 
+Every find has a use without other mods: raw uranium tints glass a glowing lime green like uranium glass, sal ammoniac is a nitrogen fertilizer and gives bone meal, fireclay fires to bricks, and rust-stained shale sometimes yields ochre when mined with a pickaxe.
+
 ### Porphyry copper
 
 <img src=".github/assets/porphyry.png" alt="Gossan, gold ore, bleached porphyry, malachite, azurite and chalcopyrite ore, phyllic rock, chalcocite, pyrite and chalcopyrite ore, propylite, potassic porphyry, chalcopyrite and molybdenite ore, porphyry, tourmaline breccia, chalcopyrite ore" width="720">
