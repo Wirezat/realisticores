@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.coal;
 
+import de.wirezat.realisticores.worldgen.Fault;
 import de.wirezat.realisticores.worldgen.SplitMix64;
 import java.util.ArrayList;
 import java.util.List;
@@ -26,17 +27,6 @@ public record BasinLayout(double depth, List<Seam> seams, List<Fault> faults, do
      * @param thickness thickness before noise in blocks
      */
     public record Seam(double offset, double thickness) {
-    }
-
-    /**
-     * One fault line.
-     *
-     * @param normalX X part of the unit normal
-     * @param normalZ Z part of the unit normal
-     * @param distance distance of the line from the basin centre in blocks
-     * @param offset vertical shift of everything beyond the line in blocks
-     */
-    public record Fault(double normalX, double normalZ, double distance, double offset) {
     }
 
     /**

@@ -1,20 +1,22 @@
-package de.wirezat.realisticores.kimberlite;
+package de.wirezat.realisticores.worldgen;
 
-import de.wirezat.realisticores.worldgen.ValueNoise;
 
 /** Decides which world positions lie on a craton, using low-frequency value noise. */
 public final class CratonMask {
     private static final long SALT = 0x4352415F4B494D42L;
 
-    private final KimberliteParams.CratonParams params;
+    private final double wavelength;
+    private final double threshold;
 
     /**
      * Creates a craton mask.
      *
-     * @param params wavelength and threshold of the mask
+     * @param wavelength size of craton regions in blocks
+     * @param threshold noise value above which a position is craton
      */
-    public CratonMask(KimberliteParams.CratonParams params) {
-        this.params = params;
+    public CratonMask(double wavelength, double threshold) {
+        this.wavelength = wavelength;
+        this.threshold = threshold;
     }
 
     /**
@@ -26,7 +28,6 @@ public final class CratonMask {
      * @return true if the noise value at the position exceeds the threshold
      */
     public boolean contains(long seed, double x, double z) {
-        return ValueNoise.sample2(seed ^ SALT, x, z, params.wavelength())
-                > params.threshold();
+        return ValueNoise.sample2(seed ^ SALT, x, z, wavelength) > threshold;
     }
 }

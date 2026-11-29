@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.kimberlite;
 
 import de.wirezat.realisticores.worldgen.Cells;
+import de.wirezat.realisticores.worldgen.CratonMask;
 import de.wirezat.realisticores.worldgen.SplitMix64;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -23,7 +24,7 @@ public final class FieldGenerator {
      */
     public FieldGenerator(KimberliteParams params) {
         this.params = params;
-        this.craton = new CratonMask(params.craton());
+        this.craton = new CratonMask(params.craton().wavelength(), params.craton().threshold());
         this.shape = new PipeShape(params.pipe(), new PipeProfile(params.pipe()));
     }
 

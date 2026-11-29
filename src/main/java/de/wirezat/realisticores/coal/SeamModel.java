@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.coal;
 
+import de.wirezat.realisticores.worldgen.Fault;
 import de.wirezat.realisticores.worldgen.IntRange;
 import de.wirezat.realisticores.worldgen.SplitMix64;
 import de.wirezat.realisticores.worldgen.ValueNoise;
@@ -83,8 +84,8 @@ public final class SeamModel {
                     * Math.sin(2.0 * Math.PI * basin.across(x, z) / layout.foldWavelength() + layout.foldPhase());
         }
         for (int i = 0; i < layout.faults().size(); i++) {
-            BasinLayout.Fault fault = layout.faults().get(i);
-            double side = (x - basin.x()) * fault.normalX() + (z - basin.z()) * fault.normalZ() - fault.distance()
+            Fault fault = layout.faults().get(i);
+            double side = fault.side(x - basin.x(), z - basin.z())
                     + s.faultWaveAmplitude() * noise(basin, FAULT_SALT + i, x, z, s.faultWaveWavelength());
             if (side > 0.0) {
                 y += fault.offset();
