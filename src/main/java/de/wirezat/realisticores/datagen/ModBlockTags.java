@@ -59,9 +59,10 @@ final class ModBlockTags extends BlockTagsProvider {
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.NATURAL_DIAMOND_BLOCK.get());
         List<Block> soils = List.of(ModBlocks.COALY_DIRT.get(), ModBlocks.LIGNITIC_DIRT.get(),
                 ModBlocks.COALY_GRASS_BLOCK.get(), ModBlocks.LIGNITIC_GRASS_BLOCK.get(), ModBlocks.OCHRE_DIRT.get(),
-                ModBlocks.OCHRE_GRASS_BLOCK.get(), ModBlocks.RED_EARTH.get(), ModBlocks.RED_GRASS_BLOCK.get());
+                ModBlocks.OCHRE_GRASS_BLOCK.get(), ModBlocks.RED_EARTH.get(), ModBlocks.RED_GRASS_BLOCK.get(),
+                ModBlocks.PYROPE_DIRT.get(), ModBlocks.PYROPE_GRASS_BLOCK.get());
         List<Block> grass = List.of(ModBlocks.COALY_GRASS_BLOCK.get(), ModBlocks.LIGNITIC_GRASS_BLOCK.get(),
-                ModBlocks.OCHRE_GRASS_BLOCK.get(), ModBlocks.RED_GRASS_BLOCK.get());
+                ModBlocks.OCHRE_GRASS_BLOCK.get(), ModBlocks.RED_GRASS_BLOCK.get(), ModBlocks.PYROPE_GRASS_BLOCK.get());
         soils.forEach(block -> {
             tag(BlockTags.DIRT).add(block);
             tag(BlockTags.SNIFFER_DIGGABLE_BLOCK).add(block);

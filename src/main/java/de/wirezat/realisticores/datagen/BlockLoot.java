@@ -35,6 +35,7 @@ import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 final class BlockLoot extends BlockLootSubProvider {
     private static final float BLACKBAND_COAL_CHANCE = 0.25F;
     private static final float OCHRE_CHANCE = 0.15F;
+    private static final float PYROPE_CHANCE = 0.05F;
 
     /**
      * Creates the provider.
@@ -52,7 +53,8 @@ final class BlockLoot extends BlockLootSubProvider {
                 .filter(block -> block != ModBlocks.COALY_GRASS_BLOCK.get()
                         && block != ModBlocks.LIGNITIC_GRASS_BLOCK.get() && block != ModBlocks.OCHRE_DIRT.get()
                         && block != ModBlocks.OCHRE_GRASS_BLOCK.get() && block != ModBlocks.RED_GRASS_BLOCK.get()
-                        && block != ModBlocks.RUST_STAINED_SHALE.get())
+                        && block != ModBlocks.RUST_STAINED_SHALE.get() && block != ModBlocks.PYROPE_DIRT.get()
+                        && block != ModBlocks.PYROPE_GRASS_BLOCK.get())
                 .forEach(this::dropSelf);
         add(ModBlocks.COALY_GRASS_BLOCK.get(),
                 block -> createSingleItemTableWithSilkTouch(block, ModBlocks.COALY_DIRT.get()));
@@ -62,6 +64,9 @@ final class BlockLoot extends BlockLootSubProvider {
         add(ModBlocks.OCHRE_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
                 ModBlocks.OCHRE_DIRT.get()).withPool(ochre(ItemTags.SHOVELS)));
         add(ModBlocks.IRON_SHEEN.get(), noDrop());
+        add(ModBlocks.PYROPE_DIRT.get(), block -> createSingleItemTable(block).withPool(pyrope()));
+        add(ModBlocks.PYROPE_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
+                ModBlocks.PYROPE_DIRT.get()).withPool(pyrope()));
         add(ModBlocks.RUST_STAINED_SHALE.get(), block -> createSingleItemTable(block)
                 .withPool(ochre(ItemTags.PICKAXES)));
         add(ModBlocks.RED_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
@@ -82,6 +87,19 @@ final class BlockLoot extends BlockLootSubProvider {
         for (CoalPiecesBlock pieces : ModBlocks.coalPieces()) {
             add(pieces, this::pieces);
         }
+    }
+
+    /**
+     * Builds the extra pool of garnet soil: one pyrope now and then when dug with a shovel.
+     *
+     * @return pool dropping one pyrope with {@code PYROPE_CHANCE}, only for shovels without silk touch
+     */
+    private LootPool.Builder pyrope() {
+        return LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(ModItems.PYROPE.get()))
+                .when(doesNotHaveSilkTouch())
+                .when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.SHOVELS)))
+                .when(LootItemRandomChanceCondition.randomChance(PYROPE_CHANCE));
     }
 
     /**

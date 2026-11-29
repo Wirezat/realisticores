@@ -207,6 +207,11 @@ public final class ModBlocks {
     public static final DeferredBlock<CoalyGrassBlock> COALY_GRASS_BLOCK = withItem("coaly_grass_block",
             props -> new CoalyGrassBlock(COALY_DIRT, 0x626248, props),
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.COLOR_GRAY));
+    public static final DeferredBlock<CoalyDirtBlock> PYROPE_DIRT = withItem("pyrope_dirt", CoalyDirtBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.DIRT));
+    public static final DeferredBlock<CoalyGrassBlock> PYROPE_GRASS_BLOCK = withItem("pyrope_grass_block",
+            props -> new CoalyGrassBlock(PYROPE_DIRT, 0x91BD59, props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.GRASS));
     public static final DeferredBlock<CoalyGrassBlock> LIGNITIC_GRASS_BLOCK = withItem("lignitic_grass_block",
             props -> new CoalyGrassBlock(LIGNITIC_DIRT, 0x8A6C3A, props),
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.PODZOL));

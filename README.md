@@ -24,7 +24,7 @@ Vanilla ores come as scattered blobs that tell you nothing. In RealisticOres an 
 
 ### Kimberlite pipes
 
-<img src=".github/assets/kimberlite.png" alt="Weathered, volcaniclastic, breccia, kimberlite, serpentinized kimberlite, peridotite, diamond ore, bort ore, graphite ore, peridot ore" width="640">
+<img src=".github/assets/kimberlite.png" alt="Pyrope dirt, weathered, volcaniclastic, breccia, kimberlite, serpentinized kimberlite, peridotite, diamond ore, bort ore, graphite ore, peridot ore" width="704">
 
 Pipes cluster in fields on old continental crust. Each pipe narrows with depth and changes facies from top to bottom: weathered kimberlite at the surface, volcaniclastic kimberlite and breccia in the crater, hypabyssal kimberlite and serpentinized kimberlite below, all wrapped in mantle peridotite.
 
@@ -36,6 +36,8 @@ Pipes cluster in fields on old continental crust. Each pipe narrows with depth a
 | `peridot` | peridotite | 0.15 |
 
 About half of all pipes are barren, a third poor, the rest rich. A natural diamond is its own item. It counts as a diamond everywhere (tags, beacon, anvil repair, villager trades), while the vanilla diamond becomes the *synthetic diamond* that comes out of the [crystal press](#crystal-press).
+
+The soil over a pipe holds its weathered-out garnets: in patches, dirt and grass over the pipe turn to pyrope dirt and pyrope grass, speckled with dark red pyrope grains. Dug with a shovel, they sometimes give a pyrope.
 
 ### Coal basins
 

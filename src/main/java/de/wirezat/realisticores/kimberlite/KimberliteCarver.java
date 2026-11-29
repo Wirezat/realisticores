@@ -6,6 +6,7 @@ import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.BlockIds;
 import de.wirezat.realisticores.ore.MineralRoll;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
+import de.wirezat.realisticores.worldgen.NoiseRank;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -18,6 +19,10 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 /** Writes kimberlite pipes, crater bowls and crater lakes into a chunk. */
 public final class KimberliteCarver {
+    private static final long SOIL_SALT = 0x4741524E4554L;
+    private static final double SOIL_SHARE = 0.5;
+    private static final double SOIL_WAVELENGTH = 8.0;
+    private static final int SOIL_DEPTH = 3;
     private KimberliteCarver() {
     }
 
@@ -71,7 +76,12 @@ public final class KimberliteCarver {
                     }
                     fillBowl(chunk, pos, x, z, floorY, surfaceY, waterY);
                 }
-                carveBody(chunk, carve, pos, x, z, bowl ? floorY : surfaceY, bowl, soil);
+                int groundY = bowl ? floorY : surfaceY;
+                carveBody(chunk, carve, pos, x, z, groundY, bowl, soil);
+                if (!shape.isOutcrop(seed, x, z) && shape.normalizedDistance(outline, x, groundY, z) <= 1.0
+                        && NoiseRank.rank(seed ^ SOIL_SALT, x, z, SOIL_WAVELENGTH) < SOIL_SHARE) {
+                    stainSoil(chunk, pos, x, z, groundY);
+                }
                 return true;
             });
         }
@@ -139,6 +149,26 @@ public final class KimberliteCarver {
             if (rock != Facies.HOST) {
                 chunk.setBlockState(pos, mineralBlock(carve.seed(), carve.ores(), pipe, rock, x, y, z, blockFor(rock)),
                         false);
+            }
+        }
+    }
+
+    /**
+     * Mixes pyrope grains into the top soil over the pipe: dirt turns to pyrope dirt, grass to pyrope grass.
+     *
+     * @param chunk the chunk
+     * @param pos reusable position
+     * @param x world X
+     * @param z world Z
+     * @param groundY Y of the ground or the crater floor
+     */
+    private static void stainSoil(ChunkAccess chunk, BlockPos.MutableBlockPos pos, int x, int z, int groundY) {
+        for (int y = groundY - SOIL_DEPTH + 1; y <= groundY; y++) {
+            BlockState state = chunk.getBlockState(pos.set(x, y, z));
+            if (state.is(Blocks.GRASS_BLOCK)) {
+                chunk.setBlockState(pos, ModBlocks.PYROPE_GRASS_BLOCK.get().defaultBlockState(), false);
+            } else if (state.is(Blocks.DIRT)) {
+                chunk.setBlockState(pos, ModBlocks.PYROPE_DIRT.get().defaultBlockState(), false);
             }
         }
     }

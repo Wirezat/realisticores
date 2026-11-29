@@ -177,5 +177,7 @@
   "item.realisticores.braunite": "Braunite",
   "item.realisticores.tigers_eye": "Tiger's Eye",
   "trim_material.realisticores.tigers_eye": "Tiger's Eye Material",
-  "command.realisticores.locate.iron_formation": "Iron Formation"
+  "command.realisticores.locate.iron_formation": "Iron Formation",
+  "block.realisticores.pyrope_dirt": "Pyrope Dirt",
+  "block.realisticores.pyrope_grass_block": "Pyrope Grass Block"
 }

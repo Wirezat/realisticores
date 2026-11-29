@@ -216,6 +216,8 @@ final class Resources {
             new Rock(ModBlocks.WEATHERED_KIMBERLITE, Tool.SHOVEL, Tier.ANY, true),
             new Rock(ModBlocks.SERPENTINIZED_KIMBERLITE, Tool.PICKAXE, Tier.ANY, true),
             new Rock(ModBlocks.PERIDOTITE, Tool.PICKAXE, Tier.STONE, true),
+            new Rock(ModBlocks.PYROPE_DIRT, Tool.SHOVEL, Tier.ANY, false),
+            new Rock(ModBlocks.PYROPE_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.FIRECLAY, Tool.SHOVEL, Tier.ANY, true),
             new Rock(ModBlocks.SHALE, Tool.PICKAXE, Tier.ANY, true),
             new Rock(ModBlocks.BLACK_SHALE, Tool.PICKAXE, Tier.ANY, true),

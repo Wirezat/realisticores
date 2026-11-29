@@ -70,7 +70,8 @@ public final class ModTabs {
         sections.put("prospecting", prospecting);
         sections.put("kimberlite", stacks(ModBlocks.KIMBERLITE, ModBlocks.KIMBERLITE_BRECCIA,
                 ModBlocks.VOLCANICLASTIC_KIMBERLITE, ModBlocks.WEATHERED_KIMBERLITE, ModBlocks.SERPENTINIZED_KIMBERLITE,
-                ModBlocks.PERIDOTITE, ModBlocks.KIMBERLITE_DIAMOND_ORE, ModBlocks.KIMBERLITE_BORT_ORE,
+                ModBlocks.PERIDOTITE, ModBlocks.PYROPE_DIRT, ModBlocks.PYROPE_GRASS_BLOCK,
+                ModBlocks.KIMBERLITE_DIAMOND_ORE, ModBlocks.KIMBERLITE_BORT_ORE,
                 ModBlocks.KIMBERLITE_GRAPHITE_ORE, ModBlocks.PERIDOT_ORE, ModItems.NATURAL_DIAMOND, ModItems.BORT,
                 ModItems.GRAPHITE, ModItems.PERIDOT, ModItems.PYROPE, ModItems.CHROMITE, ModItems.ILMENITE,
                 ModBlocks.NATURAL_DIAMOND_BLOCK, ModBlocks.BORT_BLOCK, ModBlocks.GRAPHITE_BLOCK,

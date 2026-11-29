@@ -177,5 +177,7 @@
   "item.realisticores.braunite": "Braunit",
   "item.realisticores.tigers_eye": "Tigerauge",
   "trim_material.realisticores.tigers_eye": "Tigerauge",
-  "command.realisticores.locate.iron_formation": "Eisen-Mangan-Sediment"
+  "command.realisticores.locate.iron_formation": "Eisen-Mangan-Sediment",
+  "block.realisticores.pyrope_dirt": "Granaterde",
+  "block.realisticores.pyrope_grass_block": "Grasblock auf Granaterde"
 }
