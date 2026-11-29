@@ -99,6 +99,22 @@ The crust shows itself: ochre dirt and ochre grass stain the soil above it, limo
 
 Bog iron, lake iron ore and grassy bog iron ore are dug with a shovel and drop raw limonite, which counts as iron (`c:raw_materials/iron`) and smelts to iron ingots. Every find has a use without other mods: ochre makes yellow dye and, smelted, red dye; wad makes black dye and tints glass purple; vivianite makes blue dye; pyrite and flint make a pyrite striker that lights fires like flint and steel. Wad also counts as manganese for other mods (`c:raw_materials/manganese`).
 
+### Iron formations
+
+<img src=".github/assets/iron_formation.png" alt="Red earth, quartzite, jaspilite, hematite ore, tiger's eye ore, taconite, magnetite ore, taconite siderite ore, pyrolusite ore, braunite ore" width="712">
+
+Banded iron formations are layers of iron oxide and chert laid down in the early oceans, hundreds of metres thick and the largest iron source on Earth. Here they are rare and huge: a single tilted layer on the old cratons that also hold the kimberlite pipes, about one per 100 km². It meets the surface along a belt 600 to 1,200 blocks long and dips 5 to 15 degrees into the ground down to Y -50. Faults cut the belt and shift it sideways.
+
+| Part | Where | Rock | Ores |
+| --- | --- | --- | --- |
+| Rich cap | iron layer down to about 25 blocks below the ground | jaspilite | hematite in bands, tiger's eye |
+| Taconite | iron layer deeper down | taconite | magnetite in bands, siderite |
+| Manganese layer | in about a third of the formations, right above the iron | black shale | pyrolusite near the surface, braunite deeper |
+| Footwall | below the iron | quartzite | none |
+| Hanging wall | on top | black shale | pyrite |
+
+Red earth and red grass stain the soil over the rich cap. Raw hematite from the cap smelts to an iron ingot; raw magnetite from the taconite gives five iron nuggets, half as much. Hematite also makes red dye, pyrolusite and braunite make black dye, pyrolusite tints glass purple, and tiger's eye is an ornamental stone with its own armor trim colour. Hematite and magnetite count as iron for other mods (`c:raw_materials/iron`), pyrolusite and braunite as manganese (`c:raw_materials/manganese`).
+
 ## Prospecting
 
 Kimberlite pipes shed **indicator minerals** that rivers and erosion carry away from the pipe. Each travels a different distance, so what you find tells you how close you are:
@@ -118,6 +134,14 @@ Porphyry copper deposits sit on high ground, and streams wash their grains down 
 | Tourmaline | 500 blocks | a deposit is somewhere upstream |
 | Gold nugget | 250 blocks | getting closer |
 | Chalcopyrite | 80 blocks | the deposit is near |
+
+Iron formations shed grains from every few hundred blocks of their belt:
+
+| Indicator | Travels about | Means |
+| --- | --- | --- |
+| Raw magnetite | 800 blocks | a formation is somewhere upstream |
+| Raw hematite | 400 blocks | getting closer |
+| Pyrolusite | 90 blocks | the belt is near and carries manganese |
 
 - **Iron pan.** Fill it with water and use it on sand, gravel or dirt. It washes the sediment, weighs the indicator grains it finds and keeps them. Efficiency washes faster, Fortune collects more grains, Silk Touch leaves the block in place for half the yield.
 - **Trail Sense.** An enchantment for the pan, found as a book in shipwreck and buried treasure. After a wash, a trail of ghostly flames leads from the panning spot toward the source of the grains.
@@ -145,11 +169,11 @@ Configs live in `config/realisticores/` and reload while the game runs; changes 
 
 ## Commands
 
-`/locate realisticores <target>` finds the nearest deposit, like the vanilla locate command. Targets: `kimberlite_pipe`, `hard_coal`, `lignite`, `anthracite`, `porphyry`, `bog_iron`. A deposit that is switched off is reported as not found.
+`/locate realisticores <target>` finds the nearest deposit, like the vanilla locate command. Targets: `kimberlite_pipe`, `hard_coal`, `lignite`, `anthracite`, `porphyry`, `bog_iron`, `iron_formation`. A deposit that is switched off is reported as not found.
 
 ## Compatibility
 
-- **Ore suppression.** Enabling an ore removes the natural generation of every overworld ore with the same tag, from vanilla and from other mods. Enabling `coal` removes vanilla coal ore and anything else in `c:ores/coal`; enabling `uranium` removes other mods' uranium ores. Metal ores also suppress their metal: copper ores `c:ores/copper`, gossan gold `c:ores/gold`, bog iron, lake iron and siderite `c:ores/iron`, wad `c:ores/manganese`. The large vanilla iron and copper veins lose their ore and raw blocks as well. Other dimensions are left alone.
+- **Ore suppression.** Enabling an ore removes the natural generation of every overworld ore with the same tag, from vanilla and from other mods. Enabling `coal` removes vanilla coal ore and anything else in `c:ores/coal`; enabling `uranium` removes other mods' uranium ores. Metal ores also suppress their metal: copper ores `c:ores/copper`, gossan gold `c:ores/gold`, bog iron, lake iron, siderite, hematite and magnetite `c:ores/iron`, wad, pyrolusite and braunite `c:ores/manganese`. The large vanilla iron and copper veins lose their ore and raw blocks as well. Other dimensions are left alone.
 - **`suppressedOres`** in `main.toml` suppresses further ores, by block id or tag (`#c:ores/tin`).
 - **`oreBlockOverrides`** places another mod's block instead of this mod's ore while the ore is enabled, e.g. `peridot=othermod:peridot_ore`.
 - **Tags.** Every resource carries the common `c:` tags (`c:ores/*`, `c:gems/*`, `c:raw_materials/*`, `c:storage_blocks/*`). Gems and ornamental stones (natural diamond, peridot, pyrope, malachite, azurite, pyrite) are armor trim materials; raw ores and coals are not, as in vanilla.
