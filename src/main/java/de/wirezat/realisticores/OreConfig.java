@@ -74,7 +74,7 @@ public final class OreConfig {
         EXEMPT_MODS = builder
                 .comment("Mod ids kept out of the suppression by tag: their ore features and their ore blocks",
                         "generate as usual. Block ids listed one by one in suppressedOres are still suppressed.")
-                .defineListAllowEmpty("exemptMods", List.of(), () -> "create",
+                .defineListAllowEmpty("exemptMods", List.of("alexscaves", "spectrum"), () -> "create",
                         entry -> entry instanceof String text && ResourceLocation.isValidNamespace(text));
         ORE_OVERRIDES = builder
                 .comment("Replaces the block placed for an ore, as ore=block, e.g. peridot=othermod:peridot_ore.")
