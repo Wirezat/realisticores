@@ -26,6 +26,7 @@ import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
@@ -38,6 +39,7 @@ final class Recipes extends RecipeProvider {
     private static final int BLASTING_TIME = 100;
     private static final float GRAPHITE_EXPERIENCE = 0.2F;
     private static final int GRAPHITE_TIME = 800;
+    private static final int LEAN_NUGGETS = 5;
 
     /**
      * Creates the provider.
@@ -57,13 +59,14 @@ final class Recipes extends RecipeProvider {
                     id(getItemName(resource.item()) + "_from_block").toString(), null);
         }
         Ingredient ironstone = Ingredient.of(ModBlocks.SHALE_IRONSTONE_ORE, ModBlocks.MUDSTONE_IRONSTONE_ORE,
-                ModBlocks.BLACKBAND_IRONSTONE, ModBlocks.CLAY_IRONSTONE_ORE);
+                ModBlocks.BLACKBAND_IRONSTONE, ModBlocks.CLAY_IRONSTONE_ORE, ModBlocks.TACONITE_SIDERITE_ORE);
         smelt(output, ironstone, Items.IRON_INGOT, "ironstone_ore", ModBlocks.SHALE_IRONSTONE_ORE);
         smelt(output, Ingredient.of(ModItems.RAW_SIDERITE), Items.IRON_INGOT, "raw_siderite", ModItems.RAW_SIDERITE);
         smelt(output, Ingredient.of(ModItems.RAW_LIMONITE), Items.IRON_INGOT, "raw_limonite", ModItems.RAW_LIMONITE);
         smelt(output, Ingredient.of(ModBlocks.BOG_IRON_ORE, ModBlocks.GRASSY_BOG_IRON_ORE, ModBlocks.LAKE_IRON_ORE),
                 Items.IRON_INGOT, "bog_iron_ore", ModBlocks.BOG_IRON_ORE);
         bogIronUses(output);
+        ironFormationUses(output);
         Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
                 ModBlocks.LEACHED_CHALCOPYRITE_ORE, ModBlocks.POTASSIC_CHALCOPYRITE_ORE,
                 ModBlocks.PHYLLIC_CHALCOPYRITE_ORE, ModBlocks.BRECCIA_CHALCOPYRITE_ORE, ModBlocks.CHALCOCITE_ORE);
@@ -196,6 +199,50 @@ final class Recipes extends RecipeProvider {
      * @param count graphite per block
      * @param name recipe id
      */
+    /**
+     * Adds the uses of the iron formation finds: rich hematite and lean magnetite to iron, the manganese ores and
+     * hematite as pigments, pyrolusite tinting glass.
+     *
+     * @param output recipe sink
+     */
+    private static void ironFormationUses(RecipeOutput output) {
+        smelt(output, Ingredient.of(ModItems.RAW_HEMATITE), Items.IRON_INGOT, "raw_hematite", ModItems.RAW_HEMATITE);
+        smelt(output, Ingredient.of(ModBlocks.HEMATITE_ORE), Items.IRON_INGOT, "hematite_ore", ModBlocks.HEMATITE_ORE);
+        nuggets(output, Ingredient.of(ModItems.RAW_MAGNETITE), "raw_magnetite", ModItems.RAW_MAGNETITE);
+        nuggets(output, Ingredient.of(ModBlocks.MAGNETITE_ORE), "magnetite_ore", ModBlocks.MAGNETITE_ORE);
+        dye(output, ModItems.RAW_HEMATITE, Items.RED_DYE, 1);
+        dye(output, ModItems.PYROLUSITE, Items.BLACK_DYE, 1);
+        dye(output, ModItems.BRAUNITE, Items.BLACK_DYE, 1);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.PURPLE_STAINED_GLASS, 8)
+                .define('G', Items.GLASS)
+                .define('P', ModItems.PYROLUSITE)
+                .pattern("GGG")
+                .pattern("GPG")
+                .pattern("GGG")
+                .unlockedBy("has_pyrolusite", has(ModItems.PYROLUSITE))
+                .save(output, id("purple_stained_glass_from_pyrolusite"));
+    }
+
+    /**
+     * Adds smelting and blasting of a lean iron ore into five iron nuggets, half an ingot.
+     *
+     * @param output recipe output
+     * @param ingredient the ore or raw ore
+     * @param name recipe id suffix
+     * @param unlock item that unlocks the recipes
+     */
+    private static void nuggets(RecipeOutput output, Ingredient ingredient, String name, ItemLike unlock) {
+        ItemStack result = new ItemStack(Items.IRON_NUGGET, LEAN_NUGGETS);
+        SimpleCookingRecipeBuilder.generic(ingredient, RecipeCategory.MISC, result, INGOT_EXPERIENCE, SMELTING_TIME,
+                        RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new)
+                .unlockedBy(getHasName(unlock), has(unlock))
+                .save(output, id("iron_nugget_from_smelting_" + name));
+        SimpleCookingRecipeBuilder.generic(ingredient, RecipeCategory.MISC, result.copy(), INGOT_EXPERIENCE,
+                        BLASTING_TIME, RecipeSerializer.BLASTING_RECIPE, BlastingRecipe::new)
+                .unlockedBy(getHasName(unlock), has(unlock))
+                .save(output, id("iron_nugget_from_blasting_" + name));
+    }
+
     private static void graphite(RecipeOutput output, String blocks, int count, String name) {
         SimpleCookingRecipeBuilder.generic(Ingredient.of(tag(blocks)), RecipeCategory.MISC,
                 new ItemStack(ModItems.GRAPHITE.get(), count), GRAPHITE_EXPERIENCE, GRAPHITE_TIME,

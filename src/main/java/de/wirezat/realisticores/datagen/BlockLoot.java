@@ -50,7 +50,7 @@ final class BlockLoot extends BlockLootSubProvider {
         Resources.ROCKS.stream().map(rock -> rock.block().get())
                 .filter(block -> block != ModBlocks.COALY_GRASS_BLOCK.get()
                         && block != ModBlocks.LIGNITIC_GRASS_BLOCK.get() && block != ModBlocks.OCHRE_DIRT.get()
-                        && block != ModBlocks.OCHRE_GRASS_BLOCK.get())
+                        && block != ModBlocks.OCHRE_GRASS_BLOCK.get() && block != ModBlocks.RED_GRASS_BLOCK.get())
                 .forEach(this::dropSelf);
         add(ModBlocks.COALY_GRASS_BLOCK.get(),
                 block -> createSingleItemTableWithSilkTouch(block, ModBlocks.COALY_DIRT.get()));
@@ -60,6 +60,8 @@ final class BlockLoot extends BlockLootSubProvider {
         add(ModBlocks.OCHRE_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
                 ModBlocks.OCHRE_DIRT.get()).withPool(ochre()));
         add(ModBlocks.IRON_SHEEN.get(), noDrop());
+        add(ModBlocks.RED_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
+                ModBlocks.RED_EARTH.get()));
         Set<Block> special = Set.of(ModBlocks.BURNING_COAL_SEAM.get(), ModBlocks.BURNING_LIGNITE_SEAM.get(),
                 ModBlocks.BLACKBAND_IRONSTONE.get());
         Resources.ORES.stream().filter(ore -> !special.contains(ore.block().get()))
