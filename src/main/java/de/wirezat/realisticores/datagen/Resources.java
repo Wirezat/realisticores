@@ -138,7 +138,17 @@ final class Resources {
             new Resource(ModItems.WAD, List.of("raw_materials/wad", "raw_materials/manganese"), ModBlocks.WAD_BLOCK,
                     "wad", Tier.ANY, null),
             new Resource(ModItems.VIVIANITE, List.of("raw_materials/vivianite"), ModBlocks.VIVIANITE_BLOCK,
-                    "vivianite", Tier.ANY, null));
+                    "vivianite", Tier.ANY, null),
+            new Resource(ModItems.RAW_HEMATITE, List.of("raw_materials/hematite", "raw_materials/iron"),
+                    ModBlocks.RAW_HEMATITE_BLOCK, "raw_hematite", Tier.STONE, null),
+            new Resource(ModItems.RAW_MAGNETITE, List.of("raw_materials/magnetite", "raw_materials/iron"),
+                    ModBlocks.RAW_MAGNETITE_BLOCK, "raw_magnetite", Tier.STONE, null),
+            new Resource(ModItems.PYROLUSITE, List.of("raw_materials/pyrolusite", "raw_materials/manganese"),
+                    ModBlocks.PYROLUSITE_BLOCK, "pyrolusite", Tier.ANY, null),
+            new Resource(ModItems.BRAUNITE, List.of("raw_materials/braunite", "raw_materials/manganese"),
+                    ModBlocks.BRAUNITE_BLOCK, "braunite", Tier.STONE, null),
+            new Resource(ModItems.TIGERS_EYE, List.of("gems/tigers_eye"), ModBlocks.TIGERS_EYE_BLOCK, "tigers_eye",
+                    Tier.STONE, new Trim("tigers_eye", "#B5762A", 0.5F, List.of())));
 
     private static final List<String> IRONSTONE = List.of("ores/siderite", "ores/iron");
     private static final List<String> CHALCOPYRITE = List.of("ores/chalcopyrite", "ores/copper");
@@ -187,7 +197,17 @@ final class Resources {
             new Ore(ModBlocks.VIVIANITE_ORE, ModItems.VIVIANITE, 1, List.of("ores/vivianite"), Tier.ANY,
                     Tool.SHOVEL, true),
             new Ore(ModBlocks.MUD_PYRITE_ORE, ModItems.PYRITE, 1, List.of("ores/pyrite"), Tier.ANY, Tool.SHOVEL,
-                    true));
+                    true),
+            new Ore(ModBlocks.HEMATITE_ORE, ModItems.RAW_HEMATITE, 1, List.of("ores/hematite", "ores/iron"), Tier.ANY,
+                    true),
+            new Ore(ModBlocks.MAGNETITE_ORE, ModItems.RAW_MAGNETITE, 1, List.of("ores/magnetite", "ores/iron"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.TIGERS_EYE_ORE, ModItems.TIGERS_EYE, 1, List.of("ores/tigers_eye"), Tier.STONE, true),
+            new Ore(ModBlocks.TACONITE_SIDERITE_ORE, ModItems.RAW_SIDERITE, 1, IRONSTONE, Tier.STONE, true),
+            new Ore(ModBlocks.PYROLUSITE_ORE, ModItems.PYROLUSITE, 1, List.of("ores/pyrolusite", "ores/manganese"),
+                    Tier.ANY, true),
+            new Ore(ModBlocks.BRAUNITE_ORE, ModItems.BRAUNITE, 1, List.of("ores/braunite", "ores/manganese"),
+                    Tier.STONE, true));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -215,6 +235,11 @@ final class Resources {
             new Rock(ModBlocks.LIGNITIC_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.OCHRE_DIRT, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.OCHRE_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
+            new Rock(ModBlocks.QUARTZITE, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.JASPILITE, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.TACONITE, Tool.PICKAXE, Tier.STONE, true),
+            new Rock(ModBlocks.RED_EARTH, Tool.SHOVEL, Tier.ANY, false),
+            new Rock(ModBlocks.RED_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.CRYSTAL_PRESS, Tool.PICKAXE, Tier.STONE, false));
 
     /**
@@ -230,6 +255,7 @@ final class Resources {
                 ModBlocks.MALACHITE_BLOCK, ModBlocks.AZURITE_BLOCK, ModBlocks.CHALCOPYRITE_BLOCK,
                 ModBlocks.MOLYBDENITE_BLOCK, ModBlocks.CHALCOCITE_BLOCK,
                 ModBlocks.TOURMALINE_BLOCK, ModBlocks.RAW_LIMONITE_BLOCK, ModBlocks.OCHRE_BLOCK, ModBlocks.WAD_BLOCK,
-                ModBlocks.VIVIANITE_BLOCK);
+                ModBlocks.VIVIANITE_BLOCK, ModBlocks.RAW_HEMATITE_BLOCK, ModBlocks.RAW_MAGNETITE_BLOCK,
+                ModBlocks.PYROLUSITE_BLOCK, ModBlocks.BRAUNITE_BLOCK, ModBlocks.TIGERS_EYE_BLOCK);
     }
 }

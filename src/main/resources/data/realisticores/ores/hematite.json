@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:hematite_ore",
+  "tags": ["c:ores/hematite", "c:ores/iron"],
+  "xp": [
+    0,
+    1
+  ]
+}

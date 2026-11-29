@@ -26,7 +26,7 @@ public final class ModTabs {
     private static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RealisticOres.MOD_ID);
     private static final List<String> SECTIONS = List.of("prospecting", "kimberlite", "coal", "porphyry",
-            "bog_iron");
+            "bog_iron", "iron_formation");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main",
             () -> CreativeModeTab.builder()
@@ -99,6 +99,12 @@ public final class ModTabs {
                 ModBlocks.VIVIANITE_ORE, ModBlocks.MUD_PYRITE_ORE, ModItems.RAW_LIMONITE, ModItems.OCHRE, ModItems.WAD,
                 ModItems.VIVIANITE, ModBlocks.RAW_LIMONITE_BLOCK, ModBlocks.OCHRE_BLOCK, ModBlocks.WAD_BLOCK,
                 ModBlocks.VIVIANITE_BLOCK, ModItems.PYRITE_STRIKER));
+        sections.put("iron_formation", stacks(ModBlocks.QUARTZITE, ModBlocks.JASPILITE, ModBlocks.TACONITE,
+                ModBlocks.RED_EARTH, ModBlocks.RED_GRASS_BLOCK, ModBlocks.HEMATITE_ORE, ModBlocks.TIGERS_EYE_ORE,
+                ModBlocks.MAGNETITE_ORE, ModBlocks.TACONITE_SIDERITE_ORE, ModBlocks.PYROLUSITE_ORE,
+                ModBlocks.BRAUNITE_ORE, ModItems.RAW_HEMATITE, ModItems.RAW_MAGNETITE, ModItems.PYROLUSITE,
+                ModItems.BRAUNITE, ModItems.TIGERS_EYE, ModBlocks.RAW_HEMATITE_BLOCK, ModBlocks.RAW_MAGNETITE_BLOCK,
+                ModBlocks.PYROLUSITE_BLOCK, ModBlocks.BRAUNITE_BLOCK, ModBlocks.TIGERS_EYE_BLOCK));
         return sections;
     }
 

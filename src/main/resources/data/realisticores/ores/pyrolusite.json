@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:pyrolusite_ore",
+  "tags": ["c:ores/pyrolusite", "c:ores/manganese"],
+  "xp": [
+    0,
+    1
+  ]
+}

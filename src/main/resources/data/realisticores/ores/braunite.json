@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:braunite_ore",
+  "tags": ["c:ores/braunite", "c:ores/manganese"],
+  "xp": [
+    1,
+    2
+  ]
+}

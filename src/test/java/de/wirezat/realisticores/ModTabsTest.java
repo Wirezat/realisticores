@@ -30,6 +30,15 @@ class ModTabsTest {
                 ModItems.PYRITE_STRIKER.get())));
     }
 
+    @Test
+    void ironFormationSectionHoldsItsFinds() {
+        List<Item> section = ModTabs.sections(VanillaRegistries.createLookup()).get("iron_formation").stream()
+                .map(ItemStack::getItem).toList();
+        assertTrue(section.containsAll(List.of(ModBlocks.QUARTZITE.asItem(), ModBlocks.HEMATITE_ORE.asItem(),
+                ModBlocks.MAGNETITE_ORE.asItem(), ModBlocks.PYROLUSITE_ORE.asItem(), ModBlocks.RED_EARTH.asItem(),
+                ModItems.RAW_HEMATITE.get(), ModItems.RAW_MAGNETITE.get(), ModItems.TIGERS_EYE.get())));
+    }
+
     private static int byId(Item a, Item b) {
         return a.toString().compareTo(b.toString());
     }

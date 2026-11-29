@@ -247,6 +247,39 @@ public final class ModBlocks {
     public static final DeferredBlock<CoalyGrassBlock> OCHRE_GRASS_BLOCK = withItem("ochre_grass_block",
             props -> new CoalyGrassBlock(OCHRE_DIRT, 0x9A8A3A, props),
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.COLOR_ORANGE));
+    public static final DeferredBlock<Block> QUARTZITE = register("quartzite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.QUARTZ).strength(2.0F, 6.0F));
+    public static final DeferredBlock<Block> JASPILITE = register("jaspilite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_RED).strength(2.0F, 6.0F));
+    public static final DeferredBlock<Block> TACONITE = register("taconite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_GRAY).strength(3.0F, 6.0F));
+    public static final DeferredBlock<Block> HEMATITE_ORE = registerOre("hematite_ore", "hematite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_RED).strength(2.0F, 3.0F));
+    public static final DeferredBlock<Block> MAGNETITE_ORE = registerOre("magnetite_ore", "magnetite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK).strength(3.5F, 3.0F));
+    public static final DeferredBlock<Block> TIGERS_EYE_ORE = registerOre("tigers_eye_ore", "tigers_eye",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_ORANGE).strength(3.0F, 3.0F));
+    public static final DeferredBlock<Block> TACONITE_SIDERITE_ORE = register("taconite_siderite_ore",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_GRAY).strength(3.5F, 3.0F));
+    public static final DeferredBlock<Block> PYROLUSITE_ORE = registerOre("pyrolusite_ore", "pyrolusite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK).strength(1.5F, 3.0F));
+    public static final DeferredBlock<Block> BRAUNITE_ORE = registerOre("braunite_ore", "braunite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK).strength(3.0F, 3.0F));
+    public static final DeferredBlock<Block> RAW_HEMATITE_BLOCK = register("raw_hematite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.COLOR_RED));
+    public static final DeferredBlock<Block> RAW_MAGNETITE_BLOCK = register("raw_magnetite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.COLOR_BLACK));
+    public static final DeferredBlock<Block> PYROLUSITE_BLOCK = register("pyrolusite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.COLOR_BLACK));
+    public static final DeferredBlock<Block> BRAUNITE_BLOCK = register("braunite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.COLOR_BROWN));
+    public static final DeferredBlock<Block> TIGERS_EYE_BLOCK = register("tigers_eye_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_BLOCK).mapColor(MapColor.COLOR_ORANGE));
+    public static final DeferredBlock<CoalyDirtBlock> RED_EARTH = withItem("red_earth", CoalyDirtBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.COLOR_RED));
+    public static final DeferredBlock<CoalyGrassBlock> RED_GRASS_BLOCK = withItem("red_grass_block",
+            props -> new CoalyGrassBlock(RED_EARTH, 0x8F8A3E, props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.COLOR_RED));
     public static final DeferredBlock<IronSheenBlock> IRON_SHEEN = BLOCKS.registerBlock("iron_sheen",
             IronSheenBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.GLASS)
                     .instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY));
