@@ -3,9 +3,18 @@ package de.wirezat.realisticores;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.mojang.serialization.Lifecycle;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.Holder;
+import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.Bootstrap;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -20,33 +29,60 @@ class OreMatcherTest {
     static void bootstrap() {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();
+        BuiltInRegistries.BLOCK.bindTags(Map.of(TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/iron")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.IRON_ORE))));
     }
 
-    private static ConfiguredFeature<?, ?> oreFeature() {
+    private static Holder<ConfiguredFeature<?, ?>> oreFeature() {
         OreConfiguration config =
                 new OreConfiguration(new BlockMatchTest(Blocks.STONE), Blocks.IRON_ORE.defaultBlockState(), 9);
-        return new ConfiguredFeature<>(Feature.ORE, config);
+        return Holder.direct(new ConfiguredFeature<>(Feature.ORE, config));
+    }
+
+    private static Holder<ConfiguredFeature<?, ?>> oreFeatureOf(String id) {
+        Registry<ConfiguredFeature<?, ?>> registry =
+                new MappedRegistry<>(Registries.CONFIGURED_FEATURE, Lifecycle.stable());
+        return Registry.registerForHolder(registry, ResourceLocation.parse(id), oreFeature().value());
     }
 
     @Test
     void suppressesOreFeatureWhoseTargetIsListed() {
-        assertTrue(new OreMatcher(List.of("minecraft:iron_ore")).suppresses(Level.OVERWORLD, oreFeature()));
+        assertTrue(new OreMatcher(List.of("minecraft:iron_ore"), List.of()).suppresses(Level.OVERWORLD, oreFeature()));
     }
 
     @Test
     void keepsOreFeatureWhoseTargetIsNotListed() {
-        assertFalse(new OreMatcher(List.of("minecraft:coal_ore")).suppresses(Level.OVERWORLD, oreFeature()));
+        assertFalse(new OreMatcher(List.of("minecraft:coal_ore"), List.of()).suppresses(Level.OVERWORLD, oreFeature()));
     }
 
     @Test
     void keepsOreFeatureOfAnotherDimensionEvenIfTargetIsListed() {
-        assertFalse(new OreMatcher(List.of("minecraft:iron_ore")).suppresses(Level.NETHER, oreFeature()));
+        assertFalse(new OreMatcher(List.of("minecraft:iron_ore"), List.of()).suppresses(Level.NETHER, oreFeature()));
     }
 
     @Test
     void suppressesVeinOreTogetherWithItsRawBlock() {
-        OreMatcher matcher = new OreMatcher(List.of("minecraft:deepslate_iron_ore"));
+        OreMatcher matcher = new OreMatcher(List.of("minecraft:deepslate_iron_ore"), List.of());
         assertTrue(matcher.suppressesVein(Blocks.RAW_IRON_BLOCK.defaultBlockState()));
         assertFalse(matcher.suppressesVein(Blocks.RAW_COPPER_BLOCK.defaultBlockState()));
+    }
+
+    @Test
+    void keepsTaggedOreBlockOfExemptMod() {
+        OreMatcher matcher = new OreMatcher(List.of("#c:ores/iron"), List.of("minecraft"));
+        assertFalse(matcher.suppresses(Level.OVERWORLD, oreFeature()));
+    }
+
+    @Test
+    void keepsTaggedOreFeatureOfExemptMod() {
+        OreMatcher matcher = new OreMatcher(List.of("#c:ores/iron"), List.of("othermod"));
+        assertFalse(matcher.suppresses(Level.OVERWORLD, oreFeatureOf("othermod:iron_ore")));
+        assertTrue(matcher.suppresses(Level.OVERWORLD, oreFeatureOf("thirdmod:iron_ore")));
+    }
+
+    @Test
+    void listedBlockIdBeatsExemptMod() {
+        OreMatcher matcher = new OreMatcher(List.of("minecraft:iron_ore"), List.of("minecraft", "othermod"));
+        assertTrue(matcher.suppresses(Level.OVERWORLD, oreFeatureOf("othermod:iron_ore")));
     }
 }

@@ -179,6 +179,7 @@ Configs live in `config/realisticores/` and reload while the game runs; changes 
 
 - **Ore suppression.** Enabling an ore removes the natural generation of every overworld ore with the same tag, from vanilla and from other mods. Enabling `coal` removes vanilla coal ore and anything else in `c:ores/coal`; enabling `uranium` removes other mods' uranium ores. Metal ores also suppress their metal: copper ores `c:ores/copper`, gossan gold `c:ores/gold`, bog iron, lake iron, siderite, hematite and magnetite `c:ores/iron`, wad, pyrolusite and braunite `c:ores/manganese`. The large vanilla iron and copper veins lose their ore and raw blocks as well. Other dimensions are left alone.
 - **`suppressedOres`** in `main.toml` suppresses further ores, by block id or tag (`#c:ores/tin`).
+- **`exemptMods`** in `main.toml` keeps mods out of the suppression by tag: their ore features and ore blocks generate as usual. Block ids listed in `suppressedOres` are still suppressed.
 - **`oreBlockOverrides`** places another mod's block instead of this mod's ore while the ore is enabled, e.g. `peridot=othermod:peridot_ore`.
 - **Tags.** Every resource carries the common `c:` tags (`c:ores/*`, `c:gems/*`, `c:raw_materials/*`, `c:storage_blocks/*`). Gems and ornamental stones (natural diamond, peridot, pyrope, malachite, azurite, pyrite) are armor trim materials; raw ores and coals are not, as in vanilla.
 - **JEI and EMI** show the crystal press recipes. JEI also shows, under Prospecting, which grains each deposit sheds and how far they travel. Both are optional.

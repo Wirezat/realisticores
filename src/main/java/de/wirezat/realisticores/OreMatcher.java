@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -24,13 +26,16 @@ public final class OreMatcher {
 
     private final Set<Block> blocks = new HashSet<>();
     private final Set<TagKey<Block>> tags = new HashSet<>();
+    private final Set<String> exemptMods;
 
     /**
      * Builds a matcher from config entries.
      *
      * @param entries block ids, or block tag ids prefixed with {@code #}; unknown blocks are ignored
+     * @param exemptMods mod ids whose features and blocks tag entries never suppress
      */
-    public OreMatcher(List<? extends String> entries) {
+    public OreMatcher(List<? extends String> entries, List<? extends String> exemptMods) {
+        this.exemptMods = Set.copyOf(exemptMods);
         for (String entry : entries) {
             if (entry.startsWith("#")) {
                 tags.add(TagKey.create(Registries.BLOCK, ResourceLocation.parse(entry.substring(1))));
@@ -42,18 +47,21 @@ public final class OreMatcher {
 
     /**
      * Checks a configured feature against the ore list. Only the overworld is affected, so ores of other
-     * dimensions that share a tag with a replaced ore stay.
+     * dimensions that share a tag with a replaced ore stay. A feature of an exempt mod is only suppressed
+     * by block ids listed one by one.
      *
      * @param dimension the dimension the feature is placed in
-     * @param feature the feature about to be placed
+     * @param feature the feature about to be placed, with its id if it is registered
      * @return true in the overworld if it is an ore feature with at least one target block in the list
      */
-    public boolean suppresses(ResourceKey<Level> dimension, ConfiguredFeature<?, ?> feature) {
-        if (dimension != Level.OVERWORLD || !(feature.config() instanceof OreConfiguration ore)) {
+    public boolean suppresses(ResourceKey<Level> dimension, Holder<ConfiguredFeature<?, ?>> feature) {
+        if (dimension != Level.OVERWORLD || !(feature.value().config() instanceof OreConfiguration ore)) {
             return false;
         }
+        boolean exemptFeature = feature.unwrapKey()
+                .filter(key -> exemptMods.contains(key.location().getNamespace())).isPresent();
         for (OreConfiguration.TargetBlockState target : ore.targetStates) {
-            if (matches(target.state)) {
+            if (blocks.contains(target.state.getBlock()) || !exemptFeature && matchesTag(target.state)) {
                 return true;
             }
         }
@@ -78,8 +86,18 @@ public final class OreMatcher {
      * @return true if the block or one of its tags is listed
      */
     private boolean matches(BlockState state) {
-        if (blocks.contains(state.getBlock())) {
-            return true;
+        return blocks.contains(state.getBlock()) || matchesTag(state);
+    }
+
+    /**
+     * Tells whether a block state has a listed tag and comes from a mod that is not exempt.
+     *
+     * @param state target state of an ore feature
+     * @return true if one of its tags is listed and its mod is not exempt
+     */
+    private boolean matchesTag(BlockState state) {
+        if (exemptMods.contains(BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace())) {
+            return false;
         }
         for (TagKey<Block> tag : tags) {
             if (state.is(tag)) {

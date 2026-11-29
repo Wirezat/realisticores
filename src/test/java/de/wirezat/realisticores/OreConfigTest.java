@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -31,7 +32,7 @@ import org.junit.jupiter.api.Test;
 
 class OreConfigTest {
     private static OreConfig.Resolved resolve(Map<String, DepositSwitch> switches) {
-        return OreConfig.resolve(DepositRegistry.load(), List.of(), switches, List.of(), Map.of(),
+        return OreConfig.resolve(DepositRegistry.load(), List.of(), List.of(), switches, List.of(), Map.of(),
                 Map.of(CoalBasin.ID, Map.of("coal", "minecraft:stone")));
     }
 
@@ -75,11 +76,12 @@ class OreConfigTest {
         Map<String, DepositSwitch> allOn = registry.deposits().values().stream().collect(Collectors.toMap(
                 deposit -> deposit.id(), deposit -> new DepositSwitch(true, deposit.minerals().stream()
                         .map(mineral -> mineral.ore()).collect(Collectors.toSet()))));
-        OreMatcher matcher = OreConfig.resolve(registry, List.of(), allOn, List.of(), Map.of(), Map.of()).matcher();
+        OreMatcher matcher =
+                OreConfig.resolve(registry, List.of(), List.of(), allOn, List.of(), Map.of(), Map.of()).matcher();
         for (Block vanilla : List.of(Blocks.IRON_ORE, Blocks.COPPER_ORE, Blocks.GOLD_ORE)) {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
                     new OreConfiguration(new BlockMatchTest(Blocks.STONE), vanilla.defaultBlockState(), 9));
-            assertTrue(matcher.suppresses(Level.OVERWORLD, feature), vanilla.toString());
+            assertTrue(matcher.suppresses(Level.OVERWORLD, Holder.direct(feature)), vanilla.toString());
         }
     }
 }
