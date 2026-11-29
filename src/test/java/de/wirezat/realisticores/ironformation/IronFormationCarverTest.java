@@ -146,6 +146,19 @@ class IronFormationCarverTest {
     }
 
     @Test
+    void capOutcropStainsSoilRed() {
+        Formation formation = formation();
+        boolean stained = false;
+        for (int along = -200; along <= 200 && !stained; along += 40) {
+            BlockPos outcrop = point(formation, along, -20.0);
+            ProtoChunk chunk = carved(outcrop.getX(), outcrop.getZ(), allOres());
+            stained = holds(chunk, ModBlocks.RED_GRASS_BLOCK.get(), GROUND, GROUND)
+                    && holds(chunk, ModBlocks.RED_EARTH.get(), GROUND - 3, GROUND - 1);
+        }
+        assertTrue(stained);
+    }
+
+    @Test
     void nothingAboveGround() {
         Formation formation = formation();
         BlockPos outcrop = point(formation, 0.0, 10.0);
