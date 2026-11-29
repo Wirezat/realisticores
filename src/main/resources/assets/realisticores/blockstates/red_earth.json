@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/red_earth"
+      },
+      {
+        "model": "realisticores:block/red_earth_1"
+      },
+      {
+        "model": "realisticores:block/red_earth_2"
+      },
+      {
+        "model": "realisticores:block/red_earth_3"
+      }
+    ]
+  }
+}

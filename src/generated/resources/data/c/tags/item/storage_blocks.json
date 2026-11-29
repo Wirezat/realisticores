@@ -22,6 +22,11 @@
     "#c:storage_blocks/raw_limonite",
     "#c:storage_blocks/ochre",
     "#c:storage_blocks/wad",
-    "#c:storage_blocks/vivianite"
+    "#c:storage_blocks/vivianite",
+    "#c:storage_blocks/raw_hematite",
+    "#c:storage_blocks/raw_magnetite",
+    "#c:storage_blocks/pyrolusite",
+    "#c:storage_blocks/braunite",
+    "#c:storage_blocks/tigers_eye"
   ]
 }

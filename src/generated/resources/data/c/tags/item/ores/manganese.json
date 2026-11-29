@@ -1,5 +1,7 @@
 {
   "values": [
-    "realisticores:wad_ore"
+    "realisticores:wad_ore",
+    "realisticores:pyrolusite_ore",
+    "realisticores:braunite_ore"
   ]
 }

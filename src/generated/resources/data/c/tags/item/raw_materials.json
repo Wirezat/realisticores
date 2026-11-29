@@ -16,6 +16,10 @@
     "#c:raw_materials/ochre",
     "#c:raw_materials/wad",
     "#c:raw_materials/manganese",
-    "#c:raw_materials/vivianite"
+    "#c:raw_materials/vivianite",
+    "#c:raw_materials/hematite",
+    "#c:raw_materials/magnetite",
+    "#c:raw_materials/pyrolusite",
+    "#c:raw_materials/braunite"
   ]
 }

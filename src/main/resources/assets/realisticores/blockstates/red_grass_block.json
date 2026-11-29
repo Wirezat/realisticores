@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "snowy=false": [
+      {
+        "model": "realisticores:block/red_grass_block"
+      },
+      {
+        "model": "realisticores:block/red_grass_block_1"
+      },
+      {
+        "model": "realisticores:block/red_grass_block_2"
+      },
+      {
+        "model": "realisticores:block/red_grass_block_3"
+      }
+    ],
+    "snowy=true": {
+      "model": "realisticores:block/red_grass_block_snow"
+    }
+  }
+}

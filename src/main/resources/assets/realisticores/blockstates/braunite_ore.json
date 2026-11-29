@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/braunite_ore"
+      },
+      {
+        "model": "realisticores:block/braunite_ore_1"
+      },
+      {
+        "model": "realisticores:block/braunite_ore_2"
+      },
+      {
+        "model": "realisticores:block/braunite_ore_3"
+      }
+    ]
+  }
+}

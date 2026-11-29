@@ -22,6 +22,11 @@
     "#c:ores/limonite",
     "#c:ores/wad",
     "#c:ores/manganese",
-    "#c:ores/vivianite"
+    "#c:ores/vivianite",
+    "#c:ores/hematite",
+    "#c:ores/magnetite",
+    "#c:ores/tigers_eye",
+    "#c:ores/pyrolusite",
+    "#c:ores/braunite"
   ]
 }

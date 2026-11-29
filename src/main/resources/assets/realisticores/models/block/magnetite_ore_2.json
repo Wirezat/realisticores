@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "realisticores:block/magnetite_ore_top_2",
+    "bottom": "realisticores:block/magnetite_ore_top_2",
+    "side": "realisticores:block/magnetite_ore_2"
+  }
+}

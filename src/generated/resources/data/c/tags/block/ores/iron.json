@@ -6,6 +6,9 @@
     "realisticores:bog_iron_ore",
     "realisticores:grassy_bog_iron_ore",
     "realisticores:lake_iron_ore",
-    "realisticores:clay_ironstone_ore"
+    "realisticores:clay_ironstone_ore",
+    "realisticores:hematite_ore",
+    "realisticores:magnetite_ore",
+    "realisticores:taconite_siderite_ore"
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/grass_block_snow",
+  "textures": {
+    "particle": "realisticores:block/red_earth",
+    "bottom": "realisticores:block/red_earth",
+    "side": "realisticores:block/red_grass_block_snow"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_pyrolusite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:pyrolusite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:pyrolusite_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_pyrolusite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:pyrolusite_block"
+    ]
+  }
+}

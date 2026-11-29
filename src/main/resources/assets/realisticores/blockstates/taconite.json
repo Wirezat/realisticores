@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/taconite"
+      },
+      {
+        "model": "realisticores:block/taconite_1"
+      },
+      {
+        "model": "realisticores:block/taconite_2"
+      },
+      {
+        "model": "realisticores:block/taconite_3"
+      }
+    ]
+  }
+}

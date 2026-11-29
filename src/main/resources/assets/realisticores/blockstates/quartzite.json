@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/quartzite"
+      },
+      {
+        "model": "realisticores:block/quartzite_1"
+      },
+      {
+        "model": "realisticores:block/quartzite_2"
+      },
+      {
+        "model": "realisticores:block/quartzite_3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/hematite_ore"
+      },
+      {
+        "model": "realisticores:block/hematite_ore_1"
+      },
+      {
+        "model": "realisticores:block/hematite_ore_2"
+      },
+      {
+        "model": "realisticores:block/hematite_ore_3"
+      }
+    ]
+  }
+}

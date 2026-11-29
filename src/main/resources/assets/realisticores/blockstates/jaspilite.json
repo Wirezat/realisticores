@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/jaspilite"
+      },
+      {
+        "model": "realisticores:block/jaspilite_1"
+      },
+      {
+        "model": "realisticores:block/jaspilite_2"
+      },
+      {
+        "model": "realisticores:block/jaspilite_3"
+      }
+    ]
+  }
+}

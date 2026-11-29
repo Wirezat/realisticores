@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:tigers_eye_from_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_tigers_eye_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:tigers_eye_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_tigers_eye_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:tigers_eye_from_block"
+    ]
+  }
+}

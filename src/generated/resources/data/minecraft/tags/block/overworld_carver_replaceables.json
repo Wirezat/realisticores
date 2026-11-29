@@ -29,6 +29,12 @@
     "realisticores:clay_ironstone_ore",
     "realisticores:vivianite_ore",
     "realisticores:mud_pyrite_ore",
+    "realisticores:hematite_ore",
+    "realisticores:magnetite_ore",
+    "realisticores:tigers_eye_ore",
+    "realisticores:taconite_siderite_ore",
+    "realisticores:pyrolusite_ore",
+    "realisticores:braunite_ore",
     "realisticores:kimberlite",
     "realisticores:kimberlite_breccia",
     "realisticores:volcaniclastic_kimberlite",
@@ -47,6 +53,9 @@
     "realisticores:propylite",
     "realisticores:gossan",
     "realisticores:bleached_porphyry",
-    "realisticores:tourmaline_breccia"
+    "realisticores:tourmaline_breccia",
+    "realisticores:quartzite",
+    "realisticores:jaspilite",
+    "realisticores:taconite"
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "asset_name": "realisticores_tigers_eye",
+  "description": {
+    "color": "#B5762A",
+    "translate": "trim_material.realisticores.tigers_eye"
+  },
+  "ingredient": "realisticores:tigers_eye",
+  "item_model_index": 0.5
+}

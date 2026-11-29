@@ -14,6 +14,10 @@
     "realisticores:molybdenite_block",
     "realisticores:chalcocite_block",
     "realisticores:raw_limonite_block",
+    "realisticores:raw_hematite_block",
+    "realisticores:raw_magnetite_block",
+    "realisticores:braunite_block",
+    "realisticores:tigers_eye_block",
     "realisticores:peridot_ore",
     "realisticores:kimberlite_graphite_ore",
     "realisticores:kimberlite_bort_ore",
@@ -31,9 +35,14 @@
     "realisticores:chalcocite_ore",
     "realisticores:phyllic_pyrite_ore",
     "realisticores:gossan_gold_ore",
+    "realisticores:magnetite_ore",
+    "realisticores:tigers_eye_ore",
+    "realisticores:taconite_siderite_ore",
+    "realisticores:braunite_ore",
     "realisticores:kimberlite",
     "realisticores:peridotite",
     "realisticores:tourmaline_breccia",
+    "realisticores:taconite",
     "realisticores:crystal_press"
   ]
 }
