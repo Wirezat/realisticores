@@ -13,9 +13,10 @@ import java.util.Optional;
 /** Derives at most one iron formation per grid cell from the world seed, the cratons and the terrain. */
 public final class FormationGenerator {
     private static final long SALT = 0x4952464F524D41L;
-    private static final int CACHE_LIMIT = 4096;
+    private static final int CACHE_LIMIT = 16384;
     private static final int WORLD_TOP = 320;
     private static final double FAULT_SPREAD = 0.4;
+    private static final double OUTCROP_STEP = 4.0;
 
     private final IronFormationParams params;
     private final CratonMask craton;
@@ -96,24 +97,69 @@ public final class FormationGenerator {
     }
 
     /**
-     * Gives how far a formation can reach from its centre.
+     * Gives how far the layers of a formation can reach up the dip from the strike line.
      *
      * @param formation the formation
-     * @return largest horizontal distance of any of its blocks from the centre
+     * @return horizontal distance in blocks
      */
-    public double reach(Formation formation) {
-        double downDip = (formation.topY() - params.bottomY() + formation.iron() + formation.footwall())
+    private double upDip(Formation formation) {
+        double sink = formation.faults().stream().mapToDouble(f -> Math.max(0.0, -f.offset())).sum();
+        return (params.maxRelief() + (formation.iron() + formation.footwall()) / Math.cos(formation.dip()) + sink)
                 / Math.tan(formation.dip());
-        return Math.hypot(formation.length() / 2.0, downDip);
     }
 
     /**
-     * Places the pan trail sources along the outcrop belt of a formation.
+     * Gives how far the layers of a formation can reach down the dip from the strike line.
      *
      * @param formation the formation
-     * @return one source every {@code trailSpacing} blocks along the strike line, each covering its stretch
+     * @return horizontal distance in blocks down to the bottom of the deposit
      */
-    public List<TrailPoint> trailPoints(Formation formation) {
+    private double downDip(Formation formation) {
+        double lift = formation.faults().stream().mapToDouble(f -> Math.max(0.0, f.offset())).sum();
+        double above = (formation.manganese() + formation.hanging()) / Math.cos(formation.dip());
+        return (formation.topY() - params.bottomY() + lift + above) / Math.tan(formation.dip());
+    }
+
+    /**
+     * Tells whether a formation may touch a block rectangle, comparing both in the formation's own directions.
+     *
+     * @param formation the formation
+     * @param minX west edge in blocks
+     * @param minZ north edge in blocks
+     * @param maxX east edge in blocks
+     * @param maxZ south edge in blocks
+     * @return true if the rectangle overlaps the stretch along strike and down the dip that the layers can reach
+     */
+    boolean reaches(Formation formation, int minX, int minZ, int maxX, int maxZ) {
+        double cos = Math.cos(formation.strike());
+        double sin = Math.sin(formation.strike());
+        double lowAlong = Double.MAX_VALUE;
+        double highAlong = -Double.MAX_VALUE;
+        double lowDip = Double.MAX_VALUE;
+        double highDip = -Double.MAX_VALUE;
+        for (int corner = 0; corner < 4; corner++) {
+            double dx = (corner % 2 == 0 ? minX : maxX + 1) - formation.x();
+            double dz = (corner < 2 ? minZ : maxZ + 1) - formation.z();
+            double along = dx * cos + dz * sin;
+            double dip = -dx * sin + dz * cos;
+            lowAlong = Math.min(lowAlong, along);
+            highAlong = Math.max(highAlong, along);
+            lowDip = Math.min(lowDip, dip);
+            highDip = Math.max(highDip, dip);
+        }
+        return highAlong >= -formation.length() / 2.0 && lowAlong <= formation.length() / 2.0
+                && highDip >= -upDip(formation) && lowDip <= downDip(formation);
+    }
+
+    /**
+     * Places the pan trail sources on the outcrop belt of a formation.
+     *
+     * @param formation the formation
+     * @param probe reader for the original terrain
+     * @return one source every {@code trailSpacing} blocks along strike, each where the top of the iron layer meets
+     *         the ground, on the strike line if it never does
+     */
+    public List<TrailPoint> trailPoints(Formation formation, TerrainProbe probe) {
         int spacing = params.trailSpacing();
         int count = Math.max(1, formation.length() / spacing);
         double cos = Math.cos(formation.strike());
@@ -121,8 +167,18 @@ public final class FormationGenerator {
         List<TrailPoint> points = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             double along = (i + 0.5) * formation.length() / count - formation.length() / 2.0;
-            points.add(new TrailPoint(formation.x() + (int) Math.round(along * cos),
-                    formation.z() + (int) Math.round(along * sin), spacing / 2.0, formation.manganese() > 0));
+            double outcrop = 0.0;
+            for (double dip = -upDip(formation); dip <= downDip(formation); dip += OUTCROP_STEP) {
+                int x = formation.x() + (int) Math.round(along * cos - dip * sin);
+                int z = formation.z() + (int) Math.round(along * sin + dip * cos);
+                if (FormationShape.ironTop(formation, along, dip) <= probe.terrainHeight(x, z)) {
+                    outcrop = dip;
+                    break;
+                }
+            }
+            points.add(new TrailPoint(formation.x() + (int) Math.round(along * cos - outcrop * sin),
+                    formation.z() + (int) Math.round(along * sin + outcrop * cos), spacing / 2.0,
+                    formation.manganese() > 0));
         }
         return points;
     }
@@ -139,8 +195,8 @@ public final class FormationGenerator {
      * @return trail sources of those formations
      */
     public List<TrailPoint> trailPointsNear(long seed, TerrainProbe probe, int minX, int minZ, int maxX, int maxZ) {
-        return formationsNear(seed, probe, minX, minZ, maxX, maxZ).stream().flatMap(f -> trailPoints(f).stream())
-                .toList();
+        return formationsNear(seed, probe, minX, minZ, maxX, maxZ).stream()
+                .flatMap(formation -> trailPoints(formation, probe).stream()).toList();
     }
 
     /**
@@ -152,20 +208,18 @@ public final class FormationGenerator {
      * @param minZ north edge in blocks
      * @param maxX east edge in blocks
      * @param maxZ south edge in blocks
-     * @return formations whose reach overlaps the rectangle
+     * @return formations whose layers may reach into the rectangle
      */
     public List<Formation> formationsNear(long seed, TerrainProbe probe, int minX, int minZ, int maxX, int maxZ) {
-        double most = Math.hypot(params.length().max() / 2.0,
-                (WORLD_TOP - params.bottomY()) / Math.tan(Math.toRadians(params.dip().min())));
+        double tan = Math.tan(Math.toRadians(params.dip().min()));
+        double deepest = (WORLD_TOP - params.bottomY() + params.maxFaults() * params.faultThrow().max()
+                + (params.manganese().max() + params.hanging().max()) / Math.cos(Math.toRadians(params.dip().min())))
+                / tan;
+        double most = Math.hypot(params.length().max() / 2.0, deepest);
         List<Formation> result = new ArrayList<>();
         Cells.around(minX, minZ, maxX, maxZ, most, params.cellSize(), (cellX, cellZ) ->
-                formationAt(seed, probe, cellX, cellZ).ifPresent(formation -> {
-                    double r = reach(formation);
-                    if (formation.x() + r >= minX && formation.x() - r <= maxX && formation.z() + r >= minZ
-                            && formation.z() - r <= maxZ) {
-                        result.add(formation);
-                    }
-                }));
+                formationAt(seed, probe, cellX, cellZ).filter(f -> reaches(f, minX, minZ, maxX, maxZ))
+                        .ifPresent(result::add));
         return result;
     }
 

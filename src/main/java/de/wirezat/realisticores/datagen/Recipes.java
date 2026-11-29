@@ -192,14 +192,6 @@ final class Recipes extends RecipeProvider {
     }
 
     /**
-     * Adds blasting of a coal storage block into graphite.
-     *
-     * @param output recipe output
-     * @param blocks tag of the storage blocks
-     * @param count graphite per block
-     * @param name recipe id
-     */
-    /**
      * Adds the uses of the iron formation finds: rich hematite and lean magnetite to iron, the manganese ores and
      * hematite as pigments, pyrolusite tinting glass.
      *
@@ -243,6 +235,14 @@ final class Recipes extends RecipeProvider {
                 .save(output, id("iron_nugget_from_blasting_" + name));
     }
 
+    /**
+     * Adds blasting of a coal storage block into graphite.
+     *
+     * @param output recipe output
+     * @param blocks tag of the storage blocks
+     * @param count graphite per block
+     * @param name recipe id
+     */
     private static void graphite(RecipeOutput output, String blocks, int count, String name) {
         SimpleCookingRecipeBuilder.generic(Ingredient.of(tag(blocks)), RecipeCategory.MISC,
                 new ItemStack(ModItems.GRAPHITE.get(), count), GRAPHITE_EXPERIENCE, GRAPHITE_TIME,

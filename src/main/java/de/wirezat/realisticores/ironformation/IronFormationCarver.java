@@ -14,6 +14,7 @@ import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
@@ -72,27 +73,33 @@ public final class IronFormationCarver {
         boolean changed = false;
         for (Formation formation : formations) {
             changed |= ChunkColumns.forEach(chunkPos, (localX, localZ, x, z) -> {
+                Optional<FormationShape.Column> layers = FormationShape.column(formation, params, x, z, seed);
+                if (layers.isEmpty()) {
+                    return false;
+                }
+                FormationShape.Column column = layers.get();
                 int groundY = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, localX, localZ);
-                boolean column = false;
+                int highest = Math.min(groundY, (int) Math.ceil(column.hangingTop(formation)));
+                boolean written = false;
                 Zone top = Zone.HOST;
                 int topY = bottomY;
-                for (int y = bottomY; y <= groundY; y++) {
+                for (int y = Math.max(bottomY, (int) Math.floor(column.footwallBottom(formation))); y <= highest; y++) {
                     if (!chunk.getBlockState(pos.set(x, y, z)).is(BlockTags.BASE_STONE_OVERWORLD)) {
                         continue;
                     }
-                    Zone zone = FormationShape.zoneAt(formation, params, x, y, z, groundY, seed);
+                    Zone zone = FormationShape.zoneAt(formation, params, column, y, groundY);
                     if (zone != Zone.HOST) {
-                        chunk.setBlockState(pos, block(seed, formation, zone, x, y, z), false);
-                        column = true;
+                        chunk.setBlockState(pos, block(seed, formation, column, zone, x, y, z), false);
+                        written = true;
                         top = zone;
                         topY = y;
                     }
                 }
-                if (top == Zone.CAP && NoiseRank.rank(seed ^ formation.salt() ^ SOIL_SALT, x, z,
-                        params.soilWavelength()) < params.soilShare()) {
-                    column |= stainSoil(chunk, pos, x, z, topY, groundY);
+                if (top == Zone.CAP && bareAbove(chunk, pos, x, z, topY, groundY) && NoiseRank.rank(
+                        seed ^ formation.salt() ^ SOIL_SALT, x, z, params.soilWavelength()) < params.soilShare()) {
+                    written |= stainSoil(chunk, pos, x, z, topY, groundY);
                 }
-                return column;
+                return written;
             });
         }
         return changed;
@@ -103,11 +110,13 @@ public final class IronFormationCarver {
      *
      * @return ore or host block
      */
-    private BlockState block(long seed, Formation formation, Zone zone, int x, int y, int z) {
+    private BlockState block(long seed, Formation formation, FormationShape.Column column, Zone zone, int x, int y,
+            int z) {
         for (OreBlock ore : ores.get(zone)) {
             String id = ore.mineral().ore();
             double share = ore.mineral().fraction();
-            boolean hit = ore.banded() ? inBand(seed ^ formation.salt(), id, share, x, y, z)
+            boolean hit = ore.banded()
+                    ? inBand(seed ^ formation.salt(), id, share, column.along(), column.ironTop() - y, column.downDip())
                     : MineralRoll.roll(seed, id, x, y, z) < share;
             if (share > 0.0 && hit) {
                 return ore.block();
@@ -129,6 +138,21 @@ public final class IronFormationCarver {
             case TACONITE -> ModBlocks.TACONITE.get().defaultBlockState();
             default -> ModBlocks.BLACK_SHALE.get().defaultBlockState();
         };
+    }
+
+    /**
+     * Tells whether no rock lies between the top of the cap and the ground.
+     *
+     * @return true if every block above the cap up to the ground is soil or another non-rock block
+     */
+    private static boolean bareAbove(ChunkAccess chunk, BlockPos.MutableBlockPos pos, int x, int z, int rockY,
+            int groundY) {
+        for (int y = rockY + 1; y <= groundY; y++) {
+            if (chunk.getBlockState(pos.set(x, y, z)).is(BlockTags.BASE_STONE_OVERWORLD)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -158,11 +182,14 @@ public final class IronFormationCarver {
      * @param seed seed of the formation
      * @param ore ore id
      * @param share wanted share of ore blocks
+     * @param along distance from the belt centre along strike
+     * @param depth depth below the top of the iron layer, across the layer
+     * @param downDip distance from the strike line in dip direction
      * @return true inside a band
      */
-    private static boolean inBand(long seed, String ore, double share, int x, int y, int z) {
-        double noise = ValueNoise.sample3(seed ^ SplitMix64.mix(ore.hashCode()), x / BAND_ALONG, y / BAND_ACROSS,
-                z / BAND_ALONG);
+    static boolean inBand(long seed, String ore, double share, double along, double depth, double downDip) {
+        double noise = ValueNoise.sample3(seed ^ SplitMix64.mix(ore.hashCode()), along / BAND_ALONG,
+                (depth + 0.5) / BAND_ACROSS, downDip / BAND_ALONG);
         int index = (int) ((1.0 - Math.min(1.0, share)) * (QUANTILES.length - 1));
         return noise > QUANTILES[index];
     }

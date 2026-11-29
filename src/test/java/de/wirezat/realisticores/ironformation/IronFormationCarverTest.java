@@ -10,6 +10,8 @@ import de.wirezat.realisticores.ore.DepositRegistry;
 import de.wirezat.realisticores.ore.DepositSetup;
 import de.wirezat.realisticores.worldgen.Climate;
 import de.wirezat.realisticores.worldgen.CratonMask;
+import de.wirezat.realisticores.worldgen.DoubleRange;
+import de.wirezat.realisticores.worldgen.IntRange;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.EnumSet;
 import java.util.List;
@@ -72,6 +74,11 @@ class IronFormationCarverTest {
     }
 
     private static ProtoChunk carved(int x, int z, Set<String> enabled) {
+        return carved(PARAMS, GENERATOR, x, z, enabled);
+    }
+
+    private static ProtoChunk carved(IronFormationParams params, FormationGenerator generator, int x, int z,
+            Set<String> enabled) {
         BuiltInRegistries.BLOCK.bindTags(Map.of(
                 BlockTags.BASE_STONE_OVERWORLD, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.STONE)),
                 BlockTags.DIRT, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.DIRT),
@@ -96,7 +103,7 @@ class IronFormationCarverTest {
             }
         }
         Heightmap.primeHeightmaps(chunk, EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG));
-        new IronFormationCarver(PARAMS, GENERATOR, minerals(enabled)).carve(chunk, SEED, FLAT);
+        new IronFormationCarver(params, generator, minerals(enabled)).carve(chunk, SEED, FLAT);
         return chunk;
     }
 
@@ -166,5 +173,55 @@ class IronFormationCarverTest {
         assertFalse(holds(chunk, ModBlocks.JASPILITE.get(), GROUND + 1, GROUND + 40)
                 || holds(chunk, ModBlocks.RED_GRASS_BLOCK.get(), GROUND + 1, GROUND + 40));
         assertTrue(holds(chunk, ModBlocks.HEMATITE_ORE.get(), -64, GROUND));
+    }
+
+    private static IronFormationParams bare() {
+        IronFormationParams d = PARAMS;
+        return new IronFormationParams(d.cellSize(), d.chance(), d.jitter(), d.length(), d.dip(), d.iron(), 0.0,
+                d.manganese(), d.footwall(), new IntRange(0, 0), d.capDepth(), d.capNoise(), d.capWavelength(),
+                d.bottomY(), 0, new DoubleRange(0.0, 0.0), d.anchorSamples(), d.maxRelief(), d.taper(), 1.0,
+                d.soilDepth(), d.soilWavelength(), d.trailSpacing(), d.plume());
+    }
+
+    @Test
+    void noRedSoilOverBuriedCap() {
+        IronFormationParams params = bare();
+        FormationGenerator generator = new FormationGenerator(params, new CratonMask(8000.0, -2.0));
+        Formation formation = generator.nearest(SEED, FLAT, 0, 0, 30000).orElseThrow();
+        BlockPos buried = point(formation, 0.0, 15.0 / Math.tan(formation.dip()));
+        ProtoChunk chunk = carved(params, generator, buried.getX(), buried.getZ(), allOres());
+        assertFalse(holds(chunk, ModBlocks.RED_EARTH.get(), GROUND - 3, GROUND)
+                || holds(chunk, ModBlocks.RED_GRASS_BLOCK.get(), GROUND, GROUND));
+    }
+
+    @Test
+    void onlyStoneIsReplaced() {
+        Formation formation = formation();
+        BlockPos outcrop = point(formation, 0.0, -20.0);
+        ProtoChunk chunk = carved(outcrop.getX(), outcrop.getZ(), allOres());
+        BlockPos.MutableBlockPos block = new BlockPos.MutableBlockPos();
+        ChunkPos pos = chunk.getPos();
+        for (int x = pos.getMinBlockX(); x <= pos.getMaxBlockX(); x++) {
+            for (int z = pos.getMinBlockZ(); z <= pos.getMaxBlockZ(); z++) {
+                for (int y = GROUND - 3; y < GROUND; y++) {
+                    Block found = chunk.getBlockState(block.set(x, y, z)).getBlock();
+                    assertTrue(found == Blocks.DIRT || found == ModBlocks.RED_EARTH.get(), found.toString());
+                }
+            }
+        }
+    }
+
+    @Test
+    void bandShareIsTheSameInEveryRow() {
+        int[] hits = new int[2];
+        int samples = 40000;
+        for (int i = 0; i < samples; i++) {
+            for (int row = 0; row < 2; row++) {
+                if (IronFormationCarver.inBand(SEED, "hematite", 0.3, i * 7.0, 10.0 + row, i * 13.0)) {
+                    hits[row]++;
+                }
+            }
+        }
+        assertTrue(Math.abs(hits[0] - hits[1]) < samples * 0.02, hits[0] + " " + hits[1]);
     }
 }

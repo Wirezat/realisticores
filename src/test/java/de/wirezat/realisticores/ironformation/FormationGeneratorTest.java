@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.worldgen.Climate;
 import de.wirezat.realisticores.worldgen.CratonMask;
+import de.wirezat.realisticores.worldgen.Fault;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.ArrayList;
 import java.util.List;
@@ -89,5 +90,42 @@ class FormationGeneratorTest {
         Formation formation = nearest.get();
         assertEquals(Optional.of(formation), generator.formationAt(SEED, flat,
                 Math.floorDiv(formation.x(), params.cellSize()), Math.floorDiv(formation.z(), params.cellSize())));
+    }
+
+    private static Formation deep() {
+        List<Fault> faults = List.of(new Fault(1.0, 0.0, -400.0, 10.0), new Fault(1.0, 0.0, -300.0, 10.0),
+                new Fault(1.0, 0.0, -200.0, 10.0));
+        return new Formation(0, 0, 0.0, 1000, Math.toRadians(5.0), 80, 20, 8, 8, 16, faults, 1L);
+    }
+
+    @Test
+    void deepestLayerLiesInsideTheFootprint() {
+        Formation formation = deep();
+        int deepest = 0;
+        for (int z = 0; z < 4000; z += 4) {
+            if (FormationShape.zoneAt(formation, IronFormationParams.defaults(), 0, -49, z, 80, SEED) != Zone.HOST) {
+                deepest = z;
+            }
+        }
+        FormationGenerator generator = new FormationGenerator(IronFormationParams.defaults(), EVERYWHERE);
+        assertTrue(deepest > 0);
+        assertTrue(generator.reaches(formation, -8, deepest - 8, 8, deepest + 8));
+    }
+
+    @Test
+    void chunkFarUpDipIsSkipped() {
+        FormationGenerator generator = new FormationGenerator(IronFormationParams.defaults(), EVERYWHERE);
+        assertFalse(generator.reaches(deep(), -8, -1500, 8, -1484));
+    }
+
+    @Test
+    void trailSourcesSitOnTheOutcrop() {
+        Formation formation = new Formation(0, 0, 0.0, 1200, Math.toRadians(10.0), 80, 30, 0, 10, 10,
+                List.of(new Fault(1.0, 0.0, 0.0, 24.0)), 1L);
+        FormationGenerator generator = new FormationGenerator(IronFormationParams.defaults(), EVERYWHERE);
+        for (TrailPoint point : generator.trailPoints(formation, probe((x, z) -> 80))) {
+            double expected = point.x() > 0 ? 24.0 / Math.tan(formation.dip()) : 0.0;
+            assertTrue(Math.abs(point.z() - expected) <= 8.0, point.toString());
+        }
     }
 }

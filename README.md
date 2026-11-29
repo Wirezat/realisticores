@@ -103,7 +103,7 @@ Bog iron, lake iron ore and grassy bog iron ore are dug with a shovel and drop r
 
 <img src=".github/assets/iron_formation.png" alt="Red earth, quartzite, jaspilite, hematite ore, tiger's eye ore, taconite, magnetite ore, taconite siderite ore, pyrolusite ore, braunite ore" width="712">
 
-Banded iron formations are layers of iron oxide and chert laid down in the early oceans, hundreds of metres thick and the largest iron source on Earth. Here they are rare and huge: a single tilted layer on the old cratons that also hold the kimberlite pipes, about one per 100 km². It meets the surface along a belt 600 to 1,200 blocks long and dips 5 to 15 degrees into the ground down to Y -50. Faults cut the belt and shift it sideways.
+Banded iron formations are layers of iron oxide and chert laid down in the early oceans, hundreds of metres thick and the largest iron source on Earth. Here they are rare and huge: a single tilted layer on the old cratons that also hold the kimberlite pipes, about one per 100 km². It meets the surface along a belt 600 to 1,200 blocks long and dips 5 to 15 degrees into the ground down to Y -50. Faults cut the layer and shift it up or down, so the outcrop jumps sideways.
 
 | Part | Where | Rock | Ores |
 | --- | --- | --- | --- |
