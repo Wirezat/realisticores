@@ -1,6 +1,6 @@
 {
   "block": "realisticores:bog_iron_ore",
-  "tag": "c:ores/limonite",
+  "tags": ["c:ores/limonite", "c:ores/iron"],
   "xp": [
     0,
     0

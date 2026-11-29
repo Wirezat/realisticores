@@ -1,6 +1,6 @@
 {
   "block": "realisticores:azurite_ore",
-  "tag": "c:ores/azurite",
+  "tags": ["c:ores/azurite", "c:ores/copper"],
   "xp": [
     0,
     2

@@ -1,5 +1,5 @@
 {
   "block": "realisticores:anthracite_seam",
-  "tag": "c:ores/anthracite",
+  "tags": ["c:ores/anthracite"],
   "xp": [0, 2]
 }

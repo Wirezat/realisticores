@@ -1,5 +1,5 @@
 {
   "block": "realisticores:coal_seam",
-  "tag": "c:ores/coal",
+  "tags": ["c:ores/coal"],
   "xp": [0, 2]
 }

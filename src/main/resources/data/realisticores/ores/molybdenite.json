@@ -1,6 +1,6 @@
 {
   "block": "realisticores:molybdenite_ore",
-  "tag": "c:ores/molybdenite",
+  "tags": ["c:ores/molybdenite"],
   "xp": [
     1,
     3

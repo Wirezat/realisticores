@@ -80,7 +80,7 @@ The top has been weathered. Rain leached the copper out of the upper rock and ca
 
 Erosion has cut each deposit to a different depth. Slightly eroded ones still hide the potassic dome under a thick cap, deeply eroded ones have lost most of their weathered top and expose the core. Patches of gossan and coarse dirt in the soil mark a cap below. Copper sits in a ring around the barren core: the weathered ores lie above that ring and thin out toward the rim, and molybdenite stays deep in the potassic shell.
 
-All copper ores count as copper for other mods (`c:ores/copper`) and smelt to copper ingots; gossan gold drops gold nuggets. None of them suppresses vanilla copper or gold.
+All copper ores count as copper for other mods (`c:ores/copper`) and smelt to copper ingots; gossan gold drops gold nuggets. While enabled, they suppress vanilla copper and gold ores.
 
 ### Bog iron
 
@@ -149,7 +149,7 @@ Configs live in `config/realisticores/` and reload while the game runs; changes 
 
 ## Compatibility
 
-- **Ore suppression.** Enabling an ore removes the natural generation of every overworld ore with the same tag, from vanilla and from other mods. Enabling `coal` removes vanilla coal ore and anything else in `c:ores/coal`; enabling `uranium` removes other mods' uranium ores. Other dimensions are left alone. Siderite never suppresses vanilla iron.
+- **Ore suppression.** Enabling an ore removes the natural generation of every overworld ore with the same tag, from vanilla and from other mods. Enabling `coal` removes vanilla coal ore and anything else in `c:ores/coal`; enabling `uranium` removes other mods' uranium ores. Metal ores also suppress their metal: copper ores `c:ores/copper`, gossan gold `c:ores/gold`, bog iron, lake iron and siderite `c:ores/iron`, wad `c:ores/manganese`. The large vanilla iron and copper veins lose their ore and raw blocks as well. Other dimensions are left alone.
 - **`suppressedOres`** in `main.toml` suppresses further ores, by block id or tag (`#c:ores/tin`).
 - **`oreBlockOverrides`** places another mod's block instead of this mod's ore while the ore is enabled, e.g. `peridot=othermod:peridot_ore`.
 - **Tags.** Every resource carries the common `c:` tags (`c:ores/*`, `c:gems/*`, `c:raw_materials/*`, `c:storage_blocks/*`). Gems and ornamental stones (natural diamond, peridot, pyrope, malachite, azurite, pyrite) are armor trim materials; raw ores and coals are not, as in vanilla.

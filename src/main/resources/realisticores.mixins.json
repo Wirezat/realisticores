@@ -5,6 +5,7 @@
   "mixins": [
     "AnvilMenuMixin",
     "NoiseBasedChunkGeneratorMixin",
+    "OreVeinifierMixin",
     "PlacedFeatureMixin"
   ],
   "injectors": {

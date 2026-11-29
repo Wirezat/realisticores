@@ -1,6 +1,6 @@
 {
   "block": "realisticores:chalcocite_ore",
-  "tag": "c:ores/chalcocite",
+  "tags": ["c:ores/chalcocite", "c:ores/copper"],
   "xp": [
     0,
     2

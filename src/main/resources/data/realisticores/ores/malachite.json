@@ -1,6 +1,6 @@
 {
   "block": "realisticores:malachite_ore",
-  "tag": "c:ores/malachite",
+  "tags": ["c:ores/malachite", "c:ores/copper"],
   "xp": [
     0,
     2

@@ -1,5 +1,5 @@
 {
   "block": "realisticores:kimberlite_diamond_ore",
-  "tag": "c:ores/diamond",
+  "tags": ["c:ores/diamond"],
   "xp": [3, 7]
 }

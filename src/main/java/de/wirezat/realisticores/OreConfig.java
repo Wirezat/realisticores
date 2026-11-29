@@ -35,7 +35,7 @@ public final class OreConfig {
     /**
      * Config values resolved against the shipped ore data.
      *
-     * @param matcher natural ore generation to suppress: the configured list plus the tag of every enabled ore
+     * @param matcher natural ore generation to suppress: the configured list plus the tags of every enabled ore
      * @param active ids of the deposits that are switched on
      * @param minerals minerals of each active deposit with the block each one places, by deposit id
      */
@@ -66,8 +66,8 @@ public final class OreConfig {
         SUPPRESSED_ORES = builder
                 .comment("Ore generation to suppress. Entries are block ids (minecraft:iron_ore)",
                         "or block tags prefixed with # (#c:ores). A feature is suppressed when",
-                        "any of its ore targets matches an entry. The tag of every enabled ore",
-                        "(e.g. #c:ores/peridot) is suppressed automatically.")
+                        "any of its ore targets matches an entry. The tags of every enabled ore",
+                        "(e.g. #c:ores/chalcopyrite, #c:ores/copper) are suppressed automatically.")
                 .defineListAllowEmpty("suppressedOres", List.of(), () -> "minecraft:iron_ore",
                         OreConfig::isValidSuppression);
         ORE_OVERRIDES = builder
@@ -229,7 +229,8 @@ public final class OreConfig {
         List<String> suppressedEntries = new ArrayList<>(suppressed);
         enabledOres.stream()
                 .filter(id -> registry.ores().containsKey(id))
-                .forEach(id -> suppressedEntries.add("#" + registry.ores().get(id).tag()));
+                .flatMap(id -> registry.ores().get(id).tags().stream())
+                .forEach(tag -> suppressedEntries.add("#" + tag));
         return new Resolved(new OreMatcher(suppressedEntries), Set.copyOf(active), Map.copyOf(minerals));
     }
 }

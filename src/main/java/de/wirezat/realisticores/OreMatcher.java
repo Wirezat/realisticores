@@ -3,6 +3,7 @@ package de.wirezat.realisticores;
 import de.wirezat.realisticores.ore.BlockIds;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -10,12 +11,17 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 
 /** Decides whether a configured feature places one of the configured ores. */
 public final class OreMatcher {
+    private static final Map<Block, Block> VEIN_ORES = Map.of(Blocks.DEEPSLATE_IRON_ORE, Blocks.DEEPSLATE_IRON_ORE,
+            Blocks.RAW_IRON_BLOCK, Blocks.DEEPSLATE_IRON_ORE, Blocks.COPPER_ORE, Blocks.COPPER_ORE,
+            Blocks.RAW_COPPER_BLOCK, Blocks.COPPER_ORE);
+
     private final Set<Block> blocks = new HashSet<>();
     private final Set<TagKey<Block>> tags = new HashSet<>();
 
@@ -52,6 +58,17 @@ public final class OreMatcher {
             }
         }
         return false;
+    }
+
+    /**
+     * Tells whether a block of a vanilla ore vein belongs to a suppressed ore.
+     *
+     * @param state block the ore vein would place
+     * @return true for the vein ore and its raw block if the vein ore is in the list; false for the filler rock
+     */
+    public boolean suppressesVein(BlockState state) {
+        Block ore = VEIN_ORES.get(state.getBlock());
+        return ore != null && matches(ore.defaultBlockState());
     }
 
     /**

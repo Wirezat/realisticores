@@ -26,8 +26,8 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
 
     /**
      * Loads the registry from the mod resources: the index {@code registry.json} names the ore files in
-     * {@code ores/} (block, tag and experience range) and the deposit files in {@code deposits/} (minerals and
-     * indicator minerals).
+     * {@code ores/} (block, replaced ore tags and experience range) and the deposit files in {@code deposits/}
+     * (minerals and indicator minerals).
      *
      * @return the registry
      * @throws IllegalStateException if a resource is missing or malformed
@@ -39,7 +39,8 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
             JsonObject file = read(ROOT + "ores/" + id.getAsString() + ".json");
             JsonArray xp = file.getAsJsonArray("xp");
             ores.put(id.getAsString(), new OreDefinition(id.getAsString(), file.get("block").getAsString(),
-                    file.get("tag").getAsString(), xp.get(0).getAsInt(), xp.get(1).getAsInt()));
+                    file.getAsJsonArray("tags").asList().stream().map(JsonElement::getAsString).toList(),
+                    xp.get(0).getAsInt(), xp.get(1).getAsInt()));
         }
         Map<String, Deposit> deposits = new LinkedHashMap<>();
         for (JsonElement id : index.getAsJsonArray("deposits")) {

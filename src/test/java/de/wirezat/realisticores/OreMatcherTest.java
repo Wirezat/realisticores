@@ -42,4 +42,11 @@ class OreMatcherTest {
     void keepsOreFeatureOfAnotherDimensionEvenIfTargetIsListed() {
         assertFalse(new OreMatcher(List.of("minecraft:iron_ore")).suppresses(Level.NETHER, oreFeature()));
     }
+
+    @Test
+    void suppressesVeinOreTogetherWithItsRawBlock() {
+        OreMatcher matcher = new OreMatcher(List.of("minecraft:deepslate_iron_ore"));
+        assertTrue(matcher.suppressesVein(Blocks.RAW_IRON_BLOCK.defaultBlockState()));
+        assertFalse(matcher.suppressesVein(Blocks.RAW_COPPER_BLOCK.defaultBlockState()));
+    }
 }

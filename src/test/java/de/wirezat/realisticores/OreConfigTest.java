@@ -13,6 +13,20 @@ import de.wirezat.realisticores.ore.DepositSwitch;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
+import net.minecraft.SharedConstants;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.Bootstrap;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import org.junit.jupiter.api.Test;
 
 class OreConfigTest {
@@ -44,5 +58,28 @@ class OreConfigTest {
                 .anyMatch(mineral -> mineral.ore().equals("siderite") && mineral.enabled()));
         assertTrue(resolved.minerals(BogIronDeposit.ID).stream()
                 .noneMatch(mineral -> mineral.ore().equals("siderite") && mineral.enabled()));
+    }
+
+    @Test
+    void enabledOresSuppressVanillaOresOfTheirMetal() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+        BuiltInRegistries.BLOCK.bindTags(Map.of(
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/iron")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.IRON_ORE)),
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/copper")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.COPPER_ORE)),
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/gold")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.GOLD_ORE))));
+        DepositRegistry registry = DepositRegistry.load();
+        Map<String, DepositSwitch> allOn = registry.deposits().values().stream().collect(Collectors.toMap(
+                deposit -> deposit.id(), deposit -> new DepositSwitch(true, deposit.minerals().stream()
+                        .map(mineral -> mineral.ore()).collect(Collectors.toSet()))));
+        OreMatcher matcher = OreConfig.resolve(registry, List.of(), allOn, List.of(), Map.of(), Map.of()).matcher();
+        for (Block vanilla : List.of(Blocks.IRON_ORE, Blocks.COPPER_ORE, Blocks.GOLD_ORE)) {
+            ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
+                    new OreConfiguration(new BlockMatchTest(Blocks.STONE), vanilla.defaultBlockState(), 9));
+            assertTrue(matcher.suppresses(Level.OVERWORLD, feature), vanilla.toString());
+        }
     }
 }

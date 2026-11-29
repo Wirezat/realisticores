@@ -1,6 +1,6 @@
 {
   "block": "realisticores:wad_ore",
-  "tag": "c:ores/wad",
+  "tags": ["c:ores/wad", "c:ores/manganese"],
   "xp": [
     0,
     1
