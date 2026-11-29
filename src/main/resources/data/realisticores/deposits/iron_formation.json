@@ -1,0 +1,12 @@
+{
+  "minerals": [
+    {"ore": "tigers_eye", "zones": ["CAP"], "fraction": 0.005},
+    {"ore": "hematite", "zones": ["CAP"], "fraction": 0.30},
+    {"ore": "siderite", "zones": ["TACONITE"], "fraction": 0.02,
+     "blocks": {"TACONITE": "realisticores:taconite_siderite_ore"}},
+    {"ore": "magnetite", "zones": ["TACONITE"], "fraction": 0.25},
+    {"ore": "pyrolusite", "zones": ["MANGANESE_CAP"], "fraction": 0.30},
+    {"ore": "braunite", "zones": ["MANGANESE"], "fraction": 0.20},
+    {"ore": "pyrite", "zones": ["HANGING"], "fraction": 0.03}
+  ]
+}

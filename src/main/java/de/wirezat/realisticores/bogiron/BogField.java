@@ -2,6 +2,7 @@ package de.wirezat.realisticores.bogiron;
 
 import de.wirezat.realisticores.worldgen.Climate;
 import de.wirezat.realisticores.worldgen.IntRange;
+import de.wirezat.realisticores.worldgen.NoiseRank;
 import java.util.Optional;
 
 /** Decides per block column where bog iron crusts and lake ore form; pure, without world access. */

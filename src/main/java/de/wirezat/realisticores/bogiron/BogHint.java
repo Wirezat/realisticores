@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.bogiron;
 
+import de.wirezat.realisticores.worldgen.NoiseRank;
 import de.wirezat.realisticores.worldgen.SplitMix64;
 
 /** Decides where bog iron shows on the surface: ochre soil, loose pieces and iron sheen. */

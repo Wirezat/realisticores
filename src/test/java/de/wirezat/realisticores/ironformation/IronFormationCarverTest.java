@@ -1,0 +1,157 @@
+package de.wirezat.realisticores.ironformation;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.mojang.serialization.Lifecycle;
+import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.ore.ActiveMineral;
+import de.wirezat.realisticores.ore.DepositRegistry;
+import de.wirezat.realisticores.ore.DepositSetup;
+import de.wirezat.realisticores.worldgen.Climate;
+import de.wirezat.realisticores.worldgen.CratonMask;
+import de.wirezat.realisticores.worldgen.TerrainProbe;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.registries.VanillaRegistries;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ProtoChunk;
+import net.minecraft.world.level.chunk.UpgradeData;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.levelgen.Heightmap;
+import org.junit.jupiter.api.Test;
+
+class IronFormationCarverTest {
+    private static final long SEED = 4242L;
+    private static final int GROUND = 80;
+    private static final IronFormationParams PARAMS = IronFormationParams.defaults();
+    private static final FormationGenerator GENERATOR = new FormationGenerator(PARAMS, new CratonMask(8000.0, -2.0));
+    private static final TerrainProbe FLAT = new TerrainProbe() {
+        @Override
+        public int terrainHeight(int x, int z) {
+            return GROUND;
+        }
+
+        @Override
+        public Climate climate(int x, int z) {
+            return Climate.TEMPERATE;
+        }
+
+        @Override
+        public boolean hasPrecipitation(int x, int y, int z) {
+            return true;
+        }
+
+        @Override
+        public int seaLevel() {
+            return 63;
+        }
+    };
+
+    private static List<ActiveMineral> minerals(Set<String> enabled) {
+        DepositRegistry registry = DepositRegistry.load();
+        return DepositSetup.activeMinerals(registry.deposits().get(IronFormationDeposit.ID), registry, enabled,
+                Map.of(), Map.of(), Map.of());
+    }
+
+    private static Set<String> allOres() {
+        return Set.of("hematite", "tigers_eye", "magnetite", "siderite", "pyrolusite", "braunite", "pyrite");
+    }
+
+    private static ProtoChunk carved(int x, int z, Set<String> enabled) {
+        BuiltInRegistries.BLOCK.bindTags(Map.of(
+                BlockTags.BASE_STONE_OVERWORLD, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.STONE)),
+                BlockTags.DIRT, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.DIRT),
+                        BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.GRASS_BLOCK))));
+        MappedRegistry<Biome> biomes = new MappedRegistry<>(Registries.BIOME, Lifecycle.stable());
+        Registry.register(biomes, Biomes.PLAINS,
+                VanillaRegistries.createLookup().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS).value());
+        biomes.freeze();
+        ChunkPos pos = new ChunkPos(new BlockPos(x, 0, z));
+        ProtoChunk chunk = new ProtoChunk(pos, UpgradeData.EMPTY, LevelHeightAccessor.create(-64, 384), biomes, null);
+        chunk.setPersistedStatus(ChunkStatus.SURFACE);
+        BlockPos.MutableBlockPos block = new BlockPos.MutableBlockPos();
+        for (int bx = pos.getMinBlockX(); bx <= pos.getMaxBlockX(); bx++) {
+            for (int bz = pos.getMinBlockZ(); bz <= pos.getMaxBlockZ(); bz++) {
+                for (int y = -64; y < GROUND - 3; y++) {
+                    chunk.setBlockState(block.set(bx, y, bz), Blocks.STONE.defaultBlockState(), false);
+                }
+                for (int y = GROUND - 3; y < GROUND; y++) {
+                    chunk.setBlockState(block.set(bx, y, bz), Blocks.DIRT.defaultBlockState(), false);
+                }
+                chunk.setBlockState(block.set(bx, GROUND, bz), Blocks.GRASS_BLOCK.defaultBlockState(), false);
+            }
+        }
+        Heightmap.primeHeightmaps(chunk, EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG));
+        new IronFormationCarver(PARAMS, GENERATOR, minerals(enabled)).carve(chunk, SEED, FLAT);
+        return chunk;
+    }
+
+    private static Formation formation() {
+        return GENERATOR.nearest(SEED, FLAT, 0, 0, 30000).orElseThrow();
+    }
+
+    private static BlockPos point(Formation formation, double along, double downDip) {
+        double cos = Math.cos(formation.strike());
+        double sin = Math.sin(formation.strike());
+        return new BlockPos((int) Math.round(formation.x() + along * cos - downDip * sin), 0,
+                (int) Math.round(formation.z() + along * sin + downDip * cos));
+    }
+
+    private static boolean holds(ProtoChunk chunk, Block wanted, int fromY, int toY) {
+        BlockPos.MutableBlockPos block = new BlockPos.MutableBlockPos();
+        ChunkPos pos = chunk.getPos();
+        for (int x = pos.getMinBlockX(); x <= pos.getMaxBlockX(); x++) {
+            for (int z = pos.getMinBlockZ(); z <= pos.getMaxBlockZ(); z++) {
+                for (int y = fromY; y <= toY; y++) {
+                    if (chunk.getBlockState(block.set(x, y, z)).is(wanted)) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    @Test
+    void columnFarFromCellCentreIsCarved() {
+        Formation formation = formation();
+        BlockPos far = point(formation, 0.4 * formation.length(), 40.0 / Math.tan(formation.dip()));
+        ProtoChunk chunk = carved(far.getX(), far.getZ(), allOres());
+        assertTrue(holds(chunk, ModBlocks.TACONITE.get(), -64, GROUND)
+                || holds(chunk, ModBlocks.JASPILITE.get(), -64, GROUND));
+    }
+
+    @Test
+    void switchedOffHematiteKeepsJaspilite() {
+        Formation formation = formation();
+        BlockPos outcrop = point(formation, 0.0, 10.0);
+        Set<String> withoutHematite = Set.of("tigers_eye", "magnetite", "siderite", "pyrolusite", "braunite", "pyrite");
+        ProtoChunk chunk = carved(outcrop.getX(), outcrop.getZ(), withoutHematite);
+        assertTrue(holds(chunk, ModBlocks.JASPILITE.get(), -64, GROUND));
+        assertFalse(holds(chunk, ModBlocks.HEMATITE_ORE.get(), -64, GROUND));
+    }
+
+    @Test
+    void nothingAboveGround() {
+        Formation formation = formation();
+        BlockPos outcrop = point(formation, 0.0, 10.0);
+        ProtoChunk chunk = carved(outcrop.getX(), outcrop.getZ(), allOres());
+        assertFalse(holds(chunk, ModBlocks.JASPILITE.get(), GROUND + 1, GROUND + 40)
+                || holds(chunk, ModBlocks.RED_GRASS_BLOCK.get(), GROUND + 1, GROUND + 40));
+        assertTrue(holds(chunk, ModBlocks.HEMATITE_ORE.get(), -64, GROUND));
+    }
+}

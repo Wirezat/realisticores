@@ -176,5 +176,6 @@
   "item.realisticores.pyrolusite": "Pyrolusit",
   "item.realisticores.braunite": "Braunit",
   "item.realisticores.tigers_eye": "Tigerauge",
-  "trim_material.realisticores.tigers_eye": "Tigerauge"
+  "trim_material.realisticores.tigers_eye": "Tigerauge",
+  "command.realisticores.locate.iron_formation": "Eisen-Mangan-Sediment"
 }

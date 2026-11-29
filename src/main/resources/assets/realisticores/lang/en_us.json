@@ -176,5 +176,6 @@
   "item.realisticores.pyrolusite": "Pyrolusite",
   "item.realisticores.braunite": "Braunite",
   "item.realisticores.tigers_eye": "Tiger's Eye",
-  "trim_material.realisticores.tigers_eye": "Tiger's Eye Material"
+  "trim_material.realisticores.tigers_eye": "Tiger's Eye Material",
+  "command.realisticores.locate.iron_formation": "Iron Formation"
 }
