@@ -157,7 +157,8 @@ public final class Plume {
         Nearest nearest = nearest(path, x, z);
         Map<String, Double> densities = new LinkedHashMap<>();
         for (PlumeParams.IndicatorParams indicator : params.indicators()) {
-            densities.put(indicator.id(), density(path, nearest, params, indicator));
+            densities.put(indicator.id(),
+                    path.source().sheds(indicator.id()) ? density(path, nearest, params, indicator) : 0.0);
         }
         return densities;
     }

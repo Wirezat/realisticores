@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.ironformation;
 
+import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.worldgen.DoubleRange;
 import de.wirezat.realisticores.worldgen.IntRange;
 
@@ -29,11 +30,13 @@ import de.wirezat.realisticores.worldgen.IntRange;
  * @param soilDepth deepest soil layer that is stained
  * @param soilWavelength size of the red soil patches in blocks
  * @param trailSpacing distance between the pan trail sources along the belt in blocks
+ * @param plume indicator mineral trail settings
  */
 public record IronFormationParams(int cellSize, double chance, double jitter, IntRange length, DoubleRange dip,
         IntRange iron, double manganeseChance, IntRange manganese, IntRange footwall, IntRange hanging, int capDepth,
         double capNoise, double capWavelength, int bottomY, int maxFaults, DoubleRange faultThrow, int anchorSamples,
-        int maxRelief, double taper, double soilShare, int soilDepth, double soilWavelength, int trailSpacing) {
+        int maxRelief, double taper, double soilShare, int soilDepth, double soilWavelength, int trailSpacing,
+        PlumeParams plume) {
     /**
      * Gives the default settings.
      *
@@ -42,6 +45,8 @@ public record IronFormationParams(int cellSize, double chance, double jitter, In
     public static IronFormationParams defaults() {
         return new IronFormationParams(3000, 0.5, 0.3, new IntRange(600, 1200), new DoubleRange(5.0, 15.0),
                 new IntRange(20, 40), 1.0 / 3.0, new IntRange(4, 8), new IntRange(8, 16), new IntRange(8, 16), 25, 4.0,
-                24.0, -50, 3, new DoubleRange(4.0, 10.0), 9, 40, 0.15, 0.4, 4, 16.0, 300);
+                24.0, -50, 3, new DoubleRange(4.0, 10.0), 9, 40, 0.15, 0.4, 4, 16.0, 300,
+                new PlumeParams(32.0, 1500.0, 0.6, 0.05, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
+                        PlumeParams.indicatorsOf(IronFormationDeposit.ID)));
     }
 }

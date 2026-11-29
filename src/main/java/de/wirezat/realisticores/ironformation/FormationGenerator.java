@@ -108,6 +108,42 @@ public final class FormationGenerator {
     }
 
     /**
+     * Places the pan trail sources along the outcrop belt of a formation.
+     *
+     * @param formation the formation
+     * @return one source every {@code trailSpacing} blocks along the strike line, each covering its stretch
+     */
+    public List<TrailPoint> trailPoints(Formation formation) {
+        int spacing = params.trailSpacing();
+        int count = Math.max(1, formation.length() / spacing);
+        double cos = Math.cos(formation.strike());
+        double sin = Math.sin(formation.strike());
+        List<TrailPoint> points = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            double along = (i + 0.5) * formation.length() / count - formation.length() / 2.0;
+            points.add(new TrailPoint(formation.x() + (int) Math.round(along * cos),
+                    formation.z() + (int) Math.round(along * sin), spacing / 2.0, formation.manganese() > 0));
+        }
+        return points;
+    }
+
+    /**
+     * Lists the pan trail sources of the formations that may touch a block rectangle.
+     *
+     * @param seed world seed
+     * @param probe reader for the original terrain
+     * @param minX west edge in blocks
+     * @param minZ north edge in blocks
+     * @param maxX east edge in blocks
+     * @param maxZ south edge in blocks
+     * @return trail sources of those formations
+     */
+    public List<TrailPoint> trailPointsNear(long seed, TerrainProbe probe, int minX, int minZ, int maxX, int maxZ) {
+        return formationsNear(seed, probe, minX, minZ, maxX, maxZ).stream().flatMap(f -> trailPoints(f).stream())
+                .toList();
+    }
+
+    /**
      * Lists the formations that may touch a block rectangle.
      *
      * @param seed world seed

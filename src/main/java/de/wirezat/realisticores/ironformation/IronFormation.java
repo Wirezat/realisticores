@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.ironformation;
 
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.indicator.Plumes;
 import de.wirezat.realisticores.kimberlite.Kimberlite;
 import de.wirezat.realisticores.kimberlite.KimberliteParams;
 import de.wirezat.realisticores.worldgen.CratonMask;
@@ -12,7 +13,8 @@ public final class IronFormation {
     private IronFormation() {
     }
 
-    private record State(IronFormationParams params, FormationGenerator generator, IronFormationCarver carver) {
+    private record State(IronFormationParams params, FormationGenerator generator, IronFormationCarver carver,
+            Plumes<TrailPoint> plumes) {
     }
 
     /**
@@ -28,7 +30,8 @@ public final class IronFormation {
             FormationGenerator generator = new FormationGenerator(params,
                     new CratonMask(craton.wavelength(), craton.threshold()));
             current = new State(params, generator, new IronFormationCarver(params, generator,
-                    OreConfig.resolved().minerals(IronFormationDeposit.ID)));
+                    OreConfig.resolved().minerals(IronFormationDeposit.ID)),
+                    new Plumes<>(params.plume(), params.cellSize(), generator::trailPointsNear));
             state = current;
         }
         return current;
@@ -55,6 +58,15 @@ public final class IronFormation {
      */
     public static FormationGenerator generator() {
         return state().generator();
+    }
+
+    /**
+     * Gives the trails of the formations.
+     *
+     * @return the trail cache
+     */
+    public static Plumes<TrailPoint> plumes() {
+        return state().plumes();
     }
 
     /**

@@ -5,6 +5,8 @@ import static de.wirezat.realisticores.config.ConfigValues.integer;
 
 import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.config.MineralConfig;
+import de.wirezat.realisticores.indicator.PlumeConfig;
+import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.worldgen.DoubleRange;
 import de.wirezat.realisticores.worldgen.IntRange;
 import java.util.Map;
@@ -82,6 +84,7 @@ public final class IronFormationConfig {
         Supplier<Integer> trailSpacing = integer(b, "trailSpacing", d.trailSpacing(), 16, 10000,
                 "Distance between the pan trail sources along the belt in blocks.");
         b.pop();
+        Supplier<PlumeParams> plume = PlumeConfig.define(b, d.plume(), "formation");
 
         MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(IronFormationDeposit.ID),
                 mineral -> true, Map.of());
@@ -94,7 +97,7 @@ public final class IronFormationConfig {
                 new IntRange(minHanging.get(), maxHanging.get()).ordered(), capDepth.get(), capNoise.get(),
                 capWavelength.get(), bottomY.get(), maxFaults.get(), new DoubleRange(minThrow.get(), maxThrow.get())
                 .ordered(), anchorSamples.get(), maxRelief.get(), taper.get(), soilShare.get(), soilDepth.get(),
-                soilWavelength.get(), trailSpacing.get());
+                soilWavelength.get(), trailSpacing.get(), plume.get());
         SPEC = b.build();
     }
 

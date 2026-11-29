@@ -8,5 +8,10 @@
     {"ore": "pyrolusite", "zones": ["MANGANESE_CAP"], "fraction": 0.30},
     {"ore": "braunite", "zones": ["MANGANESE"], "fraction": 0.20},
     {"ore": "pyrite", "zones": ["HANGING"], "fraction": 0.03}
+  ],
+  "indicators": [
+    {"id": "magnetite", "item": "realisticores:raw_magnetite", "length": 800.0, "peak": 0.5, "pitch": 0.7},
+    {"id": "hematite", "item": "realisticores:raw_hematite", "length": 400.0, "peak": 0.4, "pitch": 1.1},
+    {"id": "pyrolusite", "item": "realisticores:pyrolusite", "length": 90.0, "peak": 0.4, "pitch": 1.5}
   ]
 }

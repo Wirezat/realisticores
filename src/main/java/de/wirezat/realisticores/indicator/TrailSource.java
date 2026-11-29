@@ -22,4 +22,14 @@ public interface TrailSource {
      * @return outcrop radius in blocks
      */
     double outcrop();
+
+    /**
+     * Tells whether the source sheds an indicator mineral into its trail.
+     *
+     * @param indicator indicator id
+     * @return true by default
+     */
+    default boolean sheds(String indicator) {
+        return true;
+    }
 }
