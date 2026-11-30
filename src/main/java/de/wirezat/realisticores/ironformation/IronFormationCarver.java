@@ -63,7 +63,7 @@ public final class IronFormationCarver {
         if (formations.isEmpty()) {
             return false;
         }
-        int bottomY = Math.max(chunk.getMinBuildHeight(), params.pinchOutY());
+        int bottomY = chunk.getMinBuildHeight();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         boolean changed = false;
         for (Formation formation : formations) {

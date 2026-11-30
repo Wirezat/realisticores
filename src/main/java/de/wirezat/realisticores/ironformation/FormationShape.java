@@ -2,10 +2,14 @@ package de.wirezat.realisticores.ironformation;
 
 import de.wirezat.realisticores.worldgen.Fault;
 import de.wirezat.realisticores.worldgen.ValueNoise;
+import de.wirezat.realisticores.worldgen.VeinBody;
 import java.util.Optional;
 
 /** Decides which part of an iron formation a block lies in; pure, without world access. */
 public final class FormationShape {
+    private static final double PINCH_WAVELENGTH = 24.0;
+    private static final long PINCH_SALT = 0x50494E4348L;
+
     private FormationShape() {
     }
 
@@ -15,7 +19,7 @@ public final class FormationShape {
      * @param along distance from the belt centre along strike
      * @param downDip distance from the strike line in dip direction
      * @param ironTop Y of the top of the iron layer
-     * @param vertical vertical blocks per block of layer thickness, thinned towards the ends
+     * @param vertical vertical blocks per block of layer thickness, thinned towards the ends and the depth
      * @param capDepth depth below the ground down to which the layers are rich ore
      */
     public record Column(double along, double downDip, double ironTop, double vertical, double capDepth) {
@@ -48,7 +52,7 @@ public final class FormationShape {
      * @param x world X
      * @param z world Z
      * @param seed world seed
-     * @return the layers, empty beyond the ends of the belt
+     * @return the layers, empty beyond the ends of the belt and below its pinch-out
      */
     public static Optional<Column> column(Formation formation, IronFormationParams params, int x, int z, long seed) {
         double dx = x - formation.x();
@@ -56,12 +60,16 @@ public final class FormationShape {
         double cos = Math.cos(formation.strike());
         double sin = Math.sin(formation.strike());
         double along = dx * cos + dz * sin;
-        double thin = taper(Math.abs(along) / formation.length(), params.taper());
+        double downDip = -dx * sin + dz * cos;
+        double ironTop = formation.topY() - downDip * Math.tan(formation.dip()) + offset(formation, dx, dz);
+        double bottom = params.pinchOutY() + VeinBody.FRAY
+                * ValueNoise.sample2(seed ^ formation.salt() ^ PINCH_SALT, along, 0.0, PINCH_WAVELENGTH);
+        double ramp = params.pinchOutRamp() * (formation.iron() + formation.footwall()) / Math.cos(formation.dip());
+        double thin = taper(Math.abs(along) / formation.length(), params.taper())
+                * Math.max(0.0, Math.min(1.0, (ironTop - bottom) / ramp));
         if (thin <= 0.0) {
             return Optional.empty();
         }
-        double downDip = -dx * sin + dz * cos;
-        double ironTop = formation.topY() - downDip * Math.tan(formation.dip()) + offset(formation, dx, dz);
         double capDepth = params.capDepth()
                 + params.capNoise() * ValueNoise.sample2(seed ^ formation.salt(), x, z, params.capWavelength());
         return Optional.of(new Column(along, downDip, ironTop, thin / Math.cos(formation.dip()), capDepth));
@@ -75,10 +83,10 @@ public final class FormationShape {
      * @param column the layers of the column
      * @param y world Y
      * @param groundY Y of the ground surface of the column
-     * @return the zone; HOST above the ground, below the bottom and outside the layers
+     * @return the zone; HOST above the ground and outside the layers
      */
     public static Zone zoneAt(Formation formation, IronFormationParams params, Column column, int y, int groundY) {
-        if (y > groundY || y < params.pinchOutY()) {
+        if (y > groundY) {
             return Zone.HOST;
         }
         double ironTop = column.ironTop();
@@ -110,7 +118,7 @@ public final class FormationShape {
      * @param z world Z
      * @param groundY Y of the ground surface of the column
      * @param seed world seed
-     * @return the zone; HOST above the ground, below the bottom, beyond the ends and outside the layers
+     * @return the zone; HOST above the ground, beyond the ends and outside the layers
      */
     public static Zone zoneAt(Formation formation, IronFormationParams params, int x, int y, int z, int groundY,
             long seed) {
@@ -119,7 +127,7 @@ public final class FormationShape {
     }
 
     /**
-     * Gives the height of the top of the iron layer, without the thinning at the ends.
+     * Gives the height of the top of the iron layer, without the thinning at the ends and toward the depth.
      *
      * @param formation the formation
      * @param along distance from the belt centre along strike

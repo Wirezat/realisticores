@@ -101,15 +101,20 @@ class FormationGeneratorTest {
     @Test
     void deepestLayerLiesInsideTheFootprint() {
         Formation formation = deep();
-        int deepest = 0;
-        for (int z = 0; z < 4000; z += 4) {
-            if (FormationShape.zoneAt(formation, IronFormationParams.defaults(), 0, -49, z, 80, SEED) != Zone.HOST) {
-                deepest = z;
-            }
-        }
         FormationGenerator generator = new FormationGenerator(IronFormationParams.defaults(), EVERYWHERE);
-        assertTrue(deepest > 0);
-        assertTrue(generator.reaches(formation, -8, deepest - 8, 8, deepest + 8));
+        for (int x = -400; x <= 400; x += 40) {
+            int deepest = 0;
+            for (int z = 0; z < 4000; z += 2) {
+                for (int y = -64; y <= 80; y++) {
+                    if (FormationShape.zoneAt(formation, IronFormationParams.defaults(), x, y, z, 80, SEED)
+                            != Zone.HOST) {
+                        deepest = z;
+                        break;
+                    }
+                }
+            }
+            assertTrue(generator.reaches(formation, x, deepest, x, deepest), "x " + x + " z " + deepest);
+        }
     }
 
     @Test

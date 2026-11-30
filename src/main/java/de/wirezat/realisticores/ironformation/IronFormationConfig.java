@@ -57,7 +57,10 @@ public final class IronFormationConfig {
                 "Thinnest black shale on top in blocks.");
         Supplier<Integer> maxHanging = integer(b, "maxHanging", d.hanging().max(), 0, 100,
                 "Thickest black shale on top in blocks.");
-        Supplier<Integer> pinchOutY = integer(b, "pinchOutY", d.pinchOutY(), -64, 320, "Lowest Y the layers reach.");
+        Supplier<Integer> pinchOutY = integer(b, "pinchOutY", d.pinchOutY(), -64, 320,
+                "Y about which the top of the iron layer has thinned out to nothing, frayed by a few blocks.");
+        Supplier<Double> pinchOutRamp = decimal(b, "pinchOutRamp", d.pinchOutRamp(), 1.0, 5.0,
+                "Height over which the layers thin out above that, as a multiple of the iron and footwall thickness.");
         Supplier<Double> taper = decimal(b, "taper", d.taper(), 0.01, 0.5,
                 "Share of the length at each end over which the layers thin out.");
         Supplier<Integer> maxFaults = integer(b, "maxFaults", d.maxFaults(), 0, 10, "Most faults across a formation.");
@@ -95,9 +98,9 @@ public final class IronFormationConfig {
                 new IntRange(minManganese.get(), maxManganese.get()).ordered(),
                 new IntRange(minFootwall.get(), maxFootwall.get()).ordered(),
                 new IntRange(minHanging.get(), maxHanging.get()).ordered(), capDepth.get(), capNoise.get(),
-                capWavelength.get(), pinchOutY.get(), maxFaults.get(), new DoubleRange(minThrow.get(), maxThrow.get())
-                .ordered(), anchorSamples.get(), maxRelief.get(), taper.get(), soilShare.get(), soilDepth.get(),
-                soilWavelength.get(), trailSpacing.get(), plume.get());
+                capWavelength.get(), pinchOutY.get(), pinchOutRamp.get(), maxFaults.get(),
+                new DoubleRange(minThrow.get(), maxThrow.get()).ordered(), anchorSamples.get(), maxRelief.get(),
+                taper.get(), soilShare.get(), soilDepth.get(), soilWavelength.get(), trailSpacing.get(), plume.get());
         SPEC = b.build();
     }
 

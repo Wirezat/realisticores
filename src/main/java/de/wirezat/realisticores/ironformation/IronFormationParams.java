@@ -20,7 +20,9 @@ import de.wirezat.realisticores.worldgen.IntRange;
  * @param capDepth depth below the ground down to which the layers are rich ore
  * @param capNoise amplitude of the noise on the cap depth in blocks
  * @param capWavelength size of the cap depth noise in blocks
- * @param pinchOutY lowest Y the layers reach
+ * @param pinchOutY Y about which the top of the iron layer has thinned out to nothing, frayed by a few blocks
+ * @param pinchOutRamp height over which the layers thin out above that, as a multiple of the iron and footwall
+ *     thickness
  * @param maxFaults most faults across a formation
  * @param faultThrow smallest and largest shift at a fault in blocks
  * @param anchorSamples terrain samples along the strike line that set the height of the layer
@@ -34,9 +36,9 @@ import de.wirezat.realisticores.worldgen.IntRange;
  */
 public record IronFormationParams(int cellSize, double chance, double jitter, IntRange length, DoubleRange dip,
         IntRange iron, double manganeseChance, IntRange manganese, IntRange footwall, IntRange hanging, int capDepth,
-        double capNoise, double capWavelength, int pinchOutY, int maxFaults, DoubleRange faultThrow, int anchorSamples,
-        int maxRelief, double taper, double soilShare, int soilDepth, double soilWavelength, int trailSpacing,
-        PlumeParams plume) {
+        double capNoise, double capWavelength, int pinchOutY, double pinchOutRamp, int maxFaults,
+        DoubleRange faultThrow, int anchorSamples, int maxRelief, double taper, double soilShare, int soilDepth,
+        double soilWavelength, int trailSpacing, PlumeParams plume) {
     /**
      * Gives the default settings.
      *
@@ -45,7 +47,7 @@ public record IronFormationParams(int cellSize, double chance, double jitter, In
     public static IronFormationParams defaults() {
         return new IronFormationParams(3000, 0.5, 0.3, new IntRange(600, 1200), new DoubleRange(5.0, 15.0),
                 new IntRange(20, 40), 1.0 / 3.0, new IntRange(4, 8), new IntRange(8, 16), new IntRange(8, 16), 25, 4.0,
-                24.0, -50, 3, new DoubleRange(4.0, 10.0), 9, 40, 0.15, 0.4, 4, 16.0, 300,
+                24.0, -55, 1.5, 3, new DoubleRange(4.0, 10.0), 9, 40, 0.15, 0.4, 4, 16.0, 300,
                 new PlumeParams(32.0, 1500.0, 0.6, 0.05, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
                         PlumeParams.indicatorsOf(IronFormationDeposit.ID)));
     }
