@@ -2,7 +2,7 @@
 
 <img src="../.github/assets/granite_greisen.png" alt="Granite greisen">
 
-Granite domes form in groups on hilly ground (terrain at the centre at least Y 75). Each dome reaches from a frayed base around Y -40 up to its roof, the top of a cap of grey **greisen**: granite that hot fluids turned into quartz and mica. A swarm of steep **quartz veins** rises 20 to 60 blocks above the roof, roughly in one direction. Erosion has cut the domes to different depths: slightly eroded ones show at most a few vein tips, moderately eroded ones show their veins, deeply eroded ones expose the greisen itself. The granite core is barren.
+Granite domes form in groups on hilly ground (terrain at the centre at least Y 75). Each dome reaches from a frayed base around Y -40 up to its roof, the top of a cap of grey **greisen**: granite that hot fluids turned into quartz and mica. A swarm of steep **quartz veins** rises 20 to 60 blocks above the roof, roughly in one direction. The veins thin out at frayed ends and toward the dome rim, swell and pinch, and carry their ore in steep shoots. Erosion has cut the domes to different depths: slightly eroded ones show at most a few vein tips, moderately eroded ones show their veins, deeply eroded ones expose the greisen itself. The granite core is barren.
 
 | Part | Rock | Ores |
 | --- | --- | --- |
