@@ -1,5 +1,6 @@
 package de.wirezat.realisticores;
 
+import de.wirezat.realisticores.config.ConfigValues;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.Deposit;
 import de.wirezat.realisticores.ore.DepositRegistry;
@@ -7,7 +8,10 @@ import de.wirezat.realisticores.ore.DepositSetup;
 import de.wirezat.realisticores.ore.DepositSwitch;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.Deposits;
+import de.wirezat.realisticores.ore.Indicator;
 import de.wirezat.realisticores.ore.Mineral;
+import de.wirezat.realisticores.ore.Placer;
+import de.wirezat.realisticores.placer.PlacerParams;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -15,6 +19,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
@@ -29,6 +34,7 @@ public final class OreConfig {
     private static final Map<String, Map<String, ModConfigSpec.BooleanValue>> ORE_ENABLED = new LinkedHashMap<>();
     private static final ModConfigSpec.ConfigValue<List<? extends String>> ORE_OVERRIDES;
     private static final ModConfigSpec.IntValue COMMAND_SEARCH_LIMIT;
+    private static final Supplier<PlacerParams> PLACER;
     private static final DepositRegistry REGISTRY = DepositRegistry.load();
 
     private static volatile Resolved cachedResolved;
@@ -59,6 +65,24 @@ public final class OreConfig {
          */
         public List<ActiveMineral> minerals(String deposit) {
             return minerals.getOrDefault(deposit, List.of());
+        }
+
+        /**
+         * Lists the indicators of a deposit whose placer ore switch is off, so neither their grains nor placers form.
+         *
+         * @param deposit deposit id
+         * @return indicator ids tied to an ore that is switched off
+         */
+        public Set<String> indicatorsOff(String deposit) {
+            Deposit data = REGISTRY.deposits().get(deposit);
+            if (data == null) {
+                return Set.of();
+            }
+            List<ActiveMineral> on = minerals(deposit);
+            return data.indicators().stream()
+                    .filter(indicator -> indicator.placer().flatMap(Placer::ore)
+                            .filter(ore -> on.stream().noneMatch(m -> m.ore().equals(ore) && m.enabled())).isPresent())
+                    .map(Indicator::id).collect(Collectors.toSet());
         }
     }
 
@@ -93,6 +117,24 @@ public final class OreConfig {
             ORE_ENABLED.put(deposit.id(), ores);
             builder.pop();
         }
+        builder.pop();
+        PlacerParams placer = PlacerParams.defaults();
+        builder.comment("Placers: gravel and sand rich in a heavy mineral where an indicator trail meets water",
+                "or a slope break. Share and yield of each mineral are set in the deposit data.").push("placer");
+        Supplier<Boolean> enabled = ConfigValues.flag(builder, "enabled", placer.enabled(),
+                "Whether placers generate.");
+        Supplier<Double> minDensity = ConfigValues.decimal(builder, "minDensity", placer.minDensity(), 0.0, 1.0,
+                "Share of the peak density of a mineral below which no placer forms.");
+        Supplier<Integer> depth = ConfigValues.integer(builder, "depth", placer.depth(), 1, 6,
+                "Most host blocks replaced from the top of a placer downwards.");
+        Supplier<Integer> slopeDistance = ConfigValues.integer(builder, "slopeDistance", placer.slopeDistance(), 2,
+                16, "Distance in blocks along the trail over which a slope break is measured.");
+        Supplier<Integer> slopeDrop = ConfigValues.integer(builder, "slopeDrop", placer.slopeDrop(), 1, 32,
+                "Least drop in blocks from upstream that counts as a steep stretch.");
+        Supplier<Integer> flatDrop = ConfigValues.integer(builder, "flatDrop", placer.flatDrop(), 0, 8,
+                "Most drop in blocks downstream that still counts as flat.");
+        PLACER = () -> new PlacerParams(enabled.get(), minDensity.get(), depth.get(), slopeDistance.get(),
+                slopeDrop.get(), flatDrop.get());
         builder.pop();
         builder.comment("Settings of the operator command /locate realisticores.").push("command");
         COMMAND_SEARCH_LIMIT = builder
@@ -150,6 +192,15 @@ public final class OreConfig {
         int split = text.indexOf('=');
         return split > 0 && isValidOreId(text.substring(0, split))
                 && ResourceLocation.tryParse(text.substring(split + 1)) != null;
+    }
+
+    /**
+     * Gives the placer settings.
+     *
+     * @return the current placer settings
+     */
+    public static PlacerParams placer() {
+        return PLACER.get();
     }
 
     /**

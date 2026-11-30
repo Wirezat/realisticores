@@ -21,6 +21,18 @@ public final class IronFormationIndicators implements IndicatorSource {
     }
 
     @Override
+    public PlumeParams plume() {
+        return IronFormation.params().plume();
+    }
+
+    @Override
+    public CompletableFuture<List<? extends PlumePath<?>>> reaching(long seed, TerrainProbe probe, int seaLevel,
+            int minX, int minZ, int maxX, int maxZ) {
+        return IronFormation.plumes().reaching(seed, probe, seaLevel, minX, minZ, maxX, maxZ)
+                .thenApply(paths -> paths);
+    }
+
+    @Override
     public CompletableFuture<Measurement> measure(ServerLevel level, TerrainProbe probe, BlockPos pos) {
         PlumeParams params = IronFormation.params().plume();
         return IronFormation.plumes().reaching(level.getSeed(), probe, level.getSeaLevel(), pos.getX(), pos.getZ(),

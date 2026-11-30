@@ -2,6 +2,7 @@ package de.wirezat.realisticores;
 
 import de.wirezat.realisticores.bogiron.BogSurfaceFeature;
 import de.wirezat.realisticores.coal.LooseCoalFeature;
+import de.wirezat.realisticores.placer.PlacerFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.neoforged.bus.api.IEventBus;
@@ -15,6 +16,7 @@ public final class ModFeatures {
     static {
         FEATURES.register("loose_coal", LooseCoalFeature::new);
         FEATURES.register("bog_surface", BogSurfaceFeature::new);
+        FEATURES.register("placer", PlacerFeature::new);
     }
 
     private ModFeatures() {

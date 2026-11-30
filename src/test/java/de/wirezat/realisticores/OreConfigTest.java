@@ -62,6 +62,14 @@ class OreConfigTest {
     }
 
     @Test
+    void disabledOreSilencesItsIndicator() {
+        OreConfig.Resolved resolved = resolve(Map.of(KimberlitePipe.ID,
+                new DepositSwitch(true, Set.of("peridot", "bort", "graphite"))));
+        assertTrue(resolved.indicatorsOff(KimberlitePipe.ID).contains("diamond"));
+        assertFalse(resolved.indicatorsOff(KimberlitePipe.ID).contains("ilmenite"));
+    }
+
+    @Test
     void enabledOresSuppressVanillaOresOfTheirMetal() {
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();

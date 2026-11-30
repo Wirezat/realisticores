@@ -5,6 +5,7 @@ import de.wirezat.realisticores.indicator.ModPan;
 import de.wirezat.realisticores.indicator.TrailEffects;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.Deposits;
+import de.wirezat.realisticores.placer.PlacerTrails;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.survey.SurveyEvents;
 import net.neoforged.bus.api.IEventBus;
@@ -59,5 +60,6 @@ public class RealisticOres {
     private static void invalidateConfig() {
         OreConfig.invalidate();
         Deposits.ALL.forEach(DepositType::invalidate);
+        PlacerTrails.SHARED.invalidate();
     }
 }

@@ -21,6 +21,18 @@ public final class KimberliteIndicators implements IndicatorSource {
     }
 
     @Override
+    public PlumeParams plume() {
+        return Kimberlite.params().plume();
+    }
+
+    @Override
+    public CompletableFuture<List<? extends PlumePath<?>>> reaching(long seed, TerrainProbe probe, int seaLevel,
+            int minX, int minZ, int maxX, int maxZ) {
+        return Kimberlite.plumesReaching(seed, probe, seaLevel, minX, minZ, maxX, maxZ)
+                .thenApply(paths -> paths);
+    }
+
+    @Override
     public CompletableFuture<Measurement> measure(ServerLevel level, TerrainProbe probe, BlockPos pos) {
         PlumeParams params = Kimberlite.params().plume();
         PipeGrade grade = Kimberlite.grade();

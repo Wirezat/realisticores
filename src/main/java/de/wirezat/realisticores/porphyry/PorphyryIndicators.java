@@ -21,6 +21,18 @@ public final class PorphyryIndicators implements IndicatorSource {
     }
 
     @Override
+    public PlumeParams plume() {
+        return Porphyry.params().plume();
+    }
+
+    @Override
+    public CompletableFuture<List<? extends PlumePath<?>>> reaching(long seed, TerrainProbe probe, int seaLevel,
+            int minX, int minZ, int maxX, int maxZ) {
+        return Porphyry.plumesReaching(seed, probe, seaLevel, minX, minZ, maxX, maxZ)
+                .thenApply(paths -> paths);
+    }
+
+    @Override
     public CompletableFuture<Measurement> measure(ServerLevel level, TerrainProbe probe, BlockPos pos) {
         PlumeParams params = Porphyry.params().plume();
         return Porphyry.plumesReaching(level.getSeed(), probe, level.getSeaLevel(), pos.getX(), pos.getZ(),
