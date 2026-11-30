@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "lit=false": [
+      {
+        "model": "realisticores:block/sinter_cinnabar_ore"
+      },
+      {
+        "model": "realisticores:block/sinter_cinnabar_ore_1"
+      },
+      {
+        "model": "realisticores:block/sinter_cinnabar_ore_2"
+      },
+      {
+        "model": "realisticores:block/sinter_cinnabar_ore_3"
+      }
+    ],
+    "lit=true": [
+      {
+        "model": "realisticores:block/sinter_cinnabar_ore"
+      },
+      {
+        "model": "realisticores:block/sinter_cinnabar_ore_1"
+      },
+      {
+        "model": "realisticores:block/sinter_cinnabar_ore_2"
+      },
+      {
+        "model": "realisticores:block/sinter_cinnabar_ore_3"
+      }
+    ]
+  }
+}

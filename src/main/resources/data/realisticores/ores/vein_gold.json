@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:vein_quartz_gold_ore",
+  "tags": ["c:ores/gold"],
+  "xp": [
+    0,
+    0
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "asset_name": "realisticores_silver",
+  "description": {
+    "color": "#C8D0D8",
+    "translate": "trim_material.realisticores.silver"
+  },
+  "ingredient": "realisticores:raw_silver",
+  "item_model_index": 0.2
+}

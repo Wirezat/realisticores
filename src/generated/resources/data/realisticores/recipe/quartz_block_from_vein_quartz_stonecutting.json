@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "realisticores:vein_quartz"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:quartz_block"
+  }
+}

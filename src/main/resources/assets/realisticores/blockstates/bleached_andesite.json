@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/bleached_andesite"
+      },
+      {
+        "model": "realisticores:block/bleached_andesite_1"
+      },
+      {
+        "model": "realisticores:block/bleached_andesite_2"
+      },
+      {
+        "model": "realisticores:block/bleached_andesite_3"
+      }
+    ]
+  }
+}

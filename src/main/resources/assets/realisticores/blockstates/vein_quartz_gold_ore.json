@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/vein_quartz_gold_ore"
+      },
+      {
+        "model": "realisticores:block/vein_quartz_gold_ore_1"
+      },
+      {
+        "model": "realisticores:block/vein_quartz_gold_ore_2"
+      },
+      {
+        "model": "realisticores:block/vein_quartz_gold_ore_3"
+      }
+    ]
+  }
+}

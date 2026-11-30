@@ -126,6 +126,12 @@ public final class ModTabs {
                 ModBlocks.FLUORITE_BLOCK, ModBlocks.TOPAZ_BLOCK, ModBlocks.ZINNWALDITE_BLOCK, ModBlocks.SCHEELITE_BLOCK,
                 ModBlocks.SPHALERITE_BLOCK, ModBlocks.CASSITERITE_PLACER_GRAVEL, ModBlocks.CASSITERITE_PLACER_SAND,
                 ModBlocks.TOPAZ_PLACER_GRAVEL, ModBlocks.TOPAZ_PLACER_SAND));
+        sections.put("ore_veins", stacks(ModBlocks.BLEACHED_ANDESITE, ModBlocks.SINTER,
+                ModBlocks.VEIN_QUARTZ_CINNABAR_ORE, ModBlocks.SINTER_CINNABAR_ORE,
+                ModBlocks.BLEACHED_ANDESITE_CINNABAR_ORE, ModBlocks.VEIN_QUARTZ_STIBNITE_ORE,
+                ModBlocks.VEIN_QUARTZ_GOLD_ORE, ModBlocks.VEIN_QUARTZ_SILVER_ORE, ModBlocks.VEIN_QUARTZ_GALENA_ORE,
+                ModBlocks.VEIN_QUARTZ_SPHALERITE_ORE, ModItems.RAW_SILVER, ModItems.STIBNITE, ModItems.GALENA,
+                ModBlocks.RAW_SILVER_BLOCK, ModBlocks.STIBNITE_BLOCK, ModBlocks.GALENA_BLOCK));
         return sections;
     }
 

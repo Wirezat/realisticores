@@ -166,12 +166,19 @@ final class Resources {
                     ModBlocks.SCHEELITE_BLOCK, "scheelite", Tier.STONE, null),
             new Resource(ModItems.SPHALERITE, List.of("raw_materials/sphalerite", "raw_materials/zinc"),
                     ModBlocks.SPHALERITE_BLOCK, "sphalerite", Tier.STONE,
-                    new Trim("sphalerite", "#A14512", 0.5F, List.of())));
+                    new Trim("sphalerite", "#A14512", 0.5F, List.of())),
+            new Resource(ModItems.RAW_SILVER, List.of("raw_materials/silver"), ModBlocks.RAW_SILVER_BLOCK,
+                    "raw_silver", Tier.IRON, new Trim("silver", "#C8D0D8", 0.2F, List.of())),
+            new Resource(ModItems.STIBNITE, List.of("raw_materials/stibnite", "raw_materials/antimony"),
+                    ModBlocks.STIBNITE_BLOCK, "stibnite", Tier.STONE, null),
+            new Resource(ModItems.GALENA, List.of("raw_materials/galena", "raw_materials/lead"),
+                    ModBlocks.GALENA_BLOCK, "galena", Tier.STONE, null));
 
     private static final List<String> IRONSTONE = List.of("ores/siderite", "ores/iron");
     private static final List<String> CHALCOPYRITE = List.of("ores/chalcopyrite", "ores/copper");
     private static final List<String> LIMONITE = List.of("ores/limonite", "ores/iron");
     private static final List<String> TIN = List.of("ores/cassiterite", "ores/tin");
+    private static final List<String> CINNABAR = List.of("ores/cinnabar", "ores/redstone");
 
     static final List<Ore> ORES = List.of(
             new Ore(ModBlocks.PERIDOT_ORE, ModItems.PERIDOT, 1, List.of("ores/peridot"), Tier.STONE, true),
@@ -259,7 +266,18 @@ final class Resources {
                     Tier.STONE, true),
             new Ore(ModBlocks.SKARN_MAGNETITE_ORE, ModItems.RAW_MAGNETITE, 1, List.of("ores/magnetite"),
                     Tier.STONE, true),
-            new Ore(ModBlocks.MARBLE_LAPIS_ORE, Items.LAPIS_LAZULI, 9, List.of("ores/lapis"), Tier.STONE, true));
+            new Ore(ModBlocks.MARBLE_LAPIS_ORE, Items.LAPIS_LAZULI, 9, List.of("ores/lapis"), Tier.STONE, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_CINNABAR_ORE, Items.REDSTONE, 5, CINNABAR, Tier.IRON, true),
+            new Ore(ModBlocks.SINTER_CINNABAR_ORE, Items.REDSTONE, 5, CINNABAR, Tier.IRON, false),
+            new Ore(ModBlocks.BLEACHED_ANDESITE_CINNABAR_ORE, Items.REDSTONE, 5, CINNABAR, Tier.IRON, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_STIBNITE_ORE, ModItems.STIBNITE, 1, List.of("ores/stibnite", "ores/antimony"),
+                    Tier.IRON, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_GOLD_ORE, Items.RAW_GOLD, 1, List.of("ores/gold"), Tier.IRON, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_SILVER_ORE, ModItems.RAW_SILVER, 1, List.of("ores/silver"), Tier.IRON, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_GALENA_ORE, ModItems.GALENA, 2, List.of("ores/galena", "ores/lead"),
+                    Tier.IRON, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_SPHALERITE_ORE, ModItems.SPHALERITE, 1,
+                    List.of("ores/sphalerite", "ores/zinc"), Tier.IRON, true));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -298,7 +316,9 @@ final class Resources {
             new Rock(ModBlocks.SKARN, Tool.PICKAXE, Tier.ANY, true),
             new Rock(ModBlocks.MARBLE, Tool.PICKAXE, Tier.ANY, true),
             new Rock(ModBlocks.RED_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
-            new Rock(ModBlocks.CRYSTAL_PRESS, Tool.PICKAXE, Tier.STONE, false));
+            new Rock(ModBlocks.CRYSTAL_PRESS, Tool.PICKAXE, Tier.STONE, false),
+            new Rock(ModBlocks.BLEACHED_ANDESITE, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.SINTER, Tool.PICKAXE, Tier.ANY, false));
 
     /**
      * Lists blocks whose model is one texture on all sides.
@@ -317,6 +337,7 @@ final class Resources {
                 ModBlocks.PYROLUSITE_BLOCK, ModBlocks.BRAUNITE_BLOCK, ModBlocks.TIGERS_EYE_BLOCK,
                 ModBlocks.CASSITERITE_BLOCK, ModBlocks.WOLFRAMITE_BLOCK, ModBlocks.ARSENOPYRITE_BLOCK,
                 ModBlocks.FLUORITE_BLOCK, ModBlocks.TOPAZ_BLOCK, ModBlocks.ZINNWALDITE_BLOCK, ModBlocks.SCHEELITE_BLOCK,
-                ModBlocks.SPHALERITE_BLOCK);
+                ModBlocks.SPHALERITE_BLOCK, ModBlocks.RAW_SILVER_BLOCK, ModBlocks.STIBNITE_BLOCK,
+                ModBlocks.GALENA_BLOCK);
     }
 }

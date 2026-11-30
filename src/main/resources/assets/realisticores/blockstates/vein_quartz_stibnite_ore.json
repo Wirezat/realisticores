@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/vein_quartz_stibnite_ore"
+      },
+      {
+        "model": "realisticores:block/vein_quartz_stibnite_ore_1"
+      },
+      {
+        "model": "realisticores:block/vein_quartz_stibnite_ore_2"
+      },
+      {
+        "model": "realisticores:block/vein_quartz_stibnite_ore_3"
+      }
+    ]
+  }
+}

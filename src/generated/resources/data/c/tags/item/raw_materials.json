@@ -31,6 +31,11 @@
     "#c:raw_materials/lithium",
     "#c:raw_materials/scheelite",
     "#c:raw_materials/sphalerite",
-    "#c:raw_materials/zinc"
+    "#c:raw_materials/zinc",
+    "#c:raw_materials/silver",
+    "#c:raw_materials/stibnite",
+    "#c:raw_materials/antimony",
+    "#c:raw_materials/galena",
+    "#c:raw_materials/lead"
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:vein_quartz_stibnite_ore",
+  "tags": ["c:ores/stibnite", "c:ores/antimony"],
+  "xp": [
+    0,
+    1
+  ]
+}

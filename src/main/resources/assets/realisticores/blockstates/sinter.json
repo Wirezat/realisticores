@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/sinter"
+      },
+      {
+        "model": "realisticores:block/sinter_1"
+      },
+      {
+        "model": "realisticores:block/sinter_2"
+      },
+      {
+        "model": "realisticores:block/sinter_3"
+      }
+    ]
+  }
+}

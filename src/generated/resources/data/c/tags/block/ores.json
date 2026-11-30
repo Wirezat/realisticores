@@ -42,6 +42,13 @@
     "#c:ores/scheelite",
     "#c:ores/sphalerite",
     "#c:ores/zinc",
-    "#c:ores/lapis"
+    "#c:ores/lapis",
+    "#c:ores/cinnabar",
+    "#c:ores/redstone",
+    "#c:ores/stibnite",
+    "#c:ores/antimony",
+    "#c:ores/silver",
+    "#c:ores/galena",
+    "#c:ores/lead"
   ]
 }

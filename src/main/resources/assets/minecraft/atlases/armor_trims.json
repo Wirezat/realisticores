@@ -54,7 +54,8 @@
         "realisticores_cassiterite": "realisticores:trims/color_palettes/cassiterite",
         "realisticores_fluorite": "realisticores:trims/color_palettes/fluorite",
         "realisticores_topaz": "realisticores:trims/color_palettes/topaz",
-        "realisticores_sphalerite": "realisticores:trims/color_palettes/sphalerite"
+        "realisticores_sphalerite": "realisticores:trims/color_palettes/sphalerite",
+        "realisticores_silver": "realisticores:trims/color_palettes/silver"
       }
     }
   ]

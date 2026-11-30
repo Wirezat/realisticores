@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:vein_quartz_galena_ore",
+  "tags": ["c:ores/galena", "c:ores/lead"],
+  "xp": [
+    0,
+    1
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:vein_quartz_cinnabar_ore",
+  "tags": ["c:ores/cinnabar", "c:ores/redstone"],
+  "xp": [
+    1,
+    5
+  ]
+}

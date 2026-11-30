@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
+import net.minecraft.world.level.block.RedStoneOreBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -300,6 +301,12 @@ public final class ModBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.SAND));
     public static final DeferredBlock<Block> SPHALERITE_BLOCK = register("sphalerite_block",
             BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_BLOCK).mapColor(MapColor.COLOR_ORANGE));
+    public static final DeferredBlock<Block> RAW_SILVER_BLOCK = register("raw_silver_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.METAL));
+    public static final DeferredBlock<Block> STIBNITE_BLOCK = register("stibnite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY));
+    public static final DeferredBlock<Block> GALENA_BLOCK = register("galena_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_GRAY));
     public static final DeferredBlock<Block> GREISEN = register("greisen",
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE).mapColor(MapColor.COLOR_LIGHT_GRAY));
     public static final DeferredBlock<Block> VEIN_QUARTZ = register("vein_quartz",
@@ -360,6 +367,31 @@ public final class ModBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
     public static final DeferredBlock<Block> MARBLE_LAPIS_ORE = registerOre("marble_lapis_ore", "lapis",
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE).strength(1.2F, 6.0F));
+    public static final DeferredBlock<Block> BLEACHED_ANDESITE = register("bleached_andesite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.ANDESITE).mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(1.0F, 3.0F));
+    public static final DeferredBlock<Block> SINTER = register("sinter",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.SAND).strength(0.8F, 3.0F));
+    public static final DeferredBlock<RedStoneOreBlock> VEIN_QUARTZ_CINNABAR_ORE = withItem(
+            "vein_quartz_cinnabar_ore", RedStoneOreBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_ORE).mapColor(MapColor.QUARTZ));
+    public static final DeferredBlock<RedStoneOreBlock> SINTER_CINNABAR_ORE = withItem("sinter_cinnabar_ore",
+            RedStoneOreBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_ORE).mapColor(MapColor.SAND)
+                    .strength(0.8F, 3.0F).sound(SoundType.CALCITE));
+    public static final DeferredBlock<RedStoneOreBlock> BLEACHED_ANDESITE_CINNABAR_ORE = withItem(
+            "bleached_andesite_cinnabar_ore", RedStoneOreBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_ORE).mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(1.0F, 3.0F));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_STIBNITE_ORE = registerOre("vein_quartz_stibnite_ore",
+            "stibnite", BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_GOLD_ORE = registerOre("vein_quartz_gold_ore", "vein_gold",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_SILVER_ORE = registerOre("vein_quartz_silver_ore",
+            "silver", BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_GALENA_ORE = registerOre("vein_quartz_galena_ore",
+            "galena", BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_SPHALERITE_ORE = registerOre(
+            "vein_quartz_sphalerite_ore", "sphalerite", BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
     public static final DeferredBlock<CoalyDirtBlock> RED_EARTH = withItem("red_earth", CoalyDirtBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.COLOR_RED));
     public static final DeferredBlock<CoalyGrassBlock> RED_GRASS_BLOCK = withItem("red_grass_block",

@@ -35,6 +35,9 @@
     "#c:storage_blocks/topaz",
     "#c:storage_blocks/zinnwaldite",
     "#c:storage_blocks/scheelite",
-    "#c:storage_blocks/sphalerite"
+    "#c:storage_blocks/sphalerite",
+    "#c:storage_blocks/raw_silver",
+    "#c:storage_blocks/stibnite",
+    "#c:storage_blocks/galena"
   ]
 }

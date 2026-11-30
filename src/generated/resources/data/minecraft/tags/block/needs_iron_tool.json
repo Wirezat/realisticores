@@ -6,10 +6,19 @@
     "realisticores:pyrope_block",
     "realisticores:tourmaline_block",
     "realisticores:topaz_block",
+    "realisticores:raw_silver_block",
     "realisticores:kimberlite_diamond_ore",
     "realisticores:sandstone_uranium_ore",
     "realisticores:molybdenite_ore",
     "realisticores:greisen_molybdenite_ore",
-    "realisticores:greisen_topaz_ore"
+    "realisticores:greisen_topaz_ore",
+    "realisticores:vein_quartz_cinnabar_ore",
+    "realisticores:sinter_cinnabar_ore",
+    "realisticores:bleached_andesite_cinnabar_ore",
+    "realisticores:vein_quartz_stibnite_ore",
+    "realisticores:vein_quartz_gold_ore",
+    "realisticores:vein_quartz_silver_ore",
+    "realisticores:vein_quartz_galena_ore",
+    "realisticores:vein_quartz_sphalerite_ore"
   ]
 }

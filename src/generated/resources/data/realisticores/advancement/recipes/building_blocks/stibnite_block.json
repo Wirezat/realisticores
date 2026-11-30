@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_stibnite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:stibnite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:stibnite_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_stibnite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:stibnite_block"
+    ]
+  }
+}

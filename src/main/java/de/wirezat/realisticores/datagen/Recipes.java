@@ -18,6 +18,7 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -77,6 +78,7 @@ final class Recipes extends RecipeProvider {
         coalBasinUses(output);
         ironFormationUses(output);
         greisenUses(output);
+        veinUses(output);
         Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
                 ModBlocks.LEACHED_CHALCOPYRITE_ORE, ModBlocks.POTASSIC_CHALCOPYRITE_ORE,
                 ModBlocks.PHYLLIC_CHALCOPYRITE_ORE, ModBlocks.BRECCIA_CHALCOPYRITE_ORE, ModBlocks.CHALCOCITE_ORE);
@@ -227,12 +229,6 @@ final class Recipes extends RecipeProvider {
     }
 
     /**
-     * Adds the uses of the iron formation finds: rich hematite and lean magnetite to iron, the manganese ores and
-     * hematite as pigments, pyrolusite tinting glass.
-     *
-     * @param output recipe sink
-     */
-    /**
      * Gives the granite greisen finds their vanilla uses: dyes, arrows of poison from arsenic and a red firework star
      * from lithium.
      *
@@ -263,6 +259,26 @@ final class Recipes extends RecipeProvider {
                 .save(output, id("red_firework_star_from_zinnwaldite"));
     }
 
+    /**
+     * Adds the vanilla uses of the vein minerals and the cut of vein quartz.
+     *
+     * @param output recipe output
+     */
+    private static void veinUses(RecipeOutput output) {
+        dye(output, ModItems.STIBNITE, Items.BLACK_DYE, 1);
+        dye(output, ModItems.GALENA, Items.GRAY_DYE, 1);
+        SingleItemRecipeBuilder.stonecutting(Ingredient.of(ModBlocks.VEIN_QUARTZ), RecipeCategory.BUILDING_BLOCKS,
+                        Items.QUARTZ_BLOCK)
+                .unlockedBy("has_vein_quartz", has(ModBlocks.VEIN_QUARTZ))
+                .save(output, id("quartz_block_from_vein_quartz_stonecutting"));
+    }
+
+    /**
+     * Adds the uses of the iron formation finds: rich hematite and lean magnetite to iron, the manganese ores and
+     * hematite as pigments, pyrolusite tinting glass.
+     *
+     * @param output recipe sink
+     */
     private static void ironFormationUses(RecipeOutput output) {
         smelt(output, Ingredient.of(ModItems.RAW_HEMATITE), Items.IRON_INGOT, "raw_hematite", ModItems.RAW_HEMATITE);
         smelt(output, Ingredient.of(ModBlocks.HEMATITE_ORE), Items.IRON_INGOT, "hematite_ore", ModBlocks.HEMATITE_ORE);
