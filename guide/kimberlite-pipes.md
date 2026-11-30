@@ -15,6 +15,8 @@ About half of all pipes are barren, a third poor, the rest rich. A natural diamo
 
 The soil over a pipe holds its weathered-out garnets: in patches, dirt and grass over the pipe turn to pyrope dirt and pyrope grass, speckled with dark red pyrope grains. Dug with a shovel, they sometimes give a pyrope.
 
+Without other mods: pyrope takes the place of the stone slab in a grindstone, as garnet is the classic abrasive. Natural diamond, peridot and pyrope are armor trim materials.
+
 ## Indicators
 
 Kimberlite pipes shed **indicator minerals** that rivers and erosion carry away from the pipe. Each travels a different distance, so what you find tells you how close you are:

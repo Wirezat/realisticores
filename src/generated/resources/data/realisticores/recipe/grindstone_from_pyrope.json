@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "minecraft:planks"
+    },
+    "I": {
+      "tag": "c:rods/wooden"
+    },
+    "P": {
+      "item": "realisticores:pyrope"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "# #"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:grindstone"
+  }
+}

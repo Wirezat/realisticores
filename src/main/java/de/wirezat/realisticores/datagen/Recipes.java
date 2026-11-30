@@ -80,6 +80,7 @@ final class Recipes extends RecipeProvider {
         greisenUses(output);
         veinUses(output);
         porphyryUses(output);
+        kimberliteUses(output);
         Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
                 ModBlocks.LEACHED_CHALCOPYRITE_ORE, ModBlocks.POTASSIC_CHALCOPYRITE_ORE,
                 ModBlocks.PHYLLIC_CHALCOPYRITE_ORE, ModBlocks.BRECCIA_CHALCOPYRITE_ORE, ModBlocks.CHALCOCITE_ORE);
@@ -164,6 +165,22 @@ final class Recipes extends RecipeProvider {
                         Items.BRICKS, BRICK_EXPERIENCE, SMELTING_TIME)
                 .unlockedBy("has_fireclay", has(ModBlocks.FIRECLAY))
                 .save(output, id("bricks_from_smelting_fireclay"));
+    }
+
+    /**
+     * Adds the use of the kimberlite finds: pyrope garnet as abrasive in the grindstone.
+     *
+     * @param output recipe sink
+     */
+    private static void kimberliteUses(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.GRINDSTONE)
+                .define('I', Tags.Items.RODS_WOODEN)
+                .define('P', ModItems.PYROPE)
+                .define('#', ItemTags.PLANKS)
+                .pattern("IPI")
+                .pattern("# #")
+                .unlockedBy("has_pyrope", has(ModItems.PYROPE))
+                .save(output, id("grindstone_from_pyrope"));
     }
 
     /**
