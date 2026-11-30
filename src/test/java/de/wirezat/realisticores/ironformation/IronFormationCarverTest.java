@@ -8,6 +8,7 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositRegistry;
 import de.wirezat.realisticores.ore.DepositSetup;
+import de.wirezat.realisticores.worldgen.Bands;
 import de.wirezat.realisticores.worldgen.Climate;
 import de.wirezat.realisticores.worldgen.CratonMask;
 import de.wirezat.realisticores.worldgen.DoubleRange;
@@ -217,7 +218,7 @@ class IronFormationCarverTest {
         int samples = 40000;
         for (int i = 0; i < samples; i++) {
             for (int row = 0; row < 2; row++) {
-                if (IronFormationCarver.inBand(SEED, "hematite", 0.3, i * 7.0, 10.0 + row, i * 13.0)) {
+                if (Bands.inBand(SEED, "hematite", 0.3, i * 7.0, 10.0 + row, i * 13.0)) {
                     hits[row]++;
                 }
             }

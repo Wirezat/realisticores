@@ -4,13 +4,11 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.BlockIds;
 import de.wirezat.realisticores.ore.MineralRoll;
+import de.wirezat.realisticores.worldgen.Bands;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
 import de.wirezat.realisticores.worldgen.NoiseRank;
-import de.wirezat.realisticores.worldgen.SplitMix64;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
-import de.wirezat.realisticores.worldgen.ValueNoise;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -27,10 +25,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /** Writes the layers of the iron formations into a chunk, the ore bands in them and the red soil over the cap. */
 public final class IronFormationCarver {
     private static final Set<String> BANDED = Set.of("hematite", "magnetite", "pyrolusite", "braunite");
-    private static final double BAND_ALONG = 24.0;
-    private static final double BAND_ACROSS = 2.0;
     private static final long SOIL_SALT = 0x5245444541525448L;
-    private static final double[] QUANTILES = quantiles();
 
     private final IronFormationParams params;
     private final FormationGenerator generator;
@@ -116,7 +111,8 @@ public final class IronFormationCarver {
             String id = ore.mineral().ore();
             double share = ore.mineral().fraction();
             boolean hit = ore.banded()
-                    ? inBand(seed ^ formation.salt(), id, share, column.along(), column.ironTop() - y, column.downDip())
+                    ? Bands.inBand(seed ^ formation.salt(), id, share, column.along(), column.ironTop() - y,
+                            column.downDip())
                     : MineralRoll.roll(seed, id, x, y, z) < share;
             if (share > 0.0 && hit) {
                 return ore.block();
@@ -177,24 +173,6 @@ public final class IronFormationCarver {
     }
 
     /**
-     * Tells whether a position lies in an ore band: noise stretched along the layer, ranked so the share holds.
-     *
-     * @param seed seed of the formation
-     * @param ore ore id
-     * @param share wanted share of ore blocks
-     * @param along distance from the belt centre along strike
-     * @param depth depth below the top of the iron layer, across the layer
-     * @param downDip distance from the strike line in dip direction
-     * @return true inside a band
-     */
-    static boolean inBand(long seed, String ore, double share, double along, double depth, double downDip) {
-        double noise = ValueNoise.sample3(seed ^ SplitMix64.mix(ore.hashCode()), along / BAND_ALONG,
-                (depth + 0.5) / BAND_ACROSS, downDip / BAND_ALONG);
-        int index = (int) ((1.0 - Math.min(1.0, share)) * (QUANTILES.length - 1));
-        return noise > QUANTILES[index];
-    }
-
-    /**
      * Sorts the minerals by zone, single-block ores before banded ones.
      *
      * @param minerals minerals of the deposit
@@ -214,21 +192,5 @@ public final class IronFormationCarver {
             byZone.put(zone, list);
         }
         return byZone;
-    }
-
-    /**
-     * Samples the 3D noise to rank its values.
-     *
-     * @return sorted noise values
-     */
-    private static double[] quantiles() {
-        SplitMix64 rng = new SplitMix64(0x42414E44L);
-        double[] values = new double[20000];
-        for (int i = 0; i < values.length; i++) {
-            values[i] = ValueNoise.sample3(1L, rng.nextDouble(-5000, 5000), rng.nextDouble(-5000, 5000),
-                    rng.nextDouble(-5000, 5000));
-        }
-        Arrays.sort(values);
-        return values;
     }
 }
