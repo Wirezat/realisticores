@@ -147,6 +147,19 @@ Iron formations shed grains from every few hundred blocks of their belt:
 | Raw hematite | 400 blocks | getting closer |
 | Pyrolusite | 90 blocks | the belt is near and carries manganese |
 
+Where a trail meets water (a river bed, a lake shore, the coast) or steep ground suddenly flattens, the heavy grains settle into **placers**: gravel and sand rich in one mineral, more of it close to the deposit.
+
+<img src=".github/assets/placers.png" alt="Gold-bearing gravel and sand, ilmenite gravel and sand, diamond-bearing gravel and sand, magnetite gravel and sand" width="568">
+
+| Placer | Deposit | Washing gives |
+| --- | --- | --- |
+| Gold-bearing Gravel, Gold-bearing Sand | porphyry copper | 2 to 5 gold nuggets |
+| Ilmenite Gravel, Ilmenite Sand | kimberlite | 1 to 3 ilmenite |
+| Diamond-bearing Gravel, Diamond-bearing Sand | kimberlite, rare | 1 natural diamond |
+| Magnetite Gravel, Magnetite Sand | iron formation | 1 to 3 raw magnetite |
+
+Mined, a placer drops its gravel or sand; with Silk Touch it drops itself. Washed with the pan it gives its mineral and one gravel or sand and is used up, Silk Touch or not. A placer turns off with the ore switch of its mineral.
+
 - **Iron pan.** Fill it with water and use it on sand, gravel or dirt. It washes the sediment, weighs the indicator grains it finds and keeps them. Efficiency washes faster, Fortune collects more grains, Silk Touch leaves the block in place for half the yield.
 - **Trail Sense.** An enchantment for the pan, found as a book in shipwreck and buried treasure. After a wash, a trail of ghostly flames leads from the panning spot toward the source of the grains.
 - **Kimberlite map and porphyry map.** Sold by cartographers, found in mineshafts and desert pyramids. Used, each turns into a map to a trail point of the nearest kimberlite field or porphyry copper deposit.
@@ -169,6 +182,7 @@ A **seed crystal** speeds the press up: bort (8 uses, double speed) or a natural
 Configs live in `config/realisticores/` and reload while the game runs; changes apply to newly generated chunks. Every value is documented in the files themselves.
 
 - **`main.toml`** has a section per deposit under `[deposits]`: `enabled` switches the deposit, and one switch per ore decides which ores it carries (all on by default). A deposit that is on always forms with its rocks and soils; a switched-off ore is replaced by plain rock, so the deposit stays whole: with diamonds off, kimberlite pipes still form, just without diamonds. Ores shared by several deposits, like pyrite or siderite, are switched per deposit.
+- **`[placer]`** in `main.toml` switches placers and sets how thin a trail may get before none form and how a slope break is measured. Share and yield of each placer mineral are set in the deposit data.
 - **One file per deposit** sets its shape, size, rarity and how much of each zone becomes ore.
 
 ## Commands
