@@ -15,7 +15,7 @@ The ores follow the depth below the local ground, as heat did in the real veins:
 
 Most ore sits in steep **ore shoots** that cover about a third of a vein; between them the quartz is nearly barren. A third of the districts are barren in gold and silver, a third poor and a third rich; cinnabar, stibnite, galena and sphalerite are the same everywhere, so every district gives redstone.
 
-Cinnabar ore drops redstone and glows when touched, like redstone ore. Silver counts as silver for other mods (`c:raw_materials/silver`), stibnite as antimony, galena as lead and sphalerite as zinc. Without other mods: raw silver is an armor trim material, stibnite makes black dye, galena gray dye, and vein quartz is cut into a block of quartz in the stonecutter.
+Cinnabar ore drops redstone and glows when touched, like redstone ore. Silver counts as silver for other mods (`c:raw_materials/silver`), stibnite as antimony, galena as lead and sphalerite as zinc. Without other mods: raw silver is an armor trim material and clerics buy it like gold ingots, stibnite makes black dye, galena gray dye, sphalerite roasts to white dye, and vein quartz is cut into a block of quartz in the stonecutter.
 
 ## Indicators
 

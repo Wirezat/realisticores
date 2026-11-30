@@ -48,7 +48,7 @@ public class RealisticOres {
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> invalidateConfig());
         NeoForge.EVENT_BUS.addListener(PlacePieces::onUse);
         NeoForge.EVENT_BUS.addListener(SurveyEvents::onTrades);
-        NeoForge.EVENT_BUS.addListener(NaturalDiamondTrades::onTrades);
+        NeoForge.EVENT_BUS.addListener(MineralTrades::onTrades);
         NeoForge.EVENT_BUS.addListener(SurveyEvents::onLoot);
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
                 LocateDepositCommand.register(event.getDispatcher()));
