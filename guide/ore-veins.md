@@ -25,7 +25,7 @@ Cinnabar ore drops redstone and glows when touched, like redstone ore. Silver co
 | Redstone (cinnabar) | 100 blocks | getting closer |
 | Galena | 60 blocks | the veins are near |
 
-The colour of the gold in the pan shows the district: violet rich, red poor, brown barren, pale too few grains to tell.
+The shape of the gold in the pan shows the distance: angular grains within about 100 blocks of the district, rounded ones up to 200 blocks, flat flakes beyond. How rich the district is shows only in how much gold the pan holds.
 
 ## Placers
 

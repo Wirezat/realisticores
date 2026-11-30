@@ -56,17 +56,17 @@ Rare, huge tilted layers on the old cratons, the deep iron source. A rich hemati
 
 <img src=".github/assets/granite_greisen.png" alt="Greisen, greisen cassiterite ore, vein quartz, vein quartz wolframite ore, skarn, skarn scheelite ore, marble, marble lapis lazuli ore" width="568">
 
-The early tin. Granite domes in hilly ground carry a cap of grey greisen with cassiterite, wolframite, fluorite, topaz and lithium mica, and a swarm of steep quartz veins rising above it, rich in tin. Some domes are barren, some rich; the colour of the cassiterite in the pan tells which. A fifth hold a skarn lens with marble, the only lapis ore while lapis is on. [Details](guide/granite-greisen.md)
+The early tin. Granite domes in hilly ground carry a cap of grey greisen with cassiterite, wolframite, fluorite, topaz and lithium mica, and a swarm of steep quartz veins rising above it, rich in tin. Some domes are barren, some rich; the more cassiterite in the pan, the richer. A fifth hold a skarn lens with marble, the only lapis ore while lapis is on. [Details](guide/granite-greisen.md)
 
 ### Ore veins
 
 <img src=".github/assets/ore_veins.png" alt="Sinter, sinter cinnabar ore, bleached andesite, bleached andesite cinnabar ore, vein quartz cinnabar ore, vein quartz gold ore, vein quartz silver ore, vein quartz galena ore" width="568">
 
-The only redstone. Swarms of steep quartz veins under an andesite cover in hilly ground, graded by depth: cinnabar (redstone) and stibnite near the top, gold and silver below, galena and sphalerite deep in the deepslate. White sinter terraces with hot-spring pools and bleached andesite mark the vein heads. Some districts are barren in gold and silver, some rich; the colour of the gold in the pan tells which. [Details](guide/ore-veins.md)
+The only redstone. Swarms of steep quartz veins under an andesite cover in hilly ground, graded by depth: cinnabar (redstone) and stibnite near the top, gold and silver below, galena and sphalerite deep in the deepslate. White sinter terraces with hot-spring pools and bleached andesite mark the vein heads. Some districts are barren in gold and silver, some rich; the more gold in the pan, the richer. [Details](guide/ore-veins.md)
 
 ## Prospecting
 
-Deposits shed **indicator minerals** that erosion carries downhill. Wash sediment with the pan: which grains you find, and how many, tell you how close the source is. Where a trail meets water or steep ground flattens, heavy grains settle into **placers**: gravel and sand rich in gold, ilmenite, magnetite, diamond, cassiterite or topaz. Mined, a placer drops plain gravel or sand, with Silk Touch itself; washed, it gives its mineral. Each deposit's details list its indicators and placers.
+Deposits shed **indicator minerals** that erosion carries downhill. Wash sediment with the pan: which grains you find, and how many, tell you how close the source is. Grains show how far they came: gold is angular near its source, rounded further on and flattened to flakes far away; cassiterite goes from angular to rounded. Pyrope keeps its colour, which tells the grade of its pipe. Where a trail meets water or steep ground flattens, heavy grains settle into **placers**: gravel and sand rich in gold, ilmenite, magnetite, diamond, cassiterite or topaz. Mined, a placer drops plain gravel or sand, with Silk Touch itself; washed, it gives its mineral. Each deposit's details list its indicators and placers.
 
 <img src=".github/assets/placers.png" alt="Gold-bearing gravel and sand, ilmenite gravel and sand, diamond-bearing gravel and sand, magnetite gravel and sand" width="568">
 
@@ -94,6 +94,7 @@ Configs live in `config/realisticores/` and reload while the game runs; changes 
 - **`main.toml`** has a section per deposit under `[deposits]`: `enabled` switches the deposit, and one switch per ore decides which ores it carries (all on by default). A deposit that is on always forms with its rocks and soils; a switched-off ore is replaced by plain rock, so the deposit stays whole: with diamonds off, kimberlite pipes still form, just without diamonds. Ores shared by several deposits, like pyrite or siderite, are switched per deposit.
 - **`[placer]`** in `main.toml` switches placers and sets how thin a trail may get before none form and how a slope break is measured. Share and yield of each placer mineral are set in the deposit data.
 - **One file per deposit** sets its shape, size, rarity and how much of each zone becomes ore.
+- **Pan looks.** An indicator in the deposit data may set `look`: `by` is `way` or `grade`, `sprites` names sprites in `textures/gui/sprites/pan/`. By way, the trail length is split into equal parts, one sprite each, the last one to the end of the trail. By grade, exactly four sprites: pale (under 5 g), barren, poor, rich. Without `look` the pan shows the item.
 
 ## Commands
 

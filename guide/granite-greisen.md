@@ -23,7 +23,7 @@ Every find has a use without other mods: cassiterite, fluorite, topaz and sphale
 | Topaz | 250 blocks | getting closer |
 | Wolframite | 150 blocks | the dome is near |
 
-The colour of the cassiterite in the pan shows the dome: violet rich, red poor, brown barren, pale too few grains to tell.
+The shape of the cassiterite in the pan shows the distance: angular grains within about 250 blocks of the dome, rounded ones further away. How rich the dome is shows only in how much cassiterite the pan holds.
 
 ## Placers
 

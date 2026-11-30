@@ -30,6 +30,8 @@ Porphyry copper deposits sit on high ground, and streams wash their grains down 
 | Gold nugget | 250 blocks | getting closer |
 | Chalcopyrite | 80 blocks | the deposit is near |
 
+The shape of the gold in the pan shows the distance: angular grains within about 83 blocks of the deposit, rounded ones up to 167 blocks, flat flakes beyond.
+
 ## Placers
 
 Where the trail meets water or steep ground flattens, its heavy grains settle in gravel and sand.
