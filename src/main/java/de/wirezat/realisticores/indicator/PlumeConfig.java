@@ -51,7 +51,8 @@ public final class PlumeConfig {
                     "Length in blocks over which " + indicator.id() + " falls to 1/e.");
             Supplier<Double> peak = decimal(b, key + "Peak", indicator.peak(), 0.0, 1.0,
                     "Measured share of " + indicator.id() + " next to the " + source + "; 1 is 100 g per wash.");
-            indicators.add(() -> new PlumeParams.IndicatorParams(indicator.id(), length.get(), peak.get()));
+            indicators.add(() -> new PlumeParams.IndicatorParams(indicator.id(), length.get(), peak.get(),
+                    indicator.look()));
         }
         b.pop();
         return () -> new PlumeParams(stepLength.get(), maxLength.get(), inertia.get(), flatSlope.get(),

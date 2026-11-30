@@ -22,7 +22,8 @@
   ],
   "indicators": [
     {"id": "cassiterite", "item": "realisticores:cassiterite", "length": 500.0, "peak": 0.5, "pitch": 0.9,
-     "placer": {"share": 0.4, "yield": [1, 3], "ore": "cassiterite"}},
+     "placer": {"share": 0.4, "yield": [1, 3], "ore": "cassiterite"},
+     "look": {"by": "way", "sprites": ["cassiterite_angular", "cassiterite_rounded"]}},
     {"id": "topaz", "item": "realisticores:topaz", "length": 250.0, "peak": 0.2, "pitch": 1.6,
      "placer": {"share": 0.05, "yield": [1, 1], "ore": "topaz"}},
     {"id": "wolframite", "item": "realisticores:wolframite", "length": 150.0, "peak": 0.3, "pitch": 0.6}

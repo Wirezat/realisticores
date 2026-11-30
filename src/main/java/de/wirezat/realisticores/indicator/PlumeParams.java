@@ -1,7 +1,9 @@
 package de.wirezat.realisticores.indicator;
 
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.ore.Look;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Indicator mineral trail settings.
@@ -38,7 +40,8 @@ public record PlumeParams(double stepLength, double maxLength, double inertia, d
      */
     public static List<IndicatorParams> indicatorsOf(String depositId) {
         return OreConfig.registry().deposits().get(depositId).indicators().stream()
-                .map(indicator -> new IndicatorParams(indicator.id(), indicator.length(), indicator.peak())).toList();
+                .map(indicator -> new IndicatorParams(indicator.id(), indicator.length(), indicator.peak(),
+                        indicator.look())).toList();
     }
 
     /**
@@ -47,7 +50,8 @@ public record PlumeParams(double stepLength, double maxLength, double inertia, d
      * @param id indicator id
      * @param length trail length in blocks over which the grains fall to 1/e
      * @param peak density of the mineral next to the deposit, 0 to 1; 1 is 100 g per wash
+     * @param look how the mineral looks in the pan, empty to show its item
      */
-    public record IndicatorParams(String id, double length, double peak) {
+    public record IndicatorParams(String id, double length, double peak, Optional<Look> look) {
     }
 }

@@ -1,8 +1,10 @@
 package de.wirezat.realisticores.ore;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonParser;
 import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
@@ -72,5 +74,30 @@ class DepositRegistryTest {
         assertEquals(Optional.of("cassiterite"), tin.ore());
         assertEquals(0.05, indicator(greisen, "topaz").placer().orElseThrow().share());
         assertTrue(indicator(greisen, "wolframite").placer().isEmpty());
+    }
+
+    @Test
+    void readsPanLooks() {
+        DepositRegistry registry = DepositRegistry.load();
+        Look gold = indicator(registry.deposits().get("ore_veins"), "gold").look().orElseThrow();
+        assertEquals(new Look(true, List.of("gold_angular", "gold_rounded", "gold_flaky")), gold);
+        assertEquals(gold, indicator(registry.deposits().get("porphyry_copper"), "gold").look().orElseThrow());
+        assertEquals(new Look(true, List.of("cassiterite_angular", "cassiterite_rounded")),
+                indicator(registry.deposits().get("granite_greisen"), "cassiterite").look().orElseThrow());
+        assertEquals(new Look(false, List.of("pyrope_pale", "pyrope_brown", "pyrope", "pyrope_violet")),
+                indicator(registry.deposits().get("kimberlite_pipe"), "pyrope").look().orElseThrow());
+        assertTrue(indicator(registry.deposits().get("ore_veins"), "galena").look().isEmpty());
+    }
+
+    @Test
+    void brokenLookFailsToLoad() {
+        for (String look : List.of("{\"by\": \"colour\", \"sprites\": [\"a\"]}",
+                "{\"by\": \"way\", \"sprites\": []}",
+                "{\"by\": \"grade\", \"sprites\": [\"a\", \"b\", \"c\"]}", "{\"by\": \"way\"}")) {
+            String indicator = "{\"id\": \"gold\", \"look\": " + look + "}";
+            IllegalArgumentException e = assertThrows(IllegalArgumentException.class,
+                    () -> DepositRegistry.look(JsonParser.parseString(indicator).getAsJsonObject()));
+            assertTrue(e.getMessage().contains("gold"));
+        }
     }
 }

@@ -8,6 +8,7 @@ import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.indicator.PlumePath;
 import de.wirezat.realisticores.indicator.TrailSource;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.world.level.ChunkPos;
@@ -18,7 +19,7 @@ class PlacerTrailsTest {
     }
 
     private static final PlumeParams PARAMS = new PlumeParams(8.0, 2000.0, 0.8, 0.02, 20.0, 0.05, 0.5, 0.5, 0.3,
-            12.0, List.of(new PlumeParams.IndicatorParams("gold", 250.0, 0.3)));
+            12.0, List.of(new PlumeParams.IndicatorParams("gold", 250.0, 0.3, Optional.empty())));
     private static final PlumePath<Source> PATH = new PlumePath<>(new Source(0, 0, 10.0),
             new double[] {0.0, 100.0, 200.0}, new double[] {0.0, 0.0, 0.0}, new double[] {0.0, 100.0, 200.0}, 1.0);
 

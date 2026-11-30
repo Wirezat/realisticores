@@ -11,7 +11,8 @@ import java.util.Optional;
  * @param peak default density next to the deposit, 0 to 1; 1 is 100 g per wash
  * @param pitch pitch of the chime played when a wash holds this mineral
  * @param placer how the mineral forms placers, empty if it does not
+ * @param look how the mineral looks in the pan, empty to show its item
  */
 public record Indicator(String id, String item, double length, double peak, float pitch,
-        Optional<Placer> placer) {
+        Optional<Placer> placer, Optional<Look> look) {
 }

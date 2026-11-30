@@ -13,7 +13,8 @@
   "indicators": [
     {"id": "tourmaline", "item": "realisticores:tourmaline", "length": 500.0, "peak": 0.5, "pitch": 0.7},
     {"id": "gold", "item": "minecraft:gold_nugget", "length": 250.0, "peak": 0.3, "pitch": 1.1,
-     "placer": {"share": 0.25, "yield": [2, 5], "ore": "gossan_gold"}},
+     "placer": {"share": 0.25, "yield": [2, 5], "ore": "gossan_gold"},
+     "look": {"by": "way", "sprites": ["gold_angular", "gold_rounded", "gold_flaky"]}},
     {"id": "chalcopyrite", "item": "realisticores:chalcopyrite", "length": 80.0, "peak": 0.5, "pitch": 1.5}
   ]
 }

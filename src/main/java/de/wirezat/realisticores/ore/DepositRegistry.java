@@ -90,9 +90,38 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
                     indicator.get("length").getAsDouble(), indicator.get("peak").getAsDouble(),
                     indicator.get("pitch").getAsFloat(),
                     indicator.has("placer") ? Optional.of(placer(indicator.getAsJsonObject("placer")))
-                            : Optional.empty()));
+                            : Optional.empty(),
+                    indicator.has("look") ? Optional.of(look(indicator)) : Optional.empty()));
         }
         return List.copyOf(indicators);
+    }
+
+    /**
+     * Reads how an indicator mineral looks in the pan.
+     *
+     * @param indicator an indicator object with a {@code look}: {@code by} is {@code way} or {@code grade},
+     *     {@code sprites} the sprite names
+     * @return the look
+     * @throws IllegalArgumentException naming the indicator if a field is missing, {@code by} is unknown or the
+     *     number of sprites does not fit it
+     */
+    static Look look(JsonObject indicator) {
+        JsonObject look = indicator.getAsJsonObject("look");
+        String where = "Pan look of indicator " + indicator.get("id").getAsString() + ": ";
+        if (!look.has("by") || !look.has("sprites")) {
+            throw new IllegalArgumentException(where + "needs by and sprites");
+        }
+        String by = look.get("by").getAsString();
+        if (!by.equals("way") && !by.equals("grade")) {
+            throw new IllegalArgumentException(where + "unknown basis " + by + ", expected way or grade");
+        }
+        List<String> sprites = new ArrayList<>();
+        look.getAsJsonArray("sprites").forEach(sprite -> sprites.add(sprite.getAsString()));
+        try {
+            return new Look(by.equals("way"), sprites);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(where + e.getMessage(), e);
+        }
     }
 
     /**
