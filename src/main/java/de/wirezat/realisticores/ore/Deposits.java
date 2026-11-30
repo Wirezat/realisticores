@@ -6,13 +6,15 @@ import de.wirezat.realisticores.greisen.GraniteGreisen;
 import de.wirezat.realisticores.ironformation.IronFormationDeposit;
 import de.wirezat.realisticores.kimberlite.KimberlitePipe;
 import de.wirezat.realisticores.porphyry.PorphyryCopper;
+import de.wirezat.realisticores.veins.OreVeins;
 import java.util.ArrayList;
 import java.util.List;
 
 /** All deposit kinds of the mod, in the order they are carved into a chunk. */
 public final class Deposits {
     public static final List<DepositType> ALL = List.of(KimberlitePipe.INSTANCE, CoalBasin.INSTANCE,
-            PorphyryCopper.INSTANCE, BogIronDeposit.INSTANCE, IronFormationDeposit.INSTANCE, GraniteGreisen.INSTANCE);
+            PorphyryCopper.INSTANCE, BogIronDeposit.INSTANCE, IronFormationDeposit.INSTANCE, GraniteGreisen.INSTANCE,
+            OreVeins.INSTANCE);
 
     private Deposits() {
     }

@@ -257,5 +257,8 @@
   "block.realisticores.vein_quartz_gold_ore": "Golderz in Gangquarz",
   "block.realisticores.vein_quartz_silver_ore": "Silbererz in Gangquarz",
   "block.realisticores.vein_quartz_galena_ore": "Bleiglanzerz in Gangquarz",
-  "block.realisticores.vein_quartz_sphalerite_ore": "Sphaleriterz in Gangquarz"
+  "block.realisticores.vein_quartz_sphalerite_ore": "Sphaleriterz in Gangquarz",
+  "command.realisticores.locate.ore_veins": "Erzgang-Revier",
+  "jei.realisticores.prospecting.ore_veins.name": "Erzgänge",
+  "jei.realisticores.prospecting.ore_veins": "Am besten in Bächen unter Hügelland anfangen, gern nahe Andesit. Die Farbe des Goldes in der oberen Pfannenzeile zeigt das Revier: violett reich an Gold und Silber, rot arm, braun taub. Blass heißt, es ist noch zu wenig. Zinnober- und Bleiglanzkörner führen zu den Gängen selbst; dort auf weißen Sinter und gebleichten Andesit achten."
 }

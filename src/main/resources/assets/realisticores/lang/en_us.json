@@ -257,5 +257,8 @@
   "block.realisticores.vein_quartz_gold_ore": "Vein Quartz Gold Ore",
   "block.realisticores.vein_quartz_silver_ore": "Vein Quartz Silver Ore",
   "block.realisticores.vein_quartz_galena_ore": "Vein Quartz Galena Ore",
-  "block.realisticores.vein_quartz_sphalerite_ore": "Vein Quartz Sphalerite Ore"
+  "block.realisticores.vein_quartz_sphalerite_ore": "Vein Quartz Sphalerite Ore",
+  "command.realisticores.locate.ore_veins": "Ore Vein District",
+  "jei.realisticores.prospecting.ore_veins.name": "Ore Veins",
+  "jei.realisticores.prospecting.ore_veins": "Start in streams below hilly ground, best near andesite. The colour of the gold in the top pan row shows the district: violet rich in gold and silver, red poor, brown barren. Pale means there is still too little. Cinnabar and galena grains lead to the veins themselves; look for white sinter and bleached andesite."
 }

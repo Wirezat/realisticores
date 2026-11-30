@@ -29,6 +29,33 @@ class DepositRegistryTest {
     }
 
     @Test
+    void readsOreVeins() {
+        Deposit veins = DepositRegistry.load().deposits().get("ore_veins");
+        assertEquals(List.of("cinnabar", "stibnite", "vein_gold", "silver", "galena", "sphalerite"),
+                veins.minerals().stream().map(Mineral::ore).toList());
+        Mineral cinnabar = veins.minerals().get(0);
+        assertEquals(List.of("VEIN_TOP", "SINTER", "BLEACHED"), cinnabar.zones());
+        assertEquals(0.085, cinnabar.fraction());
+        Mineral silver = veins.minerals().get(3);
+        assertEquals(List.of("VEIN_BOILING", "VEIN_DEEP"), silver.zones());
+        assertTrue(silver.graded() && veins.minerals().get(2).graded() && !cinnabar.graded());
+        assertEquals(List.of("gold", "cinnabar", "galena"), veins.indicators().stream().map(Indicator::id).toList());
+        Placer gold = indicator(veins, "gold").placer().orElseThrow();
+        assertEquals(0.25, gold.share());
+        assertEquals(Optional.of("vein_gold"), gold.ore());
+        assertTrue(indicator(veins, "cinnabar").placer().isEmpty());
+    }
+
+    @Test
+    void goldPlacersOfBothDepositsWashAlike() {
+        DepositRegistry registry = DepositRegistry.load();
+        Placer porphyry = indicator(registry.deposits().get("porphyry_copper"), "gold").placer().orElseThrow();
+        Placer veins = indicator(registry.deposits().get("ore_veins"), "gold").placer().orElseThrow();
+        assertEquals(porphyry.minYield(), veins.minYield());
+        assertEquals(porphyry.maxYield(), veins.maxYield());
+    }
+
+    @Test
     void readsGraniteGreisen() {
         Deposit greisen = DepositRegistry.load().deposits().get("granite_greisen");
         Mineral cassiterite = greisen.minerals().stream().filter(m -> m.ore().equals("cassiterite")).findFirst()
