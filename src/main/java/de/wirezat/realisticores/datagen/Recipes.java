@@ -270,8 +270,8 @@ final class Recipes extends RecipeProvider {
     }
 
     /**
-     * Gives the granite greisen finds their vanilla uses: dyes, arrows of poison from arsenic and a red firework star
-     * from lithium.
+     * Gives the granite greisen finds their vanilla uses: dyes, arrows of poison from arsenic, a red firework star
+     * from lithium, topaz as spyglass lens and sphalerite roasted to zinc white.
      *
      * @param output recipe sink
      */
@@ -298,6 +298,21 @@ final class Recipes extends RecipeProvider {
                 .requires(ModItems.ZINNWALDITE)
                 .unlockedBy("has_zinnwaldite", has(ModItems.ZINNWALDITE))
                 .save(output, id("red_firework_star_from_zinnwaldite"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, Items.SPYGLASS)
+                .define('T', ModItems.TOPAZ)
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .pattern("T")
+                .pattern("C")
+                .pattern("C")
+                .unlockedBy("has_topaz", has(ModItems.TOPAZ))
+                .save(output, id("spyglass_from_topaz"));
+        Ingredient sphalerite = Ingredient.of(ModItems.SPHALERITE);
+        SimpleCookingRecipeBuilder.smelting(sphalerite, RecipeCategory.MISC, Items.WHITE_DYE, 0.1F, SMELTING_TIME)
+                .unlockedBy("has_sphalerite", has(ModItems.SPHALERITE))
+                .save(output, id("white_dye_from_smelting_sphalerite"));
+        SimpleCookingRecipeBuilder.blasting(sphalerite, RecipeCategory.MISC, Items.WHITE_DYE, 0.1F, BLASTING_TIME)
+                .unlockedBy("has_sphalerite", has(ModItems.SPHALERITE))
+                .save(output, id("white_dye_from_blasting_sphalerite"));
     }
 
     /**

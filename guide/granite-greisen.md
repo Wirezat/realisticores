@@ -13,7 +13,7 @@ Granite domes form in groups on hilly ground (terrain at the centre at least Y 7
 
 A third of the domes are barren (traces of tin), a third poor and a third rich in tin and tungsten. Cassiterite counts as tin for other mods (`c:raw_materials/tin`), wolframite and scheelite as tungsten, sphalerite as zinc and zinnwaldite as lithium.
 
-Every find has a use without other mods: cassiterite, fluorite, topaz and sphalerite are armor trim materials; cassiterite makes brown dye, wolframite black, fluorite purple and scheelite light blue dye; arsenopyrite turns eight arrows into arrows of poison; zinnwaldite with gunpowder makes a red firework star.
+Every find has a use without other mods: cassiterite, fluorite, topaz and sphalerite are armor trim materials; cassiterite makes brown dye, wolframite black, fluorite purple and scheelite light blue dye; arsenopyrite turns eight arrows into arrows of poison; zinnwaldite with gunpowder makes a red firework star; topaz is the lens of a spyglass; sphalerite roasts in a furnace to white dye, as zinc white. Tourmaline, molybdenite and pyrite are used as in the [porphyry copper deposits](porphyry-copper.md): a heavy weighted pressure plate, an anvil with one iron block less, a pyrite striker.
 
 ## Indicators
 

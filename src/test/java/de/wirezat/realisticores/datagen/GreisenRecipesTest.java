@@ -48,6 +48,21 @@ class GreisenRecipesTest {
     }
 
     @Test
+    void spyglassFromTopaz() throws IOException {
+        String json = recipe("spyglass_from_topaz");
+        assertTrue(json.contains("\"minecraft:spyglass\""), json);
+        assertTrue(json.contains("realisticores:topaz"), json);
+        assertTrue(json.contains("c:ingots/copper"), json);
+    }
+
+    @Test
+    void sphaleriteRoastsToZincWhite() throws IOException {
+        for (String name : new String[] {"white_dye_from_smelting_sphalerite", "white_dye_from_blasting_sphalerite"}) {
+            assertTrue(recipe(name).contains("\"minecraft:white_dye\""), name);
+        }
+    }
+
+    @Test
     void marbleLapisDropsLikeVanillaLapis() throws IOException {
         String json = data("loot_table/blocks/marble_lapis_ore");
         assertTrue(json.contains("\"min\": 4.0") && json.contains("\"max\": 9.0"), json);
