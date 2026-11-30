@@ -50,6 +50,15 @@ public final class GreisenShape {
     }
 
     /**
+     * The part of a dome at a position.
+     *
+     * @param zone the zone
+     * @param shoot ore shoot factor on the ore shares, 1 outside the veins
+     */
+    public record Part(Zone zone, double shoot) {
+    }
+
+    /**
      * The skarn lens on the flank of a dome.
      *
      * @param x world X of its centre
@@ -132,14 +141,27 @@ public final class GreisenShape {
      * @return the zone, empty outside the dome, its veins and its lens
      */
     public Optional<Zone> zoneAt(Column column, int x, int y, int z) {
+        return partAt(column, x, y, z).map(Part::zone);
+    }
+
+    /**
+     * Gives the part of a dome at a height of a worked-out column, with the ore shoot factor in its veins.
+     *
+     * @param column the column
+     * @param x world X of the column
+     * @param y world Y
+     * @param z world Z of the column
+     * @return the part, empty outside the dome, its veins and its lens
+     */
+    public Optional<Part> partAt(Column column, int x, int y, int z) {
         Dome dome = column.dome();
         if (y <= column.top() && y >= column.base()) {
-            return Optional.of(column.top() - y < column.cap() ? Zone.GREISEN : Zone.GRANITE);
+            return Optional.of(new Part(column.top() - y < column.cap() ? Zone.GREISEN : Zone.GRANITE, 1.0));
         }
         if (column.lens() != null) {
             Optional<Zone> lens = inLens(column.lens(), x, y, z);
             if (lens.isPresent()) {
-                return lens;
+                return Optional.of(new Part(lens.get(), 1.0));
             }
         }
         if (y > column.top()) {
@@ -156,7 +178,7 @@ public final class GreisenShape {
                 double half = vein.halfWidth() * VeinBody.swell(vein.seed(), along, y)
                         * thinning(vein, column, along, y);
                 if (distance <= half) {
-                    return Optional.of(Zone.VEIN);
+                    return Optional.of(new Part(Zone.VEIN, VeinBody.shoot(vein.seed(), along, y)));
                 }
             }
         }

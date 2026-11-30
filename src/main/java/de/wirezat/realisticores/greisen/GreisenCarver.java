@@ -14,6 +14,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
@@ -30,6 +31,7 @@ public final class GreisenCarver {
             "arsenopyrite", Map.of(Zone.VEIN, 0.5),
             "fluorite", Map.of(Zone.VEIN, 2.0 / 3.0),
             "tourmaline", Map.of(Zone.VEIN, 0.5));
+    private static final Set<String> SHOOT_ORES = Set.of("cassiterite", "wolframite", "arsenopyrite");
     private static final String BANDED = "lapis";
     private static final double BAND_STRETCH = 2.0;
 
@@ -83,10 +85,11 @@ public final class GreisenCarver {
                     if (!chunk.getBlockState(pos.set(x, y, z)).is(BlockTags.BASE_STONE_OVERWORLD)) {
                         continue;
                     }
-                    Optional<Zone> zone = shape.zoneAt(column, x, y, z);
-                    if (zone.isPresent()) {
-                        BlockState ore = ore(seed, dome, ores.get(zone.get()), zone.get(), x, y, z);
-                        chunk.setBlockState(pos, ore != null ? ore : rock(zone.get()), false);
+                    Optional<GreisenShape.Part> part = shape.partAt(column, x, y, z);
+                    if (part.isPresent()) {
+                        Zone zone = part.get().zone();
+                        BlockState ore = ore(seed, dome, ores.get(zone), zone, part.get().shoot(), x, y, z);
+                        chunk.setBlockState(pos, ore != null ? ore : rock(zone), false);
                         changed = true;
                     }
                 }
@@ -102,17 +105,17 @@ public final class GreisenCarver {
      * @param dome the dome, for its grade and its lapis layers
      * @param ores ore blocks of the zone
      * @param zone the zone
+     * @param shoot ore shoot factor at the position, 1 outside the veins
      * @param x world X
      * @param y world Y
      * @param z world Z
      * @return the ore block, null for plain rock
      */
-    static BlockState ore(long seed, Dome dome, List<OreBlock> ores, Zone zone, int x, int y, int z) {
+    static BlockState ore(long seed, Dome dome, List<OreBlock> ores, Zone zone, double shoot, int x, int y, int z) {
         double taken = 0.0;
         for (OreBlock ore : ores) {
             ActiveMineral mineral = ore.mineral();
-            double share = mineral.fraction() * ZONE_FACTORS.getOrDefault(mineral.ore(), Map.of()).getOrDefault(zone,
-                    1.0) * (mineral.graded() ? dome.grade() : 1.0);
+            double share = share(mineral, zone, dome.grade(), shoot);
             if (share <= 0.0) {
                 continue;
             }
@@ -126,6 +129,20 @@ public final class GreisenCarver {
             taken += share;
         }
         return null;
+    }
+
+    /**
+     * Gives the share of the blocks of a zone that a mineral takes.
+     *
+     * @param mineral the mineral
+     * @param zone the zone
+     * @param grade grade of the dome, applied to graded minerals
+     * @param shoot ore shoot factor, applied to the ore minerals only
+     * @return share of the blocks in [0, 1) for sane settings
+     */
+    static double share(ActiveMineral mineral, Zone zone, double grade, double shoot) {
+        return mineral.fraction() * ZONE_FACTORS.getOrDefault(mineral.ore(), Map.of()).getOrDefault(zone, 1.0)
+                * (mineral.graded() ? grade : 1.0) * (SHOOT_ORES.contains(mineral.ore()) ? shoot : 1.0);
     }
 
     /**
