@@ -59,9 +59,9 @@ public final class GreisenConfig {
                 "Thinnest vein in blocks.");
         Supplier<Integer> maxVeinWidth = integer(b, "maxVeinWidth", d.veinWidth().max(), 1, 16,
                 "Thickest vein in blocks.");
-        Supplier<Integer> minVeinLength = integer(b, "minVeinLength", d.veinLength().min(), 4, 400,
+        Supplier<Integer> minVeinLength = integer(b, "minVeinLength", d.veinLength().min(), 30, 400,
                 "Shortest vein in blocks.");
-        Supplier<Integer> maxVeinLength = integer(b, "maxVeinLength", d.veinLength().max(), 4, 400,
+        Supplier<Integer> maxVeinLength = integer(b, "maxVeinLength", d.veinLength().max(), 30, 400,
                 "Longest vein in blocks.");
         Supplier<Integer> minVeinHeight = integer(b, "minVeinHeight", d.veinHeight().min(), 1, 200,
                 "Least height a vein rises above the roof in blocks.");

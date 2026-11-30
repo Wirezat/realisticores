@@ -8,6 +8,7 @@ import de.wirezat.realisticores.ore.MineralRoll;
 import de.wirezat.realisticores.worldgen.Bands;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
+import de.wirezat.realisticores.worldgen.VeinBody;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -67,7 +68,7 @@ public final class GreisenCarver {
         int bottomY = Math.max(chunk.getMinBuildHeight(), GreisenShape.BASE - GreisenShape.FRAY);
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (Dome dome : domes) {
-            int topY = dome.roofY() + params.veinHeight().max();
+            int topY = dome.roofY() + params.veinHeight().max() + (int) VeinBody.FRAY;
             ChunkColumns.forEach(chunkPos, (localX, localZ, x, z) -> {
                 double dx = x - dome.x();
                 double dz = z - dome.z();

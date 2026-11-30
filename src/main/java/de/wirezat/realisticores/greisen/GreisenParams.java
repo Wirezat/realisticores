@@ -37,7 +37,7 @@ public record GreisenParams(int cellSize, double chance, double jitter, IntRange
     public static GreisenParams defaults() {
         return new GreisenParams(3000, 0.5, 0.3, new IntRange(1, 3), new IntRange(250, 600), new IntRange(60, 100),
                 new IntRange(25, 45), new IntRange(8, 16), new IntRange(15, 30), new IntRange(2, 4),
-                new IntRange(30, 120), new IntRange(20, 60), new DoubleRange(65.0, 90.0), 0.2, 75, 8,
+                new IntRange(45, 120), new IntRange(20, 60), new DoubleRange(65.0, 90.0), 0.2, 75, 8,
                 new PlumeParams(32.0, 1500.0, 0.6, 0.05, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
                         PlumeParams.indicatorsOf(GraniteGreisen.ID)));
     }

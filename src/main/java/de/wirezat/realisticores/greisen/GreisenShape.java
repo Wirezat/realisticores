@@ -3,6 +3,7 @@ package de.wirezat.realisticores.greisen;
 import de.wirezat.realisticores.worldgen.Memo;
 import de.wirezat.realisticores.worldgen.SplitMix64;
 import de.wirezat.realisticores.worldgen.ValueNoise;
+import de.wirezat.realisticores.worldgen.VeinBody;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -24,6 +25,8 @@ public final class GreisenShape {
     private static final int CACHE_LIMIT = 4096;
     private static final long VEIN_SALT = 0x5645494E53L;
     private static final long LENS_SALT = 0x4C454E53L;
+    private static final long RIM_SALT = 0x52494DL;
+    private static final double RIM_TAPER = 15.0;
 
     private final GreisenParams params;
     private final Memo<Long, List<Vein>> veins = new Memo<>(CACHE_LIMIT);
@@ -40,9 +43,10 @@ public final class GreisenShape {
      * @param halfWidth half its thickness
      * @param height how far it rises above the granite below it
      * @param slope horizontal shift across strike per block of height above the roof
+     * @param seed seed of its swelling, frayed ends and ore shoots
      */
-    private record Vein(double x, double z, double cos, double sin, double halfLength, double halfWidth, int height,
-            double slope) {
+    record Vein(double x, double z, double cos, double sin, double halfLength, double halfWidth, int height,
+            double slope, long seed) {
     }
 
     /**
@@ -141,13 +145,39 @@ public final class GreisenShape {
         if (y > column.top()) {
             double height = y - dome.roofY();
             for (Vein vein : column.veins()) {
-                if (y - column.top() <= vein.height()
-                        && Math.abs(across(vein, x, z) - height * vein.slope()) <= vein.halfWidth()) {
+                if (y - column.top() > vein.height() + VeinBody.FRAY) {
+                    continue;
+                }
+                double distance = Math.abs(across(vein, x, z) - height * vein.slope());
+                if (distance > 3.0 * vein.halfWidth()) {
+                    continue;
+                }
+                double along = along(vein, x, z);
+                double half = vein.halfWidth() * VeinBody.swell(vein.seed(), along, y)
+                        * thinning(vein, column, along, y);
+                if (distance <= half) {
                     return Optional.of(Zone.VEIN);
                 }
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * Gives how far a vein has thinned out at a point: frayed at its side ends and its top, and toward the dome rim.
+     *
+     * @param vein the vein
+     * @param column the column the point lies in
+     * @param along position along strike from the vein centre in blocks
+     * @param y world Y
+     * @return factor on the half width in [0, 1]; 0 beyond its ends and outside the rim
+     */
+    static double thinning(Vein vein, Column column, double along, int y) {
+        double edge = column.dome().radius() - VeinBody.FRAY
+                + VeinBody.FRAY * ValueNoise.sample2(vein.seed() ^ RIM_SALT, along, y, FRAY_WAVELENGTH);
+        double rim = Math.max(0.0, Math.min(1.0, (edge - column.r()) / RIM_TAPER));
+        return rim * VeinBody.taper(vein.seed(), along, y, vein.halfLength(), Double.NEGATIVE_INFINITY,
+                column.top() + vein.height());
     }
 
     /**
@@ -232,6 +262,18 @@ public final class GreisenShape {
     }
 
     /**
+     * Gives the position of a column along a vein's strike.
+     *
+     * @param vein the vein
+     * @param x world X
+     * @param z world Z
+     * @return signed distance from the vein centre along strike
+     */
+    private static double along(Vein vein, int x, int z) {
+        return (x - vein.x()) * vein.cos() + (z - vein.z()) * vein.sin();
+    }
+
+    /**
      * Gives the distance of a column across a vein's strike, at the height of the roof.
      *
      * @param vein the vein
@@ -244,7 +286,7 @@ public final class GreisenShape {
     }
 
     /**
-     * Tells whether a vein can pass through a column anywhere between the dome surface and its top.
+     * Tells whether a vein can pass through a column anywhere between the dome surface and its frayed top.
      *
      * @param vein the vein
      * @param dome the dome
@@ -254,15 +296,14 @@ public final class GreisenShape {
      * @return true if some height of the column lies in the vein
      */
     private static boolean crosses(Vein vein, Dome dome, double top, int x, int z) {
-        double along = (x - vein.x()) * vein.cos() + (z - vein.z()) * vein.sin();
-        if (Math.abs(along) > vein.halfLength()) {
+        if (Math.abs(along(vein, x, z)) > vein.halfLength() + VeinBody.FRAY) {
             return false;
         }
         double across = across(vein, x, z);
-        double low = Math.min((top - dome.roofY()) * vein.slope(), (top + vein.height() - dome.roofY()) * vein.slope());
-        double high = Math.max((top - dome.roofY()) * vein.slope(),
-                (top + vein.height() - dome.roofY()) * vein.slope());
-        return across >= low - vein.halfWidth() && across <= high + vein.halfWidth();
+        double bottom = (top - dome.roofY()) * vein.slope();
+        double peak = (top + vein.height() + VeinBody.FRAY - dome.roofY()) * vein.slope();
+        double margin = 3.0 * vein.halfWidth();
+        return across >= Math.min(bottom, peak) - margin && across <= Math.max(bottom, peak) + margin;
     }
 
     /**
@@ -277,6 +318,7 @@ public final class GreisenShape {
         List<Vein> list = new ArrayList<>();
         double spread = dome.capRadius() * VEIN_SPREAD;
         for (int i = params.veins().pick(rng); i > 0; i--) {
+            long seed = SplitMix64.mix(key ^ VEIN_SALT ^ i);
             double strike = dome.strike() + rng.nextDouble(-STRIKE_SPREAD, STRIKE_SPREAD);
             double cos = Math.cos(strike);
             double sin = Math.sin(strike);
@@ -285,7 +327,7 @@ public final class GreisenShape {
             double dip = Math.toRadians(params.veinDip().pick(rng));
             list.add(new Vein(dome.x() + along * cos - across * sin, dome.z() + along * sin + across * cos, cos, sin,
                     params.veinLength().pick(rng) / 2.0, params.veinWidth().pick(rng) / 2.0,
-                    params.veinHeight().pick(rng), Math.cos(dip) / Math.sin(dip)));
+                    params.veinHeight().pick(rng), Math.cos(dip) / Math.sin(dip), seed));
         }
         return List.copyOf(list);
     }

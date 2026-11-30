@@ -3,6 +3,7 @@ package de.wirezat.realisticores.greisen;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.wirezat.realisticores.worldgen.VeinBody;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.Optional;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.Test;
 class GreisenShapeTest {
     private static final long SEED = 11L;
     private static final GreisenShape SHAPE = new GreisenShape(GreisenParams.defaults());
+    private static final GreisenShape.Vein VEIN = new GreisenShape.Vein(0, 0, 1, 0, 40, 2, 40, 0.0, 7L);
 
     private static Dome dome(boolean skarn) {
         return new Dome(0, 0, 80, 100, 60, 35, 12, Stage.SLIGHT, skarn, 0.3, 1.0, 42L);
@@ -49,7 +51,7 @@ class GreisenShapeTest {
     void veinsRiseAboveCap() {
         Dome dome = dome(false);
         assertTrue(count(dome, 61, 130).getOrDefault(Zone.VEIN, 0) > 0);
-        assertEquals(0, count(dome, 122, 140).getOrDefault(Zone.VEIN, 0));
+        assertEquals(0, count(dome, 126, 140).getOrDefault(Zone.VEIN, 0));
     }
 
     @Test
@@ -82,12 +84,48 @@ class GreisenShapeTest {
                     if (zone(dome, x, y, z).filter(found -> found == Zone.VEIN).isPresent()) {
                         veins++;
                         double above = y - GreisenShape.top(dome, r);
-                        assertTrue(r < dome.radius() && above > 0 && above <= 60, x + " " + y + " " + z);
+                        assertTrue(r < dome.radius() && above > 0 && above <= 60 + VeinBody.FRAY,
+                                x + " " + y + " " + z);
                     }
                 }
             }
         }
         assertTrue(veins > 0);
+    }
+
+    @Test
+    void veinsThinOutAlongStrike() {
+        GreisenShape.Column column = SHAPE.column(dome(false), SEED, 0, 0);
+        int t = (int) Math.floor(column.top());
+        assertEquals(1.0, GreisenShape.thinning(VEIN, column, 0, t + 20));
+        double sum = 0.0;
+        for (int y = t + 5; y <= t + 30; y++) {
+            assertEquals(0.0, GreisenShape.thinning(VEIN, column, 40 + VeinBody.FRAY + 1, y));
+            sum += GreisenShape.thinning(VEIN, column, 40, y);
+        }
+        double mean = sum / 26;
+        assertTrue(mean > 0.0 && mean <= 0.34, Double.toString(mean));
+    }
+
+    @Test
+    void veinsThinOutUpward() {
+        GreisenShape.Column column = SHAPE.column(dome(false), SEED, 0, 0);
+        int t = (int) Math.floor(column.top());
+        double sum = 0.0;
+        for (int along = -20; along <= 20; along++) {
+            assertEquals(0.0, GreisenShape.thinning(VEIN, column, along, t + 40 + (int) VeinBody.FRAY + 1));
+            sum += GreisenShape.thinning(VEIN, column, along, t + 40);
+        }
+        double mean = sum / 41;
+        assertTrue(mean > 0.0 && mean <= 0.51, Double.toString(mean));
+    }
+
+    @Test
+    void veinsThinOutBeforeTheDomeRim() {
+        GreisenShape.Column inside = SHAPE.column(dome(false), SEED, 55, 0);
+        GreisenShape.Column rim = SHAPE.column(dome(false), SEED, 79, 0);
+        assertEquals(1.0, GreisenShape.thinning(VEIN, inside, 0, (int) Math.floor(inside.top()) + 5));
+        assertTrue(GreisenShape.thinning(VEIN, rim, 0, (int) Math.floor(rim.top()) + 5) <= 1.0 / 15.0);
     }
 
     @Test
