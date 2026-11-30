@@ -7,6 +7,10 @@
     "realisticores:diamond_placer_gravel",
     "realisticores:diamond_placer_sand",
     "realisticores:magnetite_placer_gravel",
-    "realisticores:magnetite_placer_sand"
+    "realisticores:magnetite_placer_sand",
+    "realisticores:cassiterite_placer_gravel",
+    "realisticores:cassiterite_placer_sand",
+    "realisticores:topaz_placer_gravel",
+    "realisticores:topaz_placer_sand"
   ]
 }

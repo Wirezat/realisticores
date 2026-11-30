@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:greisen_cassiterite_ore",
+  "tags": ["c:ores/cassiterite", "c:ores/tin"],
+  "xp": [
+    0,
+    1
+  ]
+}

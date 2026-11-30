@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/skarn"
+      },
+      {
+        "model": "realisticores:block/skarn_1"
+      },
+      {
+        "model": "realisticores:block/skarn_2"
+      },
+      {
+        "model": "realisticores:block/skarn_3"
+      }
+    ]
+  }
+}

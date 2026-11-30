@@ -27,6 +27,14 @@
     "#c:storage_blocks/raw_magnetite",
     "#c:storage_blocks/pyrolusite",
     "#c:storage_blocks/braunite",
-    "#c:storage_blocks/tigers_eye"
+    "#c:storage_blocks/tigers_eye",
+    "#c:storage_blocks/cassiterite",
+    "#c:storage_blocks/wolframite",
+    "#c:storage_blocks/arsenopyrite",
+    "#c:storage_blocks/fluorite",
+    "#c:storage_blocks/topaz",
+    "#c:storage_blocks/zinnwaldite",
+    "#c:storage_blocks/scheelite",
+    "#c:storage_blocks/sphalerite"
   ]
 }

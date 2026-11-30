@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/greisen"
+      },
+      {
+        "model": "realisticores:block/greisen_1"
+      },
+      {
+        "model": "realisticores:block/greisen_2"
+      },
+      {
+        "model": "realisticores:block/greisen_3"
+      }
+    ]
+  }
+}

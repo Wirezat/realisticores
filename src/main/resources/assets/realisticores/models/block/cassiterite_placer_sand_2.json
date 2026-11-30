@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "realisticores:block/cassiterite_placer_sand_2"
+  }
+}

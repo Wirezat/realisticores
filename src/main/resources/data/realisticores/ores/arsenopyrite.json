@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:greisen_arsenopyrite_ore",
+  "tags": ["c:ores/arsenopyrite", "c:ores/arsenic"],
+  "xp": [
+    0,
+    1
+  ]
+}

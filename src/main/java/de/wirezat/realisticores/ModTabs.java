@@ -110,6 +110,22 @@ public final class ModTabs {
                 ModItems.BRAUNITE, ModItems.TIGERS_EYE, ModBlocks.RAW_HEMATITE_BLOCK, ModBlocks.RAW_MAGNETITE_BLOCK,
                 ModBlocks.PYROLUSITE_BLOCK, ModBlocks.BRAUNITE_BLOCK, ModBlocks.TIGERS_EYE_BLOCK,
                 ModBlocks.MAGNETITE_PLACER_GRAVEL, ModBlocks.MAGNETITE_PLACER_SAND));
+        sections.put("granite_greisen", stacks(
+                ModBlocks.GREISEN, ModBlocks.VEIN_QUARTZ, ModBlocks.SKARN, ModBlocks.MARBLE,
+                ModBlocks.GREISEN_CASSITERITE_ORE, ModBlocks.GREISEN_WOLFRAMITE_ORE,
+                ModBlocks.GREISEN_ARSENOPYRITE_ORE, ModBlocks.GREISEN_PYRITE_ORE, ModBlocks.GREISEN_FLUORITE_ORE,
+                ModBlocks.GREISEN_TOURMALINE_ORE, ModBlocks.GREISEN_MOLYBDENITE_ORE, ModBlocks.GREISEN_TOPAZ_ORE,
+                ModBlocks.GREISEN_ZINNWALDITE_ORE, ModBlocks.VEIN_QUARTZ_CASSITERITE_ORE,
+                ModBlocks.VEIN_QUARTZ_WOLFRAMITE_ORE, ModBlocks.VEIN_QUARTZ_ARSENOPYRITE_ORE,
+                ModBlocks.VEIN_QUARTZ_FLUORITE_ORE, ModBlocks.VEIN_QUARTZ_TOURMALINE_ORE,
+                ModBlocks.SKARN_CASSITERITE_ORE, ModBlocks.SKARN_SCHEELITE_ORE, ModBlocks.SKARN_SPHALERITE_ORE,
+                ModBlocks.SKARN_CHALCOPYRITE_ORE, ModBlocks.SKARN_MAGNETITE_ORE, ModBlocks.MARBLE_LAPIS_ORE,
+                ModItems.CASSITERITE, ModItems.WOLFRAMITE, ModItems.ARSENOPYRITE,
+                ModItems.FLUORITE, ModItems.TOPAZ, ModItems.ZINNWALDITE, ModItems.SCHEELITE, ModItems.SPHALERITE,
+                ModBlocks.CASSITERITE_BLOCK, ModBlocks.WOLFRAMITE_BLOCK, ModBlocks.ARSENOPYRITE_BLOCK,
+                ModBlocks.FLUORITE_BLOCK, ModBlocks.TOPAZ_BLOCK, ModBlocks.ZINNWALDITE_BLOCK, ModBlocks.SCHEELITE_BLOCK,
+                ModBlocks.SPHALERITE_BLOCK, ModBlocks.CASSITERITE_PLACER_GRAVEL, ModBlocks.CASSITERITE_PLACER_SAND,
+                ModBlocks.TOPAZ_PLACER_GRAVEL, ModBlocks.TOPAZ_PLACER_SAND));
         return sections;
     }
 

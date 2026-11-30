@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/greisen_wolframite_ore"
+      },
+      {
+        "model": "realisticores:block/greisen_wolframite_ore_1"
+      },
+      {
+        "model": "realisticores:block/greisen_wolframite_ore_2"
+      },
+      {
+        "model": "realisticores:block/greisen_wolframite_ore_3"
+      }
+    ]
+  }
+}

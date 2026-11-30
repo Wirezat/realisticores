@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/marble_lapis_ore"
+      },
+      {
+        "model": "realisticores:block/marble_lapis_ore_1"
+      },
+      {
+        "model": "realisticores:block/marble_lapis_ore_2"
+      },
+      {
+        "model": "realisticores:block/marble_lapis_ore_3"
+      }
+    ]
+  }
+}

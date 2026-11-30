@@ -1,0 +1,9 @@
+{
+  "asset_name": "realisticores_fluorite",
+  "description": {
+    "color": "#7A40A0",
+    "translate": "trim_material.realisticores.fluorite"
+  },
+  "ingredient": "realisticores:fluorite",
+  "item_model_index": 1.0
+}

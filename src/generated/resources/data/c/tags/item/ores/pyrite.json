@@ -2,6 +2,7 @@
   "values": [
     "realisticores:black_shale_pyrite_ore",
     "realisticores:phyllic_pyrite_ore",
-    "realisticores:mud_pyrite_ore"
+    "realisticores:mud_pyrite_ore",
+    "realisticores:greisen_pyrite_ore"
   ]
 }

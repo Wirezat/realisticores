@@ -75,9 +75,10 @@ final class BlockLoot extends BlockLootSubProvider {
         add(ModBlocks.RED_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
                 ModBlocks.RED_EARTH.get()));
         Set<Block> special = Set.of(ModBlocks.BURNING_COAL_SEAM.get(), ModBlocks.BURNING_LIGNITE_SEAM.get(),
-                ModBlocks.BLACKBAND_IRONSTONE.get());
+                ModBlocks.BLACKBAND_IRONSTONE.get(), ModBlocks.MARBLE_LAPIS_ORE.get());
         Resources.ORES.stream().filter(ore -> !special.contains(ore.block().get()))
                 .forEach(ore -> add(ore.block().get(), block -> oreDrop(block, ore)));
+        add(ModBlocks.MARBLE_LAPIS_ORE.get(), this::createLapisOreDrops);
         add(ModBlocks.BURNING_COAL_SEAM.get(), block -> burningSeam(block, ModBlocks.COAL_SEAM.get(), Items.COAL));
         add(ModBlocks.BURNING_LIGNITE_SEAM.get(),
                 block -> burningSeam(block, ModBlocks.LIGNITE_SEAM.get(), ModItems.LIGNITE.get()));

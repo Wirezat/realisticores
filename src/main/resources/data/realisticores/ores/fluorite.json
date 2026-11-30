@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:greisen_fluorite_ore",
+  "tags": ["c:ores/fluorite"],
+  "xp": [
+    2,
+    5
+  ]
+}

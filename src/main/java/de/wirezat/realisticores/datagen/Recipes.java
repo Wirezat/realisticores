@@ -4,10 +4,12 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.press.PressRecipe;
+import it.unimi.dsi.fastutil.ints.IntList;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -19,9 +21,13 @@ import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -70,6 +76,7 @@ final class Recipes extends RecipeProvider {
         bogIronUses(output);
         coalBasinUses(output);
         ironFormationUses(output);
+        greisenUses(output);
         Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
                 ModBlocks.LEACHED_CHALCOPYRITE_ORE, ModBlocks.POTASSIC_CHALCOPYRITE_ORE,
                 ModBlocks.PHYLLIC_CHALCOPYRITE_ORE, ModBlocks.BRECCIA_CHALCOPYRITE_ORE, ModBlocks.CHALCOCITE_ORE);
@@ -225,6 +232,37 @@ final class Recipes extends RecipeProvider {
      *
      * @param output recipe sink
      */
+    /**
+     * Gives the granite greisen finds their vanilla uses: dyes, arrows of poison from arsenic and a red firework star
+     * from lithium.
+     *
+     * @param output recipe sink
+     */
+    private static void greisenUses(RecipeOutput output) {
+        dye(output, ModItems.CASSITERITE, Items.BROWN_DYE, 1);
+        dye(output, ModItems.WOLFRAMITE, Items.BLACK_DYE, 1);
+        dye(output, ModItems.FLUORITE, Items.PURPLE_DYE, 1);
+        dye(output, ModItems.SCHEELITE, Items.LIGHT_BLUE_DYE, 1);
+        ItemStack poison = PotionContents.createItemStack(Items.TIPPED_ARROW, Potions.POISON);
+        poison.setCount(8);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, poison)
+                .define('A', Items.ARROW)
+                .define('S', ModItems.ARSENOPYRITE)
+                .pattern("AAA")
+                .pattern("ASA")
+                .pattern("AAA")
+                .unlockedBy("has_arsenopyrite", has(ModItems.ARSENOPYRITE))
+                .save(output, id("poison_arrows_from_arsenopyrite"));
+        ItemStack star = new ItemStack(Items.FIREWORK_STAR);
+        star.set(DataComponents.FIREWORK_EXPLOSION, new FireworkExplosion(FireworkExplosion.Shape.SMALL_BALL,
+                IntList.of(DyeColor.RED.getFireworkColor()), IntList.of(), false, false));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, star)
+                .requires(Items.GUNPOWDER)
+                .requires(ModItems.ZINNWALDITE)
+                .unlockedBy("has_zinnwaldite", has(ModItems.ZINNWALDITE))
+                .save(output, id("red_firework_star_from_zinnwaldite"));
+    }
+
     private static void ironFormationUses(RecipeOutput output) {
         smelt(output, Ingredient.of(ModItems.RAW_HEMATITE), Items.IRON_INGOT, "raw_hematite", ModItems.RAW_HEMATITE);
         smelt(output, Ingredient.of(ModBlocks.HEMATITE_ORE), Items.IRON_INGOT, "hematite_ore", ModBlocks.HEMATITE_ORE);

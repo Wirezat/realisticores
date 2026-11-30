@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/vein_quartz"
+      },
+      {
+        "model": "realisticores:block/vein_quartz_1"
+      },
+      {
+        "model": "realisticores:block/vein_quartz_2"
+      },
+      {
+        "model": "realisticores:block/vein_quartz_3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "realisticores:block/vein_quartz_arsenopyrite_ore_3"
+  }
+}

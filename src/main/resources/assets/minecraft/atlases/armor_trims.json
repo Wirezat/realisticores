@@ -50,7 +50,11 @@
         "realisticores_malachite": "realisticores:trims/color_palettes/malachite",
         "realisticores_azurite": "realisticores:trims/color_palettes/azurite",
         "realisticores_tourmaline": "realisticores:trims/color_palettes/tourmaline",
-        "realisticores_tigers_eye": "realisticores:trims/color_palettes/tigers_eye"
+        "realisticores_tigers_eye": "realisticores:trims/color_palettes/tigers_eye",
+        "realisticores_cassiterite": "realisticores:trims/color_palettes/cassiterite",
+        "realisticores_fluorite": "realisticores:trims/color_palettes/fluorite",
+        "realisticores_topaz": "realisticores:trims/color_palettes/topaz",
+        "realisticores_sphalerite": "realisticores:trims/color_palettes/sphalerite"
       }
     }
   ]

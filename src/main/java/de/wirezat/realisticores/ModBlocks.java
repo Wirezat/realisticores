@@ -284,6 +284,82 @@ public final class ModBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.COLOR_BROWN));
     public static final DeferredBlock<Block> TIGERS_EYE_BLOCK = register("tigers_eye_block",
             BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_BLOCK).mapColor(MapColor.COLOR_ORANGE));
+    public static final DeferredBlock<Block> CASSITERITE_BLOCK = register("cassiterite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_BROWN));
+    public static final DeferredBlock<Block> WOLFRAMITE_BLOCK = register("wolframite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_BLACK));
+    public static final DeferredBlock<Block> ARSENOPYRITE_BLOCK = register("arsenopyrite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.METAL));
+    public static final DeferredBlock<Block> FLUORITE_BLOCK = register("fluorite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_BLOCK).mapColor(MapColor.COLOR_PURPLE));
+    public static final DeferredBlock<Block> TOPAZ_BLOCK = register("topaz_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_BLOCK).mapColor(MapColor.COLOR_ORANGE));
+    public static final DeferredBlock<Block> ZINNWALDITE_BLOCK = register("zinnwaldite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.COLOR_BROWN));
+    public static final DeferredBlock<Block> SCHEELITE_BLOCK = register("scheelite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.SAND));
+    public static final DeferredBlock<Block> SPHALERITE_BLOCK = register("sphalerite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_BLOCK).mapColor(MapColor.COLOR_ORANGE));
+    public static final DeferredBlock<Block> GREISEN = register("greisen",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE).mapColor(MapColor.COLOR_LIGHT_GRAY));
+    public static final DeferredBlock<Block> VEIN_QUARTZ = register("vein_quartz",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE).mapColor(MapColor.QUARTZ));
+    public static final DeferredBlock<Block> SKARN = register("skarn",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE).mapColor(MapColor.TERRACOTTA_GREEN));
+    public static final DeferredBlock<Block> MARBLE = register("marble",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE).mapColor(MapColor.QUARTZ).strength(1.2F, 6.0F));
+    public static final DeferredBlock<Block> GREISEN_CASSITERITE_ORE =
+            registerOre("greisen_cassiterite_ore", "cassiterite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> GREISEN_WOLFRAMITE_ORE =
+            registerOre("greisen_wolframite_ore", "wolframite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> GREISEN_ARSENOPYRITE_ORE =
+            registerOre("greisen_arsenopyrite_ore", "arsenopyrite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> GREISEN_PYRITE_ORE = registerOre("greisen_pyrite_ore", "pyrite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> GREISEN_FLUORITE_ORE = registerOre("greisen_fluorite_ore", "fluorite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> GREISEN_TOURMALINE_ORE =
+            registerOre("greisen_tourmaline_ore", "tourmaline",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> GREISEN_MOLYBDENITE_ORE =
+            registerOre("greisen_molybdenite_ore", "molybdenite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> GREISEN_TOPAZ_ORE = registerOre("greisen_topaz_ore", "topaz",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> GREISEN_ZINNWALDITE_ORE =
+            registerOre("greisen_zinnwaldite_ore", "zinnwaldite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_CASSITERITE_ORE =
+            registerOre("vein_quartz_cassiterite_ore", "cassiterite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_WOLFRAMITE_ORE =
+            registerOre("vein_quartz_wolframite_ore", "wolframite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_ARSENOPYRITE_ORE =
+            registerOre("vein_quartz_arsenopyrite_ore", "arsenopyrite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_FLUORITE_ORE =
+            registerOre("vein_quartz_fluorite_ore", "fluorite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_TOURMALINE_ORE =
+            registerOre("vein_quartz_tourmaline_ore", "tourmaline",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> SKARN_CASSITERITE_ORE = registerOre("skarn_cassiterite_ore", "cassiterite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> SKARN_SCHEELITE_ORE = registerOre("skarn_scheelite_ore", "scheelite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> SKARN_SPHALERITE_ORE = registerOre("skarn_sphalerite_ore", "sphalerite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> SKARN_CHALCOPYRITE_ORE =
+            registerOre("skarn_chalcopyrite_ore", "skarn_chalcopyrite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> SKARN_MAGNETITE_ORE = registerOre("skarn_magnetite_ore", "skarn_magnetite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE));
+    public static final DeferredBlock<Block> MARBLE_LAPIS_ORE = registerOre("marble_lapis_ore", "lapis",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE).strength(1.2F, 6.0F));
     public static final DeferredBlock<CoalyDirtBlock> RED_EARTH = withItem("red_earth", CoalyDirtBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.COLOR_RED));
     public static final DeferredBlock<CoalyGrassBlock> RED_GRASS_BLOCK = withItem("red_grass_block",
@@ -313,6 +389,15 @@ public final class ModBlocks {
             placer("magnetite_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
     public static final DeferredBlock<ColoredFallingBlock> MAGNETITE_PLACER_SAND =
             placer("magnetite_placer_sand", Blocks.SAND, SAND_DUST);
+
+    public static final DeferredBlock<ColoredFallingBlock> CASSITERITE_PLACER_GRAVEL =
+            placer("cassiterite_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> CASSITERITE_PLACER_SAND =
+            placer("cassiterite_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> TOPAZ_PLACER_GRAVEL =
+            placer("topaz_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> TOPAZ_PLACER_SAND =
+            placer("topaz_placer_sand", Blocks.SAND, SAND_DUST);
 
     private ModBlocks() {
     }

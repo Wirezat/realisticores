@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/marble"
+      },
+      {
+        "model": "realisticores:block/marble_1"
+      },
+      {
+        "model": "realisticores:block/marble_2"
+      },
+      {
+        "model": "realisticores:block/marble_3"
+      }
+    ]
+  }
+}

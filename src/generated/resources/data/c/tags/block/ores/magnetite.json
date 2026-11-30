@@ -1,5 +1,6 @@
 {
   "values": [
-    "realisticores:magnetite_ore"
+    "realisticores:magnetite_ore",
+    "realisticores:skarn_magnetite_ore"
   ]
 }

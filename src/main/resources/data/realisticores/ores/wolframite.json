@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:greisen_wolframite_ore",
+  "tags": ["c:ores/wolframite", "c:ores/tungsten"],
+  "xp": [
+    0,
+    1
+  ]
+}

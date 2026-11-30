@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:skarn_scheelite_ore",
+  "tags": ["c:ores/scheelite", "c:ores/tungsten"],
+  "xp": [
+    0,
+    1
+  ]
+}

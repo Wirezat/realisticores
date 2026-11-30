@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:wolframite_from_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_wolframite_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:wolframite_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_wolframite_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:wolframite_from_block"
+    ]
+  }
+}

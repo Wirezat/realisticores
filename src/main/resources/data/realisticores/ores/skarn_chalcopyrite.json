@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:skarn_chalcopyrite_ore",
+  "tags": ["c:ores/chalcopyrite"],
+  "xp": [
+    0,
+    1
+  ]
+}

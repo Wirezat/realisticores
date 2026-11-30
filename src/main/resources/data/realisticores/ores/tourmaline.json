@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:greisen_tourmaline_ore",
+  "tags": ["c:ores/tourmaline"],
+  "xp": [
+    2,
+    5
+  ]
+}

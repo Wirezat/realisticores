@@ -33,6 +33,12 @@ class PlacersTest {
     }
 
     @Test
+    void findsGreisenPlacers() {
+        assertEquals(Optional.of(ModBlocks.CASSITERITE_PLACER_SAND.get()), Placers.of("cassiterite", Blocks.SAND));
+        assertEquals(Optional.of(ModBlocks.TOPAZ_PLACER_GRAVEL.get()), Placers.of("topaz", Blocks.GRAVEL));
+    }
+
+    @Test
     void noPlacerForOtherMineralsOrHosts() {
         assertTrue(Placers.of("chalcopyrite", Blocks.GRAVEL).isEmpty());
         assertTrue(Placers.of("gold", Blocks.STONE).isEmpty());

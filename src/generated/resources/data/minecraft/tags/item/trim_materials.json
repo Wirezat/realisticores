@@ -7,6 +7,10 @@
     "realisticores:malachite",
     "realisticores:azurite",
     "realisticores:tourmaline",
-    "realisticores:tigers_eye"
+    "realisticores:tigers_eye",
+    "realisticores:cassiterite",
+    "realisticores:fluorite",
+    "realisticores:topaz",
+    "realisticores:sphalerite"
   ]
 }

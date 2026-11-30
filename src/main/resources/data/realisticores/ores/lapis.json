@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:marble_lapis_ore",
+  "tags": ["c:ores/lapis"],
+  "xp": [
+    2,
+    5
+  ]
+}

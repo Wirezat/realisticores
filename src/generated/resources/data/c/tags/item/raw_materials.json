@@ -20,6 +20,17 @@
     "#c:raw_materials/hematite",
     "#c:raw_materials/magnetite",
     "#c:raw_materials/pyrolusite",
-    "#c:raw_materials/braunite"
+    "#c:raw_materials/braunite",
+    "#c:raw_materials/cassiterite",
+    "#c:raw_materials/tin",
+    "#c:raw_materials/wolframite",
+    "#c:raw_materials/tungsten",
+    "#c:raw_materials/arsenopyrite",
+    "#c:raw_materials/arsenic",
+    "#c:raw_materials/zinnwaldite",
+    "#c:raw_materials/lithium",
+    "#c:raw_materials/scheelite",
+    "#c:raw_materials/sphalerite",
+    "#c:raw_materials/zinc"
   ]
 }

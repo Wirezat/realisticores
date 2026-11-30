@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:skarn_sphalerite_ore",
+  "tags": ["c:ores/sphalerite", "c:ores/zinc"],
+  "xp": [
+    0,
+    1
+  ]
+}

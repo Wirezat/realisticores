@@ -40,6 +40,14 @@ public final class ModItems {
     public static final DeferredItem<Item> PYROLUSITE = ITEMS.registerSimpleItem("pyrolusite");
     public static final DeferredItem<Item> BRAUNITE = ITEMS.registerSimpleItem("braunite");
     public static final DeferredItem<Item> TIGERS_EYE = ITEMS.registerSimpleItem("tigers_eye");
+    public static final DeferredItem<Item> CASSITERITE = ITEMS.registerSimpleItem("cassiterite");
+    public static final DeferredItem<Item> WOLFRAMITE = ITEMS.registerSimpleItem("wolframite");
+    public static final DeferredItem<Item> ARSENOPYRITE = ITEMS.registerSimpleItem("arsenopyrite");
+    public static final DeferredItem<Item> FLUORITE = ITEMS.registerSimpleItem("fluorite");
+    public static final DeferredItem<Item> TOPAZ = ITEMS.registerSimpleItem("topaz");
+    public static final DeferredItem<Item> ZINNWALDITE = ITEMS.registerSimpleItem("zinnwaldite");
+    public static final DeferredItem<Item> SCHEELITE = ITEMS.registerSimpleItem("scheelite");
+    public static final DeferredItem<Item> SPHALERITE = ITEMS.registerSimpleItem("sphalerite");
     public static final DeferredItem<Item> OCHRE = ITEMS.registerSimpleItem("ochre");
     public static final DeferredItem<Item> WAD = ITEMS.registerSimpleItem("wad");
     public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");

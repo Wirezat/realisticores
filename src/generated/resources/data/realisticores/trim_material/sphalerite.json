@@ -1,0 +1,9 @@
+{
+  "asset_name": "realisticores_sphalerite",
+  "description": {
+    "color": "#A14512",
+    "translate": "trim_material.realisticores.sphalerite"
+  },
+  "ingredient": "realisticores:sphalerite",
+  "item_model_index": 0.5
+}

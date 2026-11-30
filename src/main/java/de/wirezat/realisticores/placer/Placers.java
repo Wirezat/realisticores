@@ -24,7 +24,11 @@ public final class Placers {
             new Entry("diamond", Blocks.GRAVEL, ModBlocks.DIAMOND_PLACER_GRAVEL),
             new Entry("diamond", Blocks.SAND, ModBlocks.DIAMOND_PLACER_SAND),
             new Entry("magnetite", Blocks.GRAVEL, ModBlocks.MAGNETITE_PLACER_GRAVEL),
-            new Entry("magnetite", Blocks.SAND, ModBlocks.MAGNETITE_PLACER_SAND));
+            new Entry("magnetite", Blocks.SAND, ModBlocks.MAGNETITE_PLACER_SAND),
+            new Entry("cassiterite", Blocks.GRAVEL, ModBlocks.CASSITERITE_PLACER_GRAVEL),
+            new Entry("cassiterite", Blocks.SAND, ModBlocks.CASSITERITE_PLACER_SAND),
+            new Entry("topaz", Blocks.GRAVEL, ModBlocks.TOPAZ_PLACER_GRAVEL),
+            new Entry("topaz", Blocks.SAND, ModBlocks.TOPAZ_PLACER_SAND));
 
     private Placers() {
     }

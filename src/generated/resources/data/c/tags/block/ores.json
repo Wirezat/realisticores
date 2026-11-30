@@ -27,6 +27,21 @@
     "#c:ores/magnetite",
     "#c:ores/tigers_eye",
     "#c:ores/pyrolusite",
-    "#c:ores/braunite"
+    "#c:ores/braunite",
+    "#c:ores/cassiterite",
+    "#c:ores/tin",
+    "#c:ores/wolframite",
+    "#c:ores/tungsten",
+    "#c:ores/arsenopyrite",
+    "#c:ores/arsenic",
+    "#c:ores/fluorite",
+    "#c:ores/tourmaline",
+    "#c:ores/topaz",
+    "#c:ores/zinnwaldite",
+    "#c:ores/lithium",
+    "#c:ores/scheelite",
+    "#c:ores/sphalerite",
+    "#c:ores/zinc",
+    "#c:ores/lapis"
   ]
 }

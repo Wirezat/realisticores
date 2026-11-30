@@ -1,0 +1,9 @@
+{
+  "asset_name": "realisticores_cassiterite",
+  "description": {
+    "color": "#4C2F1B",
+    "translate": "trim_material.realisticores.cassiterite"
+  },
+  "ingredient": "realisticores:cassiterite",
+  "item_model_index": 0.3
+}

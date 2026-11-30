@@ -148,11 +148,30 @@ final class Resources {
             new Resource(ModItems.BRAUNITE, List.of("raw_materials/braunite", "raw_materials/manganese"),
                     ModBlocks.BRAUNITE_BLOCK, "braunite", Tier.STONE, null),
             new Resource(ModItems.TIGERS_EYE, List.of("gems/tigers_eye"), ModBlocks.TIGERS_EYE_BLOCK, "tigers_eye",
-                    Tier.STONE, new Trim("tigers_eye", "#B5762A", 0.5F, List.of())));
+                    Tier.STONE, new Trim("tigers_eye", "#B5762A", 0.5F, List.of())),
+            new Resource(ModItems.CASSITERITE, List.of("raw_materials/cassiterite", "raw_materials/tin"),
+                    ModBlocks.CASSITERITE_BLOCK, "cassiterite", Tier.STONE,
+                    new Trim("cassiterite", "#4C2F1B", 0.3F, List.of())),
+            new Resource(ModItems.WOLFRAMITE, List.of("raw_materials/wolframite", "raw_materials/tungsten"),
+                    ModBlocks.WOLFRAMITE_BLOCK, "wolframite", Tier.STONE, null),
+            new Resource(ModItems.ARSENOPYRITE, List.of("raw_materials/arsenopyrite", "raw_materials/arsenic"),
+                    ModBlocks.ARSENOPYRITE_BLOCK, "arsenopyrite", Tier.STONE, null),
+            new Resource(ModItems.FLUORITE, List.of("gems/fluorite"), ModBlocks.FLUORITE_BLOCK, "fluorite",
+                    Tier.STONE, new Trim("fluorite", "#7A40A0", 1.0F, List.of())),
+            new Resource(ModItems.TOPAZ, List.of("gems/topaz"), ModBlocks.TOPAZ_BLOCK, "topaz",
+                    Tier.IRON, new Trim("topaz", "#CF7D25", 0.6F, List.of())),
+            new Resource(ModItems.ZINNWALDITE, List.of("raw_materials/zinnwaldite", "raw_materials/lithium"),
+                    ModBlocks.ZINNWALDITE_BLOCK, "zinnwaldite", Tier.STONE, null),
+            new Resource(ModItems.SCHEELITE, List.of("raw_materials/scheelite", "raw_materials/tungsten"),
+                    ModBlocks.SCHEELITE_BLOCK, "scheelite", Tier.STONE, null),
+            new Resource(ModItems.SPHALERITE, List.of("raw_materials/sphalerite", "raw_materials/zinc"),
+                    ModBlocks.SPHALERITE_BLOCK, "sphalerite", Tier.STONE,
+                    new Trim("sphalerite", "#A14512", 0.5F, List.of())));
 
     private static final List<String> IRONSTONE = List.of("ores/siderite", "ores/iron");
     private static final List<String> CHALCOPYRITE = List.of("ores/chalcopyrite", "ores/copper");
     private static final List<String> LIMONITE = List.of("ores/limonite", "ores/iron");
+    private static final List<String> TIN = List.of("ores/cassiterite", "ores/tin");
 
     static final List<Ore> ORES = List.of(
             new Ore(ModBlocks.PERIDOT_ORE, ModItems.PERIDOT, 1, List.of("ores/peridot"), Tier.STONE, true),
@@ -207,7 +226,40 @@ final class Resources {
             new Ore(ModBlocks.PYROLUSITE_ORE, ModItems.PYROLUSITE, 1, List.of("ores/pyrolusite", "ores/manganese"),
                     Tier.ANY, true),
             new Ore(ModBlocks.BRAUNITE_ORE, ModItems.BRAUNITE, 1, List.of("ores/braunite", "ores/manganese"),
-                    Tier.STONE, true));
+                    Tier.STONE, true),
+            new Ore(ModBlocks.GREISEN_CASSITERITE_ORE, ModItems.CASSITERITE, 1, TIN, Tier.STONE, true),
+            new Ore(ModBlocks.GREISEN_WOLFRAMITE_ORE, ModItems.WOLFRAMITE, 1,
+                    List.of("ores/wolframite", "ores/tungsten"), Tier.STONE, true),
+            new Ore(ModBlocks.GREISEN_ARSENOPYRITE_ORE, ModItems.ARSENOPYRITE, 1,
+                    List.of("ores/arsenopyrite", "ores/arsenic"), Tier.STONE, true),
+            new Ore(ModBlocks.GREISEN_PYRITE_ORE, ModItems.PYRITE, 2, List.of("ores/pyrite"), Tier.STONE, true),
+            new Ore(ModBlocks.GREISEN_FLUORITE_ORE, ModItems.FLUORITE, 2, List.of("ores/fluorite"), Tier.STONE, true),
+            new Ore(ModBlocks.GREISEN_TOURMALINE_ORE, ModItems.TOURMALINE, 1, List.of("ores/tourmaline"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.GREISEN_MOLYBDENITE_ORE, ModItems.MOLYBDENITE, 1, List.of("ores/molybdenite"),
+                    Tier.IRON, true),
+            new Ore(ModBlocks.GREISEN_TOPAZ_ORE, ModItems.TOPAZ, 1, List.of("ores/topaz"), Tier.IRON, true),
+            new Ore(ModBlocks.GREISEN_ZINNWALDITE_ORE, ModItems.ZINNWALDITE, 2,
+                    List.of("ores/zinnwaldite", "ores/lithium"), Tier.STONE, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_CASSITERITE_ORE, ModItems.CASSITERITE, 2, TIN, Tier.STONE, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_WOLFRAMITE_ORE, ModItems.WOLFRAMITE, 1,
+                    List.of("ores/wolframite", "ores/tungsten"), Tier.STONE, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_ARSENOPYRITE_ORE, ModItems.ARSENOPYRITE, 1,
+                    List.of("ores/arsenopyrite", "ores/arsenic"), Tier.STONE, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_FLUORITE_ORE, ModItems.FLUORITE, 2, List.of("ores/fluorite"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_TOURMALINE_ORE, ModItems.TOURMALINE, 1, List.of("ores/tourmaline"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.SKARN_CASSITERITE_ORE, ModItems.CASSITERITE, 1, TIN, Tier.STONE, true),
+            new Ore(ModBlocks.SKARN_SCHEELITE_ORE, ModItems.SCHEELITE, 1, List.of("ores/scheelite", "ores/tungsten"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.SKARN_SPHALERITE_ORE, ModItems.SPHALERITE, 1, List.of("ores/sphalerite", "ores/zinc"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.SKARN_CHALCOPYRITE_ORE, ModItems.CHALCOPYRITE, 2, List.of("ores/chalcopyrite"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.SKARN_MAGNETITE_ORE, ModItems.RAW_MAGNETITE, 1, List.of("ores/magnetite"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.MARBLE_LAPIS_ORE, Items.LAPIS_LAZULI, 9, List.of("ores/lapis"), Tier.STONE, true));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -241,6 +293,10 @@ final class Resources {
             new Rock(ModBlocks.JASPILITE, Tool.PICKAXE, Tier.ANY, true),
             new Rock(ModBlocks.TACONITE, Tool.PICKAXE, Tier.STONE, true),
             new Rock(ModBlocks.RED_EARTH, Tool.SHOVEL, Tier.ANY, false),
+            new Rock(ModBlocks.GREISEN, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.VEIN_QUARTZ, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.SKARN, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.MARBLE, Tool.PICKAXE, Tier.ANY, true),
             new Rock(ModBlocks.RED_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.CRYSTAL_PRESS, Tool.PICKAXE, Tier.STONE, false));
 
@@ -258,6 +314,9 @@ final class Resources {
                 ModBlocks.MOLYBDENITE_BLOCK, ModBlocks.CHALCOCITE_BLOCK,
                 ModBlocks.TOURMALINE_BLOCK, ModBlocks.RAW_LIMONITE_BLOCK, ModBlocks.OCHRE_BLOCK, ModBlocks.WAD_BLOCK,
                 ModBlocks.VIVIANITE_BLOCK, ModBlocks.RAW_HEMATITE_BLOCK, ModBlocks.RAW_MAGNETITE_BLOCK,
-                ModBlocks.PYROLUSITE_BLOCK, ModBlocks.BRAUNITE_BLOCK, ModBlocks.TIGERS_EYE_BLOCK);
+                ModBlocks.PYROLUSITE_BLOCK, ModBlocks.BRAUNITE_BLOCK, ModBlocks.TIGERS_EYE_BLOCK,
+                ModBlocks.CASSITERITE_BLOCK, ModBlocks.WOLFRAMITE_BLOCK, ModBlocks.ARSENOPYRITE_BLOCK,
+                ModBlocks.FLUORITE_BLOCK, ModBlocks.TOPAZ_BLOCK, ModBlocks.ZINNWALDITE_BLOCK, ModBlocks.SCHEELITE_BLOCK,
+                ModBlocks.SPHALERITE_BLOCK);
     }
 }

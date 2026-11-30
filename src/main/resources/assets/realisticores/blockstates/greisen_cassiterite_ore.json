@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/greisen_cassiterite_ore"
+      },
+      {
+        "model": "realisticores:block/greisen_cassiterite_ore_1"
+      },
+      {
+        "model": "realisticores:block/greisen_cassiterite_ore_2"
+      },
+      {
+        "model": "realisticores:block/greisen_cassiterite_ore_3"
+      }
+    ]
+  }
+}
