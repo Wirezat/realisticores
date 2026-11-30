@@ -1,9 +1,11 @@
 package de.wirezat.realisticores.indicator;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class PanYieldTest {
@@ -13,5 +15,13 @@ class PanYieldTest {
         Measurement strong = new Measurement(new Grains(Map.of("zircon", 30, "rutile", 20)), null, GradeTone.PALE);
         assertSame(strong, PanYield.strongest(List.of(weak, strong)));
         assertSame(Measurement.NONE, PanYield.strongest(List.of()));
+    }
+
+    @Test
+    void switchedOffIndicatorIsDropped() {
+        Measurement measured = new Measurement(new Grains(Map.of("pyrope", 40, "diamond", 3)), null, GradeTone.PALE);
+        Grains kept = PanYield.without(measured, Set.of("diamond")).grains();
+        assertEquals(40, kept.get("pyrope"));
+        assertEquals(0, kept.get("diamond"));
     }
 }

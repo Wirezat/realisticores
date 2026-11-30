@@ -1,6 +1,8 @@
 package de.wirezat.realisticores.indicator;
 
 import de.wirezat.realisticores.ore.Indicator;
+import de.wirezat.realisticores.placer.PlacerYield;
+import de.wirezat.realisticores.placer.Placers;
 import de.wirezat.realisticores.worldgen.Surveys;
 import java.util.Optional;
 import java.util.UUID;
@@ -29,6 +31,8 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -217,7 +221,8 @@ public class PanItem extends Item {
                     0.7F, 0.6F);
             return InteractionResult.FAIL;
         }
-        if (context.getLevel() instanceof ServerLevel server) {
+        if (context.getLevel() instanceof ServerLevel server
+                && PlacerYield.of(context.getLevel().getBlockState(context.getClickedPos())).isEmpty()) {
             PanYield.measure(server, context.getClickedPos()).whenComplete(Surveys::logFailure);
         }
         player.startUsingItem(context.getHand());
@@ -276,7 +281,8 @@ public class PanItem extends Item {
             server.sendParticles(ParticleTypes.SPLASH, hit.getLocation().x, hit.getBlockPos().getY() + 1.0,
                     hit.getLocation().z, 6, 0.2, 0.05, 0.2, 0.05);
         }
-        boolean sand = level.getBlockState(hit.getBlockPos()).is(Tags.Blocks.SANDS);
+        BlockState washed = level.getBlockState(hit.getBlockPos());
+        boolean sand = washed.is(Tags.Blocks.SANDS) || Placers.host(washed.getBlock()).orElse(null) == Blocks.SAND;
         level.playSound(null, hit.getBlockPos(), sand ? SoundEvents.BRUSH_SAND : SoundEvents.BRUSH_GRAVEL,
                 SoundSource.PLAYERS, 1.2F, 1.0F);
         level.playSound(null, hit.getBlockPos(), SoundEvents.PLAYER_SPLASH, SoundSource.PLAYERS, 0.4F, 1.4F);
@@ -294,7 +300,8 @@ public class PanItem extends Item {
         if (!hasWater(stack)) {
             return stack;
         }
-        boolean keepBlock = PanEnchantments.level(level, Enchantments.SILK_TOUCH, stack) > 0;
+        BlockState washed = level.getBlockState(hit.getBlockPos());
+        boolean keepBlock = keepsBlock(washed, PanEnchantments.level(level, Enchantments.SILK_TOUCH, stack) > 0);
         if (!keepBlock && !level.mayInteract(player, hit.getBlockPos())) {
             return stack;
         }
@@ -306,6 +313,11 @@ public class PanItem extends Item {
         stack.remove(ModPan.LAST);
         stack.remove(ModPan.TONE);
         setWater(stack, water(stack) - WASH_COST);
+        Optional<Indicator> placer = PlacerYield.of(washed);
+        if (placer.isPresent()) {
+            washPlacer(server, player, pos, washed, placer.get());
+            return stack;
+        }
         PanYield.measure(server, pos)
                 .thenAcceptAsync(result -> collect(server, player, pos, id, result, keepBlock, fortune, reach),
                         server.getServer())
@@ -316,6 +328,39 @@ public class PanItem extends Item {
     @Override
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || !newStack.is(oldStack.getItem());
+    }
+
+    /**
+     * Tells whether washing leaves the block in place.
+     *
+     * @param state the washed block
+     * @param silkTouch whether the pan has Silk Touch
+     * @return true with Silk Touch, except for placer blocks, which are always used up
+     */
+    public static boolean keepsBlock(BlockState state, boolean silkTouch) {
+        return silkTouch && Placers.mineral(state.getBlock()).isEmpty();
+    }
+
+    /**
+     * Washes a placer block: breaks it and gives its heavy mineral and one block of its host.
+     *
+     * @param level the world
+     * @param player the washing player
+     * @param pos the placer block
+     * @param state the placer block state
+     * @param mineral indicator of the heavy mineral with its placer data
+     */
+    private static void washPlacer(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state,
+            Indicator mineral) {
+        if (CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos, state)
+                .isCanceled()) {
+            return;
+        }
+        int count = PlacerYield.roll(mineral.placer().orElseThrow(), level.getRandom());
+        level.destroyBlock(pos, false, player);
+        give(player, Indicators.item(mineral), count);
+        give(player, Placers.host(state.getBlock()).orElseThrow().asItem(), 1);
+        playChime(player, mineral.pitch());
     }
 
     /**

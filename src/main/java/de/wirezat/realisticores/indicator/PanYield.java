@@ -1,13 +1,15 @@
 package de.wirezat.realisticores.indicator;
 
 import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.Deposits;
 import de.wirezat.realisticores.worldgen.LevelTerrainProbe;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -32,11 +34,28 @@ public final class PanYield {
         }
         OreConfig.Resolved config = OreConfig.resolved();
         List<CompletableFuture<Measurement>> measurements = Deposits.ALL.stream()
-                .filter(deposit -> config.active(deposit.id()))
-                .map(DepositType::indicators).flatMap(Optional::stream)
-                .map(source -> source.measure(level, probe.get(), pos)).toList();
+                .filter(deposit -> config.active(deposit.id()) && deposit.indicators().isPresent())
+                .map(deposit -> deposit.indicators().orElseThrow().measure(level, probe.get(), pos)
+                        .thenApply(measured -> without(measured, config.indicatorsOff(deposit.id())))).toList();
         return CompletableFuture.allOf(measurements.toArray(CompletableFuture[]::new))
                 .thenApply(done -> strongest(measurements.stream().map(CompletableFuture::join).toList()));
+    }
+
+    /**
+     * Drops the grains of indicators whose ore is switched off.
+     *
+     * @param measured measurement of one deposit kind
+     * @param off indicator ids to drop
+     * @return the measurement without those grains; without a source if nothing is left
+     */
+    static Measurement without(Measurement measured, Set<String> off) {
+        if (off.isEmpty()) {
+            return measured;
+        }
+        Map<String, Integer> kept = new HashMap<>(measured.grains().tenths());
+        kept.keySet().removeAll(off);
+        Grains grains = new Grains(kept);
+        return new Measurement(grains, grains.isEmpty() ? null : measured.source(), measured.tone());
     }
 
     /**
