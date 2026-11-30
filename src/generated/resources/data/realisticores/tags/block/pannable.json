@@ -2,6 +2,7 @@
   "values": [
     "#c:sands",
     "#c:gravels",
-    "#minecraft:dirt"
+    "#minecraft:dirt",
+    "#realisticores:placers"
   ]
 }

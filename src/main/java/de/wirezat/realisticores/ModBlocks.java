@@ -13,11 +13,13 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -33,6 +35,8 @@ public final class ModBlocks {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(RealisticOres.MOD_ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(RealisticOres.MOD_ID);
     private static final List<DeferredItem<? extends Item>> BLOCK_ITEMS = new ArrayList<>();
+    private static final ColorRGBA GRAVEL_DUST = new ColorRGBA(-8356741);
+    private static final ColorRGBA SAND_DUST = new ColorRGBA(14406560);
 
     public static final DeferredBlock<Block> KIMBERLITE =
             register("kimberlite", BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE));
@@ -293,6 +297,23 @@ public final class ModBlocks {
             CrystalPressBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE)
                     .lightLevel(state -> state.getValue(CrystalPressBlock.LIT) ? 13 : 0));
 
+    public static final DeferredBlock<ColoredFallingBlock> GOLD_PLACER_GRAVEL =
+            placer("gold_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> GOLD_PLACER_SAND =
+            placer("gold_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> ILMENITE_PLACER_GRAVEL =
+            placer("ilmenite_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> ILMENITE_PLACER_SAND =
+            placer("ilmenite_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> DIAMOND_PLACER_GRAVEL =
+            placer("diamond_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> DIAMOND_PLACER_SAND =
+            placer("diamond_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> MAGNETITE_PLACER_GRAVEL =
+            placer("magnetite_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> MAGNETITE_PLACER_SAND =
+            placer("magnetite_placer_sand", Blocks.SAND, SAND_DUST);
+
     private ModBlocks() {
     }
 
@@ -309,6 +330,19 @@ public final class ModBlocks {
         DeferredBlock<B> block = BLOCKS.registerBlock(name, factory, properties);
         BLOCK_ITEMS.add(ITEMS.registerSimpleBlockItem(name, block));
         return block;
+    }
+
+    /**
+     * Registers a placer block: gravel or sand rich in a heavy mineral, falling like its host, with its block item.
+     *
+     * @param name block id
+     * @param host gravel or sand the placer forms in
+     * @param dust colour of the falling dust particles
+     * @return the registered block
+     */
+    private static DeferredBlock<ColoredFallingBlock> placer(String name, Block host, ColorRGBA dust) {
+        return withItem(name, props -> new ColoredFallingBlock(dust, props),
+                BlockBehaviour.Properties.ofFullCopy(host));
     }
 
     /**

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/ilmenite_placer_sand"
+      },
+      {
+        "model": "realisticores:block/ilmenite_placer_sand_1"
+      },
+      {
+        "model": "realisticores:block/ilmenite_placer_sand_2"
+      },
+      {
+        "model": "realisticores:block/ilmenite_placer_sand_3"
+      }
+    ]
+  }
+}

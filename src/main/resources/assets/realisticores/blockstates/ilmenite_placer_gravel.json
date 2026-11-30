@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/ilmenite_placer_gravel"
+      },
+      {
+        "model": "realisticores:block/ilmenite_placer_gravel_1"
+      },
+      {
+        "model": "realisticores:block/ilmenite_placer_gravel_2"
+      },
+      {
+        "model": "realisticores:block/ilmenite_placer_gravel_3"
+      }
+    ]
+  }
+}

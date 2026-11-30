@@ -75,7 +75,9 @@ public final class ModTabs {
                 ModBlocks.KIMBERLITE_GRAPHITE_ORE, ModBlocks.PERIDOT_ORE, ModItems.NATURAL_DIAMOND, ModItems.BORT,
                 ModItems.GRAPHITE, ModItems.PERIDOT, ModItems.PYROPE, ModItems.CHROMITE, ModItems.ILMENITE,
                 ModBlocks.NATURAL_DIAMOND_BLOCK, ModBlocks.BORT_BLOCK, ModBlocks.GRAPHITE_BLOCK,
-                ModBlocks.PERIDOT_BLOCK, ModBlocks.PYROPE_BLOCK, ModBlocks.CHROMITE_BLOCK, ModBlocks.ILMENITE_BLOCK));
+                ModBlocks.PERIDOT_BLOCK, ModBlocks.PYROPE_BLOCK, ModBlocks.CHROMITE_BLOCK, ModBlocks.ILMENITE_BLOCK,
+                ModBlocks.DIAMOND_PLACER_GRAVEL, ModBlocks.DIAMOND_PLACER_SAND, ModBlocks.ILMENITE_PLACER_GRAVEL,
+                ModBlocks.ILMENITE_PLACER_SAND));
         sections.put("coal", stacks(ModBlocks.SHALE, ModBlocks.BLACK_SHALE, ModBlocks.MUDSTONE, ModBlocks.FIRECLAY,
                 ModBlocks.CLINKER, ModBlocks.RUST_STAINED_SHALE, ModBlocks.COALY_DIRT, ModBlocks.COALY_GRASS_BLOCK,
                 ModBlocks.LIGNITIC_DIRT, ModBlocks.LIGNITIC_GRASS_BLOCK, ModBlocks.COAL_SEAM, ModBlocks.LIGNITE_SEAM,
@@ -94,7 +96,8 @@ public final class ModTabs {
                 ModBlocks.GOSSAN_GOLD_ORE, ModItems.CHALCOPYRITE, ModItems.CHALCOCITE, ModItems.MALACHITE,
                 ModItems.AZURITE, ModItems.MOLYBDENITE, ModItems.TOURMALINE, ModBlocks.CHALCOPYRITE_BLOCK,
                 ModBlocks.CHALCOCITE_BLOCK, ModBlocks.MALACHITE_BLOCK, ModBlocks.AZURITE_BLOCK,
-                ModBlocks.MOLYBDENITE_BLOCK, ModBlocks.TOURMALINE_BLOCK));
+                ModBlocks.MOLYBDENITE_BLOCK, ModBlocks.TOURMALINE_BLOCK, ModBlocks.GOLD_PLACER_GRAVEL,
+                ModBlocks.GOLD_PLACER_SAND));
         sections.put("bog_iron", stacks(ModBlocks.OCHRE_DIRT, ModBlocks.OCHRE_GRASS_BLOCK, ModBlocks.BOG_IRON_ORE,
                 ModBlocks.GRASSY_BOG_IRON_ORE, ModBlocks.LAKE_IRON_ORE, ModBlocks.WAD_ORE, ModBlocks.CLAY_IRONSTONE_ORE,
                 ModBlocks.VIVIANITE_ORE, ModBlocks.MUD_PYRITE_ORE, ModItems.RAW_LIMONITE, ModItems.OCHRE, ModItems.WAD,
@@ -105,7 +108,8 @@ public final class ModTabs {
                 ModBlocks.MAGNETITE_ORE, ModBlocks.TACONITE_SIDERITE_ORE, ModBlocks.PYROLUSITE_ORE,
                 ModBlocks.BRAUNITE_ORE, ModItems.RAW_HEMATITE, ModItems.RAW_MAGNETITE, ModItems.PYROLUSITE,
                 ModItems.BRAUNITE, ModItems.TIGERS_EYE, ModBlocks.RAW_HEMATITE_BLOCK, ModBlocks.RAW_MAGNETITE_BLOCK,
-                ModBlocks.PYROLUSITE_BLOCK, ModBlocks.BRAUNITE_BLOCK, ModBlocks.TIGERS_EYE_BLOCK));
+                ModBlocks.PYROLUSITE_BLOCK, ModBlocks.BRAUNITE_BLOCK, ModBlocks.TIGERS_EYE_BLOCK,
+                ModBlocks.MAGNETITE_PLACER_GRAVEL, ModBlocks.MAGNETITE_PLACER_SAND));
         return sections;
     }
 

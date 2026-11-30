@@ -4,6 +4,7 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.coal.CoalPiecesBlock;
+import de.wirezat.realisticores.placer.Placers;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.advancements.critereon.ItemPredicate;
@@ -56,6 +57,8 @@ final class BlockLoot extends BlockLootSubProvider {
                         && block != ModBlocks.RUST_STAINED_SHALE.get() && block != ModBlocks.PYROPE_DIRT.get()
                         && block != ModBlocks.PYROPE_GRASS_BLOCK.get())
                 .forEach(this::dropSelf);
+        Placers.all().forEach(placer -> add(placer.get(), block -> createSingleItemTableWithSilkTouch(block,
+                Placers.host(block).orElseThrow())));
         add(ModBlocks.COALY_GRASS_BLOCK.get(),
                 block -> createSingleItemTableWithSilkTouch(block, ModBlocks.COALY_DIRT.get()));
         add(ModBlocks.LIGNITIC_GRASS_BLOCK.get(),

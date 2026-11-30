@@ -18,6 +18,14 @@
     "realisticores:ochre_dirt",
     "realisticores:ochre_grass_block",
     "realisticores:red_earth",
-    "realisticores:red_grass_block"
+    "realisticores:red_grass_block",
+    "realisticores:gold_placer_gravel",
+    "realisticores:gold_placer_sand",
+    "realisticores:ilmenite_placer_gravel",
+    "realisticores:ilmenite_placer_sand",
+    "realisticores:diamond_placer_gravel",
+    "realisticores:diamond_placer_sand",
+    "realisticores:magnetite_placer_gravel",
+    "realisticores:magnetite_placer_sand"
   ]
 }

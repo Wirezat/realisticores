@@ -3,6 +3,7 @@ package de.wirezat.realisticores.datagen;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.indicator.ModPan;
+import de.wirezat.realisticores.placer.Placers;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
@@ -73,8 +74,12 @@ final class ModBlockTags extends BlockTagsProvider {
                 BlockTags.VALID_SPAWN, BlockTags.WOLVES_SPAWNABLE_ON)) {
             grass.forEach(block -> tag(spawn).add(block));
         }
+        Placers.all().forEach(placer -> {
+            tag(Placers.TAG).add(placer.get());
+            tag(BlockTags.MINEABLE_WITH_SHOVEL).add(placer.get());
+        });
         tag(ModPan.PANNABLE).addTag(Tags.Blocks.SANDS).addTag(Tags.Blocks.GRAVELS)
-                .addTag(BlockTags.DIRT);
+                .addTag(BlockTags.DIRT).addTag(Placers.TAG);
     }
 
     /**
