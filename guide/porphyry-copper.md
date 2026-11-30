@@ -20,6 +20,8 @@ Erosion has cut each deposit to a different depth. Slightly eroded ones still hi
 
 All copper ores count as copper for other mods (`c:ores/copper`) and smelt to copper ingots; gossan gold drops gold nuggets. While enabled, they suppress vanilla copper and gold ores.
 
+Without other mods: molybdenite stands in for one iron block in the anvil, like molybdenum steel that is as tough with less iron; tourmaline with a stone pressure plate and an iron ingot makes a heavy weighted pressure plate, after the tourmaline gauges that measured blast pressure. Malachite, azurite, pyrite and tourmaline are armor trim materials.
+
 ## Indicators
 
 Porphyry copper deposits sit on high ground, and streams wash their grains down into the valleys:

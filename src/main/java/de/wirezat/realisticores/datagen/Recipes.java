@@ -79,6 +79,7 @@ final class Recipes extends RecipeProvider {
         ironFormationUses(output);
         greisenUses(output);
         veinUses(output);
+        porphyryUses(output);
         Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
                 ModBlocks.LEACHED_CHALCOPYRITE_ORE, ModBlocks.POTASSIC_CHALCOPYRITE_ORE,
                 ModBlocks.PHYLLIC_CHALCOPYRITE_ORE, ModBlocks.BRECCIA_CHALCOPYRITE_ORE, ModBlocks.CHALCOCITE_ORE);
@@ -163,6 +164,29 @@ final class Recipes extends RecipeProvider {
                         Items.BRICKS, BRICK_EXPERIENCE, SMELTING_TIME)
                 .unlockedBy("has_fireclay", has(ModBlocks.FIRECLAY))
                 .save(output, id("bricks_from_smelting_fireclay"));
+    }
+
+    /**
+     * Adds the uses of the porphyry finds: molybdenum steel saving iron in the anvil, tourmaline as pressure gauge.
+     *
+     * @param output recipe sink
+     */
+    private static void porphyryUses(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.ANVIL)
+                .define('I', Items.IRON_BLOCK)
+                .define('M', ModItems.MOLYBDENITE)
+                .define('i', Tags.Items.INGOTS_IRON)
+                .pattern("IMI")
+                .pattern(" i ")
+                .pattern("iii")
+                .unlockedBy("has_molybdenite", has(ModItems.MOLYBDENITE))
+                .save(output, id("anvil_from_molybdenite"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, Items.HEAVY_WEIGHTED_PRESSURE_PLATE)
+                .requires(Items.STONE_PRESSURE_PLATE)
+                .requires(Tags.Items.INGOTS_IRON)
+                .requires(ModItems.TOURMALINE)
+                .unlockedBy("has_tourmaline", has(ModItems.TOURMALINE))
+                .save(output, id("heavy_weighted_pressure_plate_from_tourmaline"));
     }
 
     /**
