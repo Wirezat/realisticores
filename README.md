@@ -58,6 +58,12 @@ Rare, huge tilted layers on the old cratons, the deep iron source. A rich hemati
 
 The early tin. Granite domes in hilly ground carry a cap of grey greisen with cassiterite, wolframite, fluorite, topaz and lithium mica, and a swarm of steep quartz veins rising above it, rich in tin. Some domes are barren, some rich; the colour of the cassiterite in the pan tells which. A fifth hold a skarn lens with marble, the only lapis ore while lapis is on. [Details](guide/granite-greisen.md)
 
+### Ore veins
+
+<img src=".github/assets/ore_veins.png" alt="Sinter, sinter cinnabar ore, bleached andesite, bleached andesite cinnabar ore, vein quartz cinnabar ore, vein quartz gold ore, vein quartz silver ore, vein quartz galena ore" width="568">
+
+The only redstone. Swarms of steep quartz veins under an andesite cover in hilly ground, graded by depth: cinnabar (redstone) and stibnite near the top, gold and silver below, galena and sphalerite deep in the deepslate. White sinter terraces with hot-spring pools and bleached andesite mark the vein heads. Some districts are barren in gold and silver, some rich; the colour of the gold in the pan tells which. [Details](guide/ore-veins.md)
+
 ## Prospecting
 
 Deposits shed **indicator minerals** that erosion carries downhill. Wash sediment with the pan: which grains you find, and how many, tell you how close the source is. Where a trail meets water or steep ground flattens, heavy grains settle into **placers**: gravel and sand rich in gold, ilmenite, magnetite, diamond, cassiterite or topaz. Mined, a placer drops plain gravel or sand, with Silk Touch itself; washed, it gives its mineral. Each deposit's details list its indicators and placers.
@@ -91,11 +97,11 @@ Configs live in `config/realisticores/` and reload while the game runs; changes 
 
 ## Commands
 
-`/locate realisticores <target>` finds the nearest deposit, like the vanilla locate command. Targets: `kimberlite_pipe`, `hard_coal`, `lignite`, `anthracite`, `porphyry`, `bog_iron`, `iron_formation`, `granite_greisen`. A deposit that is switched off is reported as not found.
+`/locate realisticores <target>` finds the nearest deposit, like the vanilla locate command. Targets: `kimberlite_pipe`, `hard_coal`, `lignite`, `anthracite`, `porphyry`, `bog_iron`, `iron_formation`, `granite_greisen`, `ore_veins`. A deposit that is switched off is reported as not found.
 
 ## Compatibility
 
-- **Ore suppression.** Enabling an ore removes the natural generation of every overworld ore with the same tag, from vanilla and from other mods. Enabling `coal` removes vanilla coal ore and anything else in `c:ores/coal`; enabling `uranium` removes other mods' uranium ores. Metal ores also suppress their metal: copper ores `c:ores/copper`, gossan gold `c:ores/gold`, bog iron, lake iron, siderite, hematite and magnetite `c:ores/iron`, wad, pyrolusite and braunite `c:ores/manganese`, cassiterite `c:ores/tin`, wolframite and scheelite `c:ores/tungsten`, sphalerite `c:ores/zinc`, zinnwaldite `c:ores/lithium`, marble lapis `c:ores/lapis`. Magnetite and chalcopyrite in skarn keep only their mineral tag, so they do not hold back iron or copper. The large vanilla iron and copper veins lose their ore and raw blocks as well. Other dimensions are left alone.
+- **Ore suppression.** Enabling an ore removes the natural generation of every overworld ore with the same tag, from vanilla and from other mods. Enabling `coal` removes vanilla coal ore and anything else in `c:ores/coal`; enabling `uranium` removes other mods' uranium ores. Metal ores also suppress their metal: copper ores `c:ores/copper`, gossan gold and vein gold `c:ores/gold`, cinnabar `c:ores/redstone`, stibnite `c:ores/antimony`, galena `c:ores/lead`, silver `c:ores/silver`, bog iron, lake iron, siderite, hematite and magnetite `c:ores/iron`, wad, pyrolusite and braunite `c:ores/manganese`, cassiterite `c:ores/tin`, wolframite and scheelite `c:ores/tungsten`, sphalerite `c:ores/zinc`, zinnwaldite `c:ores/lithium`, marble lapis `c:ores/lapis`. Magnetite and chalcopyrite in skarn keep only their mineral tag, so they do not hold back iron or copper. The large vanilla iron and copper veins lose their ore and raw blocks as well. Other dimensions are left alone.
 - **`suppressedOres`** in `main.toml` suppresses further ores, by block id or tag (`#c:ores/tin`).
 - **`exemptMods`** in `main.toml` keeps mods out of the suppression by tag: their ore features and ore blocks generate as usual. Block ids listed in `suppressedOres` are still suppressed. Default: `alexscaves`, `spectrum`.
 - **`oreBlockOverrides`** places another mod's block instead of this mod's ore while the ore is enabled, e.g. `peridot=othermod:peridot_ore`.
