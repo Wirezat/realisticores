@@ -20,7 +20,7 @@ import de.wirezat.realisticores.worldgen.IntRange;
  * @param capDepth depth below the ground down to which the layers are rich ore
  * @param capNoise amplitude of the noise on the cap depth in blocks
  * @param capWavelength size of the cap depth noise in blocks
- * @param bottomY lowest Y the layers reach
+ * @param pinchOutY lowest Y the layers reach
  * @param maxFaults most faults across a formation
  * @param faultThrow smallest and largest shift at a fault in blocks
  * @param anchorSamples terrain samples along the strike line that set the height of the layer
@@ -34,7 +34,7 @@ import de.wirezat.realisticores.worldgen.IntRange;
  */
 public record IronFormationParams(int cellSize, double chance, double jitter, IntRange length, DoubleRange dip,
         IntRange iron, double manganeseChance, IntRange manganese, IntRange footwall, IntRange hanging, int capDepth,
-        double capNoise, double capWavelength, int bottomY, int maxFaults, DoubleRange faultThrow, int anchorSamples,
+        double capNoise, double capWavelength, int pinchOutY, int maxFaults, DoubleRange faultThrow, int anchorSamples,
         int maxRelief, double taper, double soilShare, int soilDepth, double soilWavelength, int trailSpacing,
         PlumeParams plume) {
     /**

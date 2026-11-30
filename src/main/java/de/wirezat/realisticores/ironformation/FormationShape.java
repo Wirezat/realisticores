@@ -78,7 +78,7 @@ public final class FormationShape {
      * @return the zone; HOST above the ground, below the bottom and outside the layers
      */
     public static Zone zoneAt(Formation formation, IronFormationParams params, Column column, int y, int groundY) {
-        if (y > groundY || y < params.bottomY()) {
+        if (y > groundY || y < params.pinchOutY()) {
             return Zone.HOST;
         }
         double ironTop = column.ironTop();

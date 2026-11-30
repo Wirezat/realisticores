@@ -118,7 +118,7 @@ public final class FormationGenerator {
     private double downDip(Formation formation) {
         double lift = formation.faults().stream().mapToDouble(f -> Math.max(0.0, f.offset())).sum();
         double above = (formation.manganese() + formation.hanging()) / Math.cos(formation.dip());
-        return (formation.topY() - params.bottomY() + lift + above) / Math.tan(formation.dip());
+        return (formation.topY() - params.pinchOutY() + lift + above) / Math.tan(formation.dip());
     }
 
     /**
@@ -213,7 +213,7 @@ public final class FormationGenerator {
      */
     public List<Formation> formationsNear(long seed, TerrainProbe probe, int minX, int minZ, int maxX, int maxZ) {
         double tan = Math.tan(Math.toRadians(params.dip().min()));
-        double deepest = (WORLD_TOP - params.bottomY() + params.maxFaults() * params.faultThrow().max()
+        double deepest = (WORLD_TOP - params.pinchOutY() + params.maxFaults() * params.faultThrow().max()
                 + (params.manganese().max() + params.hanging().max()) / Math.cos(Math.toRadians(params.dip().min())))
                 / tan;
         double most = Math.hypot(params.length().max() / 2.0, deepest);

@@ -180,7 +180,7 @@ class IronFormationCarverTest {
         IronFormationParams d = PARAMS;
         return new IronFormationParams(d.cellSize(), d.chance(), d.jitter(), d.length(), d.dip(), d.iron(), 0.0,
                 d.manganese(), d.footwall(), new IntRange(0, 0), d.capDepth(), d.capNoise(), d.capWavelength(),
-                d.bottomY(), 0, new DoubleRange(0.0, 0.0), d.anchorSamples(), d.maxRelief(), d.taper(), 1.0,
+                d.pinchOutY(), 0, new DoubleRange(0.0, 0.0), d.anchorSamples(), d.maxRelief(), d.taper(), 1.0,
                 d.soilDepth(), d.soilWavelength(), d.trailSpacing(), d.plume());
     }
 
