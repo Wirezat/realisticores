@@ -21,6 +21,7 @@ public final class FormationGenerator {
     private final IronFormationParams params;
     private final CratonMask craton;
     private final Memo<CellKey, Optional<Formation>> cells = new Memo<>(CACHE_LIMIT);
+    private final Memo<Formation, List<TrailPoint>> points = new Memo<>(CACHE_LIMIT);
 
     private record CellKey(long seed, int x, int z) {
     }
@@ -196,7 +197,7 @@ public final class FormationGenerator {
      */
     public List<TrailPoint> trailPointsNear(long seed, TerrainProbe probe, int minX, int minZ, int maxX, int maxZ) {
         return formationsNear(seed, probe, minX, minZ, maxX, maxZ).stream()
-                .flatMap(formation -> trailPoints(formation, probe).stream()).toList();
+                .flatMap(formation -> points.get(formation, key -> trailPoints(key, probe)).stream()).toList();
     }
 
     /**
