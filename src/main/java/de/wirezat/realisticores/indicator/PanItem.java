@@ -243,7 +243,7 @@ public class PanItem extends Item {
     @Override
     public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
         return Optional.of(new PanTooltip(water(stack) * 100 / CAPACITY, Optional.ofNullable(stack.get(ModPan.LAST)),
-                stack.getOrDefault(ModPan.TONE, GradeTone.PALE), stack.getOrDefault(ModPan.CONTENT, Grains.NONE), 0));
+                stack.get(ModPan.LOOK), stack.getOrDefault(ModPan.CONTENT, Grains.NONE), 0));
     }
 
     @Override
@@ -311,7 +311,7 @@ public class PanItem extends Item {
         UUID id = stack.getOrDefault(ModPan.ID, UUID.randomUUID());
         stack.set(ModPan.ID, id);
         stack.remove(ModPan.LAST);
-        stack.remove(ModPan.TONE);
+        stack.remove(ModPan.LOOK);
         setWater(stack, water(stack) - WASH_COST);
         Optional<Indicator> placer = PlacerYield.of(washed);
         if (placer.isPresent()) {
@@ -393,7 +393,7 @@ public class PanItem extends Item {
         Grains grains = result.grains();
         Grains sum = pan.getOrDefault(ModPan.CONTENT, Grains.NONE).plus(grains.gain(fortune, keepBlock));
         pan.set(ModPan.LAST, grains);
-        pan.set(ModPan.TONE, result.tone());
+        pan.set(ModPan.LOOK, result.look());
         pan.set(ModPan.CONTENT, sum.rest());
         if (!keepBlock) {
             level.destroyBlock(pos, false, player);

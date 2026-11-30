@@ -131,7 +131,7 @@
   "jei.realisticores.prospecting.kimberlite_pipe.name": "Kimberlite Pipe",
   "jei.realisticores.prospecting.kimberlite_pipe": "Start in streams on old continents. The pyrope colour in the pan's upper row tells the pipe: violet rich in diamonds, red poor, brown barren. Pale means too little to tell.",
   "jei.realisticores.prospecting.porphyry_copper.name": "Porphyry Copper Deposit",
-  "jei.realisticores.prospecting.porphyry_copper": "Start in valleys below high ground.",
+  "jei.realisticores.prospecting.porphyry_copper": "Start in valleys below high ground. The shape of the gold in the top pan row tells the distance: angular near the deposit, rounded further on, flat flakes far away.",
   "itemGroup.realisticores.bog_iron": "Bog Iron",
   "block.realisticores.bog_iron_ore": "Bog Iron Ore",
   "block.realisticores.lake_iron_ore": "Lake Iron Ore",
@@ -234,7 +234,7 @@
   "block.realisticores.topaz_placer_sand": "Topaz-bearing Sand",
   "command.realisticores.locate.granite_greisen": "Granite Greisen Dome",
   "jei.realisticores.prospecting.granite_greisen.name": "Granite Greisen",
-  "jei.realisticores.prospecting.granite_greisen": "Start in streams below hilly ground. The colour of the cassiterite in the top pan row shows the dome: violet rich in tin, red poor, brown barren. Pale means there is still too little.",
+  "jei.realisticores.prospecting.granite_greisen": "Start in streams below hilly ground. The shape of the cassiterite in the top pan row tells the distance to the dome: angular close by, rounded far away. More grains mean a richer dome.",
   "item.realisticores.tigers_eye": "Tiger's Eye",
   "trim_material.realisticores.tigers_eye": "Tiger's Eye Material",
   "command.realisticores.locate.iron_formation": "Iron Formation",
@@ -260,5 +260,5 @@
   "block.realisticores.vein_quartz_sphalerite_ore": "Vein Quartz Sphalerite Ore",
   "command.realisticores.locate.ore_veins": "Ore Vein District",
   "jei.realisticores.prospecting.ore_veins.name": "Ore Veins",
-  "jei.realisticores.prospecting.ore_veins": "Start in streams below hilly ground, best near andesite. The colour of the gold in the top pan row shows the district: violet rich in gold and silver, red poor, brown barren. Pale means there is still too little. Cinnabar and galena grains lead to the veins themselves; look for white sinter and bleached andesite."
+  "jei.realisticores.prospecting.ore_veins": "Start in streams below hilly ground, best near andesite. The shape of the gold in the top pan row tells the distance: angular near the veins, rounded further on, flat flakes far away. More gold means a richer district. Cinnabar and galena grains lead to the veins themselves; look for white sinter and bleached andesite."
 }

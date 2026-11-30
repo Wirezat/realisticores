@@ -144,6 +144,18 @@ public final class Plume {
     }
 
     /**
+     * Gives the way the grains at a position travelled along a trail, scaled to a trail length factor of 1.
+     *
+     * @param path trail of the deposit
+     * @param x world X in blocks
+     * @param z world Z in blocks
+     * @return length along the trail to its point nearest the position, divided by the length factor of the trail
+     */
+    public static double travelled(PlumePath<?> path, double x, double z) {
+        return nearest(path, x, z).length() / path.factor();
+    }
+
+    /**
      * Gives how dense every indicator mineral is at a position.
      *
      * @param path trail of the deposit

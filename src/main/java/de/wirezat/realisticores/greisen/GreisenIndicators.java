@@ -1,7 +1,5 @@
 package de.wirezat.realisticores.greisen;
 
-import de.wirezat.realisticores.indicator.GradeTone;
-import de.wirezat.realisticores.indicator.Grains;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.indicator.Measurement;
 import de.wirezat.realisticores.indicator.Plume;
@@ -13,7 +11,7 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 
-/** Indicator grains of the granite domes; the cassiterite tone shows whether the dome is barren, poor or rich. */
+/** Indicator grains of the granite domes. */
 public final class GreisenIndicators implements IndicatorSource {
     public static final GreisenIndicators INSTANCE = new GreisenIndicators();
 
@@ -40,7 +38,7 @@ public final class GreisenIndicators implements IndicatorSource {
     }
 
     /**
-     * Measures the strongest trail at a position and tones the lead indicator by the grade of its dome.
+     * Measures the strongest trail at a position.
      *
      * @param paths trails reaching the position
      * @param params trail settings
@@ -54,9 +52,7 @@ public final class GreisenIndicators implements IndicatorSource {
         if (source == null) {
             return Measurement.NONE;
         }
-        Grains grains = Grains.measure(Plume.densities(source, x, z, params), seed, x, z);
         double grade = source.source().grade() == DomeGrade.BARREN ? 0.0 : source.source().grade();
-        return new Measurement(grains, grains.isEmpty() ? null : source,
-                GradeTone.of(grade, grains.get(params.lead().id())));
+        return Measurement.of(source, params, grade, seed, x, z);
     }
 }

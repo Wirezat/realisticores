@@ -1,7 +1,5 @@
 package de.wirezat.realisticores.porphyry;
 
-import de.wirezat.realisticores.indicator.GradeTone;
-import de.wirezat.realisticores.indicator.Grains;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.indicator.Measurement;
 import de.wirezat.realisticores.indicator.Plume;
@@ -48,14 +46,13 @@ public final class PorphyryIndicators implements IndicatorSource {
      * @param seed world seed
      * @param x world X in blocks
      * @param z world Z in blocks
-     * @return grains of the trail with the most of the lead indicator there, shown without a grade tone
+     * @return grains of the trail with the most of the lead indicator there
      */
     static Measurement combine(List<PlumePath<Body>> paths, PlumeParams params, long seed, int x, int z) {
         PlumePath<Body> source = Plume.strongest(paths, x, z, params);
         if (source == null) {
             return Measurement.NONE;
         }
-        Grains grains = Grains.measure(Plume.densities(source, x, z, params), seed, x, z);
-        return new Measurement(grains, grains.isEmpty() ? null : source, GradeTone.RED);
+        return Measurement.of(source, params, 1.0, seed, x, z);
     }
 }

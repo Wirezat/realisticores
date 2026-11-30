@@ -15,6 +15,7 @@ import java.util.List;
  */
 public record Look(boolean byWay, List<String> sprites) {
     private static final int GRADE_SPRITES = 4;
+    private static final int MIN_GRAINS = 50;
 
     /**
      * Checks the number of sprites.
@@ -27,5 +28,27 @@ public record Look(boolean byWay, List<String> sprites) {
                     : GRADE_SPRITES + " sprites (pale, barren, poor, rich)") + ", got " + sprites);
         }
         sprites = List.copyOf(sprites);
+    }
+
+    /**
+     * Picks the sprite by the way the grains travelled.
+     *
+     * @param travelled way along the trail in blocks, scaled to a trail length factor of 1
+     * @param length trail length of the mineral in blocks
+     * @return the sprite of the part of the length the way falls into, the last one beyond it
+     */
+    public String atWay(double travelled, double length) {
+        return sprites.get(Math.min(sprites.size() - 1, (int) (travelled * sprites.size() / length)));
+    }
+
+    /**
+     * Picks the sprite by the grade of the deposit.
+     *
+     * @param grade grade of the deposit, 0 for barren and 1 for rich deposits
+     * @param grains grains of the mineral in the wash in tenths of a gram
+     * @return the pale sprite under 5 g, else the sprite of barren, poor or rich
+     */
+    public String atGrade(double grade, int grains) {
+        return sprites.get(grains < MIN_GRAINS ? 0 : grade == 0.0 ? 1 : grade < 1.0 ? 2 : 3);
     }
 }

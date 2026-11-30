@@ -55,7 +55,9 @@ public final class PanYield {
         Map<String, Integer> kept = new HashMap<>(measured.grains().tenths());
         kept.keySet().removeAll(off);
         Grains grains = new Grains(kept);
-        return new Measurement(grains, grains.isEmpty() ? null : measured.source(), measured.tone());
+        IndicatorLook look = measured.look() != null && off.contains(measured.look().indicator()) ? null
+                : measured.look();
+        return new Measurement(grains, grains.isEmpty() ? null : measured.source(), look);
     }
 
     /**

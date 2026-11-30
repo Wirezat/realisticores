@@ -1,8 +1,8 @@
 package de.wirezat.realisticores.client;
 
 import de.wirezat.realisticores.RealisticOres;
-import de.wirezat.realisticores.indicator.GradeTone;
 import de.wirezat.realisticores.indicator.Grains;
+import de.wirezat.realisticores.indicator.IndicatorLook;
 import de.wirezat.realisticores.indicator.Indicators;
 import de.wirezat.realisticores.indicator.PanTooltip;
 import de.wirezat.realisticores.ore.Indicator;
@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
 /** Draws the grains of a pan as two rows of icons and numbers, and its water as a bar across the tooltip. */
@@ -45,7 +46,7 @@ public final class ClientPanTooltip implements ClientTooltipComponent {
 
     private final int water;
     private final int textWidth;
-    private final GradeTone tone;
+    private final @Nullable IndicatorLook look;
     private final List<String> last;
     private final List<String> content;
 
@@ -61,7 +62,7 @@ public final class ClientPanTooltip implements ClientTooltipComponent {
         format.setMaximumFractionDigits(1);
         this.water = tooltip.water();
         this.textWidth = tooltip.textWidth();
-        this.tone = tooltip.tone();
+        this.look = tooltip.look();
         this.last = tooltip.last().map(grains -> texts(grains, format)).orElse(List.of());
         this.content = texts(tooltip.content(), format);
     }
@@ -153,8 +154,8 @@ public final class ClientPanTooltip implements ClientTooltipComponent {
 
     @Override
     public void renderImage(Font font, int x, int y, GuiGraphics graphics) {
-        drawIcons(font, x, y, graphics, LAST_SYMBOL, last.isEmpty() ? List.of() : MINERALS, tone);
-        drawIcons(font, x, y + ROW_HEIGHT, graphics, CONTENT_SYMBOL, MINERALS, GradeTone.RED);
+        drawIcons(font, x, y, graphics, LAST_SYMBOL, last.isEmpty() ? List.of() : MINERALS, look);
+        drawIcons(font, x, y + ROW_HEIGHT, graphics, CONTENT_SYMBOL, MINERALS, null);
         int strokes = getWidth(font) / STROKE_SPACING;
         for (int i = 0; i < strokes; i++) {
             int left = x + i * STROKE_SPACING;
@@ -172,17 +173,16 @@ public final class ClientPanTooltip implements ClientTooltipComponent {
      * @param graphics graphics to draw with
      * @param symbol symbol at the start of the row
      * @param minerals minerals to show
-     * @param tone grade tone of the lead indicators
+     * @param look sprite of the mineral with a look, null to show every item
      */
     private void drawIcons(Font font, int x, int y, GuiGraphics graphics, ResourceLocation symbol,
-            List<Indicator> minerals, GradeTone tone) {
+            List<Indicator> minerals, @Nullable IndicatorLook look) {
         graphics.blitSprite(symbol, x, y + (ICON_SIZE - SYMBOL_SIZE) / 2, SYMBOL_SIZE, SYMBOL_SIZE);
         for (int i = 0; i < minerals.size(); i++) {
             int left = x + SYMBOL_WIDTH + i * columnWidth(font);
             Indicator mineral = minerals.get(i);
-            if (Indicators.isLead(mineral) && tone != GradeTone.RED) {
-                graphics.blitSprite(sprite(mineral.id() + "_" + tone.getSerializedName()), left, y, ICON_SIZE,
-                        ICON_SIZE);
+            if (look != null && mineral.id().equals(look.indicator())) {
+                graphics.blitSprite(sprite(look.sprite()), left, y, ICON_SIZE, ICON_SIZE);
             } else {
                 graphics.renderFakeItem(new ItemStack(Indicators.item(mineral)), left, y);
             }

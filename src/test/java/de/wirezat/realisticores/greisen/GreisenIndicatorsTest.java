@@ -2,7 +2,7 @@ package de.wirezat.realisticores.greisen;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import de.wirezat.realisticores.indicator.GradeTone;
+import de.wirezat.realisticores.indicator.IndicatorLook;
 import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.indicator.PlumePath;
 import de.wirezat.realisticores.placer.PlacerTrail;
@@ -10,18 +10,18 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class GreisenIndicatorsTest {
-    private static GradeTone tone(double grade) {
+    private static IndicatorLook look(double grade, int x) {
         Dome dome = new Dome(0, 0, 80, 100, 60, 35, 12, Stage.SLIGHT, false, 0.0, grade, 1L);
-        PlumePath<Dome> path = new PlumePath<>(dome, new double[] {0.0, 32.0}, new double[] {0.0, 0.0},
-                new double[] {0.0, 32.0}, 1.0);
-        return GreisenIndicators.combine(List.of(path), GreisenParams.defaults().plume(), 5L, 0, 0).tone();
+        PlumePath<Dome> path = new PlumePath<>(dome, new double[] {0.0, 1000.0}, new double[] {0.0, 0.0},
+                new double[] {0.0, 1000.0}, 1.0);
+        return GreisenIndicators.combine(List.of(path), GreisenParams.defaults().plume(), 5L, x, 0).look();
     }
 
     @Test
-    void toneShowsGrade() {
-        assertEquals(GradeTone.VIOLET, tone(DomeGrade.RICH));
-        assertEquals(GradeTone.RED, tone(DomeGrade.POOR));
-        assertEquals(GradeTone.BROWN, tone(DomeGrade.BARREN));
+    void cassiteriteShowsTheWayNotTheGrade() {
+        assertEquals(new IndicatorLook("cassiterite", "cassiterite_angular"), look(DomeGrade.RICH, 0));
+        assertEquals(new IndicatorLook("cassiterite", "cassiterite_angular"), look(DomeGrade.BARREN, 0));
+        assertEquals(new IndicatorLook("cassiterite", "cassiterite_rounded"), look(DomeGrade.RICH, 300));
     }
 
     @Test

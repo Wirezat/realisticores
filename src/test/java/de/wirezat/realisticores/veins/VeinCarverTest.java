@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.greisen.DomeGrade;
-import de.wirezat.realisticores.indicator.GradeTone;
+import de.wirezat.realisticores.indicator.IndicatorLook;
 import de.wirezat.realisticores.indicator.PlumePath;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositRegistry;
@@ -115,15 +115,15 @@ class VeinCarverTest {
     }
 
     @Test
-    void toneShowsGrade() {
-        assertEquals(GradeTone.VIOLET, tone(DomeGrade.RICH));
-        assertEquals(GradeTone.RED, tone(DomeGrade.POOR));
-        assertEquals(GradeTone.BROWN, tone(DomeGrade.BARREN));
+    void goldShowsTheWayNotTheGrade() {
+        assertEquals(new IndicatorLook("gold", "gold_angular"), look(DomeGrade.RICH, 0));
+        assertEquals(new IndicatorLook("gold", "gold_angular"), look(DomeGrade.BARREN, 0));
+        assertEquals(new IndicatorLook("gold", "gold_rounded"), look(DomeGrade.RICH, 150));
     }
 
-    private static GradeTone tone(double grade) {
-        PlumePath<District> path = new PlumePath<>(district(grade), new double[] {0.0, 32.0},
-                new double[] {0.0, 0.0}, new double[] {0.0, 32.0}, 1.0);
-        return VeinIndicators.combine(List.of(path), VeinParams.defaults().plume(), 5L, 0, 0).tone();
+    private static IndicatorLook look(double grade, int x) {
+        PlumePath<District> path = new PlumePath<>(district(grade), new double[] {0.0, 1000.0},
+                new double[] {0.0, 0.0}, new double[] {0.0, 1000.0}, 1.0);
+        return VeinIndicators.combine(List.of(path), VeinParams.defaults().plume(), 5L, x, 0).look();
     }
 }

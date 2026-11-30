@@ -131,7 +131,7 @@
   "jei.realisticores.prospecting.kimberlite_pipe.name": "Kimberlit-Pipe",
   "jei.realisticores.prospecting.kimberlite_pipe": "Am besten in Bächen auf alten Kontinenten anfangen. Die Farbe des Pyrops in der oberen Pfannenzeile zeigt die Pipe: violett diamantreich, rot arm, braun taub. Blass heißt, es ist noch zu wenig.",
   "jei.realisticores.prospecting.porphyry_copper.name": "Porphyr-Kupferlagerstätte",
-  "jei.realisticores.prospecting.porphyry_copper": "Am besten in Tälern unter Hochland anfangen.",
+  "jei.realisticores.prospecting.porphyry_copper": "Am besten in Tälern unter Hochland anfangen. Die Form des Goldes in der oberen Pfannenzeile zeigt die Entfernung: eckig nahe der Lagerstätte, gerundet weiter weg, flache Plättchen weit entfernt.",
   "itemGroup.realisticores.bog_iron": "Raseneisenerz",
   "block.realisticores.bog_iron_ore": "Raseneisenerz",
   "block.realisticores.lake_iron_ore": "Seeerz",
@@ -234,7 +234,7 @@
   "block.realisticores.topaz_placer_sand": "Topashaltiger Sand",
   "command.realisticores.locate.granite_greisen": "Granit-Greisen-Kuppel",
   "jei.realisticores.prospecting.granite_greisen.name": "Granit-Greisen",
-  "jei.realisticores.prospecting.granite_greisen": "Am besten in Bächen unter Hügelland anfangen. Die Farbe des Kassiterits in der oberen Pfannenzeile zeigt die Kuppel: violett zinnreich, rot arm, braun taub. Blass heißt, es ist noch zu wenig.",
+  "jei.realisticores.prospecting.granite_greisen": "Am besten in Bächen unter Hügelland anfangen. Die Form des Kassiterits in der oberen Pfannenzeile zeigt die Entfernung zur Kuppel: eckig nah, gerundet weit weg. Mehr Körner heißen eine reichere Kuppel.",
   "item.realisticores.tigers_eye": "Tigerauge",
   "trim_material.realisticores.tigers_eye": "Tigerauge",
   "command.realisticores.locate.iron_formation": "Eisen-Mangan-Sediment",
@@ -260,5 +260,5 @@
   "block.realisticores.vein_quartz_sphalerite_ore": "Sphaleriterz in Gangquarz",
   "command.realisticores.locate.ore_veins": "Erzgang-Revier",
   "jei.realisticores.prospecting.ore_veins.name": "Erzgänge",
-  "jei.realisticores.prospecting.ore_veins": "Am besten in Bächen unter Hügelland anfangen, gern nahe Andesit. Die Farbe des Goldes in der oberen Pfannenzeile zeigt das Revier: violett reich an Gold und Silber, rot arm, braun taub. Blass heißt, es ist noch zu wenig. Zinnober- und Bleiglanzkörner führen zu den Gängen selbst; dort auf weißen Sinter und gebleichten Andesit achten."
+  "jei.realisticores.prospecting.ore_veins": "Am besten in Bächen unter Hügelland anfangen, gern nahe Andesit. Die Form des Goldes in der oberen Pfannenzeile zeigt die Entfernung: eckig nahe den Gängen, gerundet weiter weg, flache Plättchen weit entfernt. Mehr Gold heißt ein reicheres Revier. Zinnober- und Bleiglanzkörner führen zu den Gängen selbst; dort auf weißen Sinter und gebleichten Andesit achten."
 }

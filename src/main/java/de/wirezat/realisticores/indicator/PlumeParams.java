@@ -24,7 +24,7 @@ public record PlumeParams(double stepLength, double maxLength, double inertia, d
         double startWidth, double widthGrowth, double coldFactor, double dryFactor, double oceanFactor,
         double maxSeaDepth, List<IndicatorParams> indicators) {
     /**
-     * Gives the indicator that rates a trail: the strongest trail, map spots and the grade tone follow it.
+     * Gives the indicator that rates a trail: the strongest trail and map spots follow it.
      *
      * @return the first indicator
      */

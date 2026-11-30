@@ -1,7 +1,5 @@
 package de.wirezat.realisticores.kimberlite;
 
-import de.wirezat.realisticores.indicator.GradeTone;
-import de.wirezat.realisticores.indicator.Grains;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.indicator.Measurement;
 import de.wirezat.realisticores.indicator.Plume;
@@ -58,8 +56,6 @@ public final class KimberliteIndicators implements IndicatorSource {
         if (source == null) {
             return Measurement.NONE;
         }
-        Grains grains = Grains.measure(Plume.densities(source, x, z, params), seed, x, z);
-        return new Measurement(grains, grains.isEmpty() ? null : source,
-                GradeTone.of(grade.pipeFactor(source.source()), grains.get(params.lead().id())));
+        return Measurement.of(source, params, grade.pipeFactor(source.source()), seed, x, z);
     }
 }

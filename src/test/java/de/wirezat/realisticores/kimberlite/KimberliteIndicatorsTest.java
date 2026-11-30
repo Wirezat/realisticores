@@ -4,11 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import de.wirezat.realisticores.indicator.GradeTone;
 import de.wirezat.realisticores.indicator.Grains;
+import de.wirezat.realisticores.indicator.IndicatorLook;
 import de.wirezat.realisticores.indicator.Measurement;
 import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.indicator.PlumePath;
+import de.wirezat.realisticores.ore.Look;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -48,13 +49,11 @@ class KimberliteIndicatorsTest {
     }
 
     @Test
-    void toneTellsTheGradeOfTheStrongestTrailOnceThereIsEnoughPyrope() {
-        assertEquals(GradeTone.VIOLET, GradeTone.of(1.0, 50));
-        assertEquals(GradeTone.RED, GradeTone.of(0.15, 50));
-        assertEquals(GradeTone.BROWN, GradeTone.of(0.0, 50));
-        assertEquals(GradeTone.PALE, GradeTone.of(1.0, 49));
+    void pyropeShowsTheGradeOfTheStrongestTrail() {
         PlumePath<Pipe> weak = trailFrom(-600);
         Measurement both = KimberliteIndicators.combine(List.of(weak, TRAIL), PARAMS, GRADE, 42L, 100, 0);
-        assertEquals(GradeTone.of(GRADE.pipeFactor(TRAIL.source()), both.grains().get("pyrope")), both.tone());
+        Look pyrope = PARAMS.lead().look().orElseThrow();
+        assertEquals(new IndicatorLook("pyrope",
+                pyrope.atGrade(GRADE.pipeFactor(TRAIL.source()), both.grains().get("pyrope"))), both.look());
     }
 }
