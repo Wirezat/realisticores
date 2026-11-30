@@ -32,4 +32,14 @@ public interface TrailSource {
     default boolean sheds(String indicator) {
         return true;
     }
+
+    /**
+     * Gives how rich the placers fed by this source are in a mineral.
+     *
+     * @param indicator indicator id
+     * @return factor on the placer chance, 1 by default
+     */
+    default double placerFactor(String indicator) {
+        return 1.0;
+    }
 }

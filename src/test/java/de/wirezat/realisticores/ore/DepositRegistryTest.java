@@ -3,6 +3,7 @@ package de.wirezat.realisticores.ore;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
@@ -25,5 +26,24 @@ class DepositRegistryTest {
         assertEquals(0.02, diamond.peak());
         assertEquals(Optional.of("diamond"), diamond.placer().orElseThrow().ore());
         assertTrue(indicator(porphyry, "chalcopyrite").placer().isEmpty());
+    }
+
+    @Test
+    void readsGraniteGreisen() {
+        Deposit greisen = DepositRegistry.load().deposits().get("granite_greisen");
+        Mineral cassiterite = greisen.minerals().stream().filter(m -> m.ore().equals("cassiterite")).findFirst()
+                .orElseThrow();
+        assertEquals(List.of("GREISEN", "VEIN", "SKARN"), cassiterite.zones());
+        assertEquals(0.06, cassiterite.fraction());
+        assertTrue(cassiterite.graded());
+        assertEquals(List.of("MARBLE"), greisen.minerals().stream().filter(m -> m.ore().equals("lapis"))
+                .findFirst().orElseThrow().zones());
+        assertEquals(List.of("cassiterite", "topaz", "wolframite"),
+                greisen.indicators().stream().map(Indicator::id).toList());
+        Placer tin = indicator(greisen, "cassiterite").placer().orElseThrow();
+        assertEquals(0.4, tin.share());
+        assertEquals(Optional.of("cassiterite"), tin.ore());
+        assertEquals(0.05, indicator(greisen, "topaz").placer().orElseThrow().share());
+        assertTrue(indicator(greisen, "wolframite").placer().isEmpty());
     }
 }

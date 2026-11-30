@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.bogiron.BogIronDeposit;
 import de.wirezat.realisticores.coal.CoalBasin;
+import de.wirezat.realisticores.greisen.GraniteGreisen;
 import de.wirezat.realisticores.kimberlite.KimberlitePipe;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositRegistry;
@@ -67,6 +68,27 @@ class OreConfigTest {
                 new DepositSwitch(true, Set.of("peridot", "bort", "graphite"))));
         assertTrue(resolved.indicatorsOff(KimberlitePipe.ID).contains("diamond"));
         assertFalse(resolved.indicatorsOff(KimberlitePipe.ID).contains("ilmenite"));
+    }
+
+    @Test
+    void skarnOresLeaveIronAndCopperAlone() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+        BuiltInRegistries.BLOCK.bindTags(Map.of(
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/iron")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.IRON_ORE)),
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/copper")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.COPPER_ORE))));
+        DepositRegistry registry = DepositRegistry.load();
+        Set<String> ores = registry.deposits().get(GraniteGreisen.ID).minerals().stream().map(m -> m.ore())
+                .collect(Collectors.toSet());
+        OreMatcher matcher = OreConfig.resolve(registry, List.of(), List.of(),
+                Map.of(GraniteGreisen.ID, new DepositSwitch(true, ores)), List.of(), Map.of(), Map.of()).matcher();
+        for (Block vanilla : List.of(Blocks.IRON_ORE, Blocks.COPPER_ORE)) {
+            ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
+                    new OreConfiguration(new BlockMatchTest(Blocks.STONE), vanilla.defaultBlockState(), 9));
+            assertFalse(matcher.suppresses(Level.OVERWORLD, Holder.direct(feature)), vanilla.toString());
+        }
     }
 
     @Test

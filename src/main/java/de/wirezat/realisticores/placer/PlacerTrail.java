@@ -63,7 +63,7 @@ public record PlacerTrail(String deposit, PlumePath<?> path, PlumeParams params,
      * @param indicator indicator id
      * @param x world X in blocks
      * @param z world Z in blocks
-     * @return 0 to 1; 0 if the deposit kind or this deposit does not shed the mineral
+     * @return density times the source's placer factor, 0 to 1 at factor 1; 0 if the mineral is not shed
      */
     public double density(String indicator, int x, int z) {
         if (!path.source().sheds(indicator)) {
@@ -71,7 +71,8 @@ public record PlacerTrail(String deposit, PlumePath<?> path, PlumeParams params,
         }
         for (PlumeParams.IndicatorParams spread : params.indicators()) {
             if (spread.id().equals(indicator)) {
-                return spread.peak() > 0.0 ? Plume.density(path, x, z, params, spread) / spread.peak() : 0.0;
+                double relative = spread.peak() > 0.0 ? Plume.density(path, x, z, params, spread) / spread.peak() : 0.0;
+                return relative * path.source().placerFactor(indicator);
             }
         }
         return 0.0;

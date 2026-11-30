@@ -1,0 +1,30 @@
+{
+  "minerals": [
+    {"ore": "cassiterite", "zones": ["GREISEN", "VEIN", "SKARN"], "fraction": 0.06, "graded": true,
+     "blocks": {"VEIN": "realisticores:vein_quartz_cassiterite_ore", "SKARN": "realisticores:skarn_cassiterite_ore"}},
+    {"ore": "wolframite", "zones": ["GREISEN", "VEIN"], "fraction": 0.02, "graded": true,
+     "blocks": {"VEIN": "realisticores:vein_quartz_wolframite_ore"}},
+    {"ore": "arsenopyrite", "zones": ["GREISEN", "VEIN"], "fraction": 0.02,
+     "blocks": {"VEIN": "realisticores:vein_quartz_arsenopyrite_ore"}},
+    {"ore": "pyrite", "zones": ["GREISEN"], "fraction": 0.01, "blocks": {"GREISEN": "realisticores:greisen_pyrite_ore"}},
+    {"ore": "fluorite", "zones": ["GREISEN", "VEIN"], "fraction": 0.01,
+     "blocks": {"VEIN": "realisticores:vein_quartz_fluorite_ore"}},
+    {"ore": "tourmaline", "zones": ["GREISEN", "VEIN"], "fraction": 0.01,
+     "blocks": {"VEIN": "realisticores:vein_quartz_tourmaline_ore"}},
+    {"ore": "molybdenite", "zones": ["GREISEN"], "fraction": 0.003, "blocks": {"GREISEN": "realisticores:greisen_molybdenite_ore"}},
+    {"ore": "topaz", "zones": ["GREISEN"], "fraction": 0.004},
+    {"ore": "zinnwaldite", "zones": ["GREISEN"], "fraction": 0.03},
+    {"ore": "scheelite", "zones": ["SKARN"], "fraction": 0.03},
+    {"ore": "sphalerite", "zones": ["SKARN"], "fraction": 0.01},
+    {"ore": "skarn_chalcopyrite", "zones": ["SKARN"], "fraction": 0.01},
+    {"ore": "skarn_magnetite", "zones": ["SKARN"], "fraction": 0.01},
+    {"ore": "lapis", "zones": ["MARBLE"], "fraction": 0.333}
+  ],
+  "indicators": [
+    {"id": "cassiterite", "item": "realisticores:cassiterite", "length": 500.0, "peak": 0.5, "pitch": 0.9,
+     "placer": {"share": 0.4, "yield": [1, 3], "ore": "cassiterite"}},
+    {"id": "topaz", "item": "realisticores:topaz", "length": 250.0, "peak": 0.2, "pitch": 1.6,
+     "placer": {"share": 0.05, "yield": [1, 1], "ore": "topaz"}},
+    {"id": "wolframite", "item": "realisticores:wolframite", "length": 150.0, "peak": 0.3, "pitch": 0.6}
+  ]
+}
