@@ -14,6 +14,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * All ores and deposits shipped with the mod.
@@ -87,9 +88,23 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
             JsonObject indicator = element.getAsJsonObject();
             indicators.add(new Indicator(indicator.get("id").getAsString(), indicator.get("item").getAsString(),
                     indicator.get("length").getAsDouble(), indicator.get("peak").getAsDouble(),
-                    indicator.get("pitch").getAsFloat()));
+                    indicator.get("pitch").getAsFloat(),
+                    indicator.has("placer") ? Optional.of(placer(indicator.getAsJsonObject("placer")))
+                            : Optional.empty()));
         }
         return List.copyOf(indicators);
+    }
+
+    /**
+     * Reads how an indicator mineral forms placers.
+     *
+     * @param placer the placer object of an indicator
+     * @return share, yield range and optional ore switch
+     */
+    private static Placer placer(JsonObject placer) {
+        JsonArray yield = placer.getAsJsonArray("yield");
+        return new Placer(placer.get("share").getAsDouble(), yield.get(0).getAsInt(), yield.get(1).getAsInt(),
+                placer.has("ore") ? Optional.of(placer.get("ore").getAsString()) : Optional.empty());
     }
 
     /**

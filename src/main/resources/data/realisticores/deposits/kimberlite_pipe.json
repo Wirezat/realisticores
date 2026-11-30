@@ -8,6 +8,9 @@
   "indicators": [
     {"id": "pyrope", "item": "realisticores:pyrope", "length": 400.0, "peak": 0.6, "pitch": 0.8},
     {"id": "chromite", "item": "realisticores:chromite", "length": 300.0, "peak": 0.4, "pitch": 1.0},
-    {"id": "ilmenite", "item": "realisticores:ilmenite", "length": 120.0, "peak": 0.5, "pitch": 1.3}
+    {"id": "ilmenite", "item": "realisticores:ilmenite", "length": 120.0, "peak": 0.5, "pitch": 1.3,
+     "placer": {"share": 0.3, "yield": [1, 3]}},
+    {"id": "diamond", "item": "realisticores:natural_diamond", "length": 150.0, "peak": 0.02, "pitch": 1.8,
+     "placer": {"share": 0.03, "yield": [1, 1], "ore": "diamond"}}
   ]
 }
