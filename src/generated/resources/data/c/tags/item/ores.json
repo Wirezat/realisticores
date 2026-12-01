@@ -55,6 +55,13 @@
     "#c:ores/nickel",
     "#c:ores/asbolane",
     "#c:ores/cobalt",
-    "#c:ores/garnierite"
+    "#c:ores/garnierite",
+    "#c:ores/salt",
+    "#c:ores/sylvite",
+    "#c:ores/potassiumchloride",
+    "#c:ores/sulfur",
+    "#c:ores/emerald",
+    "#c:ores/saltpeter",
+    "#c:ores/niter"
   ]
 }

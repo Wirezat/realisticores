@@ -57,6 +57,7 @@ final class ModItemTags extends ItemTagsProvider {
         copy(BlockTags.DIRT, ItemTags.DIRT);
         tag(ItemTags.BEACON_PAYMENT_ITEMS).add(ModItems.NATURAL_DIAMOND.get());
         tag(ItemTags.COALS).add(ModItems.LIGNITE.get(), ModItems.ANTHRACITE.get());
+        tag(common("salts")).add(ModItems.SALT.get());
         tag(PANS).add(ModItems.IRON_PAN.get());
         tag(ItemTags.MINING_ENCHANTABLE).addTag(PANS);
         tag(ItemTags.MINING_LOOT_ENCHANTABLE).addTag(PANS);

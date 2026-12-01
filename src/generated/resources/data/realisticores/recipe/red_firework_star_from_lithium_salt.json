@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "realisticores:lithium_salt"
+    }
+  ],
+  "result": {
+    "components": {
+      "minecraft:firework_explosion": {
+        "colors": [
+          11743532
+        ],
+        "shape": "small_ball"
+      }
+    },
+    "count": 1,
+    "id": "minecraft:firework_star"
+  }
+}

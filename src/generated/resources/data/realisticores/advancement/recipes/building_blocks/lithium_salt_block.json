@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_lithium_salt": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:lithium_salt"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:lithium_salt_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_lithium_salt"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:lithium_salt_block"
+    ]
+  }
+}

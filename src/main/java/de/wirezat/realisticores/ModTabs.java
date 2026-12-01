@@ -138,6 +138,11 @@ public final class ModTabs {
                 ModBlocks.ASBOLANE_ORE, ModBlocks.GARNIERITE_ORE, ModItems.BAUXITE, ModItems.RAW_NICKEL_LIMONITE,
                 ModItems.ASBOLANE, ModItems.GARNIERITE, ModBlocks.BAUXITE_BLOCK, ModBlocks.RAW_NICKEL_LIMONITE_BLOCK,
                 ModBlocks.ASBOLANE_BLOCK, ModBlocks.GARNIERITE_BLOCK));
+        sections.put("evaporite", stacks(ModBlocks.ANHYDRITE, ModBlocks.GYPSUM, ModBlocks.ROCK_SALT,
+                ModBlocks.SYLVITE_ORE, ModBlocks.NATIVE_SULFUR_ORE, ModBlocks.CALCITE_EMERALD_ORE, ModBlocks.SALT_CRUST,
+                ModBlocks.LITHIUM_CRUST, ModBlocks.NITRATINE_CRUST, ModItems.SALT, ModItems.SYLVITE, ModItems.SULFUR,
+                ModItems.LITHIUM_SALT, ModItems.NITRATINE, ModBlocks.SALT_BLOCK, ModBlocks.SYLVITE_BLOCK,
+                ModBlocks.SULFUR_BLOCK, ModBlocks.LITHIUM_SALT_BLOCK, ModBlocks.NITRATINE_BLOCK));
         return sections;
     }
 

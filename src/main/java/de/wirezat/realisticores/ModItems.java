@@ -55,6 +55,11 @@ public final class ModItems {
     public static final DeferredItem<Item> RAW_NICKEL_LIMONITE = ITEMS.registerSimpleItem("raw_nickel_limonite");
     public static final DeferredItem<Item> ASBOLANE = ITEMS.registerSimpleItem("asbolane");
     public static final DeferredItem<Item> GARNIERITE = ITEMS.registerSimpleItem("garnierite");
+    public static final DeferredItem<Item> SALT = ITEMS.registerSimpleItem("salt");
+    public static final DeferredItem<Item> SYLVITE = ITEMS.registerSimpleItem("sylvite");
+    public static final DeferredItem<Item> SULFUR = ITEMS.registerSimpleItem("sulfur");
+    public static final DeferredItem<Item> LITHIUM_SALT = ITEMS.registerSimpleItem("lithium_salt");
+    public static final DeferredItem<Item> NITRATINE = ITEMS.registerSimpleItem("nitratine");
     public static final DeferredItem<Item> OCHRE = ITEMS.registerSimpleItem("ochre");
     public static final DeferredItem<Item> WAD = ITEMS.registerSimpleItem("wad");
     public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");

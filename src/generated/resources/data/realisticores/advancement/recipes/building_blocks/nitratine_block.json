@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_nitratine": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:nitratine"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:nitratine_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_nitratine"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:nitratine_block"
+    ]
+  }
+}

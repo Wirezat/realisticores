@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/calcite_emerald_ore"
+      },
+      {
+        "model": "realisticores:block/calcite_emerald_ore_1"
+      },
+      {
+        "model": "realisticores:block/calcite_emerald_ore_2"
+      },
+      {
+        "model": "realisticores:block/calcite_emerald_ore_3"
+      }
+    ]
+  }
+}

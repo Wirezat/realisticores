@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/salt_crust"
+      },
+      {
+        "model": "realisticores:block/salt_crust_1"
+      },
+      {
+        "model": "realisticores:block/salt_crust_2"
+      },
+      {
+        "model": "realisticores:block/salt_crust_3"
+      }
+    ]
+  }
+}

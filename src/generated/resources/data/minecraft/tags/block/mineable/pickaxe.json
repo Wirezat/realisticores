@@ -43,6 +43,11 @@
     "realisticores:raw_nickel_limonite_block",
     "realisticores:asbolane_block",
     "realisticores:garnierite_block",
+    "realisticores:salt_block",
+    "realisticores:sylvite_block",
+    "realisticores:sulfur_block",
+    "realisticores:lithium_salt_block",
+    "realisticores:nitratine_block",
     "realisticores:peridot_ore",
     "realisticores:kimberlite_diamond_ore",
     "realisticores:kimberlite_graphite_ore",
@@ -107,6 +112,10 @@
     "realisticores:nickel_limonite_ore",
     "realisticores:asbolane_ore",
     "realisticores:garnierite_ore",
+    "realisticores:rock_salt",
+    "realisticores:sylvite_ore",
+    "realisticores:native_sulfur_ore",
+    "realisticores:calcite_emerald_ore",
     "realisticores:kimberlite",
     "realisticores:kimberlite_breccia",
     "realisticores:volcaniclastic_kimberlite",
@@ -134,6 +143,8 @@
     "realisticores:crystal_press",
     "realisticores:bleached_andesite",
     "realisticores:sinter",
-    "realisticores:serpentinite"
+    "realisticores:serpentinite",
+    "realisticores:anhydrite",
+    "realisticores:gypsum"
   ]
 }

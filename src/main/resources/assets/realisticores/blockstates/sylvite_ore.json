@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/sylvite_ore"
+      },
+      {
+        "model": "realisticores:block/sylvite_ore_1"
+      },
+      {
+        "model": "realisticores:block/sylvite_ore_2"
+      },
+      {
+        "model": "realisticores:block/sylvite_ore_3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/rock_salt"
+      },
+      {
+        "model": "realisticores:block/rock_salt_1"
+      },
+      {
+        "model": "realisticores:block/rock_salt_2"
+      },
+      {
+        "model": "realisticores:block/rock_salt_3"
+      }
+    ]
+  }
+}

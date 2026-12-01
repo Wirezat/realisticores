@@ -42,6 +42,11 @@
     "#c:storage_blocks/bauxite",
     "#c:storage_blocks/raw_nickel_limonite",
     "#c:storage_blocks/asbolane",
-    "#c:storage_blocks/garnierite"
+    "#c:storage_blocks/garnierite",
+    "#c:storage_blocks/salt",
+    "#c:storage_blocks/sylvite",
+    "#c:storage_blocks/sulfur",
+    "#c:storage_blocks/lithium_salt",
+    "#c:storage_blocks/nitratine"
   ]
 }

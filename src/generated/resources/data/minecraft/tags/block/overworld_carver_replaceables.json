@@ -67,6 +67,13 @@
     "realisticores:nickel_limonite_ore",
     "realisticores:asbolane_ore",
     "realisticores:garnierite_ore",
+    "realisticores:rock_salt",
+    "realisticores:salt_crust",
+    "realisticores:sylvite_ore",
+    "realisticores:native_sulfur_ore",
+    "realisticores:calcite_emerald_ore",
+    "realisticores:lithium_crust",
+    "realisticores:nitratine_crust",
     "realisticores:kimberlite",
     "realisticores:kimberlite_breccia",
     "realisticores:volcaniclastic_kimberlite",
@@ -97,6 +104,8 @@
     "realisticores:serpentinite",
     "realisticores:mottled_clay",
     "realisticores:saprolite",
-    "realisticores:serpentine_saprolite"
+    "realisticores:serpentine_saprolite",
+    "realisticores:anhydrite",
+    "realisticores:gypsum"
   ]
 }

@@ -434,6 +434,35 @@ public final class ModBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_BLOCK).mapColor(MapColor.COLOR_BLACK));
     public static final DeferredBlock<Block> GARNIERITE_BLOCK = register("garnierite_block",
             BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_BLOCK).mapColor(MapColor.COLOR_LIGHT_GREEN));
+    public static final DeferredBlock<Block> ROCK_SALT = registerOre("rock_salt", "rock_salt",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(1.5F, 3.0F));
+    public static final DeferredBlock<Block> ANHYDRITE = register("anhydrite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.CLAY).strength(1.5F, 4.0F));
+    public static final DeferredBlock<Block> GYPSUM = register("gypsum",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.QUARTZ));
+    public static final DeferredBlock<Block> SYLVITE_ORE = registerOre("sylvite_ore", "sylvite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_PINK).strength(1.5F, 3.0F));
+    public static final DeferredBlock<Block> NATIVE_SULFUR_ORE = registerOre("native_sulfur_ore", "native_sulfur",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.COLOR_YELLOW));
+    public static final DeferredBlock<Block> CALCITE_EMERALD_ORE = registerOre("calcite_emerald_ore", "emerald",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.EMERALD).strength(3.0F, 3.0F));
+    public static final DeferredBlock<Block> SALT_CRUST = registerOre("salt_crust", "salt_crust",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.SNOW));
+    public static final DeferredBlock<Block> LITHIUM_CRUST = registerOre("lithium_crust", "lithium_crust",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.TERRACOTTA_WHITE));
+    public static final DeferredBlock<Block> NITRATINE_CRUST = registerOre("nitratine_crust", "nitratine_crust",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.SAND));
+    public static final DeferredBlock<Block> SALT_BLOCK = register("salt_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.SNOW));
+    public static final DeferredBlock<Block> SYLVITE_BLOCK = register("sylvite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.TERRACOTTA_PINK));
+    public static final DeferredBlock<Block> SULFUR_BLOCK = register("sulfur_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.COLOR_YELLOW));
+    public static final DeferredBlock<Block> LITHIUM_SALT_BLOCK = register("lithium_salt_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.TERRACOTTA_WHITE));
+    public static final DeferredBlock<Block> NITRATINE_BLOCK = register("nitratine_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.SAND));
     public static final DeferredBlock<IronSheenBlock> IRON_SHEEN = BLOCKS.registerBlock("iron_sheen",
             IronSheenBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.GLASS)
                     .instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY));

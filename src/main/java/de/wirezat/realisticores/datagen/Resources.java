@@ -180,7 +180,15 @@ final class Resources {
             new Resource(ModItems.ASBOLANE, List.of("raw_materials/asbolane", "raw_materials/cobalt"),
                     ModBlocks.ASBOLANE_BLOCK, "asbolane", Tier.STONE, null),
             new Resource(ModItems.GARNIERITE, List.of("raw_materials/garnierite", "raw_materials/nickel"),
-                    ModBlocks.GARNIERITE_BLOCK, "garnierite", Tier.STONE, null));
+                    ModBlocks.GARNIERITE_BLOCK, "garnierite", Tier.STONE, null),
+            new Resource(ModItems.SALT, List.of("dusts/salt"), ModBlocks.SALT_BLOCK, "salt", Tier.STONE, null),
+            new Resource(ModItems.SYLVITE, List.of("raw_materials/sylvite"), ModBlocks.SYLVITE_BLOCK, "sylvite",
+                    Tier.STONE, null),
+            new Resource(ModItems.SULFUR, List.of("dusts/sulfur"), ModBlocks.SULFUR_BLOCK, "sulfur", Tier.STONE, null),
+            new Resource(ModItems.LITHIUM_SALT, List.of("raw_materials/lithium"), ModBlocks.LITHIUM_SALT_BLOCK,
+                    "lithium_salt", Tier.STONE, null),
+            new Resource(ModItems.NITRATINE, List.of("dusts/saltpeter"), ModBlocks.NITRATINE_BLOCK, "nitratine",
+                    Tier.STONE, null));
 
     private static final List<String> IRONSTONE = List.of("ores/siderite", "ores/iron");
     private static final List<String> CHALCOPYRITE = List.of("ores/chalcopyrite", "ores/copper");
@@ -294,7 +302,17 @@ final class Resources {
             new Ore(ModBlocks.ASBOLANE_ORE, ModItems.ASBOLANE, 1, List.of("ores/asbolane", "ores/cobalt"), Tier.ANY,
                     true),
             new Ore(ModBlocks.GARNIERITE_ORE, ModItems.GARNIERITE, 1, List.of("ores/garnierite", "ores/nickel"),
-                    Tier.ANY, true));
+                    Tier.ANY, true),
+            new Ore(ModBlocks.ROCK_SALT, ModItems.SALT, 4, List.of("ores/salt"), Tier.ANY, true),
+            new Ore(ModBlocks.SALT_CRUST, ModItems.SALT, 2, List.of("ores/salt"), Tier.ANY, Tool.SHOVEL, true),
+            new Ore(ModBlocks.SYLVITE_ORE, ModItems.SYLVITE, 1, List.of("ores/sylvite", "ores/potassiumchloride"),
+                    Tier.ANY, true),
+            new Ore(ModBlocks.NATIVE_SULFUR_ORE, ModItems.SULFUR, 2, List.of("ores/sulfur"), Tier.ANY, true),
+            new Ore(ModBlocks.CALCITE_EMERALD_ORE, Items.EMERALD, 1, List.of("ores/emerald"), Tier.IRON, true),
+            new Ore(ModBlocks.LITHIUM_CRUST, ModItems.LITHIUM_SALT, 1, List.of("ores/lithium"), Tier.ANY,
+                    Tool.SHOVEL, true),
+            new Ore(ModBlocks.NITRATINE_CRUST, ModItems.NITRATINE, 1, List.of("ores/saltpeter", "ores/niter"),
+                    Tier.ANY, Tool.SHOVEL, true));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -341,7 +359,9 @@ final class Resources {
             new Rock(ModBlocks.SAPROLITE, Tool.SHOVEL, Tier.ANY, true),
             new Rock(ModBlocks.SERPENTINE_SAPROLITE, Tool.SHOVEL, Tier.ANY, true),
             new Rock(ModBlocks.LATERITE_DIRT, Tool.SHOVEL, Tier.ANY, false),
-            new Rock(ModBlocks.LATERITE_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false));
+            new Rock(ModBlocks.LATERITE_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
+            new Rock(ModBlocks.ANHYDRITE, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.GYPSUM, Tool.PICKAXE, Tier.ANY, true));
 
     /**
      * Lists blocks whose model is one texture on all sides.
@@ -362,6 +382,7 @@ final class Resources {
                 ModBlocks.FLUORITE_BLOCK, ModBlocks.TOPAZ_BLOCK, ModBlocks.ZINNWALDITE_BLOCK, ModBlocks.SCHEELITE_BLOCK,
                 ModBlocks.SPHALERITE_BLOCK, ModBlocks.RAW_SILVER_BLOCK, ModBlocks.STIBNITE_BLOCK,
                 ModBlocks.GALENA_BLOCK, ModBlocks.BAUXITE_BLOCK, ModBlocks.RAW_NICKEL_LIMONITE_BLOCK,
-                ModBlocks.ASBOLANE_BLOCK, ModBlocks.GARNIERITE_BLOCK);
+                ModBlocks.ASBOLANE_BLOCK, ModBlocks.GARNIERITE_BLOCK, ModBlocks.SALT_BLOCK, ModBlocks.SYLVITE_BLOCK,
+                ModBlocks.SULFUR_BLOCK, ModBlocks.LITHIUM_SALT_BLOCK, ModBlocks.NITRATINE_BLOCK);
     }
 }

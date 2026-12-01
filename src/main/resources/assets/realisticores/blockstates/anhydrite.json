@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/anhydrite"
+      },
+      {
+        "model": "realisticores:block/anhydrite_1"
+      },
+      {
+        "model": "realisticores:block/anhydrite_2"
+      },
+      {
+        "model": "realisticores:block/anhydrite_3"
+      }
+    ]
+  }
+}

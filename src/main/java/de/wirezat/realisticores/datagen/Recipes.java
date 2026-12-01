@@ -80,6 +80,7 @@ final class Recipes extends RecipeProvider {
         greisenUses(output);
         veinUses(output);
         lateriteUses(output);
+        evaporiteUses(output);
         porphyryUses(output);
         kimberliteUses(output);
         Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
@@ -368,6 +369,41 @@ final class Recipes extends RecipeProvider {
                 .pattern("GGG")
                 .unlockedBy("has_asbolane", has(ModItems.ASBOLANE))
                 .save(output, id("blue_stained_glass_from_asbolane"));
+    }
+
+    /**
+     * Gives the evaporite finds their vanilla uses: salt curing flesh to leather, gypsum as white pigment and
+     * burnt to anhydrite, sylvite as potash fertilizer, black powder from sulfur and nitratine, lithium colouring a
+     * firework star red.
+     *
+     * @param output recipe sink
+     */
+    private static void evaporiteUses(RecipeOutput output) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.LEATHER)
+                .requires(Items.ROTTEN_FLESH, 4)
+                .requires(ModItems.SALT)
+                .unlockedBy("has_salt", has(ModItems.SALT))
+                .save(output, id("leather_from_salt"));
+        dye(output, ModBlocks.GYPSUM, Items.WHITE_DYE, 2);
+        SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModBlocks.GYPSUM), RecipeCategory.BUILDING_BLOCKS,
+                        ModBlocks.ANHYDRITE, 0.1F, SMELTING_TIME)
+                .unlockedBy("has_gypsum", has(ModBlocks.GYPSUM))
+                .save(output, id("anhydrite_from_smelting_gypsum"));
+        dye(output, ModItems.SYLVITE, Items.BONE_MEAL, 3);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.GUNPOWDER, 3)
+                .requires(ModItems.SULFUR)
+                .requires(ModItems.NITRATINE)
+                .requires(Items.CHARCOAL)
+                .unlockedBy("has_sulfur", has(ModItems.SULFUR))
+                .save(output, id("gunpowder_from_sulfur_and_nitratine"));
+        ItemStack star = new ItemStack(Items.FIREWORK_STAR);
+        star.set(DataComponents.FIREWORK_EXPLOSION, new FireworkExplosion(FireworkExplosion.Shape.SMALL_BALL,
+                IntList.of(DyeColor.RED.getFireworkColor()), IntList.of(), false, false));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, star)
+                .requires(Items.GUNPOWDER)
+                .requires(ModItems.LITHIUM_SALT)
+                .unlockedBy("has_lithium_salt", has(ModItems.LITHIUM_SALT))
+                .save(output, id("red_firework_star_from_lithium_salt"));
     }
 
     /**

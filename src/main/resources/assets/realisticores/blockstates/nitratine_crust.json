@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/nitratine_crust"
+      },
+      {
+        "model": "realisticores:block/nitratine_crust_1"
+      },
+      {
+        "model": "realisticores:block/nitratine_crust_2"
+      },
+      {
+        "model": "realisticores:block/nitratine_crust_3"
+      }
+    ]
+  }
+}

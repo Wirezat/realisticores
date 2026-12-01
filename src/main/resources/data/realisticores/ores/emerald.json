@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:calcite_emerald_ore",
+  "tags": ["c:ores/emerald"],
+  "xp": [
+    3,
+    7
+  ]
+}

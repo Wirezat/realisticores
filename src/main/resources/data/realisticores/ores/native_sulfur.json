@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:native_sulfur_ore",
+  "tags": ["c:ores/sulfur"],
+  "xp": [
+    0,
+    1
+  ]
+}

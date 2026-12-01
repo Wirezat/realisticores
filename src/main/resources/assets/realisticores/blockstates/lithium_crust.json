@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/lithium_crust"
+      },
+      {
+        "model": "realisticores:block/lithium_crust_1"
+      },
+      {
+        "model": "realisticores:block/lithium_crust_2"
+      },
+      {
+        "model": "realisticores:block/lithium_crust_3"
+      }
+    ]
+  }
+}
