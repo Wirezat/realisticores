@@ -8,6 +8,7 @@ import de.wirezat.realisticores.bogiron.BogIronDeposit;
 import de.wirezat.realisticores.coal.CoalBasin;
 import de.wirezat.realisticores.greisen.GraniteGreisen;
 import de.wirezat.realisticores.kimberlite.KimberlitePipe;
+import de.wirezat.realisticores.laterite.Laterite;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositRegistry;
 import de.wirezat.realisticores.ore.DepositSwitch;
@@ -112,6 +113,30 @@ class OreConfigTest {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
                     new OreConfiguration(new BlockMatchTest(Blocks.STONE), vanilla.defaultBlockState(), 9));
             assertTrue(matcher.suppresses(Level.OVERWORLD, Holder.direct(feature)), vanilla.toString());
+        }
+    }
+
+    @Test
+    void lateriteSuppressesAluminumAndNickel() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+        BuiltInRegistries.BLOCK.bindTags(Map.of(
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/aluminum")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.EMERALD_ORE)),
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/nickel")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.LAPIS_ORE))));
+        DepositRegistry registry = DepositRegistry.load();
+        Set<String> ores = registry.deposits().get(Laterite.ID).minerals().stream().map(m -> m.ore())
+                .collect(Collectors.toSet());
+        OreMatcher on = OreConfig.resolve(registry, List.of(), List.of(),
+                Map.of(Laterite.ID, new DepositSwitch(true, ores)), List.of(), Map.of(), Map.of()).matcher();
+        OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(),
+                Map.of(Laterite.ID, new DepositSwitch(false, ores)), List.of(), Map.of(), Map.of()).matcher();
+        for (Block standIn : List.of(Blocks.EMERALD_ORE, Blocks.LAPIS_ORE)) {
+            ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
+                    new OreConfiguration(new BlockMatchTest(Blocks.STONE), standIn.defaultBlockState(), 9));
+            assertTrue(on.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
+            assertFalse(off.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
         }
     }
 }

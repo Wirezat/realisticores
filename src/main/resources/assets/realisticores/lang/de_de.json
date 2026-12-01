@@ -281,5 +281,7 @@
   "block.realisticores.raw_nickel_limonite_block": "Rohnickel-Limonitblock",
   "block.realisticores.asbolane_block": "Asbolanblock",
   "block.realisticores.garnierite_block": "Garnieritblock",
-  "command.realisticores.locate.ophiolite": "Ophiolith-Massiv"
+  "command.realisticores.locate.ophiolite": "Ophiolith-Massiv",
+  "command.realisticores.locate.laterite": "Bauxit-Laterit",
+  "command.realisticores.locate.nickel_laterite": "Nickel-Laterit"
 }

@@ -2,20 +2,18 @@ package de.wirezat.realisticores.ore;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.mojang.serialization.Lifecycle;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.worldgen.Climate;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
+import de.wirezat.realisticores.worldgen.TestBiomes;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.MappedRegistry;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.registries.VanillaRegistries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -35,6 +33,7 @@ class DepositGenerationTest {
     private static final int SEARCH_LIMIT = 100_000;
     private static final double HILL_HEIGHT = 80.0;
     private static final double HILL_WAVELENGTH = 320.0;
+    private static final int PLATEAU_RISE = 20;
 
     private static final TerrainProbe HILLS = new TerrainProbe() {
         @Override
@@ -56,6 +55,12 @@ class DepositGenerationTest {
         public int seaLevel() {
             return SEA_LEVEL;
         }
+
+        @Override
+        public Optional<Holder<Biome>> biome(int x, int y, int z) {
+            return Optional.of(TestBiomes.biome(terrainHeight(x, z) - SEA_LEVEL >= PLATEAU_RISE ? Biomes.SAVANNA
+                    : Biomes.PLAINS));
+        }
     };
 
     private static void bindGroundTags() {
@@ -64,14 +69,6 @@ class DepositGenerationTest {
                 BlockTags.DIRT, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.DIRT),
                         BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.GRASS_BLOCK)),
                 BlockTags.SAND, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.SAND))));
-    }
-
-    private static Registry<Biome> plainsOnly() {
-        MappedRegistry<Biome> biomes = new MappedRegistry<>(Registries.BIOME, Lifecycle.stable());
-        Registry.register(biomes, Biomes.PLAINS,
-                VanillaRegistries.createLookup().lookupOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS).value());
-        biomes.freeze();
-        return biomes;
     }
 
     private static ProtoChunk flatChunk(ChunkPos pos, Registry<Biome> biomes) {
@@ -117,7 +114,7 @@ class DepositGenerationTest {
     @Test
     void everyLocateTargetLeadsToADepositItsCarverWrites() {
         bindGroundTags();
-        Registry<Biome> biomes = plainsOnly();
+        Registry<Biome> biomes = TestBiomes.REGISTRY;
         for (DepositType deposit : Deposits.ALL) {
             for (LocateTarget target : deposit.locateTargets()) {
                 Optional<BlockPos> found = target.search().nearest(SEED, HILLS, BlockPos.ZERO, SEARCH_LIMIT);

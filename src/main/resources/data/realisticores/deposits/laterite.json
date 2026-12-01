@@ -1,0 +1,9 @@
+{
+  "minerals": [
+    {"ore": "laterite_iron", "zones": ["CRUST"], "fraction": 1.0},
+    {"ore": "bauxite", "zones": ["BAUXITE"], "fraction": 0.5},
+    {"ore": "asbolane", "zones": ["LIMONITE"], "fraction": 0.04},
+    {"ore": "nickel_limonite", "zones": ["LIMONITE"], "fraction": 1.0},
+    {"ore": "garnierite", "zones": ["NICKEL_SAPROLITE"], "fraction": 0.08}
+  ]
+}

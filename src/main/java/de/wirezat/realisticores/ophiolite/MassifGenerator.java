@@ -7,6 +7,7 @@ import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.Predicate;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
@@ -173,6 +174,21 @@ public final class MassifGenerator {
      * @return the nearest massif, empty if none lies within the limit
      */
     public Optional<Massif> nearest(long seed, TerrainProbe probe, int x, int z, int limit) {
+        return nearest(seed, probe, x, z, limit, m -> true);
+    }
+
+    /**
+     * Finds the nearest massif that passes a test, searching the cells ring by ring.
+     *
+     * @param seed world seed
+     * @param probe reader for the original terrain and biomes
+     * @param x world X
+     * @param z world Z
+     * @param limit search limit in blocks
+     * @param test decides which massifs count
+     * @return the nearest massif that passes, empty if none lies within the limit
+     */
+    public Optional<Massif> nearest(long seed, TerrainProbe probe, int x, int z, int limit, Predicate<Massif> test) {
         int cell = params.cells().cellSize();
         int originX = Math.floorDiv(x, cell);
         int originZ = Math.floorDiv(z, cell);
@@ -187,7 +203,7 @@ public final class MassifGenerator {
                     if (Math.max(Math.abs(cellX - originX), Math.abs(cellZ - originZ)) != ring) {
                         continue;
                     }
-                    Optional<Massif> found = massifInCell(seed, probe, cellX, cellZ);
+                    Optional<Massif> found = massifInCell(seed, probe, cellX, cellZ).filter(test);
                     if (found.isPresent() && Math.hypot(found.get().x() - x, found.get().z() - z) < bestDistance) {
                         best = found.get();
                         bestDistance = Math.hypot(best.x() - x, best.z() - z);
