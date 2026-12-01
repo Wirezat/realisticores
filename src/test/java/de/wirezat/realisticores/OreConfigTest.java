@@ -13,6 +13,7 @@ import de.wirezat.realisticores.laterite.Laterite;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositRegistry;
 import de.wirezat.realisticores.ore.DepositSwitch;
+import de.wirezat.realisticores.saltpan.SaltPan;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -159,6 +160,30 @@ class OreConfigTest {
         OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(),
                 Map.of(EvaporiteBasin.ID, new DepositSwitch(false, ores)), List.of(), Map.of(), Map.of()).matcher();
         for (Block standIn : standIns.values()) {
+            ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
+                    new OreConfiguration(new BlockMatchTest(Blocks.STONE), standIn.defaultBlockState(), 9));
+            assertTrue(on.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
+            assertFalse(off.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
+        }
+    }
+
+    @Test
+    void saltPanSuppressesSaltpeter() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+        BuiltInRegistries.BLOCK.bindTags(Map.of(
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/saltpeter")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.COAL_ORE)),
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/niter")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.COPPER_ORE))));
+        DepositRegistry registry = DepositRegistry.load();
+        Set<String> ores = registry.deposits().get(SaltPan.ID).minerals().stream().map(m -> m.ore())
+                .collect(Collectors.toSet());
+        OreMatcher on = OreConfig.resolve(registry, List.of(), List.of(),
+                Map.of(SaltPan.ID, new DepositSwitch(true, ores)), List.of(), Map.of(), Map.of()).matcher();
+        OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(),
+                Map.of(SaltPan.ID, new DepositSwitch(false, ores)), List.of(), Map.of(), Map.of()).matcher();
+        for (Block standIn : List.of(Blocks.COAL_ORE, Blocks.COPPER_ORE)) {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
                     new OreConfiguration(new BlockMatchTest(Blocks.STONE), standIn.defaultBlockState(), 9));
             assertTrue(on.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());

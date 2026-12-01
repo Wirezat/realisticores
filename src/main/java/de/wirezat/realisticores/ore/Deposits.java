@@ -9,6 +9,7 @@ import de.wirezat.realisticores.kimberlite.KimberlitePipe;
 import de.wirezat.realisticores.laterite.Laterite;
 import de.wirezat.realisticores.ophiolite.Ophiolite;
 import de.wirezat.realisticores.porphyry.PorphyryCopper;
+import de.wirezat.realisticores.saltpan.SaltPan;
 import de.wirezat.realisticores.veins.OreVeins;
 import java.util.ArrayList;
 import java.util.List;
@@ -17,7 +18,8 @@ import java.util.List;
 public final class Deposits {
     public static final List<DepositType> ALL = List.of(Ophiolite.INSTANCE, KimberlitePipe.INSTANCE,
             EvaporiteBasin.INSTANCE, CoalBasin.INSTANCE, PorphyryCopper.INSTANCE, BogIronDeposit.INSTANCE,
-            IronFormationDeposit.INSTANCE, GraniteGreisen.INSTANCE, OreVeins.INSTANCE, Laterite.INSTANCE);
+            IronFormationDeposit.INSTANCE, GraniteGreisen.INSTANCE, OreVeins.INSTANCE, Laterite.INSTANCE,
+            SaltPan.INSTANCE);
 
     private Deposits() {
     }
