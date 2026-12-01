@@ -1,0 +1,35 @@
+# Laterite
+
+<img src="../.github/assets/laterite.png" alt="Laterite">
+
+Under a warm, wet and dry climate, rain leaches silica, calcium and magnesium out of the rock over a long time and leaves aluminium and iron behind. Where the land is old and flat and drains well, a thick weathering profile grows: laterite. It is the only source of aluminium, nickel and cobalt in this mod.
+
+Laterite forms on flat plateaus in savannas and jungles, from Y 76 up: within 8 blocks in each direction the ground rises or falls by at most 3 blocks. Slopes, valleys, rivers, beaches and water carry none. Towards the plateau edge every zone thins out over 12 blocks.
+
+| Zone | Thickness | On common rock | Over an ophiolite massif |
+| --- | --- | --- | --- |
+| Soil | as found | red laterite dirt and laterite grass | same |
+| Crust | 1 to 2 blocks, 1 to 2 blocks under the soil; closed on about 60 % of the plateau, broken up between | laterite iron ore | same |
+| Ore zone | 2 to 5 | mottled clay; in bauxite lenses half of it bauxite ore | nickel limonite ore with 4 % asbolane ore |
+| Mottled zone | 2 to 4 | mottled clay | none |
+| Saprolite | 3 to 6 | saprolite | serpentine saprolite with 8 % garnierite ore |
+
+Bauxite lenses lie towards the plateau centre, a tenth of its area there, fewer towards the edge and none at the rim. Where the crust is broken up, the red soil lies right on the ore zone. On 15 % of the closed crust it reaches the surface as a bare red bench without grass.
+
+The ground shows it: red laterite soil over the whole profile, bare crust, and loose limonite pieces on the soil, five times as many over broken crust as over closed crust.
+
+All laterite ores are mined with any pickaxe; mottled clay, saprolite and the soils with a shovel. Laterite iron ore drops raw limonite and smelts to iron like bog iron. Every find has a use without other mods: bauxite lines a blast furnace instead of smooth stone; raw nickel limonite smelts to iron and replaces the iron ingot in a shield; garnierite makes two green dye; asbolane makes blue dye and tints eight glass cobalt blue. Bauxite counts as aluminium (`c:raw_materials/aluminum`), nickel limonite and garnierite as nickel, asbolane as cobalt for other mods.
+
+`/locate realisticores laterite` finds a bauxite lens, `nickel_laterite` a massif with at least 50 plateau columns above it.
+
+## Ophiolite massifs
+
+<img src="../.github/assets/ophiolite.png" alt="Ophiolite massifs">
+
+Ophiolites are slivers of old ocean crust and mantle pushed onto the continents. Here they are lenses 60 to 150 blocks across and 30 to 60 blocks deep under the surface, flatter towards their frayed rim. Serpentinite forms the rim, the top and bands along joints; the core is peridotite. Later deposits cut through them like through common rock.
+
+Massifs lie on a grid of 1500 blocks: a cell that reaches into a savanna or jungle holds one with a chance of a half, any other cell with a chance of an eighth. They carry no ore of their own; nickel and cobalt form only where a massif lies under a laterite plateau. Half the soil over a massif is barren coarse dirt, and where the soil is only one block thick, serpentinite crops out. `/locate realisticores ophiolite` finds the nearest massif.
+
+Switching the ophiolite off leaves the laterite as bauxite profile everywhere; switching the laterite off leaves the massifs with their barren soil.
+
+[Back to the README](../README.md)

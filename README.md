@@ -64,6 +64,18 @@ The early tin. Granite domes in hilly ground carry a cap of grey greisen with ca
 
 The only redstone. Swarms of steep quartz veins under an andesite cover in hilly ground, graded by depth: cinnabar (redstone) and stibnite near the top, gold and silver below, galena and sphalerite deep in the deepslate. White sinter terraces with hot-spring pools and bleached andesite mark the vein heads. Some districts are barren in gold and silver, some rich; the more gold in the pan, the richer. [Details](guide/ore-veins.md)
 
+### Laterite
+
+<img src=".github/assets/laterite.png" alt="Laterite dirt, laterite iron ore, mottled clay, bauxite ore, saprolite, nickel limonite ore, asbolane ore, garnierite ore" width="568">
+
+The only aluminium, nickel and cobalt, from the weathered skin of the tropics. Flat savanna and jungle plateaus from Y 76 carry red laterite soil over an iron crust, then bauxite in lenses towards the plateau centre, mottled clay and saprolite. Over an ophiolite massif it turns into nickel laterite: nickel limonite with black asbolane (cobalt), green garnierite below. Bare red crust and loose limonite pieces give it away. [Details](guide/laterite.md)
+
+### Ophiolite massifs
+
+<img src=".github/assets/ophiolite.png" alt="Serpentinite, peridotite, serpentine saprolite, garnierite ore" width="280">
+
+Slivers of old ocean floor pushed onto the land: lenses of dark green serpentinite around a peridotite core, worldwide and four times as common near savanna or jungle. They hold no ore of their own; nickel forms only where a massif lies under a laterite plateau. Barren coarse soil and serpentinite outcrops mark them. [Details](guide/laterite.md#ophiolite-massifs)
+
 ## Prospecting
 
 Deposits shed **indicator minerals** that erosion carries downhill. Wash sediment with the pan: which grains you find, and how many, tell you how close the source is. Grains show how far they came: gold is angular near its source, rounded further on and flattened to flakes far away; cassiterite goes from angular to rounded. Pyrope keeps its colour, which tells the grade of its pipe. Where a trail meets water or steep ground flattens, heavy grains settle into **placers**: gravel and sand rich in gold, ilmenite, magnetite, diamond, cassiterite or topaz. Mined, a placer drops plain gravel or sand, with Silk Touch itself; washed, it gives its mineral. Each deposit's details list its indicators and placers.
@@ -98,11 +110,11 @@ Configs live in `config/realisticores/` and reload while the game runs; changes 
 
 ## Commands
 
-`/locate realisticores <target>` finds the nearest deposit, like the vanilla locate command. Targets: `kimberlite_pipe`, `hard_coal`, `lignite`, `anthracite`, `porphyry`, `bog_iron`, `iron_formation`, `granite_greisen`, `ore_veins`. A deposit that is switched off is reported as not found.
+`/locate realisticores <target>` finds the nearest deposit, like the vanilla locate command. Targets: `ophiolite`, `kimberlite_pipe`, `hard_coal`, `lignite`, `anthracite`, `porphyry`, `bog_iron`, `iron_formation`, `granite_greisen`, `ore_veins`, `laterite` (a bauxite lens), `nickel_laterite` (a massif under a plateau). A deposit that is switched off is reported as not found.
 
 ## Compatibility
 
-- **Ore suppression.** Enabling an ore removes the natural generation of every overworld ore with the same tag, from vanilla and from other mods. Enabling `coal` removes vanilla coal ore and anything else in `c:ores/coal`; enabling `uranium` removes other mods' uranium ores. Metal ores also suppress their metal: copper ores `c:ores/copper`, gossan gold and vein gold `c:ores/gold`, cinnabar `c:ores/redstone`, stibnite `c:ores/antimony`, galena `c:ores/lead`, silver `c:ores/silver`, bog iron, lake iron, siderite, hematite and magnetite `c:ores/iron`, wad, pyrolusite and braunite `c:ores/manganese`, cassiterite `c:ores/tin`, wolframite and scheelite `c:ores/tungsten`, sphalerite `c:ores/zinc`, zinnwaldite `c:ores/lithium`, marble lapis `c:ores/lapis`. Magnetite and chalcopyrite in skarn keep only their mineral tag, so they do not hold back iron or copper. The large vanilla iron and copper veins lose their ore and raw blocks as well. Other dimensions are left alone.
+- **Ore suppression.** Enabling an ore removes the natural generation of every overworld ore with the same tag, from vanilla and from other mods. Enabling `coal` removes vanilla coal ore and anything else in `c:ores/coal`; enabling `uranium` removes other mods' uranium ores. Metal ores also suppress their metal: copper ores `c:ores/copper`, gossan gold and vein gold `c:ores/gold`, cinnabar `c:ores/redstone`, stibnite `c:ores/antimony`, galena `c:ores/lead`, silver `c:ores/silver`, bog iron, lake iron, laterite iron, siderite, hematite and magnetite `c:ores/iron`, bauxite `c:ores/aluminum`, nickel limonite and garnierite `c:ores/nickel`, asbolane `c:ores/cobalt`, wad, pyrolusite and braunite `c:ores/manganese`, cassiterite `c:ores/tin`, wolframite and scheelite `c:ores/tungsten`, sphalerite `c:ores/zinc`, zinnwaldite `c:ores/lithium`, marble lapis `c:ores/lapis`. Magnetite and chalcopyrite in skarn keep only their mineral tag, so they do not hold back iron or copper. The large vanilla iron and copper veins lose their ore and raw blocks as well. Other dimensions are left alone.
 - **`suppressedOres`** in `main.toml` suppresses further ores, by block id or tag (`#c:ores/tin`).
 - **`exemptMods`** in `main.toml` keeps mods out of the suppression by tag: their ore features and ore blocks generate as usual. Block ids listed in `suppressedOres` are still suppressed. Default: `alexscaves`, `spectrum`.
 - **`oreBlockOverrides`** places another mod's block instead of this mod's ore while the ore is enabled, e.g. `peridot=othermod:peridot_ore`.
