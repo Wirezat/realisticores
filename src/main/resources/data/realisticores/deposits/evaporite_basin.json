@@ -1,0 +1,9 @@
+{
+  "minerals": [
+    {"ore": "sylvite", "zones": ["POTASH", "DOME_POTASH"], "fraction": 0.6},
+    {"ore": "rock_salt", "zones": ["SALT", "DOME_SALT", "POTASH", "DOME_POTASH"], "fraction": 1.0},
+    {"ore": "native_sulfur", "zones": ["CAP_CALCITE"], "fraction": 0.15},
+    {"ore": "emerald", "zones": ["EMERALD_VEIN"], "fraction": 0.1},
+    {"ore": "pyrite", "zones": ["VEIN_HALO"], "fraction": 0.05}
+  ]
+}

@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.worldgen;
 
 import com.mojang.serialization.Lifecycle;
+import de.wirezat.realisticores.evaporite.EvaporiteGenerator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -16,7 +17,7 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 
-/** Biomes with their savanna, jungle, ocean, river and beach tags bound, for tests without a loaded world. */
+/** Biomes with their savanna, jungle, ocean, river, beach and evaporite tags bound, for tests without a world. */
 public final class TestBiomes {
     public static final Registry<Biome> REGISTRY;
 
@@ -24,12 +25,15 @@ public final class TestBiomes {
         HolderGetter<Biome> vanilla = VanillaRegistries.createLookup().lookupOrThrow(Registries.BIOME);
         MappedRegistry<Biome> biomes = new MappedRegistry<>(Registries.BIOME, Lifecycle.stable());
         List<ResourceKey<Biome>> keys = List.of(Biomes.PLAINS, Biomes.SAVANNA, Biomes.JUNGLE, Biomes.FOREST,
-                Biomes.OCEAN, Biomes.RIVER, Biomes.BEACH);
+                Biomes.OCEAN, Biomes.RIVER, Biomes.BEACH, Biomes.DESERT, Biomes.BADLANDS, Biomes.WARM_OCEAN);
         keys.forEach(key -> Registry.register(biomes, key, vanilla.getOrThrow(key).value()));
         biomes.freeze();
         biomes.bindTags(Map.of(BiomeTags.IS_SAVANNA, List.of(biomes.getHolderOrThrow(Biomes.SAVANNA)),
                 BiomeTags.IS_JUNGLE, List.of(biomes.getHolderOrThrow(Biomes.JUNGLE)),
-                BiomeTags.IS_OCEAN, List.of(biomes.getHolderOrThrow(Biomes.OCEAN)),
+                BiomeTags.IS_OCEAN, List.of(biomes.getHolderOrThrow(Biomes.OCEAN),
+                        biomes.getHolderOrThrow(Biomes.WARM_OCEAN)),
+                EvaporiteGenerator.DRY_BIOMES, List.of(biomes.getHolderOrThrow(Biomes.DESERT),
+                        biomes.getHolderOrThrow(Biomes.BADLANDS), biomes.getHolderOrThrow(Biomes.WARM_OCEAN)),
                 BiomeTags.IS_RIVER, List.of(biomes.getHolderOrThrow(Biomes.RIVER)),
                 BiomeTags.IS_BEACH, List.of(biomes.getHolderOrThrow(Biomes.BEACH))));
         REGISTRY = biomes;
@@ -41,7 +45,8 @@ public final class TestBiomes {
     /**
      * Gives a biome with its tags.
      *
-     * @param key one of plains, savanna, jungle, forest, ocean, river or beach
+     * @param key one of plains, savanna, jungle, forest, ocean, river, beach, desert, badlands or warm ocean; warm
+     *     ocean stands for a dry sea such as the Dead Sea, in the evaporite tag and an ocean
      * @return the biome holder
      */
     public static Holder<Biome> biome(ResourceKey<Biome> key) {

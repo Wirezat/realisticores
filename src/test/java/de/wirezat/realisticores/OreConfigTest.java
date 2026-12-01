@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.bogiron.BogIronDeposit;
 import de.wirezat.realisticores.coal.CoalBasin;
+import de.wirezat.realisticores.evaporite.EvaporiteBasin;
 import de.wirezat.realisticores.greisen.GraniteGreisen;
 import de.wirezat.realisticores.kimberlite.KimberlitePipe;
 import de.wirezat.realisticores.laterite.Laterite;
@@ -133,6 +134,31 @@ class OreConfigTest {
         OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(),
                 Map.of(Laterite.ID, new DepositSwitch(false, ores)), List.of(), Map.of(), Map.of()).matcher();
         for (Block standIn : List.of(Blocks.EMERALD_ORE, Blocks.LAPIS_ORE)) {
+            ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
+                    new OreConfiguration(new BlockMatchTest(Blocks.STONE), standIn.defaultBlockState(), 9));
+            assertTrue(on.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
+            assertFalse(off.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
+        }
+    }
+
+    @Test
+    void evaporiteSuppressesSaltEmeraldPotashAndSulfur() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+        Map<String, Block> standIns = Map.of("c:ores/salt", Blocks.EMERALD_ORE, "c:ores/emerald", Blocks.LAPIS_ORE,
+                "c:ores/potassiumchloride", Blocks.REDSTONE_ORE, "c:ores/sulfur", Blocks.GOLD_ORE, "c:ores/sylvite",
+                Blocks.DIAMOND_ORE);
+        BuiltInRegistries.BLOCK.bindTags(standIns.entrySet().stream().collect(Collectors.toMap(
+                e -> TagKey.create(Registries.BLOCK, ResourceLocation.parse(e.getKey())),
+                e -> List.of(BuiltInRegistries.BLOCK.wrapAsHolder(e.getValue())))));
+        DepositRegistry registry = DepositRegistry.load();
+        Set<String> ores = registry.deposits().get(EvaporiteBasin.ID).minerals().stream().map(m -> m.ore())
+                .collect(Collectors.toSet());
+        OreMatcher on = OreConfig.resolve(registry, List.of(), List.of(),
+                Map.of(EvaporiteBasin.ID, new DepositSwitch(true, ores)), List.of(), Map.of(), Map.of()).matcher();
+        OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(),
+                Map.of(EvaporiteBasin.ID, new DepositSwitch(false, ores)), List.of(), Map.of(), Map.of()).matcher();
+        for (Block standIn : standIns.values()) {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
                     new OreConfiguration(new BlockMatchTest(Blocks.STONE), standIn.defaultBlockState(), 9));
             assertTrue(on.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
