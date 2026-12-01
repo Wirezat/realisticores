@@ -280,5 +280,6 @@
   "block.realisticores.bauxite_block": "Block of Bauxite",
   "block.realisticores.raw_nickel_limonite_block": "Block of Raw Nickel Limonite",
   "block.realisticores.asbolane_block": "Block of Asbolane",
-  "block.realisticores.garnierite_block": "Block of Garnierite"
+  "block.realisticores.garnierite_block": "Block of Garnierite",
+  "command.realisticores.locate.ophiolite": "Ophiolite Massif"
 }
