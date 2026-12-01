@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/bauxite_ore"
+      },
+      {
+        "model": "realisticores:block/bauxite_ore_1"
+      },
+      {
+        "model": "realisticores:block/bauxite_ore_2"
+      },
+      {
+        "model": "realisticores:block/bauxite_ore_3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/garnierite_ore"
+      },
+      {
+        "model": "realisticores:block/garnierite_ore_1"
+      },
+      {
+        "model": "realisticores:block/garnierite_ore_2"
+      },
+      {
+        "model": "realisticores:block/garnierite_ore_3"
+      }
+    ]
+  }
+}

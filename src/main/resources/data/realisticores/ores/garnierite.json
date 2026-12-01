@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:garnierite_ore",
+  "tags": ["c:ores/garnierite", "c:ores/nickel"],
+  "xp": [
+    0,
+    1
+  ]
+}

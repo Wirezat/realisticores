@@ -38,6 +38,10 @@
     "#c:storage_blocks/sphalerite",
     "#c:storage_blocks/raw_silver",
     "#c:storage_blocks/stibnite",
-    "#c:storage_blocks/galena"
+    "#c:storage_blocks/galena",
+    "#c:storage_blocks/bauxite",
+    "#c:storage_blocks/raw_nickel_limonite",
+    "#c:storage_blocks/asbolane",
+    "#c:storage_blocks/garnierite"
   ]
 }

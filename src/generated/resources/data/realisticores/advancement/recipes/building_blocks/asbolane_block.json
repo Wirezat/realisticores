@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_asbolane": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:asbolane"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:asbolane_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_asbolane"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:asbolane_block"
+    ]
+  }
+}

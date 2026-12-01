@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/nickel_limonite_ore"
+      },
+      {
+        "model": "realisticores:block/nickel_limonite_ore_1"
+      },
+      {
+        "model": "realisticores:block/nickel_limonite_ore_2"
+      },
+      {
+        "model": "realisticores:block/nickel_limonite_ore_3"
+      }
+    ]
+  }
+}

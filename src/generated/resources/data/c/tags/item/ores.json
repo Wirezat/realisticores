@@ -49,6 +49,12 @@
     "#c:ores/antimony",
     "#c:ores/silver",
     "#c:ores/galena",
-    "#c:ores/lead"
+    "#c:ores/lead",
+    "#c:ores/bauxite",
+    "#c:ores/aluminum",
+    "#c:ores/nickel",
+    "#c:ores/asbolane",
+    "#c:ores/cobalt",
+    "#c:ores/garnierite"
   ]
 }

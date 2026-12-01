@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/asbolane_ore"
+      },
+      {
+        "model": "realisticores:block/asbolane_ore_1"
+      },
+      {
+        "model": "realisticores:block/asbolane_ore_2"
+      },
+      {
+        "model": "realisticores:block/asbolane_ore_3"
+      }
+    ]
+  }
+}

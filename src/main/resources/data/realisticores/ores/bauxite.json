@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:bauxite_ore",
+  "tags": ["c:ores/bauxite", "c:ores/aluminum"],
+  "xp": [
+    0,
+    0
+  ]
+}

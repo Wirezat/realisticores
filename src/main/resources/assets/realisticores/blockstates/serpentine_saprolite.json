@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/serpentine_saprolite"
+      },
+      {
+        "model": "realisticores:block/serpentine_saprolite_1"
+      },
+      {
+        "model": "realisticores:block/serpentine_saprolite_2"
+      },
+      {
+        "model": "realisticores:block/serpentine_saprolite_3"
+      }
+    ]
+  }
+}

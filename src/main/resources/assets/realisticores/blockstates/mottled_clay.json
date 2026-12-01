@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/mottled_clay"
+      },
+      {
+        "model": "realisticores:block/mottled_clay_1"
+      },
+      {
+        "model": "realisticores:block/mottled_clay_2"
+      },
+      {
+        "model": "realisticores:block/mottled_clay_3"
+      }
+    ]
+  }
+}

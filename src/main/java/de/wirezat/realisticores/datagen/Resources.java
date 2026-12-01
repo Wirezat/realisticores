@@ -172,7 +172,15 @@ final class Resources {
             new Resource(ModItems.STIBNITE, List.of("raw_materials/stibnite", "raw_materials/antimony"),
                     ModBlocks.STIBNITE_BLOCK, "stibnite", Tier.STONE, null),
             new Resource(ModItems.GALENA, List.of("raw_materials/galena", "raw_materials/lead"),
-                    ModBlocks.GALENA_BLOCK, "galena", Tier.STONE, null));
+                    ModBlocks.GALENA_BLOCK, "galena", Tier.STONE, null),
+            new Resource(ModItems.BAUXITE, List.of("raw_materials/bauxite", "raw_materials/aluminum"),
+                    ModBlocks.BAUXITE_BLOCK, "bauxite", Tier.STONE, null),
+            new Resource(ModItems.RAW_NICKEL_LIMONITE, List.of("raw_materials/nickel_limonite", "raw_materials/nickel"),
+                    ModBlocks.RAW_NICKEL_LIMONITE_BLOCK, "raw_nickel_limonite", Tier.STONE, null),
+            new Resource(ModItems.ASBOLANE, List.of("raw_materials/asbolane", "raw_materials/cobalt"),
+                    ModBlocks.ASBOLANE_BLOCK, "asbolane", Tier.STONE, null),
+            new Resource(ModItems.GARNIERITE, List.of("raw_materials/garnierite", "raw_materials/nickel"),
+                    ModBlocks.GARNIERITE_BLOCK, "garnierite", Tier.STONE, null));
 
     private static final List<String> IRONSTONE = List.of("ores/siderite", "ores/iron");
     private static final List<String> CHALCOPYRITE = List.of("ores/chalcopyrite", "ores/copper");
@@ -277,7 +285,16 @@ final class Resources {
             new Ore(ModBlocks.VEIN_QUARTZ_GALENA_ORE, ModItems.GALENA, 2, List.of("ores/galena", "ores/lead"),
                     Tier.IRON, true),
             new Ore(ModBlocks.VEIN_QUARTZ_SPHALERITE_ORE, ModItems.SPHALERITE, 1,
-                    List.of("ores/sphalerite", "ores/zinc"), Tier.IRON, true));
+                    List.of("ores/sphalerite", "ores/zinc"), Tier.IRON, true),
+            new Ore(ModBlocks.LATERITE_IRON_ORE, ModItems.RAW_LIMONITE, 1, LIMONITE, Tier.ANY, true),
+            new Ore(ModBlocks.BAUXITE_ORE, ModItems.BAUXITE, 1, List.of("ores/bauxite", "ores/aluminum"), Tier.ANY,
+                    true),
+            new Ore(ModBlocks.NICKEL_LIMONITE_ORE, ModItems.RAW_NICKEL_LIMONITE, 1, List.of("ores/nickel"), Tier.ANY,
+                    true),
+            new Ore(ModBlocks.ASBOLANE_ORE, ModItems.ASBOLANE, 1, List.of("ores/asbolane", "ores/cobalt"), Tier.ANY,
+                    true),
+            new Ore(ModBlocks.GARNIERITE_ORE, ModItems.GARNIERITE, 1, List.of("ores/garnierite", "ores/nickel"),
+                    Tier.ANY, true));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -318,7 +335,13 @@ final class Resources {
             new Rock(ModBlocks.RED_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.CRYSTAL_PRESS, Tool.PICKAXE, Tier.STONE, false),
             new Rock(ModBlocks.BLEACHED_ANDESITE, Tool.PICKAXE, Tier.ANY, true),
-            new Rock(ModBlocks.SINTER, Tool.PICKAXE, Tier.ANY, false));
+            new Rock(ModBlocks.SINTER, Tool.PICKAXE, Tier.ANY, false),
+            new Rock(ModBlocks.SERPENTINITE, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.MOTTLED_CLAY, Tool.SHOVEL, Tier.ANY, true),
+            new Rock(ModBlocks.SAPROLITE, Tool.SHOVEL, Tier.ANY, true),
+            new Rock(ModBlocks.SERPENTINE_SAPROLITE, Tool.SHOVEL, Tier.ANY, true),
+            new Rock(ModBlocks.LATERITE_DIRT, Tool.SHOVEL, Tier.ANY, false),
+            new Rock(ModBlocks.LATERITE_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false));
 
     /**
      * Lists blocks whose model is one texture on all sides.
@@ -338,6 +361,7 @@ final class Resources {
                 ModBlocks.CASSITERITE_BLOCK, ModBlocks.WOLFRAMITE_BLOCK, ModBlocks.ARSENOPYRITE_BLOCK,
                 ModBlocks.FLUORITE_BLOCK, ModBlocks.TOPAZ_BLOCK, ModBlocks.ZINNWALDITE_BLOCK, ModBlocks.SCHEELITE_BLOCK,
                 ModBlocks.SPHALERITE_BLOCK, ModBlocks.RAW_SILVER_BLOCK, ModBlocks.STIBNITE_BLOCK,
-                ModBlocks.GALENA_BLOCK);
+                ModBlocks.GALENA_BLOCK, ModBlocks.BAUXITE_BLOCK, ModBlocks.RAW_NICKEL_LIMONITE_BLOCK,
+                ModBlocks.ASBOLANE_BLOCK, ModBlocks.GARNIERITE_BLOCK);
     }
 }

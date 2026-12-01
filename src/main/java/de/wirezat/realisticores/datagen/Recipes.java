@@ -79,6 +79,7 @@ final class Recipes extends RecipeProvider {
         ironFormationUses(output);
         greisenUses(output);
         veinUses(output);
+        lateriteUses(output);
         porphyryUses(output);
         kimberliteUses(output);
         Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
@@ -327,6 +328,46 @@ final class Recipes extends RecipeProvider {
                         Items.QUARTZ_BLOCK)
                 .unlockedBy("has_vein_quartz", has(ModBlocks.VEIN_QUARTZ))
                 .save(output, id("quartz_block_from_vein_quartz_stonecutting"));
+    }
+
+    /**
+     * Gives the laterite finds their vanilla uses: limonite to iron, bauxite lining a blast furnace, a nickel steel
+     * shield, garnierite and asbolane as dyes and asbolane tinting glass cobalt blue.
+     *
+     * @param output recipe output
+     */
+    private static void lateriteUses(RecipeOutput output) {
+        smelt(output, Ingredient.of(ModItems.RAW_NICKEL_LIMONITE), Items.IRON_INGOT, "raw_nickel_limonite",
+                ModItems.RAW_NICKEL_LIMONITE);
+        smelt(output, Ingredient.of(ModBlocks.LATERITE_IRON_ORE, ModBlocks.NICKEL_LIMONITE_ORE), Items.IRON_INGOT,
+                "laterite_ore", ModBlocks.LATERITE_IRON_ORE);
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.BLAST_FURNACE)
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('X', Items.FURNACE)
+                .define('B', ModItems.BAUXITE)
+                .pattern("III")
+                .pattern("IXI")
+                .pattern("BBB")
+                .unlockedBy("has_bauxite", has(ModItems.BAUXITE))
+                .save(output, id("blast_furnace_from_bauxite"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, Items.SHIELD)
+                .define('W', ItemTags.PLANKS)
+                .define('o', ModItems.RAW_NICKEL_LIMONITE)
+                .pattern("WoW")
+                .pattern("WWW")
+                .pattern(" W ")
+                .unlockedBy("has_raw_nickel_limonite", has(ModItems.RAW_NICKEL_LIMONITE))
+                .save(output, id("shield_from_raw_nickel_limonite"));
+        dye(output, ModItems.GARNIERITE, Items.GREEN_DYE, 2);
+        dye(output, ModItems.ASBOLANE, Items.BLUE_DYE, 1);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.BLUE_STAINED_GLASS, 8)
+                .define('G', Items.GLASS)
+                .define('A', ModItems.ASBOLANE)
+                .pattern("GGG")
+                .pattern("GAG")
+                .pattern("GGG")
+                .unlockedBy("has_asbolane", has(ModItems.ASBOLANE))
+                .save(output, id("blue_stained_glass_from_asbolane"));
     }
 
     /**

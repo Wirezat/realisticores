@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:asbolane_ore",
+  "tags": ["c:ores/asbolane", "c:ores/cobalt"],
+  "xp": [
+    0,
+    1
+  ]
+}

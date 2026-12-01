@@ -62,6 +62,11 @@
     "realisticores:vein_quartz_silver_ore",
     "realisticores:vein_quartz_galena_ore",
     "realisticores:vein_quartz_sphalerite_ore",
+    "realisticores:laterite_iron_ore",
+    "realisticores:bauxite_ore",
+    "realisticores:nickel_limonite_ore",
+    "realisticores:asbolane_ore",
+    "realisticores:garnierite_ore",
     "realisticores:kimberlite",
     "realisticores:kimberlite_breccia",
     "realisticores:volcaniclastic_kimberlite",
@@ -88,6 +93,10 @@
     "realisticores:vein_quartz",
     "realisticores:skarn",
     "realisticores:marble",
-    "realisticores:bleached_andesite"
+    "realisticores:bleached_andesite",
+    "realisticores:serpentinite",
+    "realisticores:mottled_clay",
+    "realisticores:saprolite",
+    "realisticores:serpentine_saprolite"
   ]
 }

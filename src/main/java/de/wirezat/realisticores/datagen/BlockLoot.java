@@ -55,7 +55,7 @@ final class BlockLoot extends BlockLootSubProvider {
                         && block != ModBlocks.LIGNITIC_GRASS_BLOCK.get() && block != ModBlocks.OCHRE_DIRT.get()
                         && block != ModBlocks.OCHRE_GRASS_BLOCK.get() && block != ModBlocks.RED_GRASS_BLOCK.get()
                         && block != ModBlocks.RUST_STAINED_SHALE.get() && block != ModBlocks.PYROPE_DIRT.get()
-                        && block != ModBlocks.PYROPE_GRASS_BLOCK.get())
+                        && block != ModBlocks.PYROPE_GRASS_BLOCK.get() && block != ModBlocks.LATERITE_GRASS_BLOCK.get())
                 .forEach(this::dropSelf);
         Placers.all().forEach(placer -> add(placer.get(), block -> createSingleItemTableWithSilkTouch(block,
                 Placers.host(block).orElseThrow())));
@@ -74,16 +74,19 @@ final class BlockLoot extends BlockLootSubProvider {
                 .withPool(ochre(ItemTags.PICKAXES)));
         add(ModBlocks.RED_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
                 ModBlocks.RED_EARTH.get()));
+        add(ModBlocks.LATERITE_GRASS_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block,
+                ModBlocks.LATERITE_DIRT.get()));
         Set<Block> special = Set.of(ModBlocks.BURNING_COAL_SEAM.get(), ModBlocks.BURNING_LIGNITE_SEAM.get(),
                 ModBlocks.BLACKBAND_IRONSTONE.get(), ModBlocks.MARBLE_LAPIS_ORE.get(),
                 ModBlocks.VEIN_QUARTZ_CINNABAR_ORE.get(), ModBlocks.SINTER_CINNABAR_ORE.get(),
-                ModBlocks.BLEACHED_ANDESITE_CINNABAR_ORE.get());
+                ModBlocks.BLEACHED_ANDESITE_CINNABAR_ORE.get(), ModBlocks.ASBOLANE_ORE.get());
         Resources.ORES.stream().filter(ore -> !special.contains(ore.block().get()))
                 .forEach(ore -> add(ore.block().get(), block -> oreDrop(block, ore)));
         add(ModBlocks.MARBLE_LAPIS_ORE.get(), this::createLapisOreDrops);
         add(ModBlocks.VEIN_QUARTZ_CINNABAR_ORE.get(), this::createRedstoneOreDrops);
         add(ModBlocks.SINTER_CINNABAR_ORE.get(), this::createRedstoneOreDrops);
         add(ModBlocks.BLEACHED_ANDESITE_CINNABAR_ORE.get(), this::createRedstoneOreDrops);
+        add(ModBlocks.ASBOLANE_ORE.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.ASBOLANE.get()));
         add(ModBlocks.BURNING_COAL_SEAM.get(), block -> burningSeam(block, ModBlocks.COAL_SEAM.get(), Items.COAL));
         add(ModBlocks.BURNING_LIGNITE_SEAM.get(),
                 block -> burningSeam(block, ModBlocks.LIGNITE_SEAM.get(), ModItems.LIGNITE.get()));

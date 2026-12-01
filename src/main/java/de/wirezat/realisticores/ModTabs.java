@@ -132,6 +132,12 @@ public final class ModTabs {
                 ModBlocks.VEIN_QUARTZ_GOLD_ORE, ModBlocks.VEIN_QUARTZ_SILVER_ORE, ModBlocks.VEIN_QUARTZ_GALENA_ORE,
                 ModBlocks.VEIN_QUARTZ_SPHALERITE_ORE, ModItems.RAW_SILVER, ModItems.STIBNITE, ModItems.GALENA,
                 ModBlocks.RAW_SILVER_BLOCK, ModBlocks.STIBNITE_BLOCK, ModBlocks.GALENA_BLOCK));
+        sections.put("laterite", stacks(ModBlocks.LATERITE_DIRT, ModBlocks.LATERITE_GRASS_BLOCK,
+                ModBlocks.MOTTLED_CLAY, ModBlocks.SAPROLITE, ModBlocks.SERPENTINE_SAPROLITE, ModBlocks.SERPENTINITE,
+                ModBlocks.LATERITE_IRON_ORE, ModBlocks.BAUXITE_ORE, ModBlocks.NICKEL_LIMONITE_ORE,
+                ModBlocks.ASBOLANE_ORE, ModBlocks.GARNIERITE_ORE, ModItems.BAUXITE, ModItems.RAW_NICKEL_LIMONITE,
+                ModItems.ASBOLANE, ModItems.GARNIERITE, ModBlocks.BAUXITE_BLOCK, ModBlocks.RAW_NICKEL_LIMONITE_BLOCK,
+                ModBlocks.ASBOLANE_BLOCK, ModBlocks.GARNIERITE_BLOCK));
         return sections;
     }
 

@@ -9,6 +9,8 @@
     "realisticores:red_earth",
     "realisticores:red_grass_block",
     "realisticores:pyrope_dirt",
-    "realisticores:pyrope_grass_block"
+    "realisticores:pyrope_grass_block",
+    "realisticores:laterite_dirt",
+    "realisticores:laterite_grass_block"
   ]
 }

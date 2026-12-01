@@ -397,6 +397,43 @@ public final class ModBlocks {
     public static final DeferredBlock<CoalyGrassBlock> RED_GRASS_BLOCK = withItem("red_grass_block",
             props -> new CoalyGrassBlock(RED_EARTH, 0x8F8A3E, props),
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.COLOR_RED));
+    public static final DeferredBlock<Block> SERPENTINITE = register("serpentinite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_GREEN).strength(1.2F, 4.0F));
+    public static final DeferredBlock<Block> MOTTLED_CLAY = register("mottled_clay",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).mapColor(MapColor.TERRACOTTA_PINK).strength(0.8F));
+    public static final DeferredBlock<Block> SAPROLITE = register("saprolite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT).mapColor(MapColor.TERRACOTTA_WHITE)
+                    .strength(0.8F).sound(SoundType.GRAVEL));
+    public static final DeferredBlock<Block> SERPENTINE_SAPROLITE = register("serpentine_saprolite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT).mapColor(MapColor.TERRACOTTA_GREEN)
+                    .strength(0.8F).sound(SoundType.GRAVEL));
+    public static final DeferredBlock<CoalyDirtBlock> LATERITE_DIRT = withItem("laterite_dirt",
+            CoalyDirtBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT).mapColor(MapColor.TERRACOTTA_RED));
+    public static final DeferredBlock<CoalyGrassBlock> LATERITE_GRASS_BLOCK = withItem("laterite_grass_block",
+            props -> new CoalyGrassBlock(LATERITE_DIRT, 0x9AA548, props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK).mapColor(MapColor.TERRACOTTA_RED));
+    public static final DeferredBlock<Block> LATERITE_IRON_ORE = registerOre("laterite_iron_ore", "laterite_iron",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_RED).strength(1.5F, 4.0F));
+    public static final DeferredBlock<Block> BAUXITE_ORE = registerOre("bauxite_ore", "bauxite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(1.0F, 3.0F));
+    public static final DeferredBlock<Block> NICKEL_LIMONITE_ORE = registerOre("nickel_limonite_ore",
+            "nickel_limonite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_YELLOW)
+                    .strength(0.8F, 3.0F).sound(SoundType.GRAVEL));
+    public static final DeferredBlock<Block> ASBOLANE_ORE = registerOre("asbolane_ore", "asbolane",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK).strength(0.8F, 3.0F)
+                    .sound(SoundType.GRAVEL));
+    public static final DeferredBlock<Block> GARNIERITE_ORE = registerOre("garnierite_ore", "garnierite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_LIGHT_GREEN)
+                    .strength(0.8F, 3.0F).sound(SoundType.GRAVEL));
+    public static final DeferredBlock<Block> BAUXITE_BLOCK = register("bauxite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.TERRACOTTA_ORANGE));
+    public static final DeferredBlock<Block> RAW_NICKEL_LIMONITE_BLOCK = register("raw_nickel_limonite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.TERRACOTTA_YELLOW));
+    public static final DeferredBlock<Block> ASBOLANE_BLOCK = register("asbolane_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_BLOCK).mapColor(MapColor.COLOR_BLACK));
+    public static final DeferredBlock<Block> GARNIERITE_BLOCK = register("garnierite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.EMERALD_BLOCK).mapColor(MapColor.COLOR_LIGHT_GREEN));
     public static final DeferredBlock<IronSheenBlock> IRON_SHEEN = BLOCKS.registerBlock("iron_sheen",
             IronSheenBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.GLASS)
                     .instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY));
@@ -563,7 +600,8 @@ public final class ModBlocks {
      * @return one grass block per coaly soil
      */
     public static List<CoalyGrassBlock> coalyGrass() {
-        return Stream.of(COALY_GRASS_BLOCK, LIGNITIC_GRASS_BLOCK, OCHRE_GRASS_BLOCK).map(DeferredBlock::get)
+        return Stream.of(COALY_GRASS_BLOCK, LIGNITIC_GRASS_BLOCK, OCHRE_GRASS_BLOCK, LATERITE_GRASS_BLOCK)
+                .map(DeferredBlock::get)
                 .toList();
     }
 }

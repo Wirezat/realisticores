@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/serpentinite"
+      },
+      {
+        "model": "realisticores:block/serpentinite_1"
+      },
+      {
+        "model": "realisticores:block/serpentinite_2"
+      },
+      {
+        "model": "realisticores:block/serpentinite_3"
+      }
+    ]
+  }
+}
