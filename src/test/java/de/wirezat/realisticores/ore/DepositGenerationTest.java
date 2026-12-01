@@ -35,11 +35,13 @@ class DepositGenerationTest {
     private static final double HILL_WAVELENGTH = 320.0;
     private static final int PLATEAU_RISE = 20;
     private static final int DESERT_FROM_Z = 1500;
+    private static final int LOWLAND_TO_Z = -1500;
+    private static final int LOWLAND_Y = SEA_LEVEL + 2;
 
     private static final TerrainProbe HILLS = new TerrainProbe() {
         @Override
         public int terrainHeight(int x, int z) {
-            return GROUND_Y + (int) (HILL_HEIGHT * Math.sin(x / HILL_WAVELENGTH));
+            return z <= LOWLAND_TO_Z ? LOWLAND_Y : GROUND_Y + (int) (HILL_HEIGHT * Math.sin(x / HILL_WAVELENGTH));
         }
 
         @Override
@@ -59,7 +61,7 @@ class DepositGenerationTest {
 
         @Override
         public Optional<Holder<Biome>> biome(int x, int y, int z) {
-            return Optional.of(TestBiomes.biome(z >= DESERT_FROM_Z ? Biomes.DESERT
+            return Optional.of(TestBiomes.biome(z >= DESERT_FROM_Z || z <= LOWLAND_TO_Z ? Biomes.DESERT
                     : terrainHeight(x, z) - SEA_LEVEL >= PLATEAU_RISE ? Biomes.SAVANNA : Biomes.PLAINS));
         }
     };
