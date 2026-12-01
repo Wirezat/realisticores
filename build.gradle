@@ -88,6 +88,9 @@ dependencies {
 
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
+    testLogging.exceptionFormat = 'full'
+    def junitConfig = layout.buildDirectory.dir('minecraft-junit/config')
+    doFirst { junitConfig.get().asFile.deleteDir() }
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
