@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "T": {
+      "item": "minecraft:terracotta"
+    },
+    "Z": {
+      "item": "realisticores:zircon"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "TZT",
+    "TTT"
+  ],
+  "result": {
+    "count": 8,
+    "id": "minecraft:white_glazed_terracotta"
+  }
+}

@@ -81,6 +81,7 @@ final class Recipes extends RecipeProvider {
         veinUses(output);
         lateriteUses(output);
         evaporiteUses(output);
+        beachPlacerUses(output);
         porphyryUses(output);
         kimberliteUses(output);
         Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
@@ -404,6 +405,31 @@ final class Recipes extends RecipeProvider {
                 .requires(ModItems.LITHIUM_SALT)
                 .unlockedBy("has_lithium_salt", has(ModItems.LITHIUM_SALT))
                 .save(output, id("red_firework_star_from_lithium_salt"));
+    }
+
+    /**
+     * Adds the vanilla uses of the beach placer minerals: zircon opacifies glaze, monazite makes a brighter lantern.
+     *
+     * @param output recipe output
+     */
+    private static void beachPlacerUses(RecipeOutput output) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, Items.WHITE_GLAZED_TERRACOTTA, 8)
+                .define('T', Items.TERRACOTTA)
+                .define('Z', ModItems.ZIRCON)
+                .pattern("TTT")
+                .pattern("TZT")
+                .pattern("TTT")
+                .unlockedBy("has_zircon", has(ModItems.ZIRCON))
+                .save(output, id("white_glazed_terracotta_from_zircon"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, Items.LANTERN, 2)
+                .define('N', Items.IRON_NUGGET)
+                .define('T', Items.TORCH)
+                .define('M', ModItems.MONAZITE)
+                .pattern("NNN")
+                .pattern("NTN")
+                .pattern("NMN")
+                .unlockedBy("has_monazite", has(ModItems.MONAZITE))
+                .save(output, id("lantern_from_monazite"));
     }
 
     /**

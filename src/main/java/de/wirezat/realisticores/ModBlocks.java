@@ -463,6 +463,13 @@ public final class ModBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.TERRACOTTA_WHITE));
     public static final DeferredBlock<Block> NITRATINE_BLOCK = register("nitratine_block",
             BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.SAND));
+    public static final DeferredBlock<ColoredFallingBlock> HEAVY_MINERAL_SAND = withItem("heavy_mineral_sand",
+            props -> new ColoredFallingBlock(new ColorRGBA(0x2B2725), props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.COLOR_BLACK));
+    public static final DeferredBlock<Block> ZIRCON_BLOCK = register("zircon_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.TERRACOTTA_BROWN));
+    public static final DeferredBlock<Block> MONAZITE_BLOCK = register("monazite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.TERRACOTTA_ORANGE));
     public static final DeferredBlock<IronSheenBlock> IRON_SHEEN = BLOCKS.registerBlock("iron_sheen",
             IronSheenBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.GLASS)
                     .instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY));

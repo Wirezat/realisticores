@@ -307,5 +307,11 @@
   "command.realisticores.locate.evaporite_basin": "Evaporite Basin",
   "command.realisticores.locate.salt_dome": "Salt Dome",
   "command.realisticores.locate.emerald": "Emerald Vein",
-  "command.realisticores.locate.salt_pan": "Salt Pan"
+  "command.realisticores.locate.salt_pan": "Salt Pan",
+  "block.realisticores.heavy_mineral_sand": "Heavy Mineral Sand",
+  "item.realisticores.zircon": "Zircon",
+  "item.realisticores.monazite": "Monazite",
+  "block.realisticores.zircon_block": "Block of Zircon",
+  "block.realisticores.monazite_block": "Block of Monazite",
+  "itemGroup.realisticores.beach_placer": "Beach Placers"
 }

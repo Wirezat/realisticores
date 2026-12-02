@@ -188,6 +188,10 @@ final class Resources {
             new Resource(ModItems.LITHIUM_SALT, List.of("raw_materials/lithium"), ModBlocks.LITHIUM_SALT_BLOCK,
                     "lithium_salt", Tier.STONE, null),
             new Resource(ModItems.NITRATINE, List.of("dusts/saltpeter"), ModBlocks.NITRATINE_BLOCK, "nitratine",
+                    Tier.STONE, null),
+            new Resource(ModItems.ZIRCON, List.of("raw_materials/zircon"), ModBlocks.ZIRCON_BLOCK, "zircon",
+                    Tier.STONE, null),
+            new Resource(ModItems.MONAZITE, List.of("raw_materials/monazite"), ModBlocks.MONAZITE_BLOCK, "monazite",
                     Tier.STONE, null));
 
     private static final List<String> IRONSTONE = List.of("ores/siderite", "ores/iron");
@@ -383,6 +387,7 @@ final class Resources {
                 ModBlocks.SPHALERITE_BLOCK, ModBlocks.RAW_SILVER_BLOCK, ModBlocks.STIBNITE_BLOCK,
                 ModBlocks.GALENA_BLOCK, ModBlocks.BAUXITE_BLOCK, ModBlocks.RAW_NICKEL_LIMONITE_BLOCK,
                 ModBlocks.ASBOLANE_BLOCK, ModBlocks.GARNIERITE_BLOCK, ModBlocks.SALT_BLOCK, ModBlocks.SYLVITE_BLOCK,
-                ModBlocks.SULFUR_BLOCK, ModBlocks.LITHIUM_SALT_BLOCK, ModBlocks.NITRATINE_BLOCK);
+                ModBlocks.SULFUR_BLOCK, ModBlocks.LITHIUM_SALT_BLOCK, ModBlocks.NITRATINE_BLOCK, ModBlocks.ZIRCON_BLOCK,
+                ModBlocks.MONAZITE_BLOCK);
     }
 }

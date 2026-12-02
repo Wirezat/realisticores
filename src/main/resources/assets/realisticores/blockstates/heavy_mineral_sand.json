@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/heavy_mineral_sand"
+      },
+      {
+        "model": "realisticores:block/heavy_mineral_sand_1"
+      },
+      {
+        "model": "realisticores:block/heavy_mineral_sand_2"
+      },
+      {
+        "model": "realisticores:block/heavy_mineral_sand_3"
+      }
+    ]
+  }
+}

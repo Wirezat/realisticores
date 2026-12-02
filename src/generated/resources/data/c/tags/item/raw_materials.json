@@ -44,6 +44,8 @@
     "#c:raw_materials/asbolane",
     "#c:raw_materials/cobalt",
     "#c:raw_materials/garnierite",
-    "#c:raw_materials/sylvite"
+    "#c:raw_materials/sylvite",
+    "#c:raw_materials/zircon",
+    "#c:raw_materials/monazite"
   ]
 }

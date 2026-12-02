@@ -47,6 +47,8 @@
     "#c:storage_blocks/sylvite",
     "#c:storage_blocks/sulfur",
     "#c:storage_blocks/lithium_salt",
-    "#c:storage_blocks/nitratine"
+    "#c:storage_blocks/nitratine",
+    "#c:storage_blocks/zircon",
+    "#c:storage_blocks/monazite"
   ]
 }

@@ -143,6 +143,8 @@ public final class ModTabs {
                 ModBlocks.LITHIUM_CRUST, ModBlocks.NITRATINE_CRUST, ModItems.SALT, ModItems.SYLVITE, ModItems.SULFUR,
                 ModItems.LITHIUM_SALT, ModItems.NITRATINE, ModBlocks.SALT_BLOCK, ModBlocks.SYLVITE_BLOCK,
                 ModBlocks.SULFUR_BLOCK, ModBlocks.LITHIUM_SALT_BLOCK, ModBlocks.NITRATINE_BLOCK));
+        sections.put("beach_placer", stacks(ModBlocks.HEAVY_MINERAL_SAND, ModItems.ZIRCON, ModItems.MONAZITE,
+                ModBlocks.ZIRCON_BLOCK, ModBlocks.MONAZITE_BLOCK));
         return sections;
     }
 

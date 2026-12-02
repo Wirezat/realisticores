@@ -307,5 +307,11 @@
   "command.realisticores.locate.evaporite_basin": "Evaporit-Becken",
   "command.realisticores.locate.salt_dome": "Salzstock",
   "command.realisticores.locate.emerald": "Smaragd-Ader",
-  "command.realisticores.locate.salt_pan": "Salzpfanne"
+  "command.realisticores.locate.salt_pan": "Salzpfanne",
+  "block.realisticores.heavy_mineral_sand": "Schwermineralsand",
+  "item.realisticores.zircon": "Zirkon",
+  "item.realisticores.monazite": "Monazit",
+  "block.realisticores.zircon_block": "Zirkonblock",
+  "block.realisticores.monazite_block": "Monazitblock",
+  "itemGroup.realisticores.beach_placer": "Strandseifen"
 }

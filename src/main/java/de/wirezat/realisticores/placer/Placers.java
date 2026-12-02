@@ -28,7 +28,8 @@ public final class Placers {
             new Entry("cassiterite", Blocks.GRAVEL, ModBlocks.CASSITERITE_PLACER_GRAVEL),
             new Entry("cassiterite", Blocks.SAND, ModBlocks.CASSITERITE_PLACER_SAND),
             new Entry("topaz", Blocks.GRAVEL, ModBlocks.TOPAZ_PLACER_GRAVEL),
-            new Entry("topaz", Blocks.SAND, ModBlocks.TOPAZ_PLACER_SAND));
+            new Entry("topaz", Blocks.SAND, ModBlocks.TOPAZ_PLACER_SAND),
+            new Entry("heavy_mineral", Blocks.SAND, ModBlocks.HEAVY_MINERAL_SAND));
 
     private Placers() {
     }
