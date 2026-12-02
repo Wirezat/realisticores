@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.worldgen;
 
 import com.mojang.serialization.Lifecycle;
+import de.wirezat.realisticores.beachplacer.BeachPlacerCarver;
 import de.wirezat.realisticores.evaporite.EvaporiteGenerator;
 import java.util.List;
 import java.util.Map;
@@ -17,7 +18,7 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 
-/** Biomes with their savanna, jungle, ocean, river, beach and evaporite tags bound, for tests without a world. */
+/** Biomes with their savanna, jungle, ocean, river, beach, beach placer and evaporite tags, for tests. */
 public final class TestBiomes {
     public static final Registry<Biome> REGISTRY;
 
@@ -35,7 +36,8 @@ public final class TestBiomes {
                 EvaporiteGenerator.DRY_BIOMES, List.of(biomes.getHolderOrThrow(Biomes.DESERT),
                         biomes.getHolderOrThrow(Biomes.BADLANDS), biomes.getHolderOrThrow(Biomes.WARM_OCEAN)),
                 BiomeTags.IS_RIVER, List.of(biomes.getHolderOrThrow(Biomes.RIVER)),
-                BiomeTags.IS_BEACH, List.of(biomes.getHolderOrThrow(Biomes.BEACH))));
+                BiomeTags.IS_BEACH, List.of(biomes.getHolderOrThrow(Biomes.BEACH)),
+                BeachPlacerCarver.BIOMES, List.of(biomes.getHolderOrThrow(Biomes.BEACH))));
         REGISTRY = biomes;
     }
 

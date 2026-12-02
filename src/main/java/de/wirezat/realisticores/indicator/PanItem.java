@@ -1,9 +1,15 @@
 package de.wirezat.realisticores.indicator;
 
+import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.beachplacer.BeachPlacer;
+import de.wirezat.realisticores.beachplacer.BeachPlacerConfig;
+import de.wirezat.realisticores.beachplacer.BeachYield;
 import de.wirezat.realisticores.ore.Indicator;
 import de.wirezat.realisticores.placer.PlacerYield;
 import de.wirezat.realisticores.placer.Placers;
 import de.wirezat.realisticores.worldgen.Surveys;
+import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -11,6 +17,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -222,7 +230,7 @@ public class PanItem extends Item {
             return InteractionResult.FAIL;
         }
         if (context.getLevel() instanceof ServerLevel server
-                && PlacerYield.of(context.getLevel().getBlockState(context.getClickedPos())).isEmpty()) {
+                && Placers.mineral(context.getLevel().getBlockState(context.getClickedPos()).getBlock()).isEmpty()) {
             PanYield.measure(server, context.getClickedPos()).whenComplete(Surveys::logFailure);
         }
         player.startUsingItem(context.getHand());
@@ -313,6 +321,10 @@ public class PanItem extends Item {
         stack.remove(ModPan.LAST);
         stack.remove(ModPan.LOOK);
         setWater(stack, water(stack) - WASH_COST);
+        if (washed.is(ModBlocks.HEAVY_MINERAL_SAND.get())) {
+            washHeavyMineralSand(server, player, pos, washed);
+            return stack;
+        }
         Optional<Indicator> placer = PlacerYield.of(washed);
         if (placer.isPresent()) {
             washPlacer(server, player, pos, washed, placer.get());
@@ -361,6 +373,29 @@ public class PanItem extends Item {
         give(player, Indicators.item(mineral), count);
         give(player, Placers.host(state.getBlock()).orElseThrow().asItem(), 1);
         playChime(player, mineral.pitch());
+    }
+
+    /**
+     * Washes heavy mineral sand: breaks it and gives the drawn minerals and one block of sand.
+     *
+     * @param level the world
+     * @param player the washing player
+     * @param pos the heavy mineral sand
+     * @param state its block state
+     */
+    private static void washHeavyMineralSand(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state) {
+        if (CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos, state)
+                .isCanceled()) {
+            return;
+        }
+        Map<String, Integer> found = BeachYield.roll(OreConfig.resolved().minerals(BeachPlacer.ID),
+                BeachPlacerConfig.params().draws(), level.getRandom());
+        level.destroyBlock(pos, false, player);
+        found.forEach((id, count) -> give(player, BuiltInRegistries.ITEM.get(ResourceLocation.parse(id)), count));
+        give(player, Blocks.SAND.asItem(), 1);
+        if (!found.isEmpty()) {
+            playChime(player, 1.0F);
+        }
     }
 
     /**

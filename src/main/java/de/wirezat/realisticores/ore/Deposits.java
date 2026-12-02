@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.ore;
 
+import de.wirezat.realisticores.beachplacer.BeachPlacer;
 import de.wirezat.realisticores.bogiron.BogIronDeposit;
 import de.wirezat.realisticores.coal.CoalBasin;
 import de.wirezat.realisticores.evaporite.EvaporiteBasin;
@@ -19,7 +20,7 @@ public final class Deposits {
     public static final List<DepositType> ALL = List.of(Ophiolite.INSTANCE, KimberlitePipe.INSTANCE,
             EvaporiteBasin.INSTANCE, CoalBasin.INSTANCE, PorphyryCopper.INSTANCE, BogIronDeposit.INSTANCE,
             IronFormationDeposit.INSTANCE, GraniteGreisen.INSTANCE, OreVeins.INSTANCE, Laterite.INSTANCE,
-            SaltPan.INSTANCE);
+            SaltPan.INSTANCE, BeachPlacer.INSTANCE);
 
     private Deposits() {
     }

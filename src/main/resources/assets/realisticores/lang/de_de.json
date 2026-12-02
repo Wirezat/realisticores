@@ -313,5 +313,6 @@
   "item.realisticores.monazite": "Monazit",
   "block.realisticores.zircon_block": "Zirkonblock",
   "block.realisticores.monazite_block": "Monazitblock",
-  "itemGroup.realisticores.beach_placer": "Strandseifen"
+  "itemGroup.realisticores.beach_placer": "Strandseifen",
+  "command.realisticores.locate.beach_placer": "Strandseife"
 }

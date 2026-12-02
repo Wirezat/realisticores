@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.wirezat.realisticores.beachplacer.BeachPlacer;
 import de.wirezat.realisticores.bogiron.BogIronDeposit;
 import de.wirezat.realisticores.coal.CoalBasin;
 import de.wirezat.realisticores.evaporite.EvaporiteBasin;
@@ -140,6 +141,28 @@ class OreConfigTest {
             assertTrue(on.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
             assertFalse(off.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
         }
+    }
+
+    @Test
+    void beachPlacerSuppressesMonaziteOnlyWhileMonaziteIsOn() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+        BuiltInRegistries.BLOCK.bindTags(Map.of(
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/monazite")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.EMERALD_ORE)),
+                TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/titanium")),
+                List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.LAPIS_ORE))));
+        DepositRegistry registry = DepositRegistry.load();
+        OreMatcher monaziteOff = OreConfig.resolve(registry, List.of(), List.of(),
+                Map.of(BeachPlacer.ID, new DepositSwitch(true, Set.of("beach_ilmenite", "zircon"))), List.of(),
+                Map.of(), Map.of()).matcher();
+        assertFalse(monaziteOff.suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.EMERALD_ORE))));
+        assertTrue(monaziteOff.suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.LAPIS_ORE))));
+    }
+
+    private static ConfiguredFeature<?, ?> ore(Block block) {
+        return new ConfiguredFeature<>(Feature.ORE,
+                new OreConfiguration(new BlockMatchTest(Blocks.STONE), block.defaultBlockState(), 9));
     }
 
     @Test

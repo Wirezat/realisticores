@@ -3,6 +3,7 @@ package de.wirezat.realisticores.ore;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.beachplacer.BeachPlacerCarver;
 import de.wirezat.realisticores.worldgen.Climate;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import de.wirezat.realisticores.worldgen.TestBiomes;
@@ -37,10 +38,17 @@ class DepositGenerationTest {
     private static final int DESERT_FROM_Z = 1500;
     private static final int LOWLAND_TO_Z = -1500;
     private static final int LOWLAND_Y = SEA_LEVEL + 2;
+    private static final int OCEAN_FROM_Z = 1100;
+    private static final int BEACH_FROM_Z = 1200;
+    private static final int BEACH_TO_Z = 1232;
+    private static final int SAND_DEPTH = 8;
 
     private static final TerrainProbe HILLS = new TerrainProbe() {
         @Override
         public int terrainHeight(int x, int z) {
+            if (z >= OCEAN_FROM_Z && z < BEACH_TO_Z) {
+                return z < BEACH_FROM_Z ? SEA_LEVEL - 5 : SEA_LEVEL + 1;
+            }
             return z <= LOWLAND_TO_Z ? LOWLAND_Y : GROUND_Y + (int) (HILL_HEIGHT * Math.sin(x / HILL_WAVELENGTH));
         }
 
@@ -61,6 +69,9 @@ class DepositGenerationTest {
 
         @Override
         public Optional<Holder<Biome>> biome(int x, int y, int z) {
+            if (z >= OCEAN_FROM_Z && z < BEACH_TO_Z) {
+                return Optional.of(TestBiomes.biome(z < BEACH_FROM_Z ? Biomes.OCEAN : Biomes.BEACH));
+            }
             return Optional.of(TestBiomes.biome(z >= DESERT_FROM_Z || z <= LOWLAND_TO_Z ? Biomes.DESERT
                     : terrainHeight(x, z) - SEA_LEVEL >= PLATEAU_RISE ? Biomes.SAVANNA : Biomes.PLAINS));
         }
@@ -71,7 +82,8 @@ class DepositGenerationTest {
                 BlockTags.BASE_STONE_OVERWORLD, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.STONE)),
                 BlockTags.DIRT, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.DIRT),
                         BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.GRASS_BLOCK)),
-                BlockTags.SAND, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.SAND))));
+                BlockTags.SAND, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.SAND)),
+                BeachPlacerCarver.HOSTS, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.SAND))));
     }
 
     private static ProtoChunk flatChunk(ChunkPos pos, Registry<Biome> biomes) {
@@ -89,6 +101,11 @@ class DepositGenerationTest {
                 }
                 chunk.setBlockState(block.set(x, ground, z), (ground < SEA_LEVEL ? Blocks.DIRT : Blocks.GRASS_BLOCK)
                         .defaultBlockState(), false);
+                if (z >= BEACH_FROM_Z && z < BEACH_TO_Z) {
+                    for (int y = ground - SAND_DEPTH; y <= ground; y++) {
+                        chunk.setBlockState(block.set(x, y, z), Blocks.SAND.defaultBlockState(), false);
+                    }
+                }
                 for (int y = ground + 1; y <= SEA_LEVEL; y++) {
                     chunk.setBlockState(block.set(x, y, z), Blocks.WATER.defaultBlockState(), false);
                 }

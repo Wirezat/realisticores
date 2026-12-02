@@ -313,5 +313,6 @@
   "item.realisticores.monazite": "Monazite",
   "block.realisticores.zircon_block": "Block of Zircon",
   "block.realisticores.monazite_block": "Block of Monazite",
-  "itemGroup.realisticores.beach_placer": "Beach Placers"
+  "itemGroup.realisticores.beach_placer": "Beach Placers",
+  "command.realisticores.locate.beach_placer": "Beach Placer"
 }

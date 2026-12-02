@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.beachplacer.BeachPlacer;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositRegistry;
 import de.wirezat.realisticores.ore.DepositSetup;
@@ -163,7 +164,8 @@ class SaltPanCarverTest {
     void readsSaltPan() {
         assertEquals(List.of("lithium_crust", "nitratine_crust", "salt_crust"), DepositRegistry.load().deposits()
                 .get(SaltPan.ID).minerals().stream().map(m -> m.ore()).toList());
-        assertEquals(Deposits.ALL.size() - 1, Deposits.ALL.indexOf(SaltPan.INSTANCE));
+        assertEquals(List.of(SaltPan.INSTANCE, BeachPlacer.INSTANCE),
+                Deposits.ALL.subList(Deposits.ALL.size() - 2, Deposits.ALL.size()));
     }
 
     @Test
