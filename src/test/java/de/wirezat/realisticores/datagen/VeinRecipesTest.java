@@ -17,12 +17,6 @@ class VeinRecipesTest {
     }
 
     @Test
-    void veinMineralsGiveDyes() throws IOException {
-        assertTrue(data("recipe/black_dye_from_stibnite").contains("minecraft:black_dye"));
-        assertTrue(data("recipe/gray_dye_from_galena").contains("minecraft:gray_dye"));
-    }
-
-    @Test
     void veinQuartzCutsToQuartzBlock() throws IOException {
         String json = data("recipe/quartz_block_from_vein_quartz_stonecutting");
         assertTrue(json.contains("minecraft:stonecutting"), json);

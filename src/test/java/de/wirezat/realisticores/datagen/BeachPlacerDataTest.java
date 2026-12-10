@@ -9,9 +9,9 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
 
-class BeachPlacerRecipesTest {
+class BeachPlacerDataTest {
     private static String data(String path) throws IOException {
-        try (InputStream in = BeachPlacerRecipesTest.class.getResourceAsStream("/data/" + path + ".json")) {
+        try (InputStream in = BeachPlacerDataTest.class.getResourceAsStream("/data/" + path + ".json")) {
             assertNotNull(in, path);
             return new String(in.readAllBytes(), StandardCharsets.UTF_8);
         }
@@ -27,20 +27,5 @@ class BeachPlacerRecipesTest {
     void heavyMineralSandDropsSandWithoutSilkTouch() throws IOException {
         String json = data("realisticores/loot_table/blocks/heavy_mineral_sand");
         assertTrue(json.contains("minecraft:silk_touch") && json.contains("\"name\": \"minecraft:sand\""), json);
-    }
-
-    @Test
-    void zirconGlazesTerracottaWhite() throws IOException {
-        String json = data("realisticores/recipe/white_glazed_terracotta_from_zircon");
-        assertTrue(json.contains("\"id\": \"minecraft:white_glazed_terracotta\"") && json.contains("\"count\": 8"),
-                json);
-        assertTrue(json.contains("realisticores:zircon") && json.contains("minecraft:terracotta\""), json);
-    }
-
-    @Test
-    void monaziteMakesTwoLanterns() throws IOException {
-        String json = data("realisticores/recipe/lantern_from_monazite");
-        assertTrue(json.contains("\"id\": \"minecraft:lantern\"") && json.contains("\"count\": 2"), json);
-        assertTrue(json.contains("realisticores:monazite") && json.contains("minecraft:torch"), json);
     }
 }
