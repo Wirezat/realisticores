@@ -44,7 +44,7 @@ Groups of porphyry stocks on high ground, wrapped in shells of altered rock. Wea
 
 <img src=".github/assets/bog_iron.png" alt="Ochre dirt, bog iron ore, clay ironstone ore, vivianite ore, lake iron ore, wad ore, mud pyrite ore" width="496">
 
-Early iron from wet lowlands near sea level. A crust of bog iron lies just under the sod, lake ore on the bed of shallow lakes and rivers. Ochre soil, limonite pieces and an iron sheen on the water give it away. Dug with a shovel, it smelts to iron; ochre, wad and vivianite make dyes. [Details](guide/bog-iron.md)
+Early iron from wet lowlands near sea level. A crust of bog iron lies just under the sod, lake ore on the bed of shallow lakes and rivers. Ochre soil, limonite pieces and an iron sheen on the water give it away. Dug with a shovel, it smelts to iron. [Details](guide/bog-iron.md)
 
 ### Iron formations
 
@@ -92,7 +92,7 @@ Level white crusts on flat desert lowland near sea level, over a thin layer of g
 
 <img src=".github/assets/beach-placer.png" alt="Heavy mineral sand, block of zircon, block of monazite" width="208">
 
-Dark layers of heavy mineral sand in beach and dune sand, but only on some coasts: lenses along the shore, one block thick, up to three layers deep. Washed with the pan, the sand gives ilmenite, zircon and monazite. Zircon glazes terracotta white; monazite makes a brighter lantern. [Details](guide/beach-placers.md)
+Dark layers of heavy mineral sand in beach and dune sand, but only on some coasts: lenses along the shore, one block thick, up to three layers deep. Washed with the pan, the sand gives ilmenite, zircon and monazite. [Details](guide/beach-placers.md)
 
 ## Prospecting
 

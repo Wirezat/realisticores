@@ -12,7 +12,7 @@ Banded iron formations are layers of iron oxide and chert laid down in the early
 | Footwall | below the iron | quartzite | none |
 | Hanging wall | on top | black shale | pyrite |
 
-Red earth and red grass stain the soil over the rich cap. Raw hematite from the cap smelts to an iron ingot; raw magnetite from the taconite gives five iron nuggets, half as much. Hematite also makes red dye, pyrolusite and braunite make black dye, pyrolusite tints glass purple, and tiger's eye is an ornamental stone with its own armor trim colour. Hematite and magnetite count as iron for other mods (`c:raw_materials/iron`), pyrolusite and braunite as manganese (`c:raw_materials/manganese`).
+Red earth and red grass stain the soil over the rich cap. Raw hematite from the cap smelts to an iron ingot; raw magnetite from the taconite gives five iron nuggets, half as much. Tiger's eye is an ornamental stone with its own armor trim colour. Hematite and magnetite count as iron for other mods (`c:raw_materials/iron`), pyrolusite and braunite as manganese (`c:raw_materials/manganese`).
 
 ## Indicators
 

@@ -22,9 +22,7 @@ A layer is one block thick with one block of light sand between layers; more lay
 
 Heavy mineral sand falls like sand and is dug with a shovel. Mined, it drops sand; with Silk Touch, itself. Washed with the pan it is always used up and gives one sand and four draws: ilmenite 60 %, zircon 10 %, monazite 2 %, else nothing. Each mineral has its own switch; a switched-off mineral leaves its share empty.
 
-- **Zircon** (`c:raw_materials/zircon`): 8 terracotta around a zircon make 8 white glazed terracotta.
-- **Monazite** (`c:raw_materials/monazite`): replacing one iron nugget of a lantern with monazite makes 2 lanterns.
-- **Ilmenite**: the same item as from kimberlite placers.
+Zircon counts as `c:raw_materials/zircon`, monazite as `c:raw_materials/monazite`; ilmenite is the same item as from kimberlite placers.
 
 While on, `beach_ilmenite` suppresses `c:ores/ilmenite` and `c:ores/titanium`, `zircon` suppresses `c:ores/zircon`, `monazite` suppresses `c:ores/monazite`.
 

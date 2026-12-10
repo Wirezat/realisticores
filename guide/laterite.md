@@ -18,7 +18,7 @@ Bauxite lenses lie towards the plateau centre, a tenth of its area there, fewer 
 
 The ground shows it: red laterite soil over the whole profile, bare crust, and loose limonite pieces on the soil, five times as many over broken crust as over closed crust.
 
-All laterite ores are mined with any pickaxe; mottled clay, saprolite and the soils with a shovel. Laterite iron ore drops raw limonite and smelts to iron like bog iron. Every find has a use without other mods: bauxite lines a blast furnace instead of smooth stone; raw nickel limonite smelts to iron and replaces the iron ingot in a shield; garnierite makes two green dye; asbolane makes blue dye and tints eight glass cobalt blue. Bauxite counts as aluminium (`c:raw_materials/aluminum`), nickel limonite and garnierite as nickel, asbolane as cobalt for other mods.
+All laterite ores are mined with any pickaxe; mottled clay, saprolite and the soils with a shovel. Laterite iron ore drops raw limonite and smelts to iron like bog iron. Raw nickel limonite also smelts to iron. Bauxite counts as aluminium (`c:raw_materials/aluminum`), nickel limonite and garnierite as nickel, asbolane as cobalt for other mods.
 
 `/locate realisticores laterite` finds a bauxite lens, `nickel_laterite` a massif with at least 50 plateau columns above it.
 

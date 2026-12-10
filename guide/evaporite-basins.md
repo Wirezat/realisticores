@@ -27,7 +27,7 @@ A basin at the foot of mountains, with a point on its rim at least 30 blocks abo
 
 ## Finds and uses
 
-Rock salt is a building stone that drops 1 to 4 salt (Fortune), with Silk Touch itself. Sylvite and native sulfur ore need any pickaxe and drop sylvite and 1 to 2 sulfur. Every find has a use without other mods: 4 rotten flesh and 1 salt cure to leather; gypsum makes two white dye and burns to anhydrite in a furnace; sylvite makes three bone meal; sulfur, nitratine and charcoal make three gunpowder. Salt counts as `c:dusts/salt`, sulfur as `c:dusts/sulfur`, sylvite as `c:raw_materials/sylvite`.
+Rock salt is a building stone that drops 1 to 4 salt (Fortune), with Silk Touch itself. Sylvite and native sulfur ore need any pickaxe and drop sylvite and 1 to 2 sulfur. Salt counts as `c:dusts/salt`, sulfur as `c:dusts/sulfur`, sylvite as `c:raw_materials/sylvite`.
 
 `/locate realisticores evaporite_basin` finds a basin, `salt_dome` its nearest dome, `emerald` a vein in a folded basin.
 
@@ -39,7 +39,7 @@ On flat dry lowland near sea level a salt crust forms where water collects and e
 
 A pan lies level: its floor is the lowest pan lowland within 32 blocks, never below sea level + 1. Ground above it is taken away, with its plants and snow; hollows below it are filled. Towards the edge the ground rises gently back to its own height over about two grid cells. The crust covers the inner part with a ragged edge: one block of salt crust over one to two blocks of gypsum, levelled sand on the bank around it.
 
-Within 48 blocks of an ocean or beach the pan is a coastal sabkha with plain salt crust. Inland pans carry lithium salt crust and nitratine crust in small patches, 3 % each. All crusts are dug with a shovel: salt crust drops 1 to 2 salt, lithium crust lithium salt, nitratine crust nitratine. Lithium salt colours a firework star red; nitratine makes gunpowder with sulfur. Lithium salt counts as `c:raw_materials/lithium`, nitratine as `c:dusts/saltpeter`.
+Within 48 blocks of an ocean or beach the pan is a coastal sabkha with plain salt crust. Inland pans carry lithium salt crust and nitratine crust in small patches, 3 % each. All crusts are dug with a shovel: salt crust drops 1 to 2 salt, lithium crust lithium salt, nitratine crust nitratine. Lithium salt counts as `c:raw_materials/lithium`, nitratine as `c:dusts/saltpeter`.
 
 `/locate realisticores salt_pan` finds the nearest crust.
 
