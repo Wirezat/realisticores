@@ -208,7 +208,8 @@ public final class PorphyryCarver {
                 chunk.setBlockState(pos, stain, false);
             }
         }
-        if (stain.is(ModBlocks.GOSSAN.get()) && chunk.getBlockState(pos.set(x, surfaceY + 1, z)).canBeReplaced()) {
+        if (stain.is(ModBlocks.GOSSAN.get()) && chunk.getBlockState(pos.set(x, surfaceY + 1, z)).canBeReplaced()
+                && chunk.getFluidState(pos).isEmpty()) {
             chunk.setBlockState(pos, Blocks.AIR.defaultBlockState(), false);
         }
     }
