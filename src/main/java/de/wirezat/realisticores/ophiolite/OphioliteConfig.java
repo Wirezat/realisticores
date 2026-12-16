@@ -5,6 +5,9 @@ import static de.wirezat.realisticores.config.ConfigValues.integer;
 
 import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.config.MineralConfig;
+import de.wirezat.realisticores.indicator.PlumeConfig;
+import de.wirezat.realisticores.indicator.PlumeParams;
+import de.wirezat.realisticores.worldgen.DoubleRange;
 import de.wirezat.realisticores.worldgen.IntRange;
 import java.util.Map;
 import java.util.function.Supplier;
@@ -67,6 +70,22 @@ public final class OphioliteConfig {
                 500.0, "Size of the barren patches in blocks.");
         b.pop();
 
+        b.comment("Chromitite lenses in the peridotite core.").push("pods");
+        Supplier<Double> podChance = decimal(b, "chance", d.pods().chance(), 0.0, 1.0,
+                "Chance that a massif holds chromitite lenses.");
+        Supplier<Integer> minPods = integer(b, "minCount", d.pods().count().min(), 1, 32, "Fewest lenses.");
+        Supplier<Integer> maxPods = integer(b, "maxCount", d.pods().count().max(), 1, 32, "Most lenses.");
+        Supplier<Double> minPodLength = decimal(b, "minLength", d.pods().length().min(), 1.0, 64.0,
+                "Shortest lens in blocks.");
+        Supplier<Double> maxPodLength = decimal(b, "maxLength", d.pods().length().max(), 1.0, 64.0,
+                "Longest lens in blocks.");
+        Supplier<Double> minPodThickness = decimal(b, "minThickness", d.pods().thickness().min(), 1.0, 32.0,
+                "Thinnest lens in blocks.");
+        Supplier<Double> maxPodThickness = decimal(b, "maxThickness", d.pods().thickness().max(), 1.0, 32.0,
+                "Thickest lens in blocks.");
+        b.pop();
+        Supplier<PlumeParams> plume = PlumeConfig.define(b, d.plume(), "chromitite-bearing massif");
+
         MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(Ophiolite.ID), mineral -> false,
                 Map.of());
         PARAMS = () -> new OphioliteParams(
@@ -75,7 +94,10 @@ public final class OphioliteConfig {
                         elongation.get(), new IntRange(minDepth.get(), maxDepth.get()).ordered(), edgeNoise.get(),
                         edgeWavelength.get()),
                 new OphioliteParams.SerpentinizationParams(rim.get(), top.get(), veinShare.get(), wavelength.get()),
-                new OphioliteParams.SurfaceParams(barrenShare.get(), barrenWavelength.get()));
+                new OphioliteParams.SurfaceParams(barrenShare.get(), barrenWavelength.get()),
+                new OphioliteParams.PodParams(podChance.get(), new IntRange(minPods.get(), maxPods.get()).ordered(),
+                        new DoubleRange(minPodLength.get(), maxPodLength.get()).ordered(),
+                        new DoubleRange(minPodThickness.get(), maxPodThickness.get()).ordered()), plume.get());
         SPEC = b.build();
     }
 

@@ -1,3 +1,9 @@
 {
-  "minerals": []
+  "minerals": [
+    {"ore": "podiform_chromite", "zones": ["LENS"], "fraction": 1.0}
+  ],
+  "indicators": [
+    {"id": "chromite", "item": "realisticores:chromite", "length": 400.0, "peak": 0.3, "pitch": 1.0},
+    {"id": "osmiridium", "item": "realisticores:osmiridium", "length": 200.0, "peak": 0.03, "pitch": 2.0}
+  ]
 }

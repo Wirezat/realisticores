@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.ophiolite;
 
+import de.wirezat.realisticores.indicator.PlumeParams;
+import de.wirezat.realisticores.worldgen.DoubleRange;
 import de.wirezat.realisticores.worldgen.IntRange;
 
 /**
@@ -9,9 +11,11 @@ import de.wirezat.realisticores.worldgen.IntRange;
  * @param body size and shape of a massif
  * @param serpentinization where serpentinite replaces peridotite
  * @param surface barren soil over a massif
+ * @param pods chromitite lenses in the peridotite core
+ * @param plume indicator mineral trail settings of massifs with lenses
  */
 public record OphioliteParams(CellParams cells, BodyParams body, SerpentinizationParams serpentinization,
-        SurfaceParams surface) {
+        SurfaceParams surface, PodParams pods, PlumeParams plume) {
     /**
      * The grid of massifs.
      *
@@ -57,6 +61,17 @@ public record OphioliteParams(CellParams cells, BodyParams body, Serpentinizatio
     }
 
     /**
+     * Chromitite lenses.
+     *
+     * @param chance chance that a massif holds lenses
+     * @param count lenses in such a massif
+     * @param length length of a lens in blocks
+     * @param thickness thickness of a lens in blocks
+     */
+    public record PodParams(double chance, IntRange count, DoubleRange length, DoubleRange thickness) {
+    }
+
+    /**
      * Gives the start values of the design.
      *
      * @return default settings
@@ -64,6 +79,9 @@ public record OphioliteParams(CellParams cells, BodyParams body, Serpentinizatio
     public static OphioliteParams defaults() {
         return new OphioliteParams(new CellParams(1500, 0.3, 0.125, 0.5),
                 new BodyParams(new IntRange(60, 150), 2.5, new IntRange(30, 60), 0.15, 12.0),
-                new SerpentinizationParams(0.35, 8, 0.10, 10.0), new SurfaceParams(0.5, 6.0));
+                new SerpentinizationParams(0.35, 8, 0.10, 10.0), new SurfaceParams(0.5, 6.0),
+                new PodParams(0.3, new IntRange(1, 4), new DoubleRange(4.0, 10.0), new DoubleRange(2.0, 4.0)),
+                new PlumeParams(32.0, 1200.0, 0.6, 0.05, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
+                        PlumeParams.indicatorsOf(Ophiolite.ID)));
     }
 }

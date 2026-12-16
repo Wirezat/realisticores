@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.ophiolite;
 
+import de.wirezat.realisticores.indicator.TrailSource;
+
 /**
  * One ophiolite massif: an elliptic lens of serpentinite and peridotite below the surface.
  *
@@ -10,5 +12,10 @@ package de.wirezat.realisticores.ophiolite;
  * @param angle turn of the long axis from the X axis in radians
  * @param depth blocks from the surface to the bottom of the lens at its middle
  */
-public record Massif(int x, int z, double halfLong, double halfShort, double angle, int depth) {
+public record Massif(int x, int z, double halfLong, double halfShort, double angle, int depth)
+        implements TrailSource {
+    @Override
+    public double outcrop() {
+        return halfShort;
+    }
 }

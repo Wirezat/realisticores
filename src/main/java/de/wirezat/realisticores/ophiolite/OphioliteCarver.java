@@ -15,22 +15,27 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
 
-/** Writes the massifs into a chunk: serpentinite and peridotite in place of stone, barren soil and outcrops above. */
+/** Writes the massifs into a chunk: serpentinite, peridotite and chromitite lenses, barren soil and outcrops. */
 public final class OphioliteCarver {
     private static final long BARREN_SALT = 0x4F50484241524EL;
 
     private final OphioliteParams params;
     private final MassifGenerator generator;
+    private final Pods pods;
+    private final Optional<BlockState> podOre;
 
     /**
      * Creates the carver.
      *
      * @param params generation settings
      * @param generator source of the massifs
+     * @param podOre block of the chromitite lenses, empty while their ore is off
      */
-    public OphioliteCarver(OphioliteParams params, MassifGenerator generator) {
+    public OphioliteCarver(OphioliteParams params, MassifGenerator generator, Optional<BlockState> podOre) {
         this.params = params;
         this.generator = generator;
+        this.pods = new Pods(params);
+        this.podOre = podOre;
     }
 
     /**
@@ -62,16 +67,20 @@ public final class OphioliteCarver {
             return false;
         }
         MassifShape shape = generator.shape();
+        List<List<Pod>> lenses = massifs.stream()
+                .map(m -> podOre.isPresent() ? pods.of(m, seed) : List.<Pod>of()).toList();
         BlockState serpentinite = ModBlocks.SERPENTINITE.get().defaultBlockState();
         BlockState coarse = Blocks.COARSE_DIRT.defaultBlockState();
         BlockPos.MutableBlockPos block = new BlockPos.MutableBlockPos();
         return ChunkColumns.forEach(pos, (localX, localZ, x, z) -> {
             Massif m = null;
+            List<Pod> lens = List.of();
             double edge = 2.0;
-            for (Massif candidate : massifs) {
-                edge = shape.edge(candidate, seed, x, z);
+            for (int i = 0; i < massifs.size(); i++) {
+                edge = shape.edge(massifs.get(i), seed, x, z);
                 if (edge <= 1.0) {
-                    m = candidate;
+                    m = massifs.get(i);
+                    lens = lenses.get(i);
                     break;
                 }
             }
@@ -91,7 +100,9 @@ public final class OphioliteCarver {
                 }
                 Optional<Block> rock = shape.rock(m, seed, x, y, z, ground, edge);
                 if (rock.isPresent()) {
-                    chunk.setBlockState(block, rock.get().defaultBlockState(), false);
+                    chunk.setBlockState(block, rock.get() == ModBlocks.PERIDOTITE.get()
+                            && Pods.holds(lens, x, ground - y, z) ? podOre.orElseThrow()
+                            : rock.get().defaultBlockState(), false);
                     changed = true;
                 }
             }

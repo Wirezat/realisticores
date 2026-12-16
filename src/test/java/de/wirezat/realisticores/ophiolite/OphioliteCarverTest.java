@@ -69,7 +69,8 @@ class OphioliteCarverTest {
 
     @Test
     void readsOphiolite() {
-        assertTrue(OreConfig.registry().deposits().get(Ophiolite.ID).minerals().isEmpty());
+        assertEquals(List.of("podiform_chromite"), OreConfig.registry().deposits().get(Ophiolite.ID).minerals()
+                .stream().map(mineral -> mineral.ore()).toList());
         assertSame(Ophiolite.INSTANCE, Deposits.ALL.get(0));
     }
 
@@ -82,7 +83,7 @@ class OphioliteCarverTest {
         BlockPos air = ore.below(2);
         chunk.setBlockState(ore, Blocks.IRON_ORE.defaultBlockState(), false);
         chunk.setBlockState(air, Blocks.AIR.defaultBlockState(), false);
-        new OphioliteCarver(PARAMS, generator).carve(chunk, SEED, PROBE);
+        new OphioliteCarver(PARAMS, generator, Optional.empty()).carve(chunk, SEED, PROBE);
         assertTrue(chunk.getBlockState(ore).is(Blocks.IRON_ORE));
         assertTrue(chunk.getBlockState(air).isAir());
         assertTrue(chunk.getBlockState(new BlockPos(m.x(), GROUND - 1, m.z())).is(Blocks.DIRT));
@@ -93,7 +94,7 @@ class OphioliteCarverTest {
     @Test
     void barrenSoilOnlyOverMassif() {
         MassifGenerator generator = new MassifGenerator(PARAMS);
-        OphioliteCarver carver = new OphioliteCarver(PARAMS, generator);
+        OphioliteCarver carver = new OphioliteCarver(PARAMS, generator, Optional.empty());
         Massif m = massif(generator);
         int inside = 0;
         int barren = 0;
@@ -128,7 +129,7 @@ class OphioliteCarverTest {
         Massif m = massif(generator);
         ChunkPos pos = new ChunkPos(new BlockPos(m.x() + 20, 0, m.z()));
         ProtoChunk chunk = chunk(pos, 3);
-        new OphioliteCarver(PARAMS, generator).carve(chunk, SEED, PROBE);
+        new OphioliteCarver(PARAMS, generator, Optional.empty()).carve(chunk, SEED, PROBE);
         for (int x = pos.getMinBlockX(); x <= pos.getMaxBlockX(); x++) {
             for (int z = pos.getMinBlockZ(); z <= pos.getMaxBlockZ(); z++) {
                 for (int y = GROUND - 60; y <= GROUND - 3; y++) {
@@ -147,8 +148,8 @@ class OphioliteCarverTest {
         ChunkPos pos = new ChunkPos(new BlockPos(m.x(), 0, m.z()));
         ProtoChunk thin = chunk(pos, 1);
         ProtoChunk thick = chunk(pos, 3);
-        new OphioliteCarver(PARAMS, generator).carve(thin, SEED, PROBE);
-        new OphioliteCarver(PARAMS, generator).carve(thick, SEED, PROBE);
+        new OphioliteCarver(PARAMS, generator, Optional.empty()).carve(thin, SEED, PROBE);
+        new OphioliteCarver(PARAMS, generator, Optional.empty()).carve(thick, SEED, PROBE);
         BlockPos top = new BlockPos(m.x(), GROUND, m.z());
         assertTrue(thin.getBlockState(top).is(ModBlocks.SERPENTINITE.get()), thin.getBlockState(top).toString());
         assertTrue(thick.getBlockState(top).is(Blocks.GRASS_BLOCK) || thick.getBlockState(top).is(Blocks.COARSE_DIRT));
