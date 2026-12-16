@@ -339,5 +339,6 @@
   "block.realisticores.cobaltite_block": "Block of Cobaltite",
   "block.realisticores.titanomagnetite_block": "Block of Titanomagnetite",
   "block.realisticores.native_platinum_block": "Block of Native Platinum",
-  "block.realisticores.osmiridium_block": "Block of Osmiridium"
+  "block.realisticores.osmiridium_block": "Block of Osmiridium",
+  "command.realisticores.locate.mafic_intrusion": "Mafic Intrusion"
 }

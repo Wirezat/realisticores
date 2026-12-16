@@ -339,5 +339,6 @@
   "block.realisticores.cobaltite_block": "Cobaltitblock",
   "block.realisticores.titanomagnetite_block": "Titanomagnetitblock",
   "block.realisticores.native_platinum_block": "Gediegen-Platin-Block",
-  "block.realisticores.osmiridium_block": "Osmiridiumblock"
+  "block.realisticores.osmiridium_block": "Osmiridiumblock",
+  "command.realisticores.locate.mafic_intrusion": "Mafische Intrusion"
 }

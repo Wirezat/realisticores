@@ -11,6 +11,7 @@ import de.wirezat.realisticores.evaporite.EvaporiteBasin;
 import de.wirezat.realisticores.greisen.GraniteGreisen;
 import de.wirezat.realisticores.kimberlite.KimberlitePipe;
 import de.wirezat.realisticores.laterite.Laterite;
+import de.wirezat.realisticores.mafic.MaficIntrusion;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositRegistry;
 import de.wirezat.realisticores.ore.DepositSwitch;
@@ -182,6 +183,34 @@ class OreConfigTest {
                 Map.of(EvaporiteBasin.ID, new DepositSwitch(true, ores)), List.of(), Map.of(), Map.of()).matcher();
         OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(),
                 Map.of(EvaporiteBasin.ID, new DepositSwitch(false, ores)), List.of(), Map.of(), Map.of()).matcher();
+        for (Block standIn : standIns.values()) {
+            ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
+                    new OreConfiguration(new BlockMatchTest(Blocks.STONE), standIn.defaultBlockState(), 9));
+            assertTrue(on.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
+            assertFalse(off.suppresses(Level.OVERWORLD, Holder.direct(feature)), standIn.toString());
+        }
+    }
+
+    @Test
+    void sperryliteControlsThePlatinumGroup() {
+        SharedConstants.tryDetectVersion();
+        Bootstrap.bootStrap();
+        Map<String, Block> standIns = Map.of("c:ores/platinum", Blocks.EMERALD_ORE, "c:ores/iridium", Blocks.LAPIS_ORE,
+                "mythicmetals:ores/platinum", Blocks.REDSTONE_ORE, "mythicmetals:ores/palladium", Blocks.GOLD_ORE,
+                "mythicmetals:ores/osmium", Blocks.DIAMOND_ORE);
+        BuiltInRegistries.BLOCK.bindTags(standIns.entrySet().stream().collect(Collectors.toMap(
+                e -> TagKey.create(Registries.BLOCK, ResourceLocation.parse(e.getKey())),
+                e -> List.of(BuiltInRegistries.BLOCK.wrapAsHolder(e.getValue())))));
+        DepositRegistry registry = DepositRegistry.load();
+        Set<String> ores = registry.deposits().get(MaficIntrusion.ID).minerals().stream().map(m -> m.ore())
+                .collect(Collectors.toSet());
+        Set<String> withoutSperrylite = ores.stream().filter(ore -> !ore.equals("sperrylite"))
+                .collect(Collectors.toSet());
+        OreMatcher on = OreConfig.resolve(registry, List.of(), List.of(),
+                Map.of(MaficIntrusion.ID, new DepositSwitch(true, ores)), List.of(), Map.of(), Map.of()).matcher();
+        OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(),
+                Map.of(MaficIntrusion.ID, new DepositSwitch(true, withoutSperrylite)), List.of(), Map.of(), Map.of())
+                .matcher();
         for (Block standIn : standIns.values()) {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
                     new OreConfiguration(new BlockMatchTest(Blocks.STONE), standIn.defaultBlockState(), 9));

@@ -1,0 +1,15 @@
+{
+  "minerals": [
+    {"ore": "intrusion_chromite", "zones": ["CHROMITITE"], "fraction": 1.0},
+    {"ore": "titanomagnetite", "zones": ["MAGNETITITE"], "fraction": 1.0},
+    {"ore": "sperrylite", "zones": ["REEF"], "fraction": 0.30},
+    {"ore": "cobaltite", "zones": ["SULFIDE"], "fraction": 0.01},
+    {"ore": "intrusion_chalcopyrite", "zones": ["SULFIDE", "VEIN"], "fraction": 0.05},
+    {"ore": "pentlandite", "zones": ["SULFIDE", "NORITE"], "fraction": 0.15,
+     "blocks": {"NORITE": "realisticores:norite_pentlandite_ore"}}
+  ],
+  "indicators": [
+    {"id": "chromite", "item": "realisticores:chromite", "length": 600.0, "peak": 0.4, "pitch": 1.0},
+    {"id": "native_platinum", "item": "realisticores:native_platinum", "length": 200.0, "peak": 0.05, "pitch": 1.9}
+  ]
+}

@@ -6,6 +6,7 @@ import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.BlockIds;
 import de.wirezat.realisticores.ore.MineralRoll;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
+import de.wirezat.realisticores.worldgen.GossanSoil;
 import de.wirezat.realisticores.worldgen.SplitMix64;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import de.wirezat.realisticores.worldgen.ValueNoise;
@@ -17,7 +18,6 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -44,7 +44,6 @@ public final class PorphyryCarver {
     private static final double BRECCIA_COPPER = 10.0 / 7.5;
     private static final double SOIL_SHARE = 0.35;
     private static final double SOIL_WAVELENGTH = 16.0;
-    private static final int SOIL_DEPTH = 5;
 
     private PorphyryCarver() {
     }
@@ -106,7 +105,7 @@ public final class PorphyryCarver {
                     topY = y;
                 }
                 if (top == Zone.GOSSAN && inNest(seed ^ body.salt(), "soil", SOIL_SHARE, x, 0, z, SOIL_WAVELENGTH)) {
-                    stainSoil(chunk, pos, seed ^ body.salt(), x, z, topY, surfaceY);
+                    GossanSoil.stain(chunk, pos, seed ^ body.salt(), x, z, topY, surfaceY);
                     changed = true;
                 }
                 return changed;
@@ -186,32 +185,6 @@ public final class PorphyryCarver {
                     : Math.max(POTASSIC_FLOOR, 1.0 - Math.abs(q - POTASSIC_PEAK) / POTASSIC_FALL);
             default -> 1.0;
         };
-    }
-
-    /**
-     * Replaces the soil above a gossan cap with gossan or coarse dirt, clearing plants on bare gossan.
-     *
-     * @param chunk the chunk
-     * @param pos reusable position
-     * @param s noise seed of the deposit
-     * @param x world X
-     * @param z world Z
-     * @param rockY Y of the highest deposit rock in the column
-     * @param surfaceY terrain height of the column
-     */
-    private static void stainSoil(ChunkAccess chunk, BlockPos.MutableBlockPos pos, long s, int x, int z, int rockY,
-            int surfaceY) {
-        BlockState stain = ValueNoise.sample2(s + 9, x, z, SOIL_WAVELENGTH / 2) > 0
-                ? ModBlocks.GOSSAN.get().defaultBlockState() : Blocks.COARSE_DIRT.defaultBlockState();
-        for (int y = Math.max(rockY + 1, surfaceY - SOIL_DEPTH); y <= surfaceY; y++) {
-            if (chunk.getBlockState(pos.set(x, y, z)).is(BlockTags.DIRT)) {
-                chunk.setBlockState(pos, stain, false);
-            }
-        }
-        if (stain.is(ModBlocks.GOSSAN.get()) && chunk.getBlockState(pos.set(x, surfaceY + 1, z)).canBeReplaced()
-                && chunk.getFluidState(pos).isEmpty()) {
-            chunk.setBlockState(pos, Blocks.AIR.defaultBlockState(), false);
-        }
     }
 
     /**
