@@ -192,7 +192,20 @@ final class Resources {
             new Resource(ModItems.ZIRCON, List.of("raw_materials/zircon"), ModBlocks.ZIRCON_BLOCK, "zircon",
                     Tier.STONE, null),
             new Resource(ModItems.MONAZITE, List.of("raw_materials/monazite"), ModBlocks.MONAZITE_BLOCK, "monazite",
-                    Tier.STONE, null));
+                    Tier.STONE, null),
+            new Resource(ModItems.SPERRYLITE, List.of("raw_materials/sperrylite", "raw_materials/platinum"),
+                    ModBlocks.SPERRYLITE_BLOCK, "raw_sperrylite", Tier.STONE, null),
+            new Resource(ModItems.PENTLANDITE, List.of("raw_materials/pentlandite", "raw_materials/nickel"),
+                    ModBlocks.PENTLANDITE_BLOCK, "raw_pentlandite", Tier.STONE, null),
+            new Resource(ModItems.COBALTITE, List.of("raw_materials/cobaltite", "raw_materials/cobalt"),
+                    ModBlocks.COBALTITE_BLOCK, "raw_cobaltite", Tier.STONE, null),
+            new Resource(ModItems.TITANOMAGNETITE,
+                    List.of("raw_materials/titanomagnetite", "raw_materials/iron", "raw_materials/vanadium"),
+                    ModBlocks.TITANOMAGNETITE_BLOCK, "raw_titanomagnetite", Tier.STONE, null),
+            new Resource(ModItems.NATIVE_PLATINUM, List.of("raw_materials/platinum"),
+                    ModBlocks.NATIVE_PLATINUM_BLOCK, "raw_native_platinum", Tier.STONE, null),
+            new Resource(ModItems.OSMIRIDIUM, List.of("raw_materials/osmiridium"),
+                    ModBlocks.OSMIRIDIUM_BLOCK, "raw_osmiridium", Tier.STONE, null));
 
     private static final List<String> IRONSTONE = List.of("ores/siderite", "ores/iron");
     private static final List<String> CHALCOPYRITE = List.of("ores/chalcopyrite", "ores/copper");
@@ -316,7 +329,21 @@ final class Resources {
             new Ore(ModBlocks.LITHIUM_CRUST, ModItems.LITHIUM_SALT, 1, List.of("ores/lithium"), Tier.ANY,
                     Tool.SHOVEL, true),
             new Ore(ModBlocks.NITRATINE_CRUST, ModItems.NITRATINE, 1, List.of("ores/saltpeter", "ores/niter"),
-                    Tier.ANY, Tool.SHOVEL, true));
+                    Tier.ANY, Tool.SHOVEL, true),
+            new Ore(ModBlocks.CHROMITITE, ModItems.CHROMITE, 1,
+                    List.of("ores/chromite", "ores/chromium"), Tier.STONE, true),
+            new Ore(ModBlocks.PLATINUM_REEF_ORE, ModItems.SPERRYLITE, 1,
+                    List.of("ores/platinum"), Tier.IRON, true),
+            new Ore(ModBlocks.PENTLANDITE_ORE, ModItems.PENTLANDITE, 1,
+                    List.of("ores/pentlandite", "ores/nickel"), Tier.STONE, true),
+            new Ore(ModBlocks.NORITE_PENTLANDITE_ORE, ModItems.PENTLANDITE, 1,
+                    List.of("ores/pentlandite", "ores/nickel"), Tier.STONE, true),
+            new Ore(ModBlocks.SULFIDE_CHALCOPYRITE_ORE, ModItems.CHALCOPYRITE, 1,
+                    List.of("ores/chalcopyrite"), Tier.STONE, true),
+            new Ore(ModBlocks.COBALTITE_ORE, ModItems.COBALTITE, 1,
+                    List.of("ores/cobaltite", "ores/cobalt"), Tier.STONE, true),
+            new Ore(ModBlocks.MAGNETITITE, ModItems.TITANOMAGNETITE, 1,
+                    List.of("ores/vanadium"), Tier.STONE, true));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -365,7 +392,10 @@ final class Resources {
             new Rock(ModBlocks.LATERITE_DIRT, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.LATERITE_GRASS_BLOCK, Tool.SHOVEL, Tier.ANY, false),
             new Rock(ModBlocks.ANHYDRITE, Tool.PICKAXE, Tier.ANY, true),
-            new Rock(ModBlocks.GYPSUM, Tool.PICKAXE, Tier.ANY, true));
+            new Rock(ModBlocks.GYPSUM, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.GABBRO, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.NORITE, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.PYRRHOTITE, Tool.PICKAXE, Tier.STONE, true));
 
     /**
      * Lists blocks whose model is one texture on all sides.
@@ -388,6 +418,8 @@ final class Resources {
                 ModBlocks.GALENA_BLOCK, ModBlocks.BAUXITE_BLOCK, ModBlocks.RAW_NICKEL_LIMONITE_BLOCK,
                 ModBlocks.ASBOLANE_BLOCK, ModBlocks.GARNIERITE_BLOCK, ModBlocks.SALT_BLOCK, ModBlocks.SYLVITE_BLOCK,
                 ModBlocks.SULFUR_BLOCK, ModBlocks.LITHIUM_SALT_BLOCK, ModBlocks.NITRATINE_BLOCK, ModBlocks.ZIRCON_BLOCK,
-                ModBlocks.MONAZITE_BLOCK);
+                ModBlocks.MONAZITE_BLOCK, ModBlocks.SPERRYLITE_BLOCK, ModBlocks.PENTLANDITE_BLOCK,
+                ModBlocks.COBALTITE_BLOCK, ModBlocks.TITANOMAGNETITE_BLOCK, ModBlocks.NATIVE_PLATINUM_BLOCK,
+                ModBlocks.OSMIRIDIUM_BLOCK);
     }
 }

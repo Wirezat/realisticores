@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/gabbro"
+      },
+      {
+        "model": "realisticores:block/gabbro_1"
+      },
+      {
+        "model": "realisticores:block/gabbro_2"
+      },
+      {
+        "model": "realisticores:block/gabbro_3"
+      }
+    ]
+  }
+}

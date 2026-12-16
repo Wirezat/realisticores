@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/magnetitite"
+      },
+      {
+        "model": "realisticores:block/magnetitite_1"
+      },
+      {
+        "model": "realisticores:block/magnetitite_2"
+      },
+      {
+        "model": "realisticores:block/magnetitite_3"
+      }
+    ]
+  }
+}

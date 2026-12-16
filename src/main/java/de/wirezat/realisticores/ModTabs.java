@@ -138,6 +138,13 @@ public final class ModTabs {
                 ModBlocks.ASBOLANE_ORE, ModBlocks.GARNIERITE_ORE, ModItems.BAUXITE, ModItems.RAW_NICKEL_LIMONITE,
                 ModItems.ASBOLANE, ModItems.GARNIERITE, ModBlocks.BAUXITE_BLOCK, ModBlocks.RAW_NICKEL_LIMONITE_BLOCK,
                 ModBlocks.ASBOLANE_BLOCK, ModBlocks.GARNIERITE_BLOCK));
+        sections.put("mafic_intrusion", stacks(ModBlocks.GABBRO, ModBlocks.NORITE, ModBlocks.PYRRHOTITE,
+                ModBlocks.CHROMITITE, ModBlocks.PLATINUM_REEF_ORE, ModBlocks.PENTLANDITE_ORE,
+                ModBlocks.NORITE_PENTLANDITE_ORE, ModBlocks.SULFIDE_CHALCOPYRITE_ORE, ModBlocks.COBALTITE_ORE,
+                ModBlocks.MAGNETITITE, ModItems.SPERRYLITE, ModItems.PENTLANDITE, ModItems.COBALTITE,
+                ModItems.TITANOMAGNETITE, ModItems.NATIVE_PLATINUM, ModItems.OSMIRIDIUM, ModBlocks.SPERRYLITE_BLOCK,
+                ModBlocks.PENTLANDITE_BLOCK, ModBlocks.COBALTITE_BLOCK, ModBlocks.TITANOMAGNETITE_BLOCK,
+                ModBlocks.NATIVE_PLATINUM_BLOCK, ModBlocks.OSMIRIDIUM_BLOCK));
         sections.put("evaporite", stacks(ModBlocks.ANHYDRITE, ModBlocks.GYPSUM, ModBlocks.ROCK_SALT,
                 ModBlocks.SYLVITE_ORE, ModBlocks.NATIVE_SULFUR_ORE, ModBlocks.CALCITE_EMERALD_ORE, ModBlocks.SALT_CRUST,
                 ModBlocks.LITHIUM_CRUST, ModBlocks.NITRATINE_CRUST, ModItems.SALT, ModItems.SYLVITE, ModItems.SULFUR,

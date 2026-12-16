@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/chromitite"
+      },
+      {
+        "model": "realisticores:block/chromitite_1"
+      },
+      {
+        "model": "realisticores:block/chromitite_2"
+      },
+      {
+        "model": "realisticores:block/chromitite_3"
+      }
+    ]
+  }
+}

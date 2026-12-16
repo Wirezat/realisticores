@@ -58,7 +58,8 @@ final class ModBlockTags extends BlockTagsProvider {
             mining(rock.block(), rock.tool(), rock.tier(), rock.carved());
         }
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.NATURAL_DIAMOND_BLOCK.get());
-        tag(BlockTags.BASE_STONE_OVERWORLD).add(ModBlocks.SERPENTINITE.get(), ModBlocks.PERIDOTITE.get());
+        tag(BlockTags.BASE_STONE_OVERWORLD).add(ModBlocks.SERPENTINITE.get(), ModBlocks.PERIDOTITE.get(),
+                ModBlocks.GABBRO.get(), ModBlocks.NORITE.get());
         List<Block> soils = List.of(ModBlocks.COALY_DIRT.get(), ModBlocks.LIGNITIC_DIRT.get(),
                 ModBlocks.COALY_GRASS_BLOCK.get(), ModBlocks.LIGNITIC_GRASS_BLOCK.get(), ModBlocks.OCHRE_DIRT.get(),
                 ModBlocks.OCHRE_GRASS_BLOCK.get(), ModBlocks.RED_EARTH.get(), ModBlocks.RED_GRASS_BLOCK.get(),

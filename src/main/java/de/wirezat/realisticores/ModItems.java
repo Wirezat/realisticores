@@ -62,6 +62,12 @@ public final class ModItems {
     public static final DeferredItem<Item> NITRATINE = ITEMS.registerSimpleItem("nitratine");
     public static final DeferredItem<Item> ZIRCON = ITEMS.registerSimpleItem("zircon");
     public static final DeferredItem<Item> MONAZITE = ITEMS.registerSimpleItem("monazite");
+    public static final DeferredItem<Item> SPERRYLITE = ITEMS.registerSimpleItem("sperrylite");
+    public static final DeferredItem<Item> PENTLANDITE = ITEMS.registerSimpleItem("pentlandite");
+    public static final DeferredItem<Item> COBALTITE = ITEMS.registerSimpleItem("cobaltite");
+    public static final DeferredItem<Item> TITANOMAGNETITE = ITEMS.registerSimpleItem("titanomagnetite");
+    public static final DeferredItem<Item> NATIVE_PLATINUM = ITEMS.registerSimpleItem("native_platinum");
+    public static final DeferredItem<Item> OSMIRIDIUM = ITEMS.registerSimpleItem("osmiridium");
     public static final DeferredItem<Item> OCHRE = ITEMS.registerSimpleItem("ochre");
     public static final DeferredItem<Item> WAD = ITEMS.registerSimpleItem("wad");
     public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");

@@ -470,6 +470,52 @@ public final class ModBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.TERRACOTTA_BROWN));
     public static final DeferredBlock<Block> MONAZITE_BLOCK = register("monazite_block",
             BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.TERRACOTTA_ORANGE));
+    public static final DeferredBlock<Block> GABBRO = register("gabbro",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_GRAY).strength(2.5F, 8.0F));
+    public static final DeferredBlock<Block> NORITE = register("norite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
+                    .strength(2.5F, 8.0F));
+    public static final DeferredBlock<Block> PYRRHOTITE = register("pyrrhotite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_BROWN)
+                    .strength(2.0F, 6.0F));
+    public static final DeferredBlock<Block> CHROMITITE = registerOre("chromitite",
+            "intrusion_chromite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK)
+                    .strength(3.0F, 6.0F));
+    public static final DeferredBlock<Block> PLATINUM_REEF_ORE = registerOre("platinum_reef_ore",
+            "sperrylite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
+                    .strength(3.5F, 8.0F));
+    public static final DeferredBlock<Block> PENTLANDITE_ORE = registerOre("pentlandite_ore",
+            "pentlandite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_BROWN)
+                    .strength(2.5F, 6.0F));
+    public static final DeferredBlock<Block> NORITE_PENTLANDITE_ORE = registerOre("norite_pentlandite_ore",
+            "pentlandite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_LIGHT_GRAY)
+                    .strength(3.0F, 8.0F));
+    public static final DeferredBlock<Block> SULFIDE_CHALCOPYRITE_ORE = registerOre("sulfide_chalcopyrite_ore",
+            "intrusion_chalcopyrite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+                    .mapColor(MapColor.TERRACOTTA_BROWN)
+                    .strength(2.5F, 6.0F));
+    public static final DeferredBlock<Block> COBALTITE_ORE = registerOre("cobaltite_ore",
+            "cobaltite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_BROWN)
+                    .strength(2.5F, 6.0F));
+    public static final DeferredBlock<Block> MAGNETITITE = registerOre("magnetitite",
+            "titanomagnetite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK)
+                    .strength(3.0F, 6.0F));
+    public static final DeferredBlock<CoalPiecesBlock> CHROMITITE_PIECES =
+            registerPieces("chromitite_pieces", MapColor.COLOR_BLACK, ModItems.CHROMITE);
+    public static final DeferredBlock<CoalPiecesBlock> MAGNETITITE_PIECES =
+            registerPieces("magnetitite_pieces", MapColor.COLOR_BLACK, ModItems.TITANOMAGNETITE);
+    public static final DeferredBlock<Block> SPERRYLITE_BLOCK = register("sperrylite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.METAL));
+    public static final DeferredBlock<Block> PENTLANDITE_BLOCK = register("pentlandite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.GOLD));
+    public static final DeferredBlock<Block> COBALTITE_BLOCK = register("cobaltite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.COLOR_PINK));
+    public static final DeferredBlock<Block> TITANOMAGNETITE_BLOCK = register("titanomagnetite_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.COLOR_BLACK));
+    public static final DeferredBlock<Block> NATIVE_PLATINUM_BLOCK = register("native_platinum_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.METAL));
+    public static final DeferredBlock<Block> OSMIRIDIUM_BLOCK = register("osmiridium_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.COLOR_LIGHT_GRAY));
     public static final DeferredBlock<IronSheenBlock> IRON_SHEEN = BLOCKS.registerBlock("iron_sheen",
             IronSheenBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.GLASS)
                     .instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY));
@@ -626,8 +672,8 @@ public final class ModBlocks {
      * @return one block per coal item that can be laid down
      */
     public static List<CoalPiecesBlock> coalPieces() {
-        return Stream.of(COAL_PIECES, LIGNITE_PIECES, ANTHRACITE_PIECES, LIMONITE_PIECES).map(DeferredBlock::get)
-                .toList();
+        return Stream.of(COAL_PIECES, LIGNITE_PIECES, ANTHRACITE_PIECES, LIMONITE_PIECES, CHROMITITE_PIECES,
+                MAGNETITITE_PIECES).map(DeferredBlock::get).toList();
     }
 
     /**

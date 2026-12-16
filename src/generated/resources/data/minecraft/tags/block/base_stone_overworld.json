@@ -1,6 +1,8 @@
 {
   "values": [
     "realisticores:serpentinite",
-    "realisticores:peridotite"
+    "realisticores:peridotite",
+    "realisticores:gabbro",
+    "realisticores:norite"
   ]
 }

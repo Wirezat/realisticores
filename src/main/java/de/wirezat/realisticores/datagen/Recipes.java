@@ -70,6 +70,8 @@ final class Recipes extends RecipeProvider {
         smelt(output, Ingredient.of(ModBlocks.HEMATITE_ORE), Items.IRON_INGOT, "hematite_ore", ModBlocks.HEMATITE_ORE);
         nuggets(output, Ingredient.of(ModItems.RAW_MAGNETITE), "raw_magnetite", ModItems.RAW_MAGNETITE);
         nuggets(output, Ingredient.of(ModBlocks.MAGNETITE_ORE), "magnetite_ore", ModBlocks.MAGNETITE_ORE);
+        nuggets(output, Ingredient.of(ModItems.TITANOMAGNETITE), "titanomagnetite", ModItems.TITANOMAGNETITE);
+        nuggets(output, Ingredient.of(ModBlocks.MAGNETITITE), "magnetitite", ModBlocks.MAGNETITITE);
         smelt(output, Ingredient.of(ModItems.RAW_NICKEL_LIMONITE), Items.IRON_INGOT, "raw_nickel_limonite",
                 ModItems.RAW_NICKEL_LIMONITE);
         smelt(output, Ingredient.of(ModBlocks.LATERITE_IRON_ORE, ModBlocks.NICKEL_LIMONITE_ORE), Items.IRON_INGOT,

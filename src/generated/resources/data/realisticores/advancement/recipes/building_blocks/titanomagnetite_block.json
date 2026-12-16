@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:titanomagnetite_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    },
+    "has_titanomagnetite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:titanomagnetite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_titanomagnetite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:titanomagnetite_block"
+    ]
+  }
+}

@@ -74,6 +74,13 @@
     "realisticores:calcite_emerald_ore",
     "realisticores:lithium_crust",
     "realisticores:nitratine_crust",
+    "realisticores:chromitite",
+    "realisticores:platinum_reef_ore",
+    "realisticores:pentlandite_ore",
+    "realisticores:norite_pentlandite_ore",
+    "realisticores:sulfide_chalcopyrite_ore",
+    "realisticores:cobaltite_ore",
+    "realisticores:magnetitite",
     "realisticores:kimberlite",
     "realisticores:kimberlite_breccia",
     "realisticores:volcaniclastic_kimberlite",
@@ -106,6 +113,9 @@
     "realisticores:saprolite",
     "realisticores:serpentine_saprolite",
     "realisticores:anhydrite",
-    "realisticores:gypsum"
+    "realisticores:gypsum",
+    "realisticores:gabbro",
+    "realisticores:norite",
+    "realisticores:pyrrhotite"
   ]
 }

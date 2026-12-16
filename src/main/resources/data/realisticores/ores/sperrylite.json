@@ -1,0 +1,8 @@
+{
+  "block": "realisticores:platinum_reef_ore",
+  "tags": ["c:ores/platinum", "c:ores/iridium", "mythicmetals:ores/platinum", "mythicmetals:ores/palladium", "mythicmetals:ores/osmium"],
+  "xp": [
+    0,
+    1
+  ]
+}

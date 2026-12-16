@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/pentlandite_ore"
+      },
+      {
+        "model": "realisticores:block/pentlandite_ore_1"
+      },
+      {
+        "model": "realisticores:block/pentlandite_ore_2"
+      },
+      {
+        "model": "realisticores:block/pentlandite_ore_3"
+      }
+    ]
+  }
+}

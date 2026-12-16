@@ -49,6 +49,12 @@
     "#c:storage_blocks/lithium_salt",
     "#c:storage_blocks/nitratine",
     "#c:storage_blocks/zircon",
-    "#c:storage_blocks/monazite"
+    "#c:storage_blocks/monazite",
+    "#c:storage_blocks/raw_sperrylite",
+    "#c:storage_blocks/raw_pentlandite",
+    "#c:storage_blocks/raw_cobaltite",
+    "#c:storage_blocks/raw_titanomagnetite",
+    "#c:storage_blocks/raw_native_platinum",
+    "#c:storage_blocks/raw_osmiridium"
   ]
 }

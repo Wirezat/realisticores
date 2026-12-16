@@ -62,6 +62,12 @@
     "#c:ores/sulfur",
     "#c:ores/emerald",
     "#c:ores/saltpeter",
-    "#c:ores/niter"
+    "#c:ores/niter",
+    "#c:ores/chromite",
+    "#c:ores/chromium",
+    "#c:ores/platinum",
+    "#c:ores/pentlandite",
+    "#c:ores/cobaltite",
+    "#c:ores/vanadium"
   ]
 }

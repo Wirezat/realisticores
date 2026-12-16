@@ -50,6 +50,12 @@
     "realisticores:nitratine_block",
     "realisticores:zircon_block",
     "realisticores:monazite_block",
+    "realisticores:sperrylite_block",
+    "realisticores:pentlandite_block",
+    "realisticores:cobaltite_block",
+    "realisticores:titanomagnetite_block",
+    "realisticores:native_platinum_block",
+    "realisticores:osmiridium_block",
     "realisticores:peridot_ore",
     "realisticores:kimberlite_diamond_ore",
     "realisticores:kimberlite_graphite_ore",
@@ -118,6 +124,13 @@
     "realisticores:sylvite_ore",
     "realisticores:native_sulfur_ore",
     "realisticores:calcite_emerald_ore",
+    "realisticores:chromitite",
+    "realisticores:platinum_reef_ore",
+    "realisticores:pentlandite_ore",
+    "realisticores:norite_pentlandite_ore",
+    "realisticores:sulfide_chalcopyrite_ore",
+    "realisticores:cobaltite_ore",
+    "realisticores:magnetitite",
     "realisticores:kimberlite",
     "realisticores:kimberlite_breccia",
     "realisticores:volcaniclastic_kimberlite",
@@ -147,6 +160,9 @@
     "realisticores:sinter",
     "realisticores:serpentinite",
     "realisticores:anhydrite",
-    "realisticores:gypsum"
+    "realisticores:gypsum",
+    "realisticores:gabbro",
+    "realisticores:norite",
+    "realisticores:pyrrhotite"
   ]
 }

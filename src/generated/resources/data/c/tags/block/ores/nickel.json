@@ -1,6 +1,8 @@
 {
   "values": [
     "realisticores:nickel_limonite_ore",
-    "realisticores:garnierite_ore"
+    "realisticores:garnierite_ore",
+    "realisticores:pentlandite_ore",
+    "realisticores:norite_pentlandite_ore"
   ]
 }

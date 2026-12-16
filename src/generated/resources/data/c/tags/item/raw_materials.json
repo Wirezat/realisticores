@@ -46,6 +46,13 @@
     "#c:raw_materials/garnierite",
     "#c:raw_materials/sylvite",
     "#c:raw_materials/zircon",
-    "#c:raw_materials/monazite"
+    "#c:raw_materials/monazite",
+    "#c:raw_materials/sperrylite",
+    "#c:raw_materials/platinum",
+    "#c:raw_materials/pentlandite",
+    "#c:raw_materials/cobaltite",
+    "#c:raw_materials/titanomagnetite",
+    "#c:raw_materials/vanadium",
+    "#c:raw_materials/osmiridium"
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_native_platinum": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:native_platinum"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:native_platinum_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_native_platinum"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:native_platinum_block"
+    ]
+  }
+}

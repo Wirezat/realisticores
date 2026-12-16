@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/platinum_reef_ore"
+      },
+      {
+        "model": "realisticores:block/platinum_reef_ore_1"
+      },
+      {
+        "model": "realisticores:block/platinum_reef_ore_2"
+      },
+      {
+        "model": "realisticores:block/platinum_reef_ore_3"
+      }
+    ]
+  }
+}

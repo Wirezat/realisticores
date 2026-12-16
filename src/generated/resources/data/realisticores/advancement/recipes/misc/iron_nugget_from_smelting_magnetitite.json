@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_magnetitite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:magnetitite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:iron_nugget_from_smelting_magnetitite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_magnetitite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:iron_nugget_from_smelting_magnetitite"
+    ]
+  }
+}

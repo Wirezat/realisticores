@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/pyrrhotite"
+      },
+      {
+        "model": "realisticores:block/pyrrhotite_1"
+      },
+      {
+        "model": "realisticores:block/pyrrhotite_2"
+      },
+      {
+        "model": "realisticores:block/pyrrhotite_3"
+      }
+    ]
+  }
+}
