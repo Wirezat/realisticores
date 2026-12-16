@@ -42,6 +42,7 @@ public class RealisticOres {
         ModTabs.register(modBus);
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ModTabs::registerSubTabs));
         ModFeatures.register(modBus);
+        ModConditions.register(modBus);
         ModPress.register(modBus);
         ModPan.register(modBus);
         NeoForge.EVENT_BUS.addListener(TrailEffects::tick);

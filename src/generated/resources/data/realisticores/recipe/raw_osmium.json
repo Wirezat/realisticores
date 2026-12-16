@@ -1,0 +1,22 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "realisticores:refining",
+      "metal": "osmium"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "realisticores:osmiridium"
+    },
+    {
+      "item": "realisticores:nitratine"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "realisticores:raw_osmium"
+  }
+}

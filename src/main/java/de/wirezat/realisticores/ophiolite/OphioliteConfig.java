@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.ophiolite;
 
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
+import static de.wirezat.realisticores.config.ConfigValues.flag;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
 import de.wirezat.realisticores.OreConfig;
@@ -19,6 +20,7 @@ public final class OphioliteConfig {
     public static final MineralConfig MINERALS;
 
     private static final Supplier<OphioliteParams> PARAMS;
+    private static final Map<String, Supplier<Boolean>> REFINING;
 
     static {
         OphioliteParams d = OphioliteParams.defaults();
@@ -86,6 +88,13 @@ public final class OphioliteConfig {
         b.pop();
         Supplier<PlumeParams> plume = PlumeConfig.define(b, d.plume(), "chromitite-bearing massif");
 
+        b.comment("Recipes that win metals from osmiridium. A recipe that is off is missing after the next /reload.")
+                .push("refining");
+        REFINING = Map.of(
+                "osmium", flag(b, "osmium", true, "Osmiridium and nitratine give raw osmium at the crafting table."),
+                "iridium", flag(b, "iridium", true, "Osmiridium roasts to raw iridium in furnace and blast furnace."));
+        b.pop();
+
         MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(Ophiolite.ID), mineral -> false,
                 Map.of());
         PARAMS = () -> new OphioliteParams(
@@ -111,5 +120,16 @@ public final class OphioliteConfig {
      */
     public static OphioliteParams params() {
         return PARAMS.get();
+    }
+
+    /**
+     * Tells whether the refining of osmiridium into a metal is switched on.
+     *
+     * @param metal metal the recipe yields, {@code osmium} or {@code iridium}
+     * @return true while the switch of the metal is on, false for an unknown metal
+     */
+    public static boolean refines(String metal) {
+        Supplier<Boolean> on = REFINING.get(metal);
+        return on != null && on.get();
     }
 }

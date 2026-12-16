@@ -55,6 +55,8 @@
     "#c:storage_blocks/raw_cobaltite",
     "#c:storage_blocks/raw_titanomagnetite",
     "#c:storage_blocks/raw_native_platinum",
-    "#c:storage_blocks/raw_osmiridium"
+    "#c:storage_blocks/raw_osmiridium",
+    "#c:storage_blocks/raw_osmium",
+    "#c:storage_blocks/raw_iridium"
   ]
 }

@@ -516,6 +516,10 @@ public final class ModBlocks {
             BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.METAL));
     public static final DeferredBlock<Block> OSMIRIDIUM_BLOCK = register("osmiridium_block",
             BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.COLOR_LIGHT_GRAY));
+    public static final DeferredBlock<Block> RAW_OSMIUM_BLOCK = register("raw_osmium_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.COLOR_LIGHT_BLUE));
+    public static final DeferredBlock<Block> RAW_IRIDIUM_BLOCK = register("raw_iridium_block",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.RAW_IRON_BLOCK).mapColor(MapColor.SNOW));
     public static final DeferredBlock<IronSheenBlock> IRON_SHEEN = BLOCKS.registerBlock("iron_sheen",
             IronSheenBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.NONE).sound(SoundType.GLASS)
                     .instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY));

@@ -68,6 +68,8 @@ public final class ModItems {
     public static final DeferredItem<Item> TITANOMAGNETITE = ITEMS.registerSimpleItem("titanomagnetite");
     public static final DeferredItem<Item> NATIVE_PLATINUM = ITEMS.registerSimpleItem("native_platinum");
     public static final DeferredItem<Item> OSMIRIDIUM = ITEMS.registerSimpleItem("osmiridium");
+    public static final DeferredItem<Item> RAW_OSMIUM = ITEMS.registerSimpleItem("raw_osmium");
+    public static final DeferredItem<Item> RAW_IRIDIUM = ITEMS.registerSimpleItem("raw_iridium");
     public static final DeferredItem<Item> OCHRE = ITEMS.registerSimpleItem("ochre");
     public static final DeferredItem<Item> WAD = ITEMS.registerSimpleItem("wad");
     public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");

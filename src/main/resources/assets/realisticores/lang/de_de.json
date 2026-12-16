@@ -340,5 +340,9 @@
   "block.realisticores.titanomagnetite_block": "Titanomagnetitblock",
   "block.realisticores.native_platinum_block": "Gediegen-Platin-Block",
   "block.realisticores.osmiridium_block": "Osmiridiumblock",
+  "item.realisticores.raw_osmium": "Rohosmium",
+  "item.realisticores.raw_iridium": "Rohiridium",
+  "block.realisticores.raw_osmium_block": "Rohosmiumblock",
+  "block.realisticores.raw_iridium_block": "Rohiridiumblock",
   "command.realisticores.locate.mafic_intrusion": "Mafische Intrusion"
 }

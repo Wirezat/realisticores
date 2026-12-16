@@ -53,6 +53,8 @@
     "#c:raw_materials/cobaltite",
     "#c:raw_materials/titanomagnetite",
     "#c:raw_materials/vanadium",
-    "#c:raw_materials/osmiridium"
+    "#c:raw_materials/osmiridium",
+    "#c:raw_materials/osmium",
+    "#c:raw_materials/iridium"
   ]
 }

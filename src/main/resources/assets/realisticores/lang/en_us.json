@@ -340,5 +340,9 @@
   "block.realisticores.titanomagnetite_block": "Block of Titanomagnetite",
   "block.realisticores.native_platinum_block": "Block of Native Platinum",
   "block.realisticores.osmiridium_block": "Block of Osmiridium",
+  "item.realisticores.raw_osmium": "Raw Osmium",
+  "item.realisticores.raw_iridium": "Raw Iridium",
+  "block.realisticores.raw_osmium_block": "Block of Raw Osmium",
+  "block.realisticores.raw_iridium_block": "Block of Raw Iridium",
   "command.realisticores.locate.mafic_intrusion": "Mafic Intrusion"
 }

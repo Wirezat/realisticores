@@ -3,6 +3,7 @@ package de.wirezat.realisticores.datagen;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.ophiolite.RefiningCondition;
 import de.wirezat.realisticores.press.PressRecipe;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.advancements.Advancement;
@@ -72,6 +73,13 @@ final class Recipes extends RecipeProvider {
         nuggets(output, Ingredient.of(ModBlocks.MAGNETITE_ORE), "magnetite_ore", ModBlocks.MAGNETITE_ORE);
         nuggets(output, Ingredient.of(ModItems.TITANOMAGNETITE), "titanomagnetite", ModItems.TITANOMAGNETITE);
         nuggets(output, Ingredient.of(ModBlocks.MAGNETITITE), "magnetitite", ModBlocks.MAGNETITITE);
+        smelt(output.withConditions(new RefiningCondition("iridium")), Ingredient.of(ModItems.OSMIRIDIUM),
+                ModItems.RAW_IRIDIUM, "osmiridium", ModItems.OSMIRIDIUM);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.RAW_OSMIUM)
+                .requires(ModItems.OSMIRIDIUM)
+                .requires(ModItems.NITRATINE)
+                .unlockedBy("has_osmiridium", has(ModItems.OSMIRIDIUM))
+                .save(output.withConditions(new RefiningCondition("osmium")), id("raw_osmium"));
         smelt(output, Ingredient.of(ModItems.RAW_NICKEL_LIMONITE), Items.IRON_INGOT, "raw_nickel_limonite",
                 ModItems.RAW_NICKEL_LIMONITE);
         smelt(output, Ingredient.of(ModBlocks.LATERITE_IRON_ORE, ModBlocks.NICKEL_LIMONITE_ORE), Items.IRON_INGOT,
@@ -147,11 +155,11 @@ final class Recipes extends RecipeProvider {
     }
 
     /**
-     * Adds smelting and blasting of a metal source into the vanilla ingot, grouped with the vanilla recipes.
+     * Adds smelting and blasting of a metal source into its metal, grouped with the other recipes for that metal.
      *
      * @param output recipe output
      * @param ingredient the metal source
-     * @param ingot the vanilla ingot it yields
+     * @param ingot the ingot or raw metal it yields
      * @param name name of the source in the recipe ids
      * @param unlock item whose pickup unlocks the recipes
      */

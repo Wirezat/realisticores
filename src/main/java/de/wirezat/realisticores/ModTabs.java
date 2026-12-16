@@ -144,7 +144,8 @@ public final class ModTabs {
                 ModBlocks.MAGNETITITE, ModItems.SPERRYLITE, ModItems.PENTLANDITE, ModItems.COBALTITE,
                 ModItems.TITANOMAGNETITE, ModItems.NATIVE_PLATINUM, ModItems.OSMIRIDIUM, ModBlocks.SPERRYLITE_BLOCK,
                 ModBlocks.PENTLANDITE_BLOCK, ModBlocks.COBALTITE_BLOCK, ModBlocks.TITANOMAGNETITE_BLOCK,
-                ModBlocks.NATIVE_PLATINUM_BLOCK, ModBlocks.OSMIRIDIUM_BLOCK));
+                ModBlocks.NATIVE_PLATINUM_BLOCK, ModBlocks.OSMIRIDIUM_BLOCK, ModItems.RAW_OSMIUM,
+                ModItems.RAW_IRIDIUM, ModBlocks.RAW_OSMIUM_BLOCK, ModBlocks.RAW_IRIDIUM_BLOCK));
         sections.put("evaporite", stacks(ModBlocks.ANHYDRITE, ModBlocks.GYPSUM, ModBlocks.ROCK_SALT,
                 ModBlocks.SYLVITE_ORE, ModBlocks.NATIVE_SULFUR_ORE, ModBlocks.CALCITE_EMERALD_ORE, ModBlocks.SALT_CRUST,
                 ModBlocks.LITHIUM_CRUST, ModBlocks.NITRATINE_CRUST, ModItems.SALT, ModItems.SYLVITE, ModItems.SULFUR,

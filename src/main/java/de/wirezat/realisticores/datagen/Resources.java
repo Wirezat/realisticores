@@ -205,7 +205,11 @@ final class Resources {
             new Resource(ModItems.NATIVE_PLATINUM, List.of("raw_materials/platinum"),
                     ModBlocks.NATIVE_PLATINUM_BLOCK, "raw_native_platinum", Tier.STONE, null),
             new Resource(ModItems.OSMIRIDIUM, List.of("raw_materials/osmiridium"),
-                    ModBlocks.OSMIRIDIUM_BLOCK, "raw_osmiridium", Tier.STONE, null));
+                    ModBlocks.OSMIRIDIUM_BLOCK, "raw_osmiridium", Tier.STONE, null),
+            new Resource(ModItems.RAW_OSMIUM, List.of("raw_materials/osmium"), ModBlocks.RAW_OSMIUM_BLOCK,
+                    "raw_osmium", Tier.STONE, null),
+            new Resource(ModItems.RAW_IRIDIUM, List.of("raw_materials/iridium"), ModBlocks.RAW_IRIDIUM_BLOCK,
+                    "raw_iridium", Tier.STONE, null));
 
     private static final List<String> IRONSTONE = List.of("ores/siderite", "ores/iron");
     private static final List<String> CHALCOPYRITE = List.of("ores/chalcopyrite", "ores/copper");
@@ -420,6 +424,6 @@ final class Resources {
                 ModBlocks.SULFUR_BLOCK, ModBlocks.LITHIUM_SALT_BLOCK, ModBlocks.NITRATINE_BLOCK, ModBlocks.ZIRCON_BLOCK,
                 ModBlocks.MONAZITE_BLOCK, ModBlocks.SPERRYLITE_BLOCK, ModBlocks.PENTLANDITE_BLOCK,
                 ModBlocks.COBALTITE_BLOCK, ModBlocks.TITANOMAGNETITE_BLOCK, ModBlocks.NATIVE_PLATINUM_BLOCK,
-                ModBlocks.OSMIRIDIUM_BLOCK);
+                ModBlocks.OSMIRIDIUM_BLOCK, ModBlocks.RAW_OSMIUM_BLOCK, ModBlocks.RAW_IRIDIUM_BLOCK);
     }
 }
