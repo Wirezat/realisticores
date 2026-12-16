@@ -2,7 +2,7 @@
 
 <img src="../.github/assets/laterite.png" alt="Laterite">
 
-Under a warm, wet and dry climate, rain leaches silica, calcium and magnesium out of the rock over a long time and leaves aluminium and iron behind. Where the land is old and flat and drains well, a thick weathering profile grows: laterite. It is the only source of aluminium, nickel and cobalt in this mod.
+Under a warm, wet and dry climate, rain leaches silica, calcium and magnesium out of the rock over a long time and leaves aluminium and iron behind. Where the land is old and flat and drains well, a thick weathering profile grows: laterite. It is the only source of aluminium in this mod and the early source of nickel and cobalt.
 
 Laterite forms on flat plateaus in savannas and jungles, from Y 76 up: within 8 blocks in each direction the ground rises or falls by at most 3 blocks. Slopes, valleys, rivers, beaches and water carry none. Towards the plateau edge every zone thins out over 12 blocks.
 
@@ -28,8 +28,17 @@ All laterite ores are mined with any pickaxe; mottled clay, saprolite and the so
 
 Ophiolites are slivers of old ocean crust and mantle pushed onto the continents. Here they are lenses 60 to 150 blocks across and 30 to 60 blocks deep under the surface, flatter towards their frayed rim. Serpentinite forms the rim, the top and bands along joints; the core is peridotite. Later deposits cut through them like through common rock.
 
-Massifs lie on a grid of 1500 blocks: a cell that reaches into a savanna or jungle holds one with a chance of a half, any other cell with a chance of an eighth. They carry no ore of their own; nickel and cobalt form only where a massif lies under a laterite plateau. Half the soil over a massif is barren coarse dirt, and where the soil is only one block thick, serpentinite crops out. `/locate realisticores ophiolite` finds the nearest massif.
+Massifs lie on a grid of 1500 blocks: a cell that reaches into a savanna or jungle holds one with a chance of a half, any other cell with a chance of an eighth. Nickel and cobalt form only where a massif lies under a laterite plateau. Half the soil over a massif is barren coarse dirt, and where the soil is only one block thick, serpentinite crops out. `/locate realisticores ophiolite` finds the nearest massif.
 
-Switching the ophiolite off leaves the laterite as bauxite profile everywhere; switching the laterite off leaves the massifs with their barren soil.
+Three massifs in ten carry chromite: 1 to 4 lenses of chromitite in the peridotite core, 4 to 10 blocks long and 2 to 4 blocks thick, ore from end to end. Chromitite needs a stone pickaxe and drops chromite. Only these massifs shed grains:
+
+| Indicator | Travels about | Means |
+| --- | --- | --- |
+| Chromite | 400 blocks | a massif with lenses is somewhere upstream |
+| Osmiridium | 200 blocks | rare; the massif is near |
+
+Osmiridium is the only source of osmium and iridium. Smelted or blasted it gives raw iridium; one osmiridium and one nitratine on the crafting table give raw osmium. Both recipes have a switch under `[refining]` in `ophiolite/ophiolite.toml`; a recipe that is off is missing after the next `/reload`.
+
+Switching the ophiolite off leaves the laterite as bauxite profile everywhere; switching the laterite off leaves the massifs with their barren soil. With `podiform_chromite` off the massifs form without lenses and shed no grains.
 
 [Back to the README](../README.md)
