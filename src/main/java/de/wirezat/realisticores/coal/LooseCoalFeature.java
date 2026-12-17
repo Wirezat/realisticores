@@ -2,19 +2,18 @@ package de.wirezat.realisticores.coal;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
+import de.wirezat.realisticores.worldgen.Ground;
 import de.wirezat.realisticores.worldgen.LevelTerrainProbe;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -58,10 +57,13 @@ public class LooseCoalFeature extends Feature<NoneFeatureConfiguration> {
      * @return true if coal was placed
      */
     private static boolean placePieces(WorldGenLevel level, SeamColumn column, int x, int z) {
-        BlockPos pos = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), z);
+        Optional<BlockPos> spot = Ground.pieceSpot(level, x, z);
+        if (spot.isEmpty()) {
+            return false;
+        }
+        BlockPos pos = spot.get();
         int pieces = Coal.surface().pieces(level.getSeed(), column, pos.getY() - 1, x, z);
-        BlockState ground = level.getBlockState(pos.below());
-        if (pieces == 0 || !level.isEmptyBlock(pos) || ground.is(BlockTags.ICE) || ground.is(BlockTags.SNOW)) {
+        if (pieces == 0) {
             return false;
         }
         CoalPiecesBlock block = column.rank() == Rank.LIGNITE ? ModBlocks.LIGNITE_PIECES.get()

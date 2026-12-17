@@ -4,6 +4,7 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.coal.CoalPiecesBlock;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
+import de.wirezat.realisticores.worldgen.Ground;
 import de.wirezat.realisticores.worldgen.LevelTerrainProbe;
 import de.wirezat.realisticores.worldgen.SplitMix64;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
@@ -78,11 +79,11 @@ public class MaficPiecesFeature extends Feature<NoneFeatureConfiguration> {
      * @return true if pieces were placed
      */
     private static boolean place(WorldGenLevel level, CoalPiecesBlock pieces, long salt, int x, int z) {
-        BlockPos pos = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), z);
-        BlockState ground = level.getBlockState(pos.below());
-        if (!level.isEmptyBlock(pos) || ground.is(BlockTags.ICE) || ground.is(BlockTags.SNOW)) {
+        Optional<BlockPos> spot = Ground.pieceSpot(level, x, z);
+        if (spot.isEmpty()) {
             return false;
         }
+        BlockPos pos = spot.get();
         double r = SplitMix64.unit(SplitMix64.hash(salt ^ SALT, x, z));
         BlockState state = pieces.defaultBlockState().setValue(CoalPiecesBlock.PIECES,
                 r < 0.7 ? 1 : r < 0.9 ? 2 : r < 0.97 ? 3 : 4);

@@ -4,12 +4,12 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.coal.CoalPiecesBlock;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
+import de.wirezat.realisticores.worldgen.Ground;
 import de.wirezat.realisticores.worldgen.LevelTerrainProbe;
 import de.wirezat.realisticores.worldgen.SplitMix64;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
@@ -98,12 +98,11 @@ public class LateriteSurfaceFeature extends Feature<NoneFeatureConfiguration> {
      * @return true if pieces were placed
      */
     private static boolean place(WorldGenLevel level, int x, int z, int count) {
-        BlockPos pos = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), z);
-        BlockState ground = level.getBlockState(pos.below());
-        if (count == 0 || !level.isEmptyBlock(pos) || ground.is(BlockTags.ICE) || ground.is(BlockTags.SNOW)) {
+        Optional<BlockPos> spot = Ground.pieceSpot(level, x, z);
+        if (count == 0 || spot.isEmpty()) {
             return false;
         }
         BlockState state = ModBlocks.LIMONITE_PIECES.get().defaultBlockState().setValue(CoalPiecesBlock.PIECES, count);
-        return state.canSurvive(level, pos) && level.setBlock(pos, state, Block.UPDATE_CLIENTS);
+        return state.canSurvive(level, spot.get()) && level.setBlock(spot.get(), state, Block.UPDATE_CLIENTS);
     }
 }
