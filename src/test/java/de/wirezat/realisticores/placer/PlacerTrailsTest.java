@@ -2,11 +2,13 @@ package de.wirezat.realisticores.placer;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.indicator.PlumePath;
 import de.wirezat.realisticores.indicator.TrailSource;
+import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -56,6 +58,20 @@ class PlacerTrailsTest {
         trails.invalidate();
         trails.touching(1L, kinds, new ChunkPos(6, 0));
         assertEquals(2, lookups.get());
+    }
+
+    @Test
+    void lookupsOfAllKindsStartBeforeTheFirstIsAwaited() {
+        CompletableFuture<List<? extends PlumePath<?>>> first = new CompletableFuture<>();
+        PlacerTrails.Kind waiting = new PlacerTrails.Kind("porphyry_copper", PARAMS,
+                (minX, minZ, maxX, maxZ) -> first);
+        PlacerTrails.Kind releasing = new PlacerTrails.Kind("kimberlite_pipe", PARAMS, (minX, minZ, maxX, maxZ) -> {
+            first.complete(List.of(PATH));
+            return CompletableFuture.completedFuture(List.of(PATH));
+        });
+        List<PlacerTrail> found = assertTimeoutPreemptively(Duration.ofSeconds(5),
+                () -> new PlacerTrails().touching(1L, List.of(waiting, releasing), new ChunkPos(6, 0)));
+        assertEquals(2, found.size());
     }
 
     @Test

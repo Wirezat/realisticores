@@ -50,7 +50,8 @@ public final class PlacerTrails {
     }
 
     /**
-     * Gives the trails whose box touches a chunk; the first chunk of an area waits until its trails are traced.
+     * Gives the trails whose box touches a chunk; the first chunk of an area starts the lookups of all kinds and
+     * waits until its trails are traced.
      *
      * @param seed world seed
      * @param kinds deposit kinds that may carry placers
@@ -66,11 +67,15 @@ public final class PlacerTrails {
         if (cache.size() >= CACHE_LIMIT) {
             cache.clear();
         }
-        List<PlacerTrail> found = new ArrayList<>();
+        List<CompletableFuture<List<PlacerTrail>>> pending = new ArrayList<>();
         for (Kind kind : kinds) {
             Area area = new Area(seed, kind.deposit(), kind.params(), Math.floorDiv(x0, AREA),
                     Math.floorDiv(z0, AREA));
-            for (PlacerTrail trail : cache.computeIfAbsent(area, key -> trails(kind, key)).join()) {
+            pending.add(cache.computeIfAbsent(area, key -> trails(kind, key)));
+        }
+        List<PlacerTrail> found = new ArrayList<>();
+        for (CompletableFuture<List<PlacerTrail>> trails : pending) {
+            for (PlacerTrail trail : trails.join()) {
                 if (trail.overlaps(x0, z0, x1, z1)) {
                     found.add(trail);
                 }
