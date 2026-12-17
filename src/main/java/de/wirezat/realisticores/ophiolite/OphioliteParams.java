@@ -81,7 +81,7 @@ public record OphioliteParams(CellParams cells, BodyParams body, Serpentinizatio
                 new BodyParams(new IntRange(60, 150), 2.5, new IntRange(30, 60), 0.15, 12.0),
                 new SerpentinizationParams(0.35, 8, 0.10, 10.0), new SurfaceParams(0.5, 6.0),
                 new PodParams(0.3, new IntRange(1, 4), new DoubleRange(4.0, 10.0), new DoubleRange(2.0, 4.0)),
-                new PlumeParams(32.0, 1200.0, 0.6, 0.05, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
+                new PlumeParams(64.0, 1200.0, 0.8, 0.15, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
                         PlumeParams.indicatorsOf(Ophiolite.ID)));
     }
 }

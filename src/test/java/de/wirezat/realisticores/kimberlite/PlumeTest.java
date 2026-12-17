@@ -62,6 +62,43 @@ class PlumeTest {
         };
     }
 
+    private static TerrainProbe gentleHills() {
+        return new TerrainProbe() {
+            @Override
+            public int terrainHeight(int x, int z) {
+                return 100 + (int) Math.round(3.0 * Math.sin(x / 45.0) * Math.cos(z / 45.0));
+            }
+
+            @Override
+            public Climate climate(int x, int z) {
+                return Climate.TEMPERATE;
+            }
+
+            @Override
+            public boolean hasPrecipitation(int x, int y, int z) {
+                return true;
+            }
+
+            @Override
+            public int seaLevel() {
+                return 63;
+            }
+        };
+    }
+
+    @Test
+    void trailOnGentleHillsDoesNotTurnInCircles() {
+        PlumeParams params = KimberliteParams.defaults().plume();
+        PlumePath<Pipe> path = Plume.trace(Pipe.of(0L, 10, 10, 70), 0.3, gentleHills(), 0, params);
+        double turned = 0.0;
+        for (int i = 2; i < path.xs().length; i++) {
+            double before = Math.atan2(path.zs()[i - 1] - path.zs()[i - 2], path.xs()[i - 1] - path.xs()[i - 2]);
+            double after = Math.atan2(path.zs()[i] - path.zs()[i - 1], path.xs()[i] - path.xs()[i - 1]);
+            turned += Math.abs(Math.IEEEremainder(after - before, 2.0 * Math.PI));
+        }
+        assertTrue(turned < Math.PI, "turned " + Math.toDegrees(turned) + " degrees");
+    }
+
     @Test
     void trailRunsDownhillAndIlmeniteStopsBeforePyrope() {
         PlumeParams params = KimberliteParams.defaults().plume();

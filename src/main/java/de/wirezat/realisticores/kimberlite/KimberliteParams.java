@@ -169,7 +169,7 @@ public record KimberliteParams(CratonParams craton, FieldParams field, PipeParam
                         0.0),
                 new CraterParams(0.08, new IntRange(4, 12), 3, 12, 8, 3, false),
                 new GradeParams(0.5, 0.35, 0.15, 40.0, 0.9),
-                new PlumeParams(32.0, 1800.0, 0.6, 0.05, 10.0, 0.08, 2.5, 0.6, 0.5, 30.0,
+                new PlumeParams(64.0, 1800.0, 0.8, 0.15, 10.0, 0.08, 2.5, 0.6, 0.5, 30.0,
                         PlumeParams.indicatorsOf(KimberlitePipe.ID)));
     }
 }

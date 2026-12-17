@@ -25,7 +25,7 @@ public record PorphyryParams(int cellSize, double chance, double jitter, IntRang
      */
     public static PorphyryParams defaults() {
         return new PorphyryParams(4000, 0.5, 0.3, new IntRange(1, 3), new IntRange(300, 800), new IntRange(40, 80),
-                90, 8, new PlumeParams(32.0, 1500.0, 0.6, 0.05, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
+                90, 8, new PlumeParams(64.0, 1500.0, 0.8, 0.15, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
                         PlumeParams.indicatorsOf(PorphyryCopper.ID)));
     }
 }

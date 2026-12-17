@@ -99,7 +99,7 @@ public record MaficParams(CellParams cells, BodyParams body, LayerParams layers,
                 new BodyParams(new DoubleRange(50.0, 100.0), 0.8, 0.25, 0.1, 4, 10.0, 9, 0.1, 30.0, 0.5, 24.0),
                 new LayerParams(0.08, 0.16, 0.30, 0.38, 0.46, 0.57, 0.65, 0.78, 1.0, 4.0, 0.02),
                 new VeinParams(5, 30.0, 12.0, 0.7), new SurfaceParams(0.15, 0.5, 3, 0.1, 4),
-                new PlumeParams(32.0, 1800.0, 0.6, 0.05, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
+                new PlumeParams(64.0, 1800.0, 0.8, 0.15, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
                         PlumeParams.indicatorsOf(MaficIntrusion.ID)));
     }
 }

@@ -37,7 +37,7 @@ public record VeinParams(int cellSize, double chance, double jitter, IntRange di
         return new VeinParams(2000, 0.6, 0.3, new IntRange(1, 2), new IntRange(250, 500), new IntRange(300, 600),
                 75, 8, new IntRange(60, 90), new IntRange(30, 60), new IntRange(6, 14), new IntRange(60, 160),
                 new DoubleRange(1.0, 3.0), new DoubleRange(70.0, 88.0), new IntRange(-50, -25),
-                new PlumeParams(32.0, 1500.0, 0.6, 0.05, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
+                new PlumeParams(64.0, 1500.0, 0.8, 0.15, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,
                         PlumeParams.indicatorsOf(OreVeins.ID)));
     }
 }
