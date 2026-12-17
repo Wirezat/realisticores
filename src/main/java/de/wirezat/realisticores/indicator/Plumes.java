@@ -24,7 +24,7 @@ public final class Plumes<S extends TrailSource> {
     private final PlumeParams params;
     private final int areaSize;
     private final Finder<S> finder;
-    private final Memo<S, PlumePath<S>> paths = new Memo<>(CACHE_LIMIT);
+    private final Memo<S, CompletableFuture<PlumePath<S>>> paths = new Memo<>(CACHE_LIMIT);
     private final Memo<S, Double> factors = new Memo<>(CACHE_LIMIT);
 
     /**
@@ -151,7 +151,7 @@ public final class Plumes<S extends TrailSource> {
     }
 
     /**
-     * Gives the trail of a deposit, tracing it on first use.
+     * Gives the trail of a deposit, tracing it on first use; threads asking meanwhile wait for that trace.
      *
      * @param seed world seed
      * @param source the deposit
@@ -160,8 +160,18 @@ public final class Plumes<S extends TrailSource> {
      * @return the trail
      */
     private PlumePath<S> path(long seed, S source, TerrainProbe probe, int seaLevel) {
-        return paths.get(source, key -> Plume.trace(source, Plume.fallbackAngle(seed, source, areaSize), probe,
-                seaLevel, params));
+        CompletableFuture<PlumePath<S>> own = new CompletableFuture<>();
+        CompletableFuture<PlumePath<S>> first = paths.get(source, key -> own);
+        if (first == own) {
+            try {
+                own.complete(Plume.trace(source, Plume.fallbackAngle(seed, source, areaSize), probe, seaLevel,
+                        params));
+            } catch (RuntimeException | Error failure) {
+                own.completeExceptionally(failure);
+                throw failure;
+            }
+        }
+        return first.join();
     }
 
     /**
