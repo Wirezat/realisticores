@@ -6,12 +6,15 @@ import net.minecraft.core.QuartPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.levelgen.DensityFunction;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 
 /** Reads the original terrain of a loaded world from its chunk generator. */
 public final class LevelTerrainProbe implements TerrainProbe {
+    private static final int ROUGH_STEP = 8;
+
     private final NoiseBasedChunkGenerator generator;
     private final LevelHeightAccessor heights;
     private final RandomState random;
@@ -44,6 +47,28 @@ public final class LevelTerrainProbe implements TerrainProbe {
     @Override
     public int terrainHeight(int x, int z) {
         return generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, heights, random) - 1;
+    }
+
+    @Override
+    public int roughHeight(int x, int z) {
+        DensityFunction density = ColumnDensity.of(random);
+        int air = heights.getMaxBuildHeight();
+        int solid = air - 1;
+        while (solid >= heights.getMinBuildHeight()
+                && density.compute(new DensityFunction.SinglePointContext(x, solid, z)) <= 0.0) {
+            air = solid;
+            solid -= ROUGH_STEP;
+        }
+        solid = Math.max(solid, heights.getMinBuildHeight() - 1);
+        while (air - solid > 1) {
+            int middle = Math.floorDiv(air + solid, 2);
+            if (density.compute(new DensityFunction.SinglePointContext(x, middle, z)) > 0.0) {
+                solid = middle;
+            } else {
+                air = middle;
+            }
+        }
+        return solid;
     }
 
     @Override

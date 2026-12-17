@@ -117,15 +117,15 @@ public final class Plume {
     }
 
     /**
-     * Reads the terrain height at a point of a trail.
+     * Reads the rough terrain height at a point of a trail.
      *
      * @param probe terrain source
      * @param x world X
      * @param z world Z
-     * @return Y of the top solid block
+     * @return Y of a solid block near the top of the column
      */
     private static double height(TerrainProbe probe, double x, double z) {
-        return probe.terrainHeight((int) Math.round(x), (int) Math.round(z));
+        return probe.roughHeight((int) Math.round(x), (int) Math.round(z));
     }
 
     /**

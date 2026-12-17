@@ -16,6 +16,18 @@ public interface TerrainProbe {
     int terrainHeight(int x, int z);
 
     /**
+     * Gives the terrain height from a few samples of the terrain density. It is much cheaper than
+     * {@link #terrainHeight(int, int)}, can differ from it by a few blocks and can land below an overhang.
+     *
+     * @param x world X
+     * @param z world Z
+     * @return Y of a solid block with air above it, near the top solid block
+     */
+    default int roughHeight(int x, int z) {
+        return terrainHeight(x, z);
+    }
+
+    /**
      * Classifies the climate at a position.
      *
      * @param x world X
