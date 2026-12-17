@@ -19,6 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import org.junit.jupiter.api.BeforeAll;
@@ -45,44 +46,64 @@ class OreMatcherTest {
         return Registry.registerForHolder(registry, ResourceLocation.parse(id), oreFeature().value());
     }
 
+    private static Holder<ConfiguredFeature<?, ?>> otherFeatureOf(String id) {
+        Registry<ConfiguredFeature<?, ?>> registry =
+                new MappedRegistry<>(Registries.CONFIGURED_FEATURE, Lifecycle.stable());
+        return Registry.registerForHolder(registry, ResourceLocation.parse(id),
+                new ConfiguredFeature<>(Feature.NO_OP, NoneFeatureConfiguration.INSTANCE));
+    }
+
+    @Test
+    void suppressesOtherFeatureWhoseNamedBlockIsSuppressed() {
+        List<String> named = List.of("othermod:patch=minecraft:iron_ore");
+        Holder<ConfiguredFeature<?, ?>> patch = otherFeatureOf("othermod:patch");
+        assertTrue(new OreMatcher(List.of("#c:ores/iron"), List.of(), named).suppresses(Level.OVERWORLD, patch));
+        assertFalse(new OreMatcher(List.of("#c:ores/coal"), List.of(), named).suppresses(Level.OVERWORLD, patch));
+        assertFalse(new OreMatcher(List.of("#c:ores/iron"), List.of("othermod"), named)
+                .suppresses(Level.OVERWORLD, patch));
+    }
+
     @Test
     void suppressesOreFeatureWhoseTargetIsListed() {
-        assertTrue(new OreMatcher(List.of("minecraft:iron_ore"), List.of()).suppresses(Level.OVERWORLD, oreFeature()));
+        assertTrue(new OreMatcher(List.of("minecraft:iron_ore"), List.of(), List.of())
+                .suppresses(Level.OVERWORLD, oreFeature()));
     }
 
     @Test
     void keepsOreFeatureWhoseTargetIsNotListed() {
-        assertFalse(new OreMatcher(List.of("minecraft:coal_ore"), List.of()).suppresses(Level.OVERWORLD, oreFeature()));
+        assertFalse(new OreMatcher(List.of("minecraft:coal_ore"), List.of(), List.of())
+                .suppresses(Level.OVERWORLD, oreFeature()));
     }
 
     @Test
     void keepsOreFeatureOfAnotherDimensionEvenIfTargetIsListed() {
-        assertFalse(new OreMatcher(List.of("minecraft:iron_ore"), List.of()).suppresses(Level.NETHER, oreFeature()));
+        assertFalse(new OreMatcher(List.of("minecraft:iron_ore"), List.of(), List.of())
+                .suppresses(Level.NETHER, oreFeature()));
     }
 
     @Test
     void suppressesVeinOreTogetherWithItsRawBlock() {
-        OreMatcher matcher = new OreMatcher(List.of("minecraft:deepslate_iron_ore"), List.of());
+        OreMatcher matcher = new OreMatcher(List.of("minecraft:deepslate_iron_ore"), List.of(), List.of());
         assertTrue(matcher.suppressesVein(Blocks.RAW_IRON_BLOCK.defaultBlockState()));
         assertFalse(matcher.suppressesVein(Blocks.RAW_COPPER_BLOCK.defaultBlockState()));
     }
 
     @Test
     void keepsTaggedOreBlockOfExemptMod() {
-        OreMatcher matcher = new OreMatcher(List.of("#c:ores/iron"), List.of("minecraft"));
+        OreMatcher matcher = new OreMatcher(List.of("#c:ores/iron"), List.of("minecraft"), List.of());
         assertFalse(matcher.suppresses(Level.OVERWORLD, oreFeature()));
     }
 
     @Test
     void keepsTaggedOreFeatureOfExemptMod() {
-        OreMatcher matcher = new OreMatcher(List.of("#c:ores/iron"), List.of("othermod"));
+        OreMatcher matcher = new OreMatcher(List.of("#c:ores/iron"), List.of("othermod"), List.of());
         assertFalse(matcher.suppresses(Level.OVERWORLD, oreFeatureOf("othermod:iron_ore")));
         assertTrue(matcher.suppresses(Level.OVERWORLD, oreFeatureOf("thirdmod:iron_ore")));
     }
 
     @Test
     void listedBlockIdBeatsExemptMod() {
-        OreMatcher matcher = new OreMatcher(List.of("minecraft:iron_ore"), List.of("minecraft", "othermod"));
+        OreMatcher matcher = new OreMatcher(List.of("minecraft:iron_ore"), List.of("minecraft", "othermod"), List.of());
         assertTrue(matcher.suppresses(Level.OVERWORLD, oreFeatureOf("othermod:iron_ore")));
     }
 }

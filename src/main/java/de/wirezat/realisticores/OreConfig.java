@@ -30,6 +30,7 @@ public final class OreConfig {
 
     private static final ModConfigSpec.ConfigValue<List<? extends String>> SUPPRESSED_ORES;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> EXEMPT_MODS;
+    private static final ModConfigSpec.ConfigValue<List<? extends String>> FEATURE_ORES;
     private static final Map<String, ModConfigSpec.BooleanValue> DEPOSIT_ENABLED = new LinkedHashMap<>();
     private static final Map<String, Map<String, ModConfigSpec.BooleanValue>> ORE_ENABLED = new LinkedHashMap<>();
     private static final ModConfigSpec.ConfigValue<List<? extends String>> ORE_OVERRIDES;
@@ -100,6 +101,12 @@ public final class OreConfig {
                         "generate as usual. Block ids listed one by one in suppressedOres are still suppressed.")
                 .defineListAllowEmpty("exemptMods", List.of("alexscaves", "spectrum"), () -> "create",
                         entry -> entry instanceof String text && ResourceLocation.isValidNamespace(text));
+        FEATURE_ORES = builder
+                .comment("Ore generation that is no ore feature, as feature=block. Such a feature is suppressed",
+                        "whenever an ore feature placing that block would be.")
+                .defineListAllowEmpty("featureOres",
+                        List.of("oritech:uranium_patch=oritech:deepslate_uranium_ore"),
+                        () -> "othermod:ore_patch=othermod:some_ore", OreConfig::isValidFeatureOre);
         ORE_OVERRIDES = builder
                 .comment("Replaces the block placed for an ore, as ore=block, e.g. peridot=othermod:peridot_ore.")
                 .defineListAllowEmpty("oreBlockOverrides", List.of(), () -> "peridot=othermod:peridot_ore",
@@ -170,6 +177,21 @@ public final class OreConfig {
     }
 
     /**
+     * Checks an entry of the feature ore list.
+     *
+     * @param entry config value
+     * @return true for {@code feature=block} with a valid feature id and block id
+     */
+    private static boolean isValidFeatureOre(Object entry) {
+        if (!(entry instanceof String text)) {
+            return false;
+        }
+        int split = text.indexOf('=');
+        return split > 0 && ResourceLocation.tryParse(text.substring(0, split)) != null
+                && ResourceLocation.tryParse(text.substring(split + 1)) != null;
+    }
+
+    /**
      * Checks an ore id of the config.
      *
      * @param entry config value
@@ -230,8 +252,8 @@ public final class OreConfig {
             DEPOSIT_ENABLED.forEach((deposit, enabled) -> switches.put(deposit, new DepositSwitch(enabled.get(),
                     ORE_ENABLED.get(deposit).entrySet().stream().filter(ore -> ore.getValue().get())
                             .map(Map.Entry::getKey).collect(Collectors.toSet()))));
-            resolved = resolve(REGISTRY, SUPPRESSED_ORES.get(), EXEMPT_MODS.get(), switches, ORE_OVERRIDES.get(),
-                    fractions, replacements);
+            resolved = resolve(REGISTRY, SUPPRESSED_ORES.get(), EXEMPT_MODS.get(), FEATURE_ORES.get(), switches,
+                    ORE_OVERRIDES.get(), fractions, replacements);
             cachedResolved = resolved;
         }
         return resolved;
@@ -257,6 +279,7 @@ public final class OreConfig {
      * @param registry the shipped ores and deposits
      * @param suppressed configured ore generation to suppress
      * @param exemptMods configured mod ids kept out of the suppression by tag
+     * @param featureOres configured feature=block entries of ore generation that is no ore feature
      * @param switches deposit and ore switches by deposit id; deposits without an entry are off
      * @param overrides configured ore=block replacements of the default ore blocks
      * @param fractions configured ore shares by deposit and ore id
@@ -264,7 +287,8 @@ public final class OreConfig {
      * @return the resolved setup
      */
     static Resolved resolve(DepositRegistry registry, List<? extends String> suppressed,
-            List<? extends String> exemptMods, Map<String, DepositSwitch> switches, List<? extends String> overrides,
+            List<? extends String> exemptMods, List<? extends String> featureOres,
+            Map<String, DepositSwitch> switches, List<? extends String> overrides,
             Map<String, Map<String, Double>> fractions, Map<String, Map<String, String>> replacements) {
         Map<String, String> overrideBlocks = new HashMap<>();
         for (String entry : overrides) {
@@ -289,6 +313,7 @@ public final class OreConfig {
                 .filter(id -> registry.ores().containsKey(id))
                 .flatMap(id -> registry.ores().get(id).tags().stream())
                 .forEach(tag -> suppressedEntries.add("#" + tag));
-        return new Resolved(new OreMatcher(suppressedEntries, exemptMods), Set.copyOf(active), Map.copyOf(minerals));
+        return new Resolved(new OreMatcher(suppressedEntries, exemptMods, featureOres), Set.copyOf(active),
+                Map.copyOf(minerals));
     }
 }
