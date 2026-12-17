@@ -11,17 +11,21 @@ public final class NoiseRank {
     private static final double R3_X = 0.8191725133961645;
     private static final double R3_Y = 0.6710436067037893;
     private static final double R3_Z = 0.5497004779019703;
-    private static final double[] VALUES = new double[SAMPLES];
-    private static final double[] VALUES3 = new double[SAMPLES];
+    private static final Ranks RANKS;
+    private static final Ranks RANKS3;
 
     static {
+        double[] values = new double[SAMPLES];
+        double[] values3 = new double[SAMPLES];
         for (int i = 0; i < SAMPLES; i++) {
-            VALUES[i] = ValueNoise.sample2(0L, (i * R2_X % 1.0) * SPAN, (i * R2_Z % 1.0) * SPAN);
-            VALUES3[i] = ValueNoise.sample3(0L, (i * R3_X % 1.0) * SPAN, (i * R3_Y % 1.0) * SPAN,
+            values[i] = ValueNoise.sample2(0L, (i * R2_X % 1.0) * SPAN, (i * R2_Z % 1.0) * SPAN);
+            values3[i] = ValueNoise.sample3(0L, (i * R3_X % 1.0) * SPAN, (i * R3_Y % 1.0) * SPAN,
                     (i * R3_Z % 1.0) * SPAN);
         }
-        Arrays.sort(VALUES);
-        Arrays.sort(VALUES3);
+        Arrays.sort(values);
+        Arrays.sort(values3);
+        RANKS = new Ranks(values);
+        RANKS3 = new Ranks(values3);
     }
 
     private NoiseRank() {
@@ -37,7 +41,7 @@ public final class NoiseRank {
      * @return share of noise values below the sample, in [0, 1]
      */
     public static double rank(long seed, double x, double z, double wavelength) {
-        return rankOf(VALUES, ValueNoise.sample2(seed, x, z, wavelength));
+        return RANKS.of(ValueNoise.sample2(seed, x, z, wavelength));
     }
 
     /**
@@ -51,18 +55,57 @@ public final class NoiseRank {
      * @return share of noise values below the sample, in [0, 1]
      */
     public static double rank3(long seed, double x, double y, double z, double wavelength) {
-        return rankOf(VALUES3, ValueNoise.sample3(seed, x, y, z, wavelength));
+        return RANKS3.of(ValueNoise.sample3(seed, x, y, z, wavelength));
     }
 
-    /**
-     * Finds the rank of a value in a sorted sample.
-     *
-     * @param sorted sorted noise samples
-     * @param value the value
-     * @return share of samples below the value, in [0, 1]
-     */
-    private static double rankOf(double[] sorted, double value) {
-        int index = Arrays.binarySearch(sorted, value);
-        return (double) (index < 0 ? -index - 1 : index) / SAMPLES;
+    /** Sorted noise samples with a bucket index over their range, for ranking a value without a full search. */
+    static final class Ranks {
+        private final double[] sorted;
+        private final int[] firstInBucket;
+        private final double min;
+        private final double scale;
+
+        /**
+         * Indexes sorted samples into as many equally wide buckets as there are samples.
+         *
+         * @param sorted noise samples in ascending order
+         */
+        Ranks(double[] sorted) {
+            this.sorted = sorted;
+            this.min = sorted[0];
+            this.scale = sorted.length / Math.max(Double.MIN_NORMAL, sorted[sorted.length - 1] - min);
+            this.firstInBucket = new int[sorted.length + 1];
+            int index = 0;
+            for (int bucket = 0; bucket <= sorted.length; bucket++) {
+                while (index < sorted.length && bucket(sorted[index]) < bucket) {
+                    index++;
+                }
+                firstInBucket[bucket] = index;
+            }
+        }
+
+        /**
+         * Gives the bucket of a value.
+         *
+         * @param value the value
+         * @return bucket index, 0 below the smallest sample, the sample count at and above the largest
+         */
+        private int bucket(double value) {
+            return (int) Math.max(0.0, Math.min(sorted.length, (value - min) * scale));
+        }
+
+        /**
+         * Gives the share of samples below a value.
+         *
+         * @param value the value
+         * @return share of samples below the value, in [0, 1]
+         */
+        double of(double value) {
+            int index = firstInBucket[bucket(value)];
+            while (index < sorted.length && sorted[index] < value) {
+                index++;
+            }
+            return (double) index / sorted.length;
+        }
     }
 }
