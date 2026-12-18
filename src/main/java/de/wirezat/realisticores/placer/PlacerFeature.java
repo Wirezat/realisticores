@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
@@ -30,6 +31,8 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 
 /** Turns gravel and sand into placers where an indicator trail meets water or a slope break. */
 public class PlacerFeature extends Feature<NoneFeatureConfiguration> {
+    private static final Map<String, List<Indicator>> PLACERS = new ConcurrentHashMap<>();
+
     /** Creates the feature. */
     public PlacerFeature() {
         super(NoneFeatureConfiguration.CODEC);
@@ -91,14 +94,16 @@ public class PlacerFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     /**
-     * Gives the indicators of a deposit that form placers.
+     * Gives the indicators of a deposit that form placers, worked out once per deposit.
      *
      * @param deposit deposit id
      * @return indicators with placer data
      */
     private static List<Indicator> placers(String deposit) {
-        Deposit data = OreConfig.registry().deposits().get(deposit);
-        return data == null ? List.of() : data.indicators().stream().filter(i -> i.placer().isPresent()).toList();
+        return PLACERS.computeIfAbsent(deposit, id -> {
+            Deposit data = OreConfig.registry().deposits().get(id);
+            return data == null ? List.of() : data.indicators().stream().filter(i -> i.placer().isPresent()).toList();
+        });
     }
 
     /**
