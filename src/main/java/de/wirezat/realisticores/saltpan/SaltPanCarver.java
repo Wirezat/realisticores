@@ -65,7 +65,23 @@ public final class SaltPanCarver {
      * @return the column; biome, level and coast are read only inside a pan
      */
     public PanColumn column(long seed, TerrainProbe probe, int x, int z, int groundY, boolean water) {
-        double factor = water ? 0.0 : area.factor(seed, probe, x, z);
+        return column(seed, probe, x, z, groundY, water, water ? 0.0 : area.factor(seed, probe, x, z));
+    }
+
+    /**
+     * Builds the field rule's view of a column whose pan factor is known.
+     *
+     * @param seed world seed
+     * @param probe reader for the original terrain and biomes
+     * @param x world X
+     * @param z world Z
+     * @param groundY top solid block
+     * @param water true if water stands on the ground
+     * @param pan pan factor of the column, ignored where water stands
+     * @return the column; biome, level and coast are read only inside a pan
+     */
+    private PanColumn column(long seed, TerrainProbe probe, int x, int z, int groundY, boolean water, double pan) {
+        double factor = water ? 0.0 : pan;
         if (factor <= 0.0) {
             return new PanColumn(groundY, water, false, 0.0, groundY, false);
         }
@@ -92,10 +108,11 @@ public final class SaltPanCarver {
         BlockState gypsum = ModBlocks.GYPSUM.get().defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState();
         BlockPos.MutableBlockPos block = new BlockPos.MutableBlockPos();
+        double[] factors = area.factors(seed, probe, pos);
         return ChunkColumns.forEach(pos, (localX, localZ, x, z) -> {
             int ground = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, localX, localZ);
             boolean water = !chunk.getFluidState(block.set(x, ground + 1, z)).isEmpty();
-            PanColumn column = column(seed, probe, x, z, ground, water);
+            PanColumn column = column(seed, probe, x, z, ground, water, factors[localX * 16 + localZ]);
             if (!field.levelled(column)) {
                 return false;
             }

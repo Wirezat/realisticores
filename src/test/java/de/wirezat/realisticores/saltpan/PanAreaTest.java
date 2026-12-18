@@ -9,6 +9,7 @@ import de.wirezat.realisticores.worldgen.TestBiomes;
 import de.wirezat.realisticores.worldgen.ValueNoise;
 import java.util.List;
 import java.util.function.BiFunction;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biomes;
 import org.junit.jupiter.api.Test;
 
@@ -174,5 +175,24 @@ class PanAreaTest {
             }
         }
         assertTrue(pairs > 1000 && steps < pairs / 10, steps + " steps of " + pairs);
+    }
+
+    @Test
+    void chunkFactorsMatchColumnFactors() {
+        TerrainProbe probe = TestBiomes.probe(SEA, (x, z) -> SEA + 1 + (int) (2 * Math.sin(x / 23.0)),
+                (x, z) -> x < 300 ? Biomes.DESERT : Biomes.FOREST);
+        PanArea area = new PanArea(PARAMS);
+        int inside = 0;
+        for (int cx = -8; cx < 30; cx++) {
+            ChunkPos chunk = new ChunkPos(cx, cx % 5 - 2);
+            double[] factors = area.factors(SEED, probe, chunk);
+            for (int i = 0; i < 256; i++) {
+                int x = chunk.getMinBlockX() + i / 16;
+                int z = chunk.getMinBlockZ() + i % 16;
+                assertEquals(area.factor(SEED, probe, x, z), factors[i], x + " " + z);
+                inside += factors[i] > 0.0 ? 1 : 0;
+            }
+        }
+        assertTrue(inside > 0);
     }
 }
