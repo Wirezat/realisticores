@@ -89,6 +89,10 @@ public final class PorphyryCarver {
                     if (!chunk.getBlockState(pos.set(x, y, z)).is(BlockTags.BASE_STONE_OVERWORLD)) {
                         continue;
                     }
+                    if (shape.beyond(body, x, y, z)) {
+                        top = Zone.HOST;
+                        continue;
+                    }
                     double q = shape.shell(seed, body, x, y, z);
                     if (q > PorphyryShape.OUTER) {
                         top = Zone.HOST;

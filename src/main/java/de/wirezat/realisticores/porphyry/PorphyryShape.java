@@ -66,6 +66,27 @@ public final class PorphyryShape {
     }
 
     /**
+     * Tells cheaply whether a block lies outside the outer shell whatever the noise in {@link #shell} gives.
+     *
+     * @param body the deposit
+     * @param x world X
+     * @param y world Y
+     * @param z world Z
+     * @return true if the shell value of the block is surely above {@link #OUTER}
+     */
+    public boolean beyond(Body body, int x, int y, int z) {
+        double yc = centreY(body);
+        double dx = x - body.x() - body.tiltX() * (y - yc);
+        double dz = z - body.z() - body.tiltZ() * (y - yc);
+        double cos = Math.cos(body.angle());
+        double sin = Math.sin(body.angle());
+        double r = Math.max(0.0, Math.hypot((dx * cos + dz * sin) / body.elongation(), dz * cos - dx * sin)
+                - Math.sqrt(2.0) * WARP * body.radius());
+        double d = y > yc ? Math.hypot(r, DOME * (y - yc)) : r;
+        return d / body.radius() - EDGE_NOISE > OUTER + 1e-6;
+    }
+
+    /**
      * Measures how far a block lies from the stock, in units of the ore shell radius.
      *
      * @param seed world seed
