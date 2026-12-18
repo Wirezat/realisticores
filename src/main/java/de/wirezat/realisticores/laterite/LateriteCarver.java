@@ -123,8 +123,9 @@ public final class LateriteCarver {
     public boolean carve(ChunkAccess chunk, long seed, TerrainProbe probe) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         Palette blocks = new Palette();
+        double[] factors = plateau.factors(seed, probe, chunk.getPos());
         return ChunkColumns.forEach(chunk.getPos(), (localX, localZ, x, z) -> {
-            double factor = plateau.factor(seed, probe, x, z);
+            double factor = factors[localX * 16 + localZ];
             if (factor <= 0.0) {
                 return false;
             }

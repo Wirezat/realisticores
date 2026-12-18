@@ -3,6 +3,7 @@ package de.wirezat.realisticores.laterite;
 import de.wirezat.realisticores.ophiolite.MassifGenerator;
 import de.wirezat.realisticores.worldgen.Memo;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
+import net.minecraft.world.level.ChunkPos;
 
 /** Finds flat high plateaus in savannas and jungles on a coarse grid, with a cache shared by all chunks. */
 public final class Plateau {
@@ -41,11 +42,63 @@ public final class Plateau {
         int g = params.grid();
         int x0 = Math.floorDiv(x, g) * g;
         int z0 = Math.floorDiv(z, g) * g;
-        double tx = (x - x0) / (double) g;
-        double tz = (z - z0) / (double) g;
-        double north = lerp(gridFactor(seed, probe, x0, z0), gridFactor(seed, probe, x0 + g, z0), tx);
-        double south = lerp(gridFactor(seed, probe, x0, z0 + g), gridFactor(seed, probe, x0 + g, z0 + g), tx);
-        return lerp(north, south, tz);
+        return blend(gridFactor(seed, probe, x0, z0), gridFactor(seed, probe, x0 + g, z0),
+                gridFactor(seed, probe, x0, z0 + g), gridFactor(seed, probe, x0 + g, z0 + g),
+                (x - x0) / (double) g, (z - z0) / (double) g);
+    }
+
+    /**
+     * Gives the taper factors of all columns of a chunk, reading each grid point around the chunk once.
+     *
+     * @param seed world seed
+     * @param probe reader for the original terrain and biomes
+     * @param chunk the chunk
+     * @return the factor of each column as {@link #factor} gives it, index {@code localX * 16 + localZ}
+     */
+    public double[] factors(long seed, TerrainProbe probe, ChunkPos chunk) {
+        int g = params.grid();
+        int minX = chunk.getMinBlockX();
+        int minZ = chunk.getMinBlockZ();
+        int startX = Math.floorDiv(minX, g) * g;
+        int startZ = Math.floorDiv(minZ, g) * g;
+        int countX = (minX + 15 - startX) / g + 2;
+        int countZ = (minZ + 15 - startZ) / g + 2;
+        double[] grid = new double[countX * countZ];
+        for (int i = 0; i < countX; i++) {
+            for (int j = 0; j < countZ; j++) {
+                grid[i * countZ + j] = gridFactor(seed, probe, startX + i * g, startZ + j * g);
+            }
+        }
+        double[] factors = new double[256];
+        for (int localX = 0; localX < 16; localX++) {
+            int x = minX + localX;
+            int x0 = Math.floorDiv(x, g) * g;
+            int i = (x0 - startX) / g;
+            for (int localZ = 0; localZ < 16; localZ++) {
+                int z = minZ + localZ;
+                int z0 = Math.floorDiv(z, g) * g;
+                int k = i * countZ + (z0 - startZ) / g;
+                factors[localX * 16 + localZ] = blend(grid[k], grid[k + countZ], grid[k + 1], grid[k + countZ + 1],
+                        (x - x0) / (double) g, (z - z0) / (double) g);
+            }
+        }
+        return factors;
+    }
+
+    /**
+     * Interpolates between the four grid points around a column.
+     *
+     * @param northWest factor at the lower X and lower Z corner
+     * @param northEast factor at the higher X and lower Z corner
+     * @param southWest factor at the lower X and higher Z corner
+     * @param southEast factor at the higher X and higher Z corner
+     * @param tx position between the lower and higher X, 0 to 1
+     * @param tz position between the lower and higher Z, 0 to 1
+     * @return the interpolated factor
+     */
+    private static double blend(double northWest, double northEast, double southWest, double southEast, double tx,
+            double tz) {
+        return lerp(lerp(northWest, northEast, tx), lerp(southWest, southEast, tx), tz);
     }
 
     /**

@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import de.wirezat.realisticores.worldgen.TestBiomes;
+import java.util.List;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biomes;
 import org.junit.jupiter.api.Test;
 
@@ -60,6 +62,21 @@ class PlateauTest {
         }
         for (int x = 0; x < 32; x++) {
             assertEquals(first.factor(SEED, probe, x, 5), second.factor(SEED, probe, x, 5));
+        }
+    }
+
+    @Test
+    void chunkFactorsMatchColumnFactors() {
+        TerrainProbe probe = TestBiomes.probe(63, (x, z) -> 90 + (int) (8 * Math.sin(x / 13.0) * Math.cos(z / 17.0)),
+                (x, z) -> Biomes.SAVANNA);
+        Plateau plateau = new Plateau(PARAMS.plateau());
+        for (ChunkPos chunk : List.of(new ChunkPos(0, 0), new ChunkPos(-3, 2), new ChunkPos(5, -7))) {
+            double[] factors = plateau.factors(SEED, probe, chunk);
+            for (int i = 0; i < 256; i++) {
+                int x = chunk.getMinBlockX() + i / 16;
+                int z = chunk.getMinBlockZ() + i % 16;
+                assertEquals(plateau.factor(SEED, probe, x, z), factors[i], x + " " + z);
+            }
         }
     }
 }
