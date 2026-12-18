@@ -211,14 +211,21 @@ public final class VeinShape {
         for (Vein vein : column.veins()) {
             double along = (x - vein.x()) * vein.cos() + (z - vein.z()) * vein.sin();
             double across = -(x - vein.x()) * vein.sin() + (z - vein.z()) * vein.cos();
-            double centre = (district.surfaceY() - y) * vein.slope()
-                    + WANDER * ValueNoise.sample2(vein.seed() ^ WANDER_SALT, along, y, WANDER_WAVELENGTH);
+            double plane = (district.surfaceY() - y) * vein.slope();
+            double limit = 3.0 * vein.halfWidth() + Math.max(HALO, STOCKWORK_WIDTH);
+            if (Math.abs(across - plane) > limit + WANDER + 1.0) {
+                continue;
+            }
+            double centre = plane + WANDER * ValueNoise.sample2(vein.seed() ^ WANDER_SALT, along, y, WANDER_WAVELENGTH);
             double distance = Math.abs(across - centre);
-            if (distance > 3.0 * vein.halfWidth() + Math.max(HALO, STOCKWORK_WIDTH)) {
+            if (distance > limit) {
                 continue;
             }
             double top = vein.blind() > 0.0 ? column.surfaceY() - vein.blind() : Double.POSITIVE_INFINITY;
             double taper = VeinBody.taper(vein.seed(), along, y, vein.halfLength(), vein.bottomY(), top);
+            if (distance > Math.max(3.0 * vein.halfWidth() * taper + HALO, STOCKWORK_WIDTH * taper) + 1.0) {
+                continue;
+            }
             double half = vein.halfWidth() * VeinBody.swell(vein.seed(), along, y) * taper;
             if (distance <= half || stockwork(vein, depth, distance, along, x, y, z)) {
                 return Optional.of(new Part(veinZone(depth), VeinBody.shoot(vein.seed(), along, y)));
@@ -231,12 +238,12 @@ public final class VeinShape {
                 HALO_WAVELENGTH) < HALO_SHARE * Math.min(1.0, (HALO_DEPTH - depth) / HALO_FADE)) {
             return Optional.of(new Part(Zone.BLEACHED, 1.0));
         }
+        if (depth >= column.cover() || column.r() > district.radius() + ANDESITE_EDGE + 1.0) {
+            return Optional.empty();
+        }
         double edge = column.r() + ANDESITE_EDGE
                 * ValueNoise.sample3(district.salt() ^ ANDESITE_SALT, x, y, z, ANDESITE_WAVELENGTH);
-        if (edge < district.radius() && depth < column.cover()) {
-            return Optional.of(new Part(Zone.ANDESITE, 1.0));
-        }
-        return Optional.empty();
+        return edge < district.radius() ? Optional.of(new Part(Zone.ANDESITE, 1.0)) : Optional.empty();
     }
 
     /**
@@ -255,10 +262,13 @@ public final class VeinShape {
         if (vein.blind() > 0.0 || depth >= STOCKWORK_DEPTH) {
             return false;
         }
-        double width = STOCKWORK_WIDTH * (1.0 - (double) depth / STOCKWORK_DEPTH) * VeinBody.taper(vein.seed(),
-                along, y, vein.halfLength(), vein.bottomY(), Double.POSITIVE_INFINITY);
+        double full = STOCKWORK_WIDTH * (1.0 - (double) depth / STOCKWORK_DEPTH);
+        if (distance > full || distance > full * VeinBody.taper(vein.seed(), along, y, vein.halfLength(),
+                vein.bottomY(), Double.POSITIVE_INFINITY)) {
+            return false;
+        }
         double rank = NoiseRank.rank3(vein.seed() ^ STOCKWORK_SALT, x, y, z, STOCKWORK_WAVELENGTH);
-        return distance <= width && Math.abs(rank - 0.5) > (1.0 - STOCKWORK_SHARE) / 2.0;
+        return Math.abs(rank - 0.5) > (1.0 - STOCKWORK_SHARE) / 2.0;
     }
 
     /**
