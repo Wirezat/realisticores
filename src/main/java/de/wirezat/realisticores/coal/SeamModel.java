@@ -242,8 +242,12 @@ public final class SeamModel {
      * @return layers from bottom to top
      */
     private static List<Layer> withoutOverlap(List<Layer> claims) {
-        int minY = claims.stream().mapToInt(Layer::minY).min().orElseThrow();
-        int maxY = claims.stream().mapToInt(Layer::maxY).max().orElseThrow();
+        int minY = Integer.MAX_VALUE;
+        int maxY = Integer.MIN_VALUE;
+        for (Layer claim : claims) {
+            minY = Math.min(minY, claim.minY());
+            maxY = Math.max(maxY, claim.maxY());
+        }
         Rock[] rocks = new Rock[maxY - minY + 1];
         for (Layer claim : claims) {
             for (int y = claim.minY(); y <= claim.maxY(); y++) {
