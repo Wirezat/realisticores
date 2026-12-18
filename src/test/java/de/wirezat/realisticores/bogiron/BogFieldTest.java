@@ -138,4 +138,19 @@ class BogFieldTest {
     void lakeShareMatchesConfig() {
         assertEquals(0.15, lakeShare(lake(2)), 0.04);
     }
+
+    @Test
+    void unreachableColumnsHoldNoOreInAnyBiome() {
+        BogIronParams.LowlandParams lowland = BogIronParams.defaults().lowland();
+        int high = SEA + Math.max(lowland.rise(), lowland.wetRise()) + 1;
+        assertTrue(FIELD.reachable(high - 1, SEA, 0));
+        assertFalse(FIELD.reachable(high, SEA, 0));
+        for (Climate climate : Climate.values()) {
+            for (int flags = 0; flags < 8; flags++) {
+                Site site = new Site(high, SEA, 0, climate, (flags & 1) != 0, (flags & 2) != 0, (flags & 4) != 0);
+                assertEquals(0.0, crustShare(site));
+                assertEquals(0.0, share(p -> FIELD.lakeBed(SEED, p[0], p[1], site)));
+            }
+        }
+    }
 }

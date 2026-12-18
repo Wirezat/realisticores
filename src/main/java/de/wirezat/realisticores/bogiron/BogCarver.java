@@ -109,9 +109,9 @@ public final class BogCarver {
     public boolean carve(ChunkAccess chunk, long seed, int seaLevel) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         return ChunkColumns.forEach(chunk.getPos(), (localX, localZ, x, z) -> {
-            Site site = site(chunk, pos, localX, localZ, x, z, seaLevel);
-            return field.crust(seed, x, z, site).map(crust -> crust(chunk, pos, seed, x, z, site, crust))
-                    .orElseGet(() -> lakeBed(chunk, pos, seed, x, z, site));
+            return site(chunk, pos, localX, localZ, x, z, seaLevel).map(site -> field.crust(seed, x, z, site)
+                    .map(crust -> crust(chunk, pos, seed, x, z, site, crust))
+                    .orElseGet(() -> lakeBed(chunk, pos, seed, x, z, site))).orElse(false);
         });
     }
 
@@ -125,19 +125,22 @@ public final class BogCarver {
      * @param x world X
      * @param z world Z
      * @param seaLevel sea level of the world
-     * @return the column
+     * @return the column, empty where no crust or lake ore can lie
      */
-    static Site site(ChunkAccess chunk, BlockPos.MutableBlockPos pos, int localX, int localZ, int x, int z,
-            int seaLevel) {
+    private Optional<Site> site(ChunkAccess chunk, BlockPos.MutableBlockPos pos, int localX, int localZ, int x,
+            int z, int seaLevel) {
         int ground = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, localX, localZ);
         int top = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, localX, localZ);
         int water = 0;
         while (ground + water < top && chunk.getFluidState(pos.set(x, ground + water + 1, z)).isSource()) {
             water++;
         }
+        if (!field.reachable(ground, seaLevel, water)) {
+            return Optional.empty();
+        }
         Holder<Biome> biome = chunk.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(ground),
                 QuartPos.fromBlock(z));
-        return Site.of(ground, seaLevel, water, biome);
+        return Optional.of(Site.of(ground, seaLevel, water, biome));
     }
 
     /**

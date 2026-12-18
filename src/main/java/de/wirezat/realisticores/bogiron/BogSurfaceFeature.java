@@ -36,7 +36,11 @@ public class BogSurfaceFeature extends Feature<NoneFeatureConfiguration> {
         long seed = level.getSeed();
         BogCarver carver = BogIron.carver();
         return ChunkColumns.forEach(new ChunkPos(context.origin()), (localX, localZ, x, z) -> {
-            Site site = site(level, x, z);
+            Optional<Site> column = site(level, x, z);
+            if (column.isEmpty()) {
+                return shorePieces(level, seed, x, z);
+            }
+            Site site = column.get();
             Optional<IntRange> crust = carver.field().crust(seed, x, z, site)
                     .filter(found -> carver.holdsCrust(level.getBlockState(new BlockPos(x, found.max(), z))));
             boolean lakeOre = crust.isEmpty() && carver.field().lakeBed(seed, x, z, site)
@@ -50,10 +54,23 @@ public class BogSurfaceFeature extends Feature<NoneFeatureConfiguration> {
                     && !level.getBiome(surface).value().coldEnoughToSnow(surface)) {
                 return sheen(level, surface);
             }
-            return site.waterDepth() == 0 && carver.oreOn("lake_iron") && carver.hint().shorePieces(seed, x, z)
-                    && nextToLakeOre(level, seed, x, z)
-                    && pieces(level, x, z, 1);
+            return site.waterDepth() == 0 && shorePieces(level, seed, x, z);
         });
+    }
+
+    /**
+     * Lays a limonite piece on a dry shore column next to lake ore.
+     *
+     * @param level the world
+     * @param seed world seed
+     * @param x world X
+     * @param z world Z
+     * @return true if a piece was placed
+     */
+    private static boolean shorePieces(WorldGenLevel level, long seed, int x, int z) {
+        BogCarver carver = BogIron.carver();
+        return carver.oreOn("lake_iron") && carver.hint().shorePieces(seed, x, z) && nextToLakeOre(level, seed, x, z)
+                && pieces(level, x, z, 1);
     }
 
     /**
@@ -62,9 +79,9 @@ public class BogSurfaceFeature extends Feature<NoneFeatureConfiguration> {
      * @param level the world
      * @param x world X
      * @param z world Z
-     * @return the column
+     * @return the column, empty where no crust or lake ore can lie
      */
-    private static Site site(WorldGenLevel level, int x, int z) {
+    private static Optional<Site> site(WorldGenLevel level, int x, int z) {
         int ground = level.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z) - 1;
         int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -72,8 +89,11 @@ public class BogSurfaceFeature extends Feature<NoneFeatureConfiguration> {
         while (ground + water < top && level.getFluidState(pos.set(x, ground + water + 1, z)).isSource()) {
             water++;
         }
-        return Site.of(ground, level.getSeaLevel(), water,
-                level.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(ground), QuartPos.fromBlock(z)));
+        if (!BogIron.carver().field().reachable(ground, level.getSeaLevel(), water)) {
+            return Optional.empty();
+        }
+        return Optional.of(Site.of(ground, level.getSeaLevel(), water,
+                level.getNoiseBiome(QuartPos.fromBlock(x), QuartPos.fromBlock(ground), QuartPos.fromBlock(z))));
     }
 
     /**
@@ -89,9 +109,9 @@ public class BogSurfaceFeature extends Feature<NoneFeatureConfiguration> {
         for (Direction side : Direction.Plane.HORIZONTAL) {
             int nx = x + side.getStepX();
             int nz = z + side.getStepZ();
-            Site site = site(level, nx, nz);
-            if (BogIron.carver().field().lakeBed(seed, nx, nz, site) && BogIron.carver()
-                    .holdsLakeOre(level.getBlockState(new BlockPos(nx, site.groundY(), nz)))) {
+            if (site(level, nx, nz).filter(site -> BogIron.carver().field().lakeBed(seed, nx, nz, site)
+                    && BogIron.carver().holdsLakeOre(level.getBlockState(new BlockPos(nx, site.groundY(), nz))))
+                    .isPresent()) {
                 return true;
             }
         }

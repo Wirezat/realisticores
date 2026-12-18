@@ -35,6 +35,19 @@ public final class BogField {
     }
 
     /**
+     * Tells whether a column can hold a crust or lake ore at all, before its biome is read.
+     *
+     * @param groundY Y of the topmost solid block
+     * @param seaLevel sea level of the world
+     * @param waterDepth number of water blocks above the ground
+     * @return false for dry land higher above sea level than any lowland rise
+     */
+    public boolean reachable(int groundY, int seaLevel, int waterDepth) {
+        BogIronParams.LowlandParams lowland = params.lowland();
+        return waterDepth > 0 || groundY - seaLevel <= Math.max(lowland.rise(), lowland.wetRise());
+    }
+
+    /**
      * Finds the crust of a column.
      *
      * @param seed world seed
