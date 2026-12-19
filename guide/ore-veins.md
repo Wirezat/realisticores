@@ -35,4 +35,6 @@ The gold settles in the same gold-bearing gravel and sand as the gold from porph
 | --- | --- |
 | Gold-bearing Gravel, Gold-bearing Sand | 2 to 5 gold nuggets |
 
+In `main.toml`, `abundance` sets how many groups of districts form per area, `size` the district radius, the spacing and the number and length of the veins. Vein width, dip and depth stay.
+
 [Back to the README](../README.md)

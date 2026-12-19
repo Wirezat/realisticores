@@ -41,4 +41,6 @@ Osmiridium is the only source of osmium and iridium. Smelted or blasted it gives
 
 Switching the ophiolite off leaves the laterite as bauxite profile everywhere; switching the laterite off leaves the massifs with their barren soil. With `podiform_chromite` off the massifs form without lenses and shed no grains.
 
+In `main.toml`, `abundance` below 1 leaves part of the plateaus without a profile; above 1 it has no effect, every fitting plateau already carries one. Laterite has no `size`: its extent is the plateau.
+
 [Back to the README](../README.md)

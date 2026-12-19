@@ -39,4 +39,6 @@ Where the trail meets water or steep ground flattens, its heavy grains settle in
 | Ilmenite Gravel, Ilmenite Sand | 1 to 3 ilmenite |
 | Diamond-bearing Gravel, Diamond-bearing Sand | 1 natural diamond, rare |
 
+In `main.toml`, `abundance` sets how many fields form per area, `size` the field radius, the spacing and diameter of the pipes. The number of pipes per field and their depth stay.
+
 [Back to the README](../README.md)

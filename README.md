@@ -127,10 +127,28 @@ A **seed crystal** speeds the press up: bort (8 uses, double speed) or a natural
 
 Configs live in `config/realisticores/` and reload while the game runs; changes apply to newly generated chunks. Every value is documented in the files themselves.
 
-Everything is in **`main.toml`**; shape, depth and inner structure of the deposits are fixed.
+Everything is in **`main.toml`**; depth, thicknesses and inner structure of the deposits are fixed.
 
 - **`[deposits]`** has a section per deposit: `enabled` switches the deposit, and one switch per ore decides which ores it carries (all on by default). A deposit that is on always forms with its rocks and soils; a switched-off ore is replaced by plain rock or its replacement block, so the deposit stays whole: with diamonds off, kimberlite pipes still form, just without diamonds. Ores shared by several deposits, like pyrite or siderite, are switched per deposit.
 - **`abundance`** in each deposit section sets how often the deposit forms, as a factor on its realistic frequency (0.01 to 10). Laterite only gets rarer: every fitting tropical plateau already carries a profile.
+- **`size`** in each deposit section but laterite sets the lateral size of a single deposit (0.5 to 2). Thicknesses, depths and the number of deposits per area stay; inner parts keep their density, so the ore mix stays the same. Laterite takes its extent from the plateau. What the two factors change per deposit:
+
+  | Deposit | `abundance` | `size` |
+  | --- | --- | --- |
+  | Kimberlite pipes | fields per area | field radius, pipe spacing, pipe diameter |
+  | Coal basins | basins per area | basin radius and outline, faults |
+  | Porphyry copper | groups per area | spacing in the group, deposit radius up to 1.6 times |
+  | Bog iron | share of the lowland with crust and lake ore | patch size; both shares with the area |
+  | Iron formations | belts per area | belt length, faults |
+  | Granite greisen | groups per area | dome and cap radius, spacing, vein count and length |
+  | Ore veins | groups per area | district radius, spacing, vein count and length |
+  | Laterite | share of the plateaus with a profile, only below 1 | none |
+  | Ophiolite massifs | massifs per area | massif diameter and outline; chromitite lenses with the area |
+  | Mafic intrusions | intrusions per area | intrusion radius and outline, vein count and length |
+  | Evaporite basins | basins per area | basin radius and outline, emerald faults; salt domes with the area |
+  | Salt pans | share of the flat dry lowland in pans | patch size; share with the area |
+  | Beach placers | share of the coast with heavy mineral sand | lens length along the coast; lens share with the area |
+
 - **Refining.** `osmium` and `iridium` under `[deposits.ophiolite]` switch the recipes that win raw osmium and raw iridium from osmiridium; a recipe that is off is missing after the next `/reload`.
 - **`[placer]`** switches placers.
 - **Deposit data.** The share of each mineral in its zones and the block placed while its ore is off (`replacement`) are set in `data/realisticores/deposits/*.json` and can be changed by a datapack.

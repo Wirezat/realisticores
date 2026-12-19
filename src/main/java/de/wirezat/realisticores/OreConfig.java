@@ -1,6 +1,7 @@
 package de.wirezat.realisticores;
 
 import de.wirezat.realisticores.config.ConfigValues;
+import de.wirezat.realisticores.laterite.Laterite;
 import de.wirezat.realisticores.ophiolite.Ophiolite;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.Deposit;
@@ -34,6 +35,7 @@ public final class OreConfig {
     private static final Map<String, Map<String, ModConfigSpec.BooleanValue>> ORE_ENABLED = new LinkedHashMap<>();
     private static final ModConfigSpec.ConfigValue<List<? extends String>> ORE_OVERRIDES;
     private static final Map<String, Supplier<Double>> ABUNDANCE = new LinkedHashMap<>();
+    private static final Map<String, Supplier<Double>> SIZE = new LinkedHashMap<>();
     private static final Map<String, Supplier<Boolean>> REFINING = new LinkedHashMap<>();
     private static final Supplier<Boolean> PLACERS;
     private static final DepositRegistry REGISTRY = DepositRegistry.load();
@@ -120,6 +122,10 @@ public final class OreConfig {
             DEPOSIT_ENABLED.put(deposit.id(), builder.define("enabled", true));
             ABUNDANCE.put(deposit.id(), ConfigValues.decimal(builder, "abundance", 1.0, 0.01, 10.0,
                     "How often the deposit forms, as a factor on its realistic frequency."));
+            if (!deposit.id().equals(Laterite.ID)) {
+                SIZE.put(deposit.id(), ConfigValues.decimal(builder, "size", 1.0, 0.5, 2.0,
+                        "Lateral size of a single deposit as a factor; thicknesses and depths stay."));
+            }
             if (deposit.id().equals(Ophiolite.ID)) {
                 REFINING.put("osmium", ConfigValues.flag(builder, "osmium", true,
                         "Osmiridium and nitratine give raw osmium at the crafting table."));
@@ -225,6 +231,16 @@ public final class OreConfig {
      */
     public static double abundance(String deposit) {
         return ABUNDANCE.get(deposit).get();
+    }
+
+    /**
+     * Gives the size factor of a deposit.
+     *
+     * @param deposit deposit id, any but laterite
+     * @return factor on the lateral size of a single deposit, 1 for the default
+     */
+    public static double size(String deposit) {
+        return SIZE.get(deposit).get();
     }
 
     /**

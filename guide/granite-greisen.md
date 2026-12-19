@@ -34,4 +34,6 @@ Where the trail meets water or steep ground flattens, its heavy grains settle in
 | Cassiterite Gravel, Cassiterite Sand | 1 to 3 cassiterite |
 | Topaz-bearing Gravel, Topaz-bearing Sand | 1 topaz, rare |
 
+In `main.toml`, `abundance` sets how many groups of domes form per area, `size` the radius of dome and cap, the spacing in the group and the number and length of the veins. Cap thickness and vein width stay.
+
 [Back to the README](../README.md)

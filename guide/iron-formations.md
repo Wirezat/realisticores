@@ -32,4 +32,6 @@ Where the trail meets water or steep ground flattens, its heavy grains settle in
 | --- | --- |
 | Magnetite Gravel, Magnetite Sand | 1 to 3 raw magnetite |
 
+In `main.toml`, `abundance` sets how many belts form per area, `size` the length of a belt and the number of its faults. Layer thicknesses stay.
+
 [Back to the README](../README.md)

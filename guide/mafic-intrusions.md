@@ -54,4 +54,6 @@ With the deposit off there is no intrusion, no hint in the soil and no trail. A 
 
 While enabled, the ores suppress other chromium, platinum, nickel, cobalt and vanadium ores; the platinum reef also holds back iridium ores and the platinum, palladium and osmium ores of Mythic Metals. Details in the [README](../README.md#compatibility).
 
+In `main.toml`, `abundance` sets how many intrusions form per area, `size` the radius and outline and the number and length of the veins below the floor. Depth and layer thicknesses stay.
+
 [Back to the README](../README.md)

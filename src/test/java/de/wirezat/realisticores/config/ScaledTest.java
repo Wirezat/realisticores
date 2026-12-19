@@ -2,45 +2,71 @@ package de.wirezat.realisticores.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.beachplacer.BeachPlacerConfig;
 import de.wirezat.realisticores.beachplacer.BeachPlacerParams;
+import de.wirezat.realisticores.bogiron.BogIronConfig;
 import de.wirezat.realisticores.bogiron.BogIronParams;
+import de.wirezat.realisticores.coal.CoalConfig;
 import de.wirezat.realisticores.coal.CoalParams;
+import de.wirezat.realisticores.evaporite.EvaporiteConfig;
 import de.wirezat.realisticores.evaporite.EvaporiteParams;
+import de.wirezat.realisticores.greisen.GreisenConfig;
 import de.wirezat.realisticores.greisen.GreisenParams;
+import de.wirezat.realisticores.ironformation.IronFormationConfig;
 import de.wirezat.realisticores.ironformation.IronFormationParams;
+import de.wirezat.realisticores.kimberlite.KimberliteConfig;
 import de.wirezat.realisticores.kimberlite.KimberliteParams;
+import de.wirezat.realisticores.laterite.LateriteConfig;
 import de.wirezat.realisticores.laterite.LateriteParams;
+import de.wirezat.realisticores.mafic.MaficConfig;
 import de.wirezat.realisticores.mafic.MaficParams;
+import de.wirezat.realisticores.ophiolite.OphioliteConfig;
 import de.wirezat.realisticores.ophiolite.OphioliteParams;
+import de.wirezat.realisticores.porphyry.PorphyryConfig;
 import de.wirezat.realisticores.porphyry.PorphyryParams;
+import de.wirezat.realisticores.saltpan.SaltPanConfig;
 import de.wirezat.realisticores.saltpan.SaltPanParams;
+import de.wirezat.realisticores.veins.VeinConfig;
 import de.wirezat.realisticores.veins.VeinParams;
 import de.wirezat.realisticores.worldgen.IntRange;
+import net.neoforged.neoforge.common.ModConfigSpec;
 import org.junit.jupiter.api.Test;
 
 class ScaledTest {
     @Test
-    void abundanceOneKeepsEveryDefault() {
-        assertEquals(CoalParams.defaults(), Scaled.with(CoalParams.defaults(), Scaled.cells(1.0), "basin.cellSize"));
-        assertEquals(EvaporiteParams.defaults(),
-                Scaled.with(EvaporiteParams.defaults(), Scaled.cells(1.0), "cells.cellSize"));
-        assertEquals(GreisenParams.defaults(), Scaled.with(GreisenParams.defaults(), Scaled.cells(1.0), "cellSize"));
-        assertEquals(IronFormationParams.defaults(),
-                Scaled.with(IronFormationParams.defaults(), Scaled.cells(1.0), "cellSize"));
-        assertEquals(KimberliteParams.defaults(),
-                Scaled.with(KimberliteParams.defaults(), Scaled.cells(1.0), "field.cellSize"));
-        assertEquals(MaficParams.defaults(), Scaled.with(MaficParams.defaults(), Scaled.cells(1.0), "cells.cellSize"));
-        assertEquals(OphioliteParams.defaults(),
-                Scaled.with(OphioliteParams.defaults(), Scaled.cells(1.0), "cells.cellSize"));
-        assertEquals(PorphyryParams.defaults(), Scaled.with(PorphyryParams.defaults(), Scaled.cells(1.0), "cellSize"));
-        assertEquals(VeinParams.defaults(), Scaled.with(VeinParams.defaults(), Scaled.cells(1.0), "cellSize"));
-        assertEquals(BeachPlacerParams.defaults(),
-                Scaled.with(BeachPlacerParams.defaults(), Scaled.shares(1.0), "lens.provinceShare"));
-        assertEquals(BogIronParams.defaults(),
-                Scaled.with(BogIronParams.defaults(), Scaled.shares(1.0), "crust.share", "lake.share"));
-        assertEquals(SaltPanParams.defaults(), Scaled.with(SaltPanParams.defaults(), Scaled.shares(1.0), "share"));
-        assertEquals(LateriteParams.defaults(),
-                Scaled.with(LateriteParams.defaults(), Scaled.shares(1.0), "plateau.presence"));
+    void defaultSettingsKeepEveryDefault() {
+        assertEquals(BeachPlacerParams.defaults(), BeachPlacerConfig.params());
+        assertEquals(BogIronParams.defaults(), BogIronConfig.params());
+        assertEquals(CoalParams.defaults().sanitized(), CoalConfig.params());
+        assertEquals(EvaporiteParams.defaults(), EvaporiteConfig.params());
+        assertEquals(GreisenParams.defaults(), GreisenConfig.params());
+        assertEquals(IronFormationParams.defaults(), IronFormationConfig.params());
+        assertEquals(KimberliteParams.defaults().sanitized(), KimberliteConfig.params());
+        assertEquals(LateriteParams.defaults(), LateriteConfig.params());
+        assertEquals(MaficParams.defaults(), MaficConfig.params());
+        assertEquals(OphioliteParams.defaults(), OphioliteConfig.params());
+        assertEquals(PorphyryParams.defaults(), PorphyryConfig.params());
+        assertEquals(SaltPanParams.defaults(), SaltPanConfig.params());
+        assertEquals(VeinParams.defaults(), VeinConfig.params());
+    }
+
+    @Test
+    void sizeWidensTheDepositAndMultipliesItsInnerPartsButKeepsThicknesses() {
+        ModConfigSpec.DoubleValue size = OreConfig.SPEC.getValues().get("deposits.evaporite_basin.size");
+        size.set(2.0);
+        try {
+            EvaporiteParams base = EvaporiteParams.defaults();
+            EvaporiteParams sized = EvaporiteConfig.params();
+            assertEquals(new IntRange(base.basin().radius().min() * 2, base.basin().radius().max() * 2),
+                    sized.basin().radius());
+            assertEquals(new IntRange(base.domes().count().min() * 4, base.domes().count().max() * 4),
+                    sized.domes().count());
+            assertEquals(base.layers(), sized.layers());
+            assertEquals(base.cells(), sized.cells());
+        } finally {
+            size.set(1.0);
+        }
     }
 
     @Test

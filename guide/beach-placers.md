@@ -28,4 +28,6 @@ While on, `beach_ilmenite` suppresses `c:ores/ilmenite` and `c:ores/titanium`, `
 
 `/locate realisticores beach_placer` finds the nearest beach with a lens, up to 8000 blocks away.
 
+In `main.toml`, `abundance` sets the share of the coast with heavy mineral sand, `size` the length of the lenses along the coast; the lens share grows with the area.
+
 [Back to the README](../README.md)

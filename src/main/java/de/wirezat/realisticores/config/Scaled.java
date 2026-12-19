@@ -32,6 +32,16 @@ public final class Scaled {
     }
 
     /**
+     * Gives the change by a fixed factor, for lengths and counts.
+     *
+     * @param factor factor on each value
+     * @return change multiplying a value by the factor
+     */
+    public static DoubleUnaryOperator by(double factor) {
+        return value -> value * factor;
+    }
+
+    /**
      * Gives the locate search limit for a frequency factor: a rarer deposit is searched farther.
      *
      * @param limit search limit in blocks at the realistic frequency

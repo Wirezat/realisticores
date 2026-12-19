@@ -15,4 +15,6 @@ The crust shows itself: ochre dirt and ochre grass stain the soil above it, limo
 
 Bog iron, lake iron ore and grassy bog iron ore are dug with a shovel and drop raw limonite, which counts as iron (`c:raw_materials/iron`) and smelts to iron ingots. Pyrite and flint make a pyrite striker that lights fires like flint and steel. Wad also counts as manganese for other mods (`c:raw_materials/manganese`).
 
+In `main.toml`, `abundance` sets the share of the lowland with crust and lake ore, `size` the size of the patches; both shares grow with the area.
+
 [Back to the README](../README.md)

@@ -42,4 +42,6 @@ Where the trail meets water or steep ground flattens, its heavy grains settle in
 | --- | --- |
 | Gold-bearing Gravel, Gold-bearing Sand | 2 to 5 gold nuggets |
 
+In `main.toml`, `abundance` sets how many groups form per area, `size` the spacing in the group and the radius of the deposits, the radius at most 1.6 times; a deposit keeps its shape, so it also reaches deeper.
+
 [Back to the README](../README.md)

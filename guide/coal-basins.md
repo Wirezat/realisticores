@@ -23,4 +23,6 @@ Sandstone, black shale and seam fires are part of every basin, whether or not th
 
 Rust-stained shale sometimes yields ochre when mined with a pickaxe.
 
+In `main.toml`, `abundance` sets how many basins form per area, `size` the basin radius and outline and the number of faults. Seam thickness and depth stay.
+
 [Back to the README](../README.md)

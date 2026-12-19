@@ -43,4 +43,6 @@ Within 48 blocks of an ocean or beach the pan is a coastal sabkha with plain sal
 
 `/locate realisticores salt_pan` finds the nearest crust.
 
+In `main.toml`, `abundance` sets how many evaporite basins form per area, `size` the basin radius and outline and the number of emerald faults; salt domes grow in number with the area, layer thicknesses stay. For salt pans, `abundance` sets the share of the flat dry lowland in pans, `size` the size of the pan patches; the share grows with the area.
+
 [Back to the README](../README.md)
