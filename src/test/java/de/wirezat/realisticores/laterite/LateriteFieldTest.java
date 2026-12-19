@@ -57,6 +57,20 @@ class LateriteFieldTest {
     }
 
     @Test
+    void columnsOutsideTheLensNoiseHoldNoLensAtAnyFactor() {
+        int skipped = 0;
+        for (int x = 0; x < 300; x++) {
+            for (int z = 0; z < 300; z += 7) {
+                if (!FIELD.lensPossible(SEED, x * 5, z * 3)) {
+                    skipped++;
+                    assertFalse(profile(x * 5, z * 3, 1.0, false).lens());
+                }
+            }
+        }
+        assertTrue(skipped > 0);
+    }
+
+    @Test
     void closedCrustOnSixtyPercent() {
         assertEquals(0.6, share(1.0, false, Profile::closed), 0.03);
         for (int x = 0; x < 300; x++) {

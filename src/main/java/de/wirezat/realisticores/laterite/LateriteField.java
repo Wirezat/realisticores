@@ -36,6 +36,18 @@ public final class LateriteField {
     }
 
     /**
+     * Tells from the noise alone whether a column can hold a bauxite lens, before any terrain is read.
+     *
+     * @param seed world seed
+     * @param x world X
+     * @param z world Z
+     * @return false if no taper factor can bring the column into a lens
+     */
+    public boolean lensPossible(long seed, int x, int z) {
+        return NoiseRank.rank(seed ^ LENS_SALT, x, z, params.profile().lensWavelength()) < params.profile().lensShare();
+    }
+
+    /**
      * Lays out the profile of a column, each zone boundary its own wavy surface thinned towards the plateau edge.
      *
      * @param seed world seed

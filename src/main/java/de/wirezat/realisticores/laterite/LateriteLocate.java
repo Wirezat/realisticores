@@ -41,6 +41,9 @@ public final class LateriteLocate {
                 int dz = edge == 0 ? -ring : edge == 1 ? along : edge == 2 ? ring : -along;
                 int cx = x + dx;
                 int cz = z + dz;
+                if (!carver.field().lensPossible(seed, cx, cz)) {
+                    continue;
+                }
                 Column column = carver.column(seed, probe, cx, cz, 0, false);
                 if (carver.field().profile(seed, cx, cz, column).filter(Profile::lens).isPresent()) {
                     return Optional.of(new BlockPos(cx, 0, cz));
