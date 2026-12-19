@@ -32,6 +32,17 @@ public final class Scaled {
     }
 
     /**
+     * Gives the locate search limit for a frequency factor: a rarer deposit is searched farther.
+     *
+     * @param limit search limit in blocks at the realistic frequency
+     * @param abundance frequency factor, above 0
+     * @return the limit divided by the square root of the factor, unchanged for factors of 1 and more
+     */
+    public static int reach(int limit, double abundance) {
+        return (int) Math.ceil(limit / Math.sqrt(Math.min(1.0, abundance)));
+    }
+
+    /**
      * Copies a record with the values at the given paths changed.
      *
      * @param record the source record

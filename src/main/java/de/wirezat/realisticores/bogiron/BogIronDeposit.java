@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.bogiron;
 
+import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.config.Scaled;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
@@ -44,7 +46,8 @@ public final class BogIronDeposit implements DepositType {
     @Override
     public List<LocateTarget> locateTargets() {
         return List.of(new LocateTarget(ID, (seed, probe, origin, limit) ->
-                nearest(seed, probe, origin.getX(), origin.getZ(), Math.min(SEARCH_LIMIT, limit))));
+                nearest(seed, probe, origin.getX(), origin.getZ(),
+                        Math.min(Scaled.reach(SEARCH_LIMIT, OreConfig.abundance(ID)), limit))));
     }
 
     /**

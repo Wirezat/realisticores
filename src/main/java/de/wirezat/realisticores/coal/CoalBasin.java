@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.coal;
 
+import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.config.Scaled;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
@@ -59,7 +61,7 @@ public final class CoalBasin implements DepositType {
      */
     private static LocateTarget target(String name, BasinType type) {
         return new LocateTarget(name, (seed, probe, origin, limit) -> Coal.nearest(seed, probe, type,
-                origin.getX(), origin.getZ(), Math.min(SEARCH_LIMIT, limit))
+                origin.getX(), origin.getZ(), Math.min(Scaled.reach(SEARCH_LIMIT, OreConfig.abundance(ID)), limit))
                 .map(found -> new BlockPos(found.basin().x(), 0, found.basin().z())));
     }
 }

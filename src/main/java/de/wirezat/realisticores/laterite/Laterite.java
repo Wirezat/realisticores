@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.laterite;
 
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.config.Scaled;
 import de.wirezat.realisticores.ophiolite.Ophiolite;
 import de.wirezat.realisticores.ophiolite.Ophiolites;
 import de.wirezat.realisticores.ore.DepositType;
@@ -16,7 +17,7 @@ public final class Laterite implements DepositType {
     public static final String ID = "laterite";
     public static final Laterite INSTANCE = new Laterite();
 
-    private static final int SEARCH_LIMIT = 4096;
+    private static final int SEARCH_LIMIT = 14000;
     private static final Set<String> ZONES = Set.of("CRUST", "BAUXITE", "MOTTLED", "SAPROLITE", "LIMONITE",
             "NICKEL_SAPROLITE");
 
@@ -46,7 +47,8 @@ public final class Laterite implements DepositType {
     @Override
     public List<LocateTarget> locateTargets() {
         return List.of(new LocateTarget(ID, (seed, probe, origin, limit) -> LateriteLocate.bauxite(
-                        Laterites.carver(), seed, probe, origin.getX(), origin.getZ(), Math.min(SEARCH_LIMIT, limit))),
+                        Laterites.carver(), seed, probe, origin.getX(), origin.getZ(),
+                        Math.min(Scaled.reach(SEARCH_LIMIT, OreConfig.abundance(ID)), limit))),
                 new LocateTarget("nickel_laterite", (seed, probe, origin, limit) -> OreConfig.resolved()
                         .active(Ophiolite.ID) ? LateriteLocate.nickel(Laterites.carver(), Ophiolites.generator(),
                         seed, probe, origin.getX(), origin.getZ(), limit) : Optional.empty()));

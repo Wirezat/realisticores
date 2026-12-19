@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.beachplacer;
 
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.config.Scaled;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -15,6 +16,7 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 /** Beach placer: dark layers of heavy mineral sand in beach and dune sand on heavy mineral coasts. */
 public final class BeachPlacer implements DepositType {
     public static final String ID = "beach_placer";
+    private static final int SEARCH_LIMIT = 8000;
     public static final BeachPlacer INSTANCE = new BeachPlacer();
 
     private static final int STEP = 8;
@@ -58,7 +60,7 @@ public final class BeachPlacer implements DepositType {
     public List<LocateTarget> locateTargets() {
         return List.of(new LocateTarget(ID, (seed, probe, origin, limit) -> generates(OreConfig.resolved().minerals(ID))
                 ? nearest(BeachPlacers.carver(), seed, probe, origin.getX(), origin.getZ(),
-                        Math.min(BeachPlacerConfig.params().searchLimit(), limit))
+                        Math.min(Scaled.reach(SEARCH_LIMIT, OreConfig.abundance(ID)), limit))
                 : Optional.empty()));
     }
 

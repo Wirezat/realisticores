@@ -26,6 +26,6 @@ Zircon counts as `c:raw_materials/zircon`, monazite as `c:raw_materials/monazite
 
 While on, `beach_ilmenite` suppresses `c:ores/ilmenite` and `c:ores/titanium`, `zircon` suppresses `c:ores/zircon`, `monazite` suppresses `c:ores/monazite`.
 
-`/locate realisticores beach_placer` finds the nearest beach with a lens, up to 6000 blocks away.
+`/locate realisticores beach_placer` finds the nearest beach with a lens, up to 8000 blocks away.
 
 [Back to the README](../README.md)

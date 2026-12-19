@@ -53,6 +53,12 @@ class ScaledTest {
     }
 
     @Test
+    void rarerDepositsAreSearchedFartherButNeverCloser() {
+        assertEquals(60000, Scaled.reach(6000, 0.01));
+        assertEquals(6000, Scaled.reach(6000, 4.0));
+    }
+
+    @Test
     void rangesScaleAtBothEnds() {
         record Holder(IntRange range) {
         }

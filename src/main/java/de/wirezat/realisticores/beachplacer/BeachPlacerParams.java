@@ -15,10 +15,9 @@ import de.wirezat.realisticores.worldgen.IntRange;
  * @param openRise highest surface above sea level where the swash layer lies open
  * @param gap blocks of light sand between two layers
  * @param draws mineral draws per pan wash
- * @param searchLimit farthest distance in blocks the locate command searches
  */
 public record BeachPlacerParams(CoastParams coast, LensParams lens, Strip swash, Strip beach, Strip dune,
-        double stormShare, double stormWavelength, int openRise, int gap, int draws, int searchLimit) {
+        double stormShare, double stormWavelength, int openRise, int gap, int draws) {
 
     /**
      * Coast distance rules on the biome grid.
@@ -62,6 +61,6 @@ public record BeachPlacerParams(CoastParams coast, LensParams lens, Strip swash,
         return new BeachPlacerParams(new CoastParams(4, 32, 16), new LensParams(0.3, 3000.0, 0.5, 200.0, 24.0),
                 new Strip(8, new IntRange(1, 3), new IntRange(1, 1)),
                 new Strip(16, new IntRange(1, 2), new IntRange(1, 1)),
-                new Strip(32, new IntRange(1, 2), new IntRange(1, 3)), 0.2, 12.0, 1, 1, 16, 6000);
+                new Strip(32, new IntRange(1, 2), new IntRange(1, 3)), 0.2, 12.0, 1, 1, 16);
     }
 }

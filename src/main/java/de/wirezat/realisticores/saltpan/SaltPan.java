@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.saltpan;
 
+import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.config.Scaled;
 import de.wirezat.realisticores.evaporite.EvaporiteGenerator;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -17,8 +19,8 @@ public final class SaltPan implements DepositType {
     public static final String CRUST = "CRUST";
     public static final String CRUST_INLAND = "CRUST_INLAND";
     public static final String PAN_GYPSUM = "PAN_GYPSUM";
-    private static final int SEARCH_LIMIT = 6000;
-    private static final int SEARCH_POINTS = 4000;
+    private static final int SEARCH_LIMIT = 17000;
+    private static final int SEARCH_POINTS = 32112;
     private static final int CELL_STEP = 4;
 
     private SaltPan() {
@@ -47,7 +49,8 @@ public final class SaltPan implements DepositType {
     @Override
     public List<LocateTarget> locateTargets() {
         return List.of(new LocateTarget(ID, (seed, probe, origin, limit) ->
-                nearest(seed, probe, origin.getX(), origin.getZ(), Math.min(SEARCH_LIMIT, limit))));
+                nearest(seed, probe, origin.getX(), origin.getZ(),
+                        Math.min(Scaled.reach(SEARCH_LIMIT, OreConfig.abundance(ID)), limit))));
     }
 
     /**
@@ -73,7 +76,7 @@ public final class SaltPan implements DepositType {
     /**
      * Walks the edges of square rings of pan grid points around a position until the cell of a lowland grid point
      * holds a crust column; asks the biome before any terrain height and gives up after {@code SEARCH_POINTS} dry
-     * grid points.
+     * grid points, more for a rarer abundance.
      *
      * @param seed world seed
      * @param probe reader for the original terrain and biomes
@@ -87,6 +90,7 @@ public final class SaltPan implements DepositType {
         int g = SaltPanConfig.params().grid();
         int ox = Math.floorDiv(x, g) * g;
         int oz = Math.floorDiv(z, g) * g;
+        double budget = SEARCH_POINTS / Math.min(1.0, OreConfig.abundance(ID));
         int dry = 0;
         for (int ring = 0; ring <= radius; ring += g) {
             int side = Math.max(1, ring / g * 2);
@@ -98,7 +102,7 @@ public final class SaltPan implements DepositType {
                 if (!EvaporiteGenerator.dryAt(probe, cx, cz)) {
                     continue;
                 }
-                if (++dry > SEARCH_POINTS) {
+                if (++dry > budget) {
                     return Optional.empty();
                 }
                 if (!carver.area().pan(seed, probe, cx, cz)) {
