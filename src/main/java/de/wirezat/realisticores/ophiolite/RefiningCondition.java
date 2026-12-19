@@ -2,6 +2,7 @@ package de.wirezat.realisticores.ophiolite;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
+import de.wirezat.realisticores.OreConfig;
 import net.neoforged.neoforge.common.conditions.ICondition;
 
 /**
@@ -15,7 +16,7 @@ public record RefiningCondition(String metal) implements ICondition {
 
     @Override
     public boolean test(IContext context) {
-        return OphioliteConfig.refines(metal);
+        return OreConfig.refines(metal);
     }
 
     @Override

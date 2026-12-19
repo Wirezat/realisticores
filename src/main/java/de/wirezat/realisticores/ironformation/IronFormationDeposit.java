@@ -11,7 +11,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Iron formation: a rare, huge tilted layer of banded iron ore on cratons, some with a manganese layer. */
 public final class IronFormationDeposit implements DepositType {
@@ -27,11 +26,6 @@ public final class IronFormationDeposit implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return IronFormationConfig.SPEC;
     }
 
     @Override

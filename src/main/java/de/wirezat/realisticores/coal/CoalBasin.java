@@ -9,7 +9,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** The coal basin: bowls of layered rock with hard coal, lignite or anthracite seams and their companions. */
 public final class CoalBasin implements DepositType {
@@ -28,11 +27,6 @@ public final class CoalBasin implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return CoalConfig.SPEC;
     }
 
     @Override

@@ -9,7 +9,6 @@ import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Salt pans: a salt crust over gypsum on flat dry lowland, inland with lithium and nitratine patches. */
 public final class SaltPan implements DepositType {
@@ -28,11 +27,6 @@ public final class SaltPan implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return SaltPanConfig.SPEC;
     }
 
     @Override

@@ -31,10 +31,6 @@ public class RealisticOres {
     public RealisticOres(IEventBus modBus, ModContainer container) {
         Deposits.validate(OreConfig.registry(), Deposits.ALL);
         container.registerConfig(ModConfig.Type.COMMON, OreConfig.SPEC, "realisticores/main.toml");
-        for (DepositType deposit : Deposits.ALL) {
-            container.registerConfig(ModConfig.Type.COMMON, deposit.spec(),
-                    "realisticores/" + deposit.id() + "/" + deposit.id() + ".toml");
-        }
         modBus.addListener((ModConfigEvent.Loading event) -> invalidateConfig());
         modBus.addListener((ModConfigEvent.Reloading event) -> invalidateConfig());
         ModBlocks.register(modBus);

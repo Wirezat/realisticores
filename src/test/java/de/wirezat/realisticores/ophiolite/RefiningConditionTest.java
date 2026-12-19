@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.wirezat.realisticores.OreConfig;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -14,8 +15,8 @@ import org.junit.jupiter.api.Test;
 
 class RefiningConditionTest {
     private static void set(boolean osmium, boolean iridium) {
-        OphioliteConfig.SPEC.getValues().<ModConfigSpec.BooleanValue>get("refining.osmium").set(osmium);
-        OphioliteConfig.SPEC.getValues().<ModConfigSpec.BooleanValue>get("refining.iridium").set(iridium);
+        OreConfig.SPEC.getValues().<ModConfigSpec.BooleanValue>get("deposits.ophiolite.osmium").set(osmium);
+        OreConfig.SPEC.getValues().<ModConfigSpec.BooleanValue>get("deposits.ophiolite.iridium").set(iridium);
     }
 
     private static boolean kept(String recipe) throws IOException {

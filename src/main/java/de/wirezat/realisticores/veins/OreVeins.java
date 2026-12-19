@@ -11,7 +11,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** The ore veins: steep quartz veins graded by depth under an andesite cover, with a hot spring at the surface. */
 public final class OreVeins implements DepositType {
@@ -27,11 +26,6 @@ public final class OreVeins implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return VeinConfig.SPEC;
     }
 
     @Override

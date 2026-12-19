@@ -8,7 +8,6 @@ import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Bog iron: crusts in wet lowland and lake ore in shallow lakes, spread over the terrain without sites. */
 public final class BogIronDeposit implements DepositType {
@@ -25,11 +24,6 @@ public final class BogIronDeposit implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return BogIronConfig.SPEC;
     }
 
     @Override

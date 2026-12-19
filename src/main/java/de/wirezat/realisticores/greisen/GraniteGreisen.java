@@ -11,7 +11,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** The granite greisen deposit: granite domes with a greisen cap, a vein swarm and rare skarn lenses with marble. */
 public final class GraniteGreisen implements DepositType {
@@ -27,11 +26,6 @@ public final class GraniteGreisen implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return GreisenConfig.SPEC;
     }
 
     @Override

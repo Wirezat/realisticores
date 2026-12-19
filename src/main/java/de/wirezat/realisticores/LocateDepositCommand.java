@@ -23,6 +23,8 @@ import net.minecraft.world.level.Level;
 
 /** Operator command that finds the nearest deposit, in the style of the vanilla locate command. */
 public final class LocateDepositCommand {
+    private static final int SEARCH_LIMIT = 320000;
+
     private LocateDepositCommand() {
     }
 
@@ -57,7 +59,7 @@ public final class LocateDepositCommand {
         CommandSourceStack source = context.getSource();
         ServerLevel level = source.getLevel();
         BlockPos origin = BlockPos.containing(source.getPosition());
-        int limit = OreConfig.commandSearchLimit();
+        int limit = SEARCH_LIMIT;
         CompletableFuture.supplyAsync(() -> level.dimension() == Level.OVERWORLD
                 && OreConfig.resolved().active(deposit.id())
                 ? LevelTerrainProbe.of(level).flatMap(probe -> search.nearest(level.getSeed(), probe, origin, limit))

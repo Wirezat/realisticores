@@ -9,7 +9,6 @@ import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Ophiolite massifs: lenses of serpentinite and peridotite, some with chromitite, denser in the tropics. */
 public final class Ophiolite implements DepositType {
@@ -22,11 +21,6 @@ public final class Ophiolite implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return OphioliteConfig.SPEC;
     }
 
     @Override

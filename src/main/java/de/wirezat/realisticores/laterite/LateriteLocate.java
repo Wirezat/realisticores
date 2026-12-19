@@ -89,7 +89,7 @@ public final class LateriteLocate {
         int found = 0;
         for (int gx = Math.floorDiv(m.x() - reach, SAMPLE) * SAMPLE; gx <= m.x() + reach; gx += SAMPLE) {
             for (int gz = Math.floorDiv(m.z() - reach, SAMPLE) * SAMPLE; gz <= m.z() + reach; gz += SAMPLE) {
-                if (generator.shape().edge(m, seed, gx, gz) <= 1.0
+                if (generator.shape().edge(m, seed, gx, gz) <= 1.0 && carver.field().present(seed, gx, gz)
                         && carver.column(seed, probe, gx, gz, 0, false).factor() > 0.0 && ++found >= MIN_SAMPLES) {
                     return found;
                 }

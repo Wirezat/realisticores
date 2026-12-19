@@ -127,10 +127,14 @@ A **seed crystal** speeds the press up: bort (8 uses, double speed) or a natural
 
 Configs live in `config/realisticores/` and reload while the game runs; changes apply to newly generated chunks. Every value is documented in the files themselves.
 
-- **`main.toml`** has a section per deposit under `[deposits]`: `enabled` switches the deposit, and one switch per ore decides which ores it carries (all on by default). A deposit that is on always forms with its rocks and soils; a switched-off ore is replaced by plain rock, so the deposit stays whole: with diamonds off, kimberlite pipes still form, just without diamonds. Ores shared by several deposits, like pyrite or siderite, are switched per deposit.
-- **`[placer]`** in `main.toml` switches placers and sets how thin a trail may get before none form and how a slope break is measured. Share and yield of each placer mineral are set in the deposit data.
-- **One file per deposit** sets its shape, size, rarity and how much of each zone becomes ore.
-- **Refining.** `[refining]` in `ophiolite/ophiolite.toml` switches the recipes that win raw osmium and raw iridium from osmiridium; a recipe that is off is missing after the next `/reload`.
+Everything is in **`main.toml`**; shape, depth and inner structure of the deposits are fixed.
+
+- **`[deposits]`** has a section per deposit: `enabled` switches the deposit, and one switch per ore decides which ores it carries (all on by default). A deposit that is on always forms with its rocks and soils; a switched-off ore is replaced by plain rock or its replacement block, so the deposit stays whole: with diamonds off, kimberlite pipes still form, just without diamonds. Ores shared by several deposits, like pyrite or siderite, are switched per deposit.
+- **`abundance`** in each deposit section sets how often the deposit forms, as a factor on its realistic frequency (0.01 to 10). Laterite only gets rarer: every fitting tropical plateau already carries a profile.
+- **Refining.** `osmium` and `iridium` under `[deposits.ophiolite]` switch the recipes that win raw osmium and raw iridium from osmiridium; a recipe that is off is missing after the next `/reload`.
+- **`[placer]`** switches placers.
+- **Deposit data.** The share of each mineral in its zones and the block placed while its ore is off (`replacement`) are set in `data/realisticores/deposits/*.json` and can be changed by a datapack.
+- Folders `config/realisticores/<deposit>/` from older versions are no longer read and can be deleted.
 - **Pan looks.** An indicator in the deposit data may set `look`: `by` is `way` or `grade`, `sprites` names sprites in `textures/gui/sprites/pan/`. By way, the trail length is split into equal parts, one sprite each, the last one to the end of the trail. By grade, exactly four sprites: pale (under 5 g), barren, poor, rich. Without `look` the pan shows the item.
 
 ## Commands

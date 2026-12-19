@@ -11,7 +11,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** The porphyry copper deposit: alteration shells around a stock with a weathered, enriched top. */
 public final class PorphyryCopper implements DepositType {
@@ -27,11 +26,6 @@ public final class PorphyryCopper implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return PorphyryConfig.SPEC;
     }
 
     @Override

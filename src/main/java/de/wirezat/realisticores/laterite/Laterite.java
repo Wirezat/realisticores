@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Laterite: the tropical weathering profile on flat savanna and jungle plateaus, nickel laterite over massifs. */
 public final class Laterite implements DepositType {
@@ -27,11 +26,6 @@ public final class Laterite implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return LateriteConfig.SPEC;
     }
 
     @Override

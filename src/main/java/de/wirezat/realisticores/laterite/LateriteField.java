@@ -14,6 +14,8 @@ public final class LateriteField {
     private static final long CLOSED_SALT = 0x4C4154434C4FL;
     private static final long BOWAL_SALT = 0x4C4154424F57L;
     private static final long LENS_SALT = 0x4C41544C454EL;
+    private static final long PRESENCE_SALT = 0x4C4154505253L;
+    private static final double PRESENCE_WAVELENGTH = 3000.0;
 
     private final LateriteParams params;
 
@@ -44,7 +46,21 @@ public final class LateriteField {
      * @return false if no taper factor can bring the column into a lens
      */
     public boolean lensPossible(long seed, int x, int z) {
-        return NoiseRank.rank(seed ^ LENS_SALT, x, z, params.profile().lensWavelength()) < params.profile().lensShare();
+        LateriteParams.ProfileParams p = params.profile();
+        return present(seed, x, z) && NoiseRank.rank(seed ^ LENS_SALT, x, z, p.lensWavelength()) < p.lensShare();
+    }
+
+    /**
+     * Tells from the noise alone whether a column lies in a patch that carries a profile.
+     *
+     * @param seed world seed
+     * @param x world X
+     * @param z world Z
+     * @return true everywhere while the presence share is 1
+     */
+    public boolean present(long seed, int x, int z) {
+        double share = params.plateau().presence();
+        return share >= 1.0 || NoiseRank.rank(seed ^ PRESENCE_SALT, x, z, PRESENCE_WAVELENGTH) < share;
     }
 
     /**
@@ -57,7 +73,7 @@ public final class LateriteField {
      * @return the profile, empty under water and off the plateau
      */
     public Optional<Profile> profile(long seed, int x, int z, Column column) {
-        if (column.water() || column.factor() <= 0.0) {
+        if (column.water() || column.factor() <= 0.0 || !present(seed, x, z)) {
             return Optional.empty();
         }
         LateriteParams.ProfileParams p = params.profile();

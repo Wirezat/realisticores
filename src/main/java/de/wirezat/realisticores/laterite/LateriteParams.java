@@ -18,8 +18,9 @@ public record LateriteParams(PlateauParams plateau, ProfileParams profile, Surfa
      * @param maxDrop largest height difference to them
      * @param taper blocks from the plateau edge after which the profile reaches full thickness
      * @param grid spacing in blocks of the points the plateau is judged on
+     * @param presence share of the plateau area that carries a profile, in patches of a few kilometres
      */
-    public record PlateauParams(int minRise, int reach, int maxDrop, int taper, int grid) {
+    public record PlateauParams(int minRise, int reach, int maxDrop, int taper, int grid, double presence) {
     }
 
     /**
@@ -60,7 +61,7 @@ public record LateriteParams(PlateauParams plateau, ProfileParams profile, Surfa
      * @return default settings
      */
     public static LateriteParams defaults() {
-        return new LateriteParams(new PlateauParams(13, 8, 3, 12, 8),
+        return new LateriteParams(new PlateauParams(13, 8, 3, 12, 8, 1.0),
                 new ProfileParams(new IntRange(1, 2), new IntRange(1, 2), 0.6, 24.0, 0.1, 32.0, new IntRange(2, 5),
                         new IntRange(2, 4), new IntRange(3, 6), 16.0),
                 new SurfaceParams(0.15, 10.0, 0.02, 0.10, 2));

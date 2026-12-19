@@ -37,7 +37,7 @@ Three massifs in ten carry chromite: 1 to 4 lenses of chromitite in the peridoti
 | Chromite | 400 blocks | a massif with lenses is somewhere upstream |
 | Osmiridium | 200 blocks | rare; the massif is near |
 
-Osmiridium is the only source of osmium and iridium. Smelted or blasted it gives raw iridium; one osmiridium and one nitratine on the crafting table give raw osmium. Both recipes have a switch under `[refining]` in `ophiolite/ophiolite.toml`; a recipe that is off is missing after the next `/reload`.
+Osmiridium is the only source of osmium and iridium. Smelted or blasted it gives raw iridium; one osmiridium and one nitratine on the crafting table give raw osmium. Both recipes have a switch, `osmium` and `iridium` under `[deposits.ophiolite]` in `main.toml`; a recipe that is off is missing after the next `/reload`.
 
 Switching the ophiolite off leaves the laterite as bauxite profile everywhere; switching the laterite off leaves the massifs with their barren soil. With `podiform_chromite` off the massifs form without lenses and shed no grains.
 

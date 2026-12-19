@@ -11,7 +11,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Evaporite basins under dry biomes: layered salt, salt domes with gypsum cap rock, emerald in folded basins. */
 public final class EvaporiteBasin implements DepositType {
@@ -26,11 +25,6 @@ public final class EvaporiteBasin implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return EvaporiteConfig.SPEC;
     }
 
     @Override

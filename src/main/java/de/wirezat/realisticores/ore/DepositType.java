@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** One kind of deposit with its own generation; everything the mod needs to wire it in. */
 public interface DepositType {
@@ -16,13 +15,6 @@ public interface DepositType {
      * @return deposit id such as {@code coal_basin}
      */
     String id();
-
-    /**
-     * Gives the feature config of the deposit.
-     *
-     * @return spec registered as {@code realisticores/<id>/<id>.toml}
-     */
-    ModConfigSpec spec();
 
     /**
      * Lists the rock zones a mineral of this deposit may name in the deposit data file.

@@ -11,7 +11,6 @@ import java.util.Set;
 import java.util.function.IntBinaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Beach placer: dark layers of heavy mineral sand in beach and dune sand on heavy mineral coasts. */
 public final class BeachPlacer implements DepositType {
@@ -26,11 +25,6 @@ public final class BeachPlacer implements DepositType {
     @Override
     public String id() {
         return ID;
-    }
-
-    @Override
-    public ModConfigSpec spec() {
-        return BeachPlacerConfig.SPEC;
     }
 
     @Override

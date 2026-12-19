@@ -1,6 +1,7 @@
 package de.wirezat.realisticores;
 
 import de.wirezat.realisticores.config.ConfigValues;
+import de.wirezat.realisticores.ophiolite.Ophiolite;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.Deposit;
 import de.wirezat.realisticores.ore.DepositRegistry;
@@ -32,8 +33,9 @@ public final class OreConfig {
     private static final Map<String, ModConfigSpec.BooleanValue> DEPOSIT_ENABLED = new LinkedHashMap<>();
     private static final Map<String, Map<String, ModConfigSpec.BooleanValue>> ORE_ENABLED = new LinkedHashMap<>();
     private static final ModConfigSpec.ConfigValue<List<? extends String>> ORE_OVERRIDES;
-    private static final ModConfigSpec.IntValue COMMAND_SEARCH_LIMIT;
-    private static final Supplier<PlacerParams> PLACER;
+    private static final Map<String, Supplier<Double>> ABUNDANCE = new LinkedHashMap<>();
+    private static final Map<String, Supplier<Boolean>> REFINING = new LinkedHashMap<>();
+    private static final Supplier<Boolean> PLACERS;
     private static final DepositRegistry REGISTRY = DepositRegistry.load();
 
     private static volatile Resolved cachedResolved;
@@ -116,6 +118,14 @@ public final class OreConfig {
         for (Deposit deposit : REGISTRY.deposits().values()) {
             builder.push(deposit.id());
             DEPOSIT_ENABLED.put(deposit.id(), builder.define("enabled", true));
+            ABUNDANCE.put(deposit.id(), ConfigValues.decimal(builder, "abundance", 1.0, 0.01, 10.0,
+                    "How often the deposit forms, as a factor on its realistic frequency."));
+            if (deposit.id().equals(Ophiolite.ID)) {
+                REFINING.put("osmium", ConfigValues.flag(builder, "osmium", true,
+                        "Osmiridium and nitratine give raw osmium at the crafting table."));
+                REFINING.put("iridium", ConfigValues.flag(builder, "iridium", true,
+                        "Osmiridium roasts to raw iridium in furnace and blast furnace."));
+            }
             Map<String, ModConfigSpec.BooleanValue> ores = new LinkedHashMap<>();
             deposit.minerals().stream().map(Mineral::ore).distinct()
                     .forEach(ore -> ores.put(ore, builder.define(ore, true)));
@@ -123,28 +133,10 @@ public final class OreConfig {
             builder.pop();
         }
         builder.pop();
-        PlacerParams placer = PlacerParams.defaults();
         builder.comment("Placers: gravel and sand rich in a heavy mineral where an indicator trail meets water",
                 "or a slope break. Share and yield of each mineral are set in the deposit data.").push("placer");
-        Supplier<Boolean> enabled = ConfigValues.flag(builder, "enabled", placer.enabled(),
+        PLACERS = ConfigValues.flag(builder, "enabled", PlacerParams.defaults().enabled(),
                 "Whether placers generate.");
-        Supplier<Double> minDensity = ConfigValues.decimal(builder, "minDensity", placer.minDensity(), 0.0, 1.0,
-                "Share of the peak density of a mineral below which no placer forms.");
-        Supplier<Integer> depth = ConfigValues.integer(builder, "depth", placer.depth(), 1, 6,
-                "Most host blocks replaced from the top of a placer downwards.");
-        Supplier<Integer> slopeDistance = ConfigValues.integer(builder, "slopeDistance", placer.slopeDistance(), 2,
-                16, "Distance in blocks along the trail over which a slope break is measured.");
-        Supplier<Integer> slopeDrop = ConfigValues.integer(builder, "slopeDrop", placer.slopeDrop(), 1, 32,
-                "Least drop in blocks from upstream that counts as a steep stretch.");
-        Supplier<Integer> flatDrop = ConfigValues.integer(builder, "flatDrop", placer.flatDrop(), 0, 8,
-                "Most drop in blocks downstream that still counts as flat.");
-        PLACER = () -> new PlacerParams(enabled.get(), minDensity.get(), depth.get(), slopeDistance.get(),
-                slopeDrop.get(), flatDrop.get());
-        builder.pop();
-        builder.comment("Settings of the operator command /locate realisticores.").push("command");
-        COMMAND_SEARCH_LIMIT = builder
-                .comment("Largest search radius in blocks; coal basins are searched up to 100000.")
-                .defineInRange("searchLimit", 320000, 1000, 2000000);
         builder.pop();
         SPEC = builder.build();
     }
@@ -220,16 +212,30 @@ public final class OreConfig {
      * @return the current placer settings
      */
     public static PlacerParams placer() {
-        return PLACER.get();
+        PlacerParams d = PlacerParams.defaults();
+        return new PlacerParams(PLACERS.get(), d.minDensity(), d.depth(), d.slopeDistance(), d.slopeDrop(),
+                d.flatDrop());
     }
 
     /**
-     * Gives the largest search radius of the command.
+     * Gives the frequency factor of a deposit.
      *
-     * @return radius in blocks
+     * @param deposit deposit id
+     * @return factor on the realistic frequency, 1 for the default
      */
-    public static int commandSearchLimit() {
-        return COMMAND_SEARCH_LIMIT.get();
+    public static double abundance(String deposit) {
+        return ABUNDANCE.get(deposit).get();
+    }
+
+    /**
+     * Tells whether the refining of osmiridium into a metal is switched on.
+     *
+     * @param metal metal the recipe yields, {@code osmium} or {@code iridium}
+     * @return true while the switch of the metal is on, false for an unknown metal
+     */
+    public static boolean refines(String metal) {
+        Supplier<Boolean> on = REFINING.get(metal);
+        return on != null && on.get();
     }
 
     /**
