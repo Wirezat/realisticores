@@ -121,6 +121,6 @@ public record EvaporiteParams(CellParams cells, BasinParams basin, ReliefParams 
                 new FoldParams(new IntRange(4, 8), new IntRange(120, 200)),
                 new DomeParams(new IntRange(1, 3), new IntRange(30, 60), 0.7, 0.3, new IntRange(6, 10),
                         new IntRange(4, 6), 0.3, 0.05, 0.6),
-                new EmeraldParams(new IntRange(1, 3), new IntRange(1, 2)), new SurfaceParams(0.5));
+                new EmeraldParams(new IntRange(4, 8), new IntRange(1, 2)), new SurfaceParams(0.5));
     }
 }

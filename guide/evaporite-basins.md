@@ -23,7 +23,7 @@ Three domes in ten in a dry spot have no cap rock: their salt reaches the surfac
 
 ## Emeralds
 
-A basin at the foot of mountains, with a point on its rim at least 30 blocks above its median ground, is folded: its sequence lies in folds 4 to 8 blocks high and 120 to 200 blocks apart, under 6 to 10 blocks of black shale. One to three faults cross it; along each runs a calcite vein 1 to 2 blocks wide through the black shale with 10 % calcite emerald ore, and a one-block halo of shale beside it with 5 % pyrite. Calcite emerald ore needs an iron pickaxe and drops emeralds like vanilla emerald ore.
+A basin at the foot of mountains, with a point on its rim at least 30 blocks above its median ground, is folded: its sequence lies in folds 4 to 8 blocks high and 120 to 200 blocks apart, under 6 to 10 blocks of black shale. Four to eight faults cross it; along each runs a calcite vein 1 to 2 blocks wide through the black shale with 10 % calcite emerald ore, and a one-block halo of shale beside it with 5 % pyrite. Calcite emerald ore needs an iron pickaxe and drops emeralds like vanilla emerald ore.
 
 ## Finds and uses
 
