@@ -48,6 +48,20 @@ public final class BogField {
     }
 
     /**
+     * Tells from the noise alone whether a column can hold a crust or lake ore, before any terrain is read.
+     *
+     * @param seed world seed
+     * @param x world X
+     * @param z world Z
+     * @return false if the patch noise lies above the largest share of crust and lake ore
+     */
+    public boolean possible(long seed, int x, int z) {
+        double share = Math.max(params.crust().share() * Math.max(1.0, params.lowland().wetBonus()),
+                params.lake().share());
+        return rank(seed ^ CRUST_SALT, x, z, params.crust().wavelength()) < share * richness(seed, x, z);
+    }
+
+    /**
      * Finds the crust of a column.
      *
      * @param seed world seed

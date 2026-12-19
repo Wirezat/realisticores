@@ -153,4 +153,14 @@ class BogFieldTest {
             }
         }
     }
+
+    @Test
+    void columnsOutsideThePatchNoiseHoldNoOreOnAnySite() {
+        Site wetLand = new Site(SEA + 1, SEA, 0, Climate.TEMPERATE, true, true, false);
+        assertEquals(0.0, share(p -> !FIELD.possible(SEED, p[0], p[1])
+                && (FIELD.crust(SEED, p[0], p[1], land(SEA)).isPresent()
+                        || FIELD.crust(SEED, p[0], p[1], wetLand).isPresent()
+                        || FIELD.lakeBed(SEED, p[0], p[1], lake(2)))));
+        assertTrue(share(p -> !FIELD.possible(SEED, p[0], p[1])) > 0.5);
+    }
 }

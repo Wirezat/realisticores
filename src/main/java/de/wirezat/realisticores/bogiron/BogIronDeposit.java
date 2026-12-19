@@ -97,6 +97,9 @@ public final class BogIronDeposit implements DepositType {
      * @return true if the column holds ore whether it lies dry or under shallow water
      */
     private static boolean hit(BogField field, long seed, TerrainProbe probe, int x, int z) {
+        if (!field.possible(seed, x, z)) {
+            return false;
+        }
         int ground = probe.terrainHeight(x, z);
         int water = Math.max(0, probe.seaLevel() - ground);
         Site site = probe.biome(x, ground, z).map(biome -> Site.of(ground, probe.seaLevel(), water, biome))
