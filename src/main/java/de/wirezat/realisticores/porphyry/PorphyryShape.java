@@ -56,30 +56,41 @@ public final class PorphyryShape {
     }
 
     /**
-     * Gives the height of the dome centre, where the shells turn from a dome into a vertical stem.
+     * Fixed geometry of a deposit, worked out once and shared by all its blocks.
      *
-     * @param body the deposit
-     * @return Y of the dome centre
+     * @param centreY Y of the dome centre, where the shells turn from a dome into a vertical stem
+     * @param cos cosine of the deposit's angle
+     * @param sin sine of the deposit's angle
      */
-    public double centreY(Body body) {
-        return body.surfaceY() - body.stage().cover() - CENTRE_DEPTH * body.radius();
+    public record Axis(double centreY, double cos, double sin) {
+        /**
+         * Works out the fixed geometry of a deposit.
+         *
+         * @param body the deposit
+         * @return its axis
+         */
+        public static Axis of(Body body) {
+            return new Axis(body.surfaceY() - body.stage().cover() - CENTRE_DEPTH * body.radius(),
+                    Math.cos(body.angle()), Math.sin(body.angle()));
+        }
     }
 
     /**
      * Tells cheaply whether a block lies outside the outer shell whatever the noise in {@link #shell} gives.
      *
      * @param body the deposit
+     * @param axis fixed geometry of the deposit
      * @param x world X
      * @param y world Y
      * @param z world Z
      * @return true if the shell value of the block is surely above {@link #OUTER}
      */
-    public boolean beyond(Body body, int x, int y, int z) {
-        double yc = centreY(body);
+    public boolean beyond(Body body, Axis axis, int x, int y, int z) {
+        double yc = axis.centreY();
         double dx = x - body.x() - body.tiltX() * (y - yc);
         double dz = z - body.z() - body.tiltZ() * (y - yc);
-        double cos = Math.cos(body.angle());
-        double sin = Math.sin(body.angle());
+        double cos = axis.cos();
+        double sin = axis.sin();
         double r = Math.max(0.0, Math.hypot((dx * cos + dz * sin) / body.elongation(), dz * cos - dx * sin)
                 - Math.sqrt(2.0) * WARP * body.radius());
         double d = y > yc ? Math.hypot(r, DOME * (y - yc)) : r;
@@ -91,18 +102,19 @@ public final class PorphyryShape {
      *
      * @param seed world seed
      * @param body the deposit
+     * @param axis fixed geometry of the deposit
      * @param x world X
      * @param y world Y
      * @param z world Z
      * @return shell value: below 0.4 core, below 1 potassic, below 1.45 phyllic, below 2 propylitic
      */
-    public double shell(long seed, Body body, int x, int y, int z) {
+    public double shell(long seed, Body body, Axis axis, int x, int y, int z) {
         long s = seed ^ body.salt();
-        double yc = centreY(body);
+        double yc = axis.centreY();
         double dx = x - body.x() - body.tiltX() * (y - yc);
         double dz = z - body.z() - body.tiltZ() * (y - yc);
-        double cos = Math.cos(body.angle());
-        double sin = Math.sin(body.angle());
+        double cos = axis.cos();
+        double sin = axis.sin();
         double wavelength = WARP_WAVELENGTH * body.radius();
         double warp = WARP * body.radius();
         double u = (dx * cos + dz * sin) / body.elongation() + warp * ValueNoise.sample3(s + 1, x, y, z, wavelength);
@@ -125,7 +137,8 @@ public final class PorphyryShape {
      * @return the zone, HOST outside the deposit
      */
     public Zone zone(long seed, Body body, int x, int y, int z, int surfaceY, double smoothY) {
-        return zone(seed, body, shell(seed, body, x, y, z), x, y, z, surfaceY, smoothY);
+        Axis axis = Axis.of(body);
+        return zone(seed, body, axis, shell(seed, body, axis, x, y, z), x, y, z, surfaceY, smoothY);
     }
 
     /**
@@ -133,6 +146,7 @@ public final class PorphyryShape {
      *
      * @param seed world seed
      * @param body the deposit
+     * @param axis fixed geometry of the deposit
      * @param q shell value of the block
      * @param x world X
      * @param y world Y
@@ -141,7 +155,7 @@ public final class PorphyryShape {
      * @param smoothY smoothed terrain height of the column, which sets the water table
      * @return the zone, HOST outside the deposit
      */
-    public Zone zone(long seed, Body body, double q, int x, int y, int z, int surfaceY, double smoothY) {
+    public Zone zone(long seed, Body body, Axis axis, double q, int x, int y, int z, int surfaceY, double smoothY) {
         long s = seed ^ body.salt();
         if (y < BOTTOM_Y + BOTTOM_NOISE * ValueNoise.sample2(s + 4, x, z, BOTTOM_WAVELENGTH)) {
             return Zone.HOST;
@@ -156,10 +170,10 @@ public final class PorphyryShape {
                 return weathered;
             }
         }
-        if (q < PHYLLIC_EDGE && inVent(s, body, x, y, z)) {
+        if (q < PHYLLIC_EDGE && inVent(s, body, axis, x, y, z)) {
             return Zone.BRECCIA;
         }
-        if (inDike(body, x, y, z)) {
+        if (inDike(body, axis, x, y, z)) {
             return Zone.CORE;
         }
         return q < CORE_EDGE ? Zone.CORE : q < POTASSIC_EDGE ? Zone.POTASSIC : q < PHYLLIC_EDGE ? Zone.PHYLLIC
@@ -171,18 +185,19 @@ public final class PorphyryShape {
      *
      * @param s noise seed of the deposit
      * @param body the deposit
+     * @param axis fixed geometry of the deposit
      * @param x world X
      * @param y world Y
      * @param z world Z
      * @return true inside a vent
      */
-    private boolean inVent(long s, Body body, int x, int y, int z) {
-        double yc = centreY(body);
+    private boolean inVent(long s, Body body, Axis axis, int x, int y, int z) {
+        double yc = axis.centreY();
         if (y > yc + body.radius() / DOME + VENT_TOP) {
             return false;
         }
-        double cos = Math.cos(body.angle());
-        double sin = Math.sin(body.angle());
+        double cos = axis.cos();
+        double sin = axis.sin();
         for (int i = 0; i < body.vents().size(); i++) {
             Body.Vent vent = body.vents().get(i);
             double along = vent.u() * body.radius() * body.elongation();
@@ -201,13 +216,14 @@ public final class PorphyryShape {
      * Tells whether a block lies in one of the deposit's porphyry dikes.
      *
      * @param body the deposit
+     * @param axis fixed geometry of the deposit
      * @param x world X
      * @param y world Y
      * @param z world Z
      * @return true inside a dike
      */
-    private boolean inDike(Body body, int x, int y, int z) {
-        double yc = centreY(body);
+    private boolean inDike(Body body, Axis axis, int x, int y, int z) {
+        double yc = axis.centreY();
         double dx = x - body.x() - body.tiltX() * (y - yc);
         double dz = z - body.z() - body.tiltZ() * (y - yc);
         for (Body.Dike dike : body.dikes()) {

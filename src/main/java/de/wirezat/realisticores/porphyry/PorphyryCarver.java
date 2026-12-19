@@ -72,7 +72,7 @@ public final class PorphyryCarver {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         for (Body body : bodies) {
             double reach = PorphyryShape.reach(body);
-            double centreY = shape.centreY(body);
+            PorphyryShape.Axis axis = PorphyryShape.Axis.of(body);
             ChunkColumns.forEach(chunkPos, (localX, localZ, x, z) -> {
                 double dx = x - body.x();
                 double dz = z - body.z();
@@ -89,19 +89,19 @@ public final class PorphyryCarver {
                     if (!chunk.getBlockState(pos.set(x, y, z)).is(BlockTags.BASE_STONE_OVERWORLD)) {
                         continue;
                     }
-                    if (shape.beyond(body, x, y, z)) {
+                    if (shape.beyond(body, axis, x, y, z)) {
                         top = Zone.HOST;
                         continue;
                     }
-                    double q = shape.shell(seed, body, x, y, z);
+                    double q = shape.shell(seed, body, axis, x, y, z);
                     if (q > PorphyryShape.OUTER) {
                         top = Zone.HOST;
                         continue;
                     }
-                    Zone zone = shape.zone(seed, body, q, x, y, z, surfaceY, smoothY);
+                    Zone zone = shape.zone(seed, body, axis, q, x, y, z, surfaceY, smoothY);
                     if (zone != Zone.HOST) {
-                        BlockState block = ore(seed, ores.get(zone), zone, q, y > centreY + MOLY_DEPTH * body.radius(),
-                                x, y, z);
+                        BlockState block = ore(seed, ores.get(zone), zone, q,
+                                y > axis.centreY() + MOLY_DEPTH * body.radius(), x, y, z);
                         chunk.setBlockState(pos, block != null ? block : rock(zone), false);
                         changed = true;
                     }
