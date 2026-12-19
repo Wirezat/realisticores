@@ -3,17 +3,13 @@ package de.wirezat.realisticores.beachplacer;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Config of the beach placer: coast, provinces, lenses, strips, pan draws and mineral shares. */
 public final class BeachPlacerConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
     private static final Supplier<BeachPlacerParams> PARAMS;
 
@@ -65,8 +61,6 @@ public final class BeachPlacerConfig {
                 "Farthest distance in blocks the locate command searches.");
         b.pop();
 
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(BeachPlacer.ID), mineral -> true,
-                Map.of());
         PARAMS = () -> new BeachPlacerParams(
                 new BeachPlacerParams.CoastParams(grid.get(), reach.get(), beachReach.get()),
                 new BeachPlacerParams.LensParams(provinceShare.get(), provinceWavelength.get(), share.get(),

@@ -3,22 +3,16 @@ package de.wirezat.realisticores.coal;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.worldgen.DoubleRange;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Feature config of the coal basin: where basins lie and what their seams look like. */
 public final class CoalConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
     private static final Supplier<CoalParams> PARAMS;
-    private static final Map<String, String> DEFAULT_REPLACEMENTS = Map.of("coal", "realisticores:black_shale",
-            "lignite", "realisticores:mudstone", "anthracite", "realisticores:black_shale");
 
     static {
         CoalParams d = CoalParams.defaults();
@@ -213,8 +207,6 @@ public final class CoalConfig {
                 accFireCell.get(), accFireChance.get(), new IntRange(accFireMinRadius.get(), accFireMaxRadius.get()),
                 accFireDepth.get(), accBlackbandCover.get(), accRustDepth.get());
 
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(CoalBasin.ID),
-                mineral -> CoalOres.isAccessory(mineral.zones()), DEFAULT_REPLACEMENTS);
         PARAMS = () -> new CoalParams(basin.get(), relief.get(), hardCoal.get(), lignite.get(), folded.get(),
                 fold.get(), seam.get(), rock.get(), surface.get(), accessories.get()).sanitized();
         SPEC = b.build();

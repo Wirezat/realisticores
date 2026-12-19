@@ -3,21 +3,15 @@ package de.wirezat.realisticores.saltpan;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.worldgen.DoubleRange;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Feature config of the salt pans: where the crust lies, the coast and the patches of lithium and nitratine. */
 public final class SaltPanConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
-    private static final Map<String, String> DEFAULT_REPLACEMENTS = Map.of("salt_crust", "minecraft:sand",
-            "lithium_crust", "realisticores:salt_crust", "nitratine_crust", "realisticores:salt_crust");
     private static final Supplier<SaltPanParams> PARAMS;
 
     static {
@@ -70,8 +64,6 @@ public final class SaltPanConfig {
                 "Share of the inland crust inside the patches of one such ore.");
         b.pop();
 
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(SaltPan.ID),
-                mineral -> mineral.fraction() < 1.0, DEFAULT_REPLACEMENTS);
         PARAMS = () -> new SaltPanParams(maxRise.get(), reach.get(), maxDrop.get(), grid.get(), share.get(),
                 wavelength.get(), patchMargin.get(), patchEdge.get(), taper.get(), levelReach.get(),
                 new DoubleRange(minRim.get(), maxRim.get()).ordered(), rimWavelength.get(), coastReach.get(),

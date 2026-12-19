@@ -3,21 +3,14 @@ package de.wirezat.realisticores.evaporite;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Feature config of the evaporite basins: where they lie, their layers, salt domes and emerald veins. */
 public final class EvaporiteConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
-    private static final Map<String, String> DEFAULT_REPLACEMENTS = Map.of("rock_salt", "realisticores:anhydrite",
-            "sylvite", "realisticores:rock_salt", "native_sulfur", "minecraft:calcite", "emerald",
-            "minecraft:calcite");
     private static final Supplier<EvaporiteParams> PARAMS;
 
     static {
@@ -107,8 +100,6 @@ public final class EvaporiteConfig {
                 "Share of the ground over a cap rock just below the surface that turns into gypsum.");
         b.pop();
 
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(EvaporiteBasin.ID),
-                mineral -> mineral.fraction() < 1.0, DEFAULT_REPLACEMENTS);
         PARAMS = () -> new EvaporiteParams(new EvaporiteParams.CellParams(cellSize.get(), chance.get()),
                 new EvaporiteParams.BasinParams(radius.get(), minAspect.get(), outlineNoise.get(),
                         outlineWavelength.get(), cover.get(), taperFrom.get()),

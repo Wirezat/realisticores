@@ -32,8 +32,7 @@ class GreisenCarverTest {
         DepositRegistry registry = DepositRegistry.load();
         Set<String> ores = registry.deposits().get(GraniteGreisen.ID).minerals().stream().map(m -> m.ore())
                 .collect(Collectors.toSet());
-        return DepositSetup.activeMinerals(registry.deposits().get(GraniteGreisen.ID), registry, ores, Map.of(),
-                Map.of(), Map.of());
+        return DepositSetup.activeMinerals(registry.deposits().get(GraniteGreisen.ID), registry, ores, Map.of());
     }
 
     @Test

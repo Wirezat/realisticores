@@ -1,6 +1,5 @@
 package de.wirezat.realisticores.porphyry;
 
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -33,11 +32,6 @@ public final class PorphyryCopper implements DepositType {
     @Override
     public ModConfigSpec spec() {
         return PorphyryConfig.SPEC;
-    }
-
-    @Override
-    public MineralConfig minerals() {
-        return PorphyryConfig.MINERALS;
     }
 
     @Override

@@ -1,6 +1,5 @@
 package de.wirezat.realisticores.ophiolite;
 
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -28,11 +27,6 @@ public final class Ophiolite implements DepositType {
     @Override
     public ModConfigSpec spec() {
         return OphioliteConfig.SPEC;
-    }
-
-    @Override
-    public MineralConfig minerals() {
-        return OphioliteConfig.MINERALS;
     }
 
     @Override

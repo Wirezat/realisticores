@@ -32,8 +32,7 @@ class VeinCarverTest {
 
     private static List<ActiveMineral> on(Set<String> ores) {
         DepositRegistry registry = DepositRegistry.load();
-        return DepositSetup.activeMinerals(registry.deposits().get(OreVeins.ID), registry, ores, Map.of(), Map.of(),
-                Map.of());
+        return DepositSetup.activeMinerals(registry.deposits().get(OreVeins.ID), registry, ores, Map.of());
     }
 
     private static List<ActiveMineral> allOn() {

@@ -1,8 +1,8 @@
 {
   "minerals": [
-    {"ore": "coal", "zones": ["HARD_COAL"], "fraction": 1.0},
-    {"ore": "lignite", "zones": ["LIGNITE"], "fraction": 1.0},
-    {"ore": "anthracite", "zones": ["ANTHRACITE"], "fraction": 1.0},
+    {"ore": "coal", "zones": ["HARD_COAL"], "fraction": 1.0, "replacement": "realisticores:black_shale"},
+    {"ore": "lignite", "zones": ["LIGNITE"], "fraction": 1.0, "replacement": "realisticores:mudstone"},
+    {"ore": "anthracite", "zones": ["ANTHRACITE"], "fraction": 1.0, "replacement": "realisticores:black_shale"},
     {"ore": "uranium", "zones": ["SANDSTONE"], "fraction": 0.35},
     {"ore": "pyrite", "zones": ["BLACK_SHALE"], "fraction": 0.03},
     {"ore": "sal_ammoniac", "zones": ["SEAM_FIRE"], "fraction": 0.3},

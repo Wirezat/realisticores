@@ -3,20 +3,16 @@ package de.wirezat.realisticores.veins;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.PlumeConfig;
 import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.worldgen.DoubleRange;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Feature config of the ore veins: where the districts form and how their veins are built. */
 public final class VeinConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
     private static final Supplier<VeinParams> PARAMS;
 
@@ -75,8 +71,6 @@ public final class VeinConfig {
                 "Highest lower end of a vein.");
         b.pop();
         Supplier<PlumeParams> plume = PlumeConfig.define(b, d.plume(), "district");
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(OreVeins.ID), mineral -> true,
-                Map.of());
         PARAMS = () -> new VeinParams(cellSize.get(), chance.get(), jitter.get(),
                 new IntRange(minDistricts.get(), maxDistricts.get()).ordered(),
                 new IntRange(minSpacing.get(), maxSpacing.get()).ordered(),

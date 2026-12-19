@@ -3,20 +3,16 @@ package de.wirezat.realisticores.ironformation;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.PlumeConfig;
 import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.worldgen.DoubleRange;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Config of the iron formations: placement, layers, rich cap, red soil and the pan trail sources. */
 public final class IronFormationConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
     private static final Supplier<IronFormationParams> PARAMS;
 
@@ -89,8 +85,6 @@ public final class IronFormationConfig {
         b.pop();
         Supplier<PlumeParams> plume = PlumeConfig.define(b, d.plume(), "formation");
 
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(IronFormationDeposit.ID),
-                mineral -> true, Map.of());
         PARAMS = () -> new IronFormationParams(cellSize.get(), chance.get(), jitter.get(),
                 new IntRange(minLength.get(), maxLength.get()).ordered(),
                 new DoubleRange(minDip.get(), maxDip.get()).ordered(),

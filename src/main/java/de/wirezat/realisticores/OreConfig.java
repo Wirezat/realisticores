@@ -6,8 +6,6 @@ import de.wirezat.realisticores.ore.Deposit;
 import de.wirezat.realisticores.ore.DepositRegistry;
 import de.wirezat.realisticores.ore.DepositSetup;
 import de.wirezat.realisticores.ore.DepositSwitch;
-import de.wirezat.realisticores.ore.DepositType;
-import de.wirezat.realisticores.ore.Deposits;
 import de.wirezat.realisticores.ore.Indicator;
 import de.wirezat.realisticores.ore.Mineral;
 import de.wirezat.realisticores.ore.Placer;
@@ -242,18 +240,12 @@ public final class OreConfig {
     public static Resolved resolved() {
         Resolved resolved = cachedResolved;
         if (resolved == null) {
-            Map<String, Map<String, Double>> fractions = new HashMap<>();
-            Map<String, Map<String, String>> replacements = new HashMap<>();
-            for (DepositType type : Deposits.ALL) {
-                fractions.put(type.id(), type.minerals().fractions());
-                replacements.put(type.id(), type.minerals().replacements());
-            }
             Map<String, DepositSwitch> switches = new HashMap<>();
             DEPOSIT_ENABLED.forEach((deposit, enabled) -> switches.put(deposit, new DepositSwitch(enabled.get(),
                     ORE_ENABLED.get(deposit).entrySet().stream().filter(ore -> ore.getValue().get())
                             .map(Map.Entry::getKey).collect(Collectors.toSet()))));
             resolved = resolve(REGISTRY, SUPPRESSED_ORES.get(), EXEMPT_MODS.get(), FEATURE_ORES.get(), switches,
-                    ORE_OVERRIDES.get(), fractions, replacements);
+                    ORE_OVERRIDES.get());
             cachedResolved = resolved;
         }
         return resolved;
@@ -282,14 +274,11 @@ public final class OreConfig {
      * @param featureOres configured feature=block entries of ore generation that is no ore feature
      * @param switches deposit and ore switches by deposit id; deposits without an entry are off
      * @param overrides configured ore=block replacements of the default ore blocks
-     * @param fractions configured ore shares by deposit and ore id
-     * @param replacements configured blocks for disabled ores by deposit and ore id
      * @return the resolved setup
      */
     static Resolved resolve(DepositRegistry registry, List<? extends String> suppressed,
             List<? extends String> exemptMods, List<? extends String> featureOres,
-            Map<String, DepositSwitch> switches, List<? extends String> overrides,
-            Map<String, Map<String, Double>> fractions, Map<String, Map<String, String>> replacements) {
+            Map<String, DepositSwitch> switches, List<? extends String> overrides) {
         Map<String, String> overrideBlocks = new HashMap<>();
         for (String entry : overrides) {
             int split = entry.indexOf('=');
@@ -305,8 +294,7 @@ public final class OreConfig {
             }
             active.add(deposit.id());
             enabledOres.addAll(on.ores());
-            minerals.put(deposit.id(), DepositSetup.activeMinerals(deposit, registry, on.ores(), overrideBlocks,
-                    fractions.getOrDefault(deposit.id(), Map.of()), replacements.getOrDefault(deposit.id(), Map.of())));
+            minerals.put(deposit.id(), DepositSetup.activeMinerals(deposit, registry, on.ores(), overrideBlocks));
         }
         List<String> suppressedEntries = new ArrayList<>(suppressed);
         enabledOres.stream()

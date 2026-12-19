@@ -3,21 +3,15 @@ package de.wirezat.realisticores.mafic;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.PlumeConfig;
 import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.worldgen.DoubleRange;
-import java.util.Map;
-import java.util.Set;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Config of the mafic intrusions: placement, body, layers, veins, hints in the soil and the pan trail. */
 public final class MaficConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
-    private static final Set<String> WHOLE_LAYER = Set.of("intrusion_chromite", "titanomagnetite");
     private static final Supplier<MaficParams> PARAMS;
 
     static {
@@ -99,8 +93,6 @@ public final class MaficConfig {
                 "Blocks from an ore layer up to which pieces lie.");
         b.pop();
         Supplier<PlumeParams> plume = PlumeConfig.define(b, d.plume(), "intrusion");
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(MaficIntrusion.ID),
-                mineral -> !WHOLE_LAYER.contains(mineral.ore()), Map.of());
         PARAMS = () -> new MaficParams(new MaficParams.CellParams(cellSize.get(), chance.get(), jitter.get()),
                 new MaficParams.BodyParams(new DoubleRange(minRadius.get(), maxRadius.get()).ordered(),
                         minAspect.get(), depthShare.get(), rimRise.get(), soil.get(), roof.get(), anchorSamples.get(),

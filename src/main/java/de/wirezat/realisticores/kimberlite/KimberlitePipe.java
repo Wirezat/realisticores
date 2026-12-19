@@ -1,6 +1,5 @@
 package de.wirezat.realisticores.kimberlite;
 
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -33,11 +32,6 @@ public final class KimberlitePipe implements DepositType {
     @Override
     public ModConfigSpec spec() {
         return KimberliteConfig.SPEC;
-    }
-
-    @Override
-    public MineralConfig minerals() {
-        return KimberliteConfig.MINERALS;
     }
 
     @Override

@@ -1,6 +1,5 @@
 package de.wirezat.realisticores.saltpan;
 
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.evaporite.EvaporiteGenerator;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -34,11 +33,6 @@ public final class SaltPan implements DepositType {
     @Override
     public ModConfigSpec spec() {
         return SaltPanConfig.SPEC;
-    }
-
-    @Override
-    public MineralConfig minerals() {
-        return SaltPanConfig.MINERALS;
     }
 
     @Override

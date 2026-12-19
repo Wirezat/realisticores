@@ -4,19 +4,15 @@ import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.flag;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.PlumeConfig;
 import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Feature config of the kimberlite pipe: where, how big and how rich the pipes are. */
 public final class KimberliteConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
     private static final Supplier<KimberliteParams> PARAMS;
 
@@ -195,8 +191,6 @@ public final class KimberliteConfig {
 
         Supplier<PlumeParams> plume = PlumeConfig.define(b, d.plume(), "pipe");
 
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(KimberlitePipe.ID),
-                mineral -> true, Map.of());
         PARAMS = () -> new KimberliteParams(craton.get(), field.get(), pipe.get(), facies.get(), crater.get(),
                 grade.get(), plume.get()).sanitized();
         SPEC = b.build();

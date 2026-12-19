@@ -67,7 +67,7 @@ class IronFormationCarverTest {
     private static List<ActiveMineral> minerals(Set<String> enabled) {
         DepositRegistry registry = DepositRegistry.load();
         return DepositSetup.activeMinerals(registry.deposits().get(IronFormationDeposit.ID), registry, enabled,
-                Map.of(), Map.of(), Map.of());
+                Map.of());
     }
 
     private static Set<String> allOres() {

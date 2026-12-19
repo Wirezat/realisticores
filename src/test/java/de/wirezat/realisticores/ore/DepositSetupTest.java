@@ -11,8 +11,11 @@ import org.junit.jupiter.api.Test;
 
 class DepositSetupTest {
     private static final Deposit DEPOSIT = new Deposit("pipe",
-            List.of(new Mineral("diamond", List.of("BRECCIA"), 0.01, true, Map.of()),
-                    new Mineral("peridot", List.of("PERIDOTITE"), 0.1, false, Map.of())), List.of());
+            List.of(new Mineral("diamond", List.of("BRECCIA"), 0.01, true, Map.of(), ""),
+                    new Mineral("peridot", List.of("PERIDOTITE"), 0.1, false, Map.of(), "")), List.of());
+    private static final Deposit REPLACING = new Deposit("pipe",
+            List.of(new Mineral("diamond", List.of("BRECCIA"), 0.01, true, Map.of(), "mod:breccia"),
+                    new Mineral("peridot", List.of("PERIDOTITE"), 0.1, false, Map.of(), "mod:other")), List.of());
     private static final DepositRegistry REGISTRY = new DepositRegistry(
             Map.of("diamond", new OreDefinition("diamond", "mod:diamond_ore", List.of("c:ores/diamond"), 3, 7),
                     "peridot", new OreDefinition("peridot", "mod:peridot_ore", List.of("c:ores/peridot"), 2, 5)),
@@ -21,52 +24,41 @@ class DepositSetupTest {
     @Test
     void onlyEnabledOresArePlacedAndOverridesReplaceTheDefaultBlock() {
         List<ActiveMineral> active = DepositSetup.activeMinerals(DEPOSIT, REGISTRY, Set.of("peridot"),
-                Map.of("peridot", "other:peridot_ore"), Map.of(), Map.of());
+                Map.of("peridot", "other:peridot_ore"));
         assertEquals(1, active.size());
         assertEquals("other:peridot_ore", active.get(0).block());
         assertEquals(List.of("PERIDOTITE"), active.get(0).zones());
     }
 
     @Test
-    void configuredSharesReplaceTheShippedShares() {
-        List<ActiveMineral> active = DepositSetup.activeMinerals(DEPOSIT, REGISTRY, Set.of("peridot"), Map.of(),
-                Map.of("peridot", 0.5), Map.of());
-        assertEquals(0.5, active.get(0).fraction());
-    }
-
-    @Test
     void disabledOreTakesItsReplacementAndAnEmptyReplacementKeepsTheRock() {
-        List<ActiveMineral> placed = DepositSetup.activeMinerals(DEPOSIT, REGISTRY, Set.of("peridot"), Map.of(),
-                Map.of(), Map.of("diamond", "mod:breccia", "peridot", "mod:other"));
+        List<ActiveMineral> placed = DepositSetup.activeMinerals(REPLACING, REGISTRY, Set.of("peridot"), Map.of());
         assertEquals(2, placed.size());
         assertEquals("mod:breccia", placed.get(0).block());
         assertFalse(placed.get(0).enabled());
         assertTrue(placed.get(1).enabled());
-        assertEquals(1, DepositSetup.activeMinerals(DEPOSIT, REGISTRY, Set.of("peridot"), Map.of(), Map.of(),
-                Map.of("diamond", "")).size());
+        assertEquals(1, DepositSetup.activeMinerals(DEPOSIT, REGISTRY, Set.of("peridot"), Map.of()).size());
     }
 
     @Test
     void depositWithoutEnabledOrePlacesItsReplacements() {
-        List<ActiveMineral> placed = DepositSetup.activeMinerals(DEPOSIT, REGISTRY, Set.of(), Map.of(), Map.of(),
-                Map.of("diamond", "mod:breccia"));
-        assertEquals(1, placed.size());
+        List<ActiveMineral> placed = DepositSetup.activeMinerals(REPLACING, REGISTRY, Set.of(), Map.of());
+        assertEquals(2, placed.size());
         assertFalse(placed.get(0).enabled());
     }
 
     @Test
     void zoneBlocksApplyOnlyWhileTheOreIsEnabledWithoutOverride() {
         Deposit deposit = new Deposit("basin", List.of(new Mineral("siderite", List.of("SHALE", "MUDSTONE"), 0.04,
-                false, Map.of("MUDSTONE", "mod:mudstone_ore"))), List.of());
+                false, Map.of("MUDSTONE", "mod:mudstone_ore"), "")), List.of());
         DepositRegistry registry = new DepositRegistry(
                 Map.of("siderite", new OreDefinition("siderite", "mod:shale_ore", List.of("c:ores/siderite"), 0, 0)),
                 Map.of("basin", deposit));
-        ActiveMineral on = DepositSetup.activeMinerals(deposit, registry, Set.of("siderite"), Map.of(), Map.of(),
-                Map.of()).get(0);
+        ActiveMineral on = DepositSetup.activeMinerals(deposit, registry, Set.of("siderite"), Map.of()).get(0);
         assertEquals("mod:shale_ore", on.blockFor("SHALE"));
         assertEquals("mod:mudstone_ore", on.blockFor("MUDSTONE"));
         ActiveMineral overridden = DepositSetup.activeMinerals(deposit, registry, Set.of("siderite"),
-                Map.of("siderite", "other:iron_ore"), Map.of(), Map.of()).get(0);
+                Map.of("siderite", "other:iron_ore")).get(0);
         assertEquals("other:iron_ore", overridden.blockFor("MUDSTONE"));
     }
 

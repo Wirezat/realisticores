@@ -18,13 +18,10 @@ public final class DepositSetup {
      * @param registry source of the default blocks
      * @param enabledOres ids of the ores switched on for this deposit
      * @param overrides block ids by ore id that replace the default blocks
-     * @param fractions ore shares by ore id that replace the shipped shares
-     * @param replacements block ids by ore id placed instead of a disabled ore; empty or missing keeps the rock
      * @return minerals to place; ores unknown to the registry and disabled ores without replacement are skipped
      */
     public static List<ActiveMineral> activeMinerals(Deposit deposit, DepositRegistry registry,
-            Set<String> enabledOres, Map<String, String> overrides, Map<String, Double> fractions,
-            Map<String, String> replacements) {
+            Set<String> enabledOres, Map<String, String> overrides) {
         List<ActiveMineral> active = new ArrayList<>();
         for (Mineral mineral : deposit.minerals()) {
             OreDefinition ore = registry.ores().get(mineral.ore());
@@ -33,15 +30,14 @@ public final class DepositSetup {
             }
             boolean enabled = enabledOres.contains(mineral.ore());
             String block = enabled ? overrides.getOrDefault(mineral.ore(), ore.block())
-                    : replacements.getOrDefault(mineral.ore(), "");
+                    : mineral.replacement();
             if (block.isEmpty()) {
                 continue;
             }
-            double fraction = fractions.getOrDefault(mineral.ore(), mineral.fraction());
             Map<String, String> zoneBlocks = enabled && !overrides.containsKey(mineral.ore()) ? mineral.zoneBlocks()
                     : Map.of();
-            active.add(new ActiveMineral(mineral.ore(), mineral.zones(), fraction, mineral.graded(), block, enabled,
-                    zoneBlocks));
+            active.add(new ActiveMineral(mineral.ore(), mineral.zones(), mineral.fraction(), mineral.graded(), block,
+                    enabled, zoneBlocks));
         }
         return List.copyOf(active);
     }

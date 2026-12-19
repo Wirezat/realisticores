@@ -1,6 +1,5 @@
 package de.wirezat.realisticores.evaporite;
 
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
 import de.wirezat.realisticores.worldgen.Fault;
@@ -32,11 +31,6 @@ public final class EvaporiteBasin implements DepositType {
     @Override
     public ModConfigSpec spec() {
         return EvaporiteConfig.SPEC;
-    }
-
-    @Override
-    public MineralConfig minerals() {
-        return EvaporiteConfig.MINERALS;
     }
 
     @Override

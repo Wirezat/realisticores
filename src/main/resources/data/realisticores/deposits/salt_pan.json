@@ -1,7 +1,8 @@
 {
   "minerals": [
-    {"ore": "lithium_crust", "zones": ["CRUST_INLAND"], "fraction": 0.03},
-    {"ore": "nitratine_crust", "zones": ["CRUST_INLAND"], "fraction": 0.03},
-    {"ore": "salt_crust", "zones": ["CRUST", "CRUST_INLAND"], "fraction": 1.0}
+    {"ore": "lithium_crust", "zones": ["CRUST_INLAND"], "fraction": 0.03, "replacement": "realisticores:salt_crust"},
+    {"ore": "nitratine_crust", "zones": ["CRUST_INLAND"], "fraction": 0.03,
+     "replacement": "realisticores:salt_crust"},
+    {"ore": "salt_crust", "zones": ["CRUST", "CRUST_INLAND"], "fraction": 1.0, "replacement": "minecraft:sand"}
   ]
 }

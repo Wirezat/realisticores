@@ -3,20 +3,16 @@ package de.wirezat.realisticores.greisen;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.PlumeConfig;
 import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.worldgen.DoubleRange;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Feature config of the granite greisen: where the domes form and how their caps, veins and lenses are built. */
 public final class GreisenConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
     private static final Supplier<GreisenParams> PARAMS;
 
@@ -75,8 +71,6 @@ public final class GreisenConfig {
                 "Share of domes with a skarn lens and marble on their flank.");
         b.pop();
         Supplier<PlumeParams> plume = PlumeConfig.define(b, d.plume(), "dome");
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(GraniteGreisen.ID), mineral -> true,
-                Map.of());
         PARAMS = () -> new GreisenParams(cellSize.get(), chance.get(), jitter.get(),
                 new IntRange(minDomes.get(), maxDomes.get()).ordered(),
                 new IntRange(minSpacing.get(), maxSpacing.get()).ordered(),

@@ -71,7 +71,8 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
             }
             minerals.add(new Mineral(mineral.get("ore").getAsString(), List.copyOf(zones),
                     mineral.get("fraction").getAsDouble(),
-                    mineral.has("graded") && mineral.get("graded").getAsBoolean(), Map.copyOf(zoneBlocks)));
+                    mineral.has("graded") && mineral.get("graded").getAsBoolean(), Map.copyOf(zoneBlocks),
+                    mineral.has("replacement") ? mineral.get("replacement").getAsString() : ""));
         }
         return List.copyOf(minerals);
     }

@@ -1,6 +1,5 @@
 package de.wirezat.realisticores.coal;
 
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
@@ -34,11 +33,6 @@ public final class CoalBasin implements DepositType {
     @Override
     public ModConfigSpec spec() {
         return CoalConfig.SPEC;
-    }
-
-    @Override
-    public MineralConfig minerals() {
-        return CoalConfig.MINERALS;
     }
 
     @Override

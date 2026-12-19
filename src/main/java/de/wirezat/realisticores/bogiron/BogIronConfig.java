@@ -3,17 +3,13 @@ package de.wirezat.realisticores.bogiron;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Feature config of bog iron: where wet lowland lies, how much crust and lake ore it holds and its hints. */
 public final class BogIronConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
     private static final Supplier<BogIronParams> PARAMS;
 
@@ -93,8 +89,6 @@ public final class BogIronConfig {
                 "Chance per random tick of an ore block that iron sheen regrows above it.");
         b.pop();
 
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(BogIronDeposit.ID),
-                mineral -> mineral.fraction() < 1.0, Map.of());
         PARAMS = () -> new BogIronParams(
                 new BogIronParams.LowlandParams(rise.get(), wetRise.get(), wetBonus.get(), marshDepth.get()),
                 new BogIronParams.CrustParams(crustShare.get(), crustWavelength.get(),

@@ -1,9 +1,10 @@
 {
   "minerals": [
-    {"ore": "laterite_iron", "zones": ["CRUST"], "fraction": 0.05},
-    {"ore": "bauxite", "zones": ["BAUXITE"], "fraction": 0.9},
+    {"ore": "laterite_iron", "zones": ["CRUST"], "fraction": 0.05, "replacement": "minecraft:coarse_dirt"},
+    {"ore": "bauxite", "zones": ["BAUXITE"], "fraction": 0.9, "replacement": "realisticores:mottled_clay"},
     {"ore": "asbolane", "zones": ["LIMONITE"], "fraction": 0.22},
-    {"ore": "nickel_limonite", "zones": ["LIMONITE"], "fraction": 1.0},
-    {"ore": "garnierite", "zones": ["NICKEL_SAPROLITE"], "fraction": 0.08}
+    {"ore": "nickel_limonite", "zones": ["LIMONITE"], "fraction": 1.0, "replacement": "realisticores:mottled_clay"},
+    {"ore": "garnierite", "zones": ["NICKEL_SAPROLITE"], "fraction": 0.08,
+     "replacement": "realisticores:serpentine_saprolite"}
   ]
 }

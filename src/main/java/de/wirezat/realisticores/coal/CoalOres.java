@@ -76,7 +76,7 @@ public final class CoalOres {
      * @param zones rock zones of the mineral
      * @return true if none of the zones is a coal rank
      */
-    public static boolean isAccessory(List<String> zones) {
+    private static boolean isAccessory(List<String> zones) {
         return zones.stream().noneMatch(CoalOres::isRank);
     }
 

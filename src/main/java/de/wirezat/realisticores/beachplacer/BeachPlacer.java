@@ -1,7 +1,6 @@
 package de.wirezat.realisticores.beachplacer;
 
 import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -32,11 +31,6 @@ public final class BeachPlacer implements DepositType {
     @Override
     public ModConfigSpec spec() {
         return BeachPlacerConfig.SPEC;
-    }
-
-    @Override
-    public MineralConfig minerals() {
-        return BeachPlacerConfig.MINERALS;
     }
 
     @Override

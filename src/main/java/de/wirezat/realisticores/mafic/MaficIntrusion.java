@@ -1,6 +1,5 @@
 package de.wirezat.realisticores.mafic;
 
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -33,11 +32,6 @@ public final class MaficIntrusion implements DepositType {
     @Override
     public ModConfigSpec spec() {
         return MaficConfig.SPEC;
-    }
-
-    @Override
-    public MineralConfig minerals() {
-        return MaficConfig.MINERALS;
     }
 
     @Override

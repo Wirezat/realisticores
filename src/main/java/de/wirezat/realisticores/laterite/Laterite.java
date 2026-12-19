@@ -1,7 +1,6 @@
 package de.wirezat.realisticores.laterite;
 
 import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.ophiolite.Ophiolite;
 import de.wirezat.realisticores.ophiolite.Ophiolites;
 import de.wirezat.realisticores.ore.DepositType;
@@ -33,11 +32,6 @@ public final class Laterite implements DepositType {
     @Override
     public ModConfigSpec spec() {
         return LateriteConfig.SPEC;
-    }
-
-    @Override
-    public MineralConfig minerals() {
-        return LateriteConfig.MINERALS;
     }
 
     @Override

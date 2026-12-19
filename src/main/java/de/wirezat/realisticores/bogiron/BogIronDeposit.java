@@ -1,6 +1,5 @@
 package de.wirezat.realisticores.bogiron;
 
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
@@ -31,11 +30,6 @@ public final class BogIronDeposit implements DepositType {
     @Override
     public ModConfigSpec spec() {
         return BogIronConfig.SPEC;
-    }
-
-    @Override
-    public MineralConfig minerals() {
-        return BogIronConfig.MINERALS;
     }
 
     @Override

@@ -67,8 +67,7 @@ class EvaporiteCarverTest {
         DepositRegistry registry = DepositRegistry.load();
         Set<String> ores = registry.deposits().get(EvaporiteBasin.ID).minerals().stream().map(m -> m.ore())
                 .filter(ore -> !off.contains(ore)).collect(Collectors.toSet());
-        return DepositSetup.activeMinerals(registry.deposits().get(EvaporiteBasin.ID), registry, ores, Map.of(),
-                Map.of(), Map.of("sylvite", "realisticores:rock_salt"));
+        return DepositSetup.activeMinerals(registry.deposits().get(EvaporiteBasin.ID), registry, ores, Map.of());
     }
 
     private static EvaporiteCarver carver(EvaporiteParams params, Set<String> off) {

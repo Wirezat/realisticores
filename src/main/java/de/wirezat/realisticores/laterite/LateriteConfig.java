@@ -3,17 +3,13 @@ package de.wirezat.realisticores.laterite;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Feature config of the laterite field: which plateaus carry it, its zones and its surface hints. */
 public final class LateriteConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
     private static final Supplier<LateriteParams> PARAMS;
 
@@ -80,10 +76,6 @@ public final class LateriteConfig {
                 "Deepest crust or ore zone that still sheds pieces.");
         b.pop();
 
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(Laterite.ID),
-                mineral -> mineral.fraction() < 1.0, Map.of("laterite_iron", "minecraft:coarse_dirt",
-                        "bauxite", "realisticores:mottled_clay", "nickel_limonite", "realisticores:mottled_clay",
-                        "garnierite", "realisticores:serpentine_saprolite"));
         PARAMS = () -> new LateriteParams(
                 new LateriteParams.PlateauParams(minRise.get(), reach.get(), maxDrop.get(), taper.get(), grid.get()),
                 new LateriteParams.ProfileParams(new IntRange(minCrustDepth.get(), maxCrustDepth.get()).ordered(),

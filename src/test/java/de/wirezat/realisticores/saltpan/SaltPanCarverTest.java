@@ -90,7 +90,7 @@ class SaltPanCarverTest {
         Set<String> ores = registry.deposits().get(SaltPan.ID).minerals().stream().map(m -> m.ore())
                 .filter(ore -> !off.contains(ore)).collect(Collectors.toSet());
         List<ActiveMineral> minerals = DepositSetup.activeMinerals(registry.deposits().get(SaltPan.ID), registry,
-                ores, Map.of(), Map.of(), Map.of("salt_crust", "minecraft:sand"));
+                ores, Map.of());
         return new SaltPanCarver(PARAMS, new PanArea(PARAMS), minerals);
     }
 

@@ -4,8 +4,6 @@ import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.flag;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.PlumeConfig;
 import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.worldgen.DoubleRange;
@@ -17,7 +15,6 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /** Feature config of the ophiolite massifs: where they lie, their size, their serpentinite and barren soil. */
 public final class OphioliteConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
     private static final Supplier<OphioliteParams> PARAMS;
     private static final Map<String, Supplier<Boolean>> REFINING;
@@ -95,8 +92,6 @@ public final class OphioliteConfig {
                 "iridium", flag(b, "iridium", true, "Osmiridium roasts to raw iridium in furnace and blast furnace."));
         b.pop();
 
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(Ophiolite.ID), mineral -> false,
-                Map.of());
         PARAMS = () -> new OphioliteParams(
                 new OphioliteParams.CellParams(cellSize.get(), jitter.get(), chance.get(), tropicalChance.get()),
                 new OphioliteParams.BodyParams(new IntRange(minDiameter.get(), maxDiameter.get()).ordered(),

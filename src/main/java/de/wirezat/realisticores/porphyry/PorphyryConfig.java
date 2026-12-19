@@ -3,19 +3,15 @@ package de.wirezat.realisticores.porphyry;
 import static de.wirezat.realisticores.config.ConfigValues.decimal;
 import static de.wirezat.realisticores.config.ConfigValues.integer;
 
-import de.wirezat.realisticores.OreConfig;
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.PlumeConfig;
 import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.worldgen.IntRange;
-import java.util.Map;
 import java.util.function.Supplier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /** Feature config of the porphyry copper deposit: how often and where the groups of deposits form. */
 public final class PorphyryConfig {
     public static final ModConfigSpec SPEC;
-    public static final MineralConfig MINERALS;
 
     private static final Supplier<PorphyryParams> PARAMS;
 
@@ -47,8 +43,6 @@ public final class PorphyryConfig {
                 "Tries to find high enough ground for each deposit before it is skipped.");
         b.pop();
         Supplier<PlumeParams> plume = PlumeConfig.define(b, d.plume(), "deposit");
-        MINERALS = MineralConfig.define(b, OreConfig.registry().deposits().get(PorphyryCopper.ID), mineral -> true,
-                Map.of());
         PARAMS = () -> new PorphyryParams(cellSize.get(), chance.get(), jitter.get(),
                 new IntRange(minDeposits.get(), maxDeposits.get()).ordered(),
                 new IntRange(minSpacing.get(), maxSpacing.get()).ordered(),

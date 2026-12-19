@@ -1,6 +1,5 @@
 package de.wirezat.realisticores.ore;
 
-import de.wirezat.realisticores.config.MineralConfig;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.List;
@@ -24,13 +23,6 @@ public interface DepositType {
      * @return spec registered as {@code realisticores/<id>/<id>.toml}
      */
     ModConfigSpec spec();
-
-    /**
-     * Gives the {@code [minerals]} section of the feature config.
-     *
-     * @return shares and replacement blocks of the deposit's ores
-     */
-    MineralConfig minerals();
 
     /**
      * Lists the rock zones a mineral of this deposit may name in the deposit data file.
