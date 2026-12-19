@@ -76,6 +76,10 @@ public final class PipeShape {
         double along = dx * outline.cos() + dz * outline.sin();
         double across = (-dx * outline.sin() + dz * outline.cos()) / outline.aspect();
         double distance = Math.hypot(along, across);
+        double baseRadius = profile.radiusAt(pipe, y);
+        if (distance > baseRadius * (1.0 + params.wallNoiseStrength()) + 1e-6) {
+            return Double.MAX_VALUE;
+        }
         double wavelength = outline.wavelength();
         double stretch = params.wallVerticalStretch();
         double fine = wavelength * params.wallFineScale();
@@ -83,7 +87,7 @@ public final class PipeShape {
                 * ValueNoise.sample3(outline.seed(), x / wavelength, y / (wavelength * stretch), z / wavelength)
                 + params.wallFineShare()
                 * ValueNoise.sample3(outline.seed() + 1, x / fine, y / (fine * stretch), z / fine);
-        double radius = profile.radiusAt(pipe, y) * (1.0 + params.wallNoiseStrength() * noise);
+        double radius = baseRadius * (1.0 + params.wallNoiseStrength() * noise);
         return radius <= 0.0 ? Double.MAX_VALUE : distance / radius;
     }
 
