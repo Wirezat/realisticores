@@ -9,7 +9,7 @@ Laterite forms on flat plateaus in savannas and jungles, from Y 76 up: within 8 
 | Zone | Thickness | On common rock | Over an ophiolite massif |
 | --- | --- | --- | --- |
 | Soil | as found | red laterite dirt and laterite grass | same |
-| Crust | 1 to 2 blocks, 1 to 2 blocks under the soil; closed on about 60 % of the plateau, broken up between | laterite iron ore | same |
+| Crust | 1 to 2 blocks, 1 to 2 blocks under the soil; closed on about 60 % of the plateau, broken up between | coarse dirt with 5 % laterite iron ore | same |
 | Ore zone | 2 to 5 | mottled clay; in bauxite lenses nine tenths of it bauxite ore | nickel limonite ore with 22 % asbolane ore |
 | Mottled zone | 2 to 4 | mottled clay | none |
 | Saprolite | 3 to 6 | saprolite | serpentine saprolite with 8 % garnierite ore |

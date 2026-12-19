@@ -139,6 +139,7 @@ public final class LateriteCarver {
     /** Blocks resolved once per chunk. */
     private final class Palette {
         private final Optional<BlockState> crust = block("laterite_iron", "CRUST");
+        private final BlockState coarse = Blocks.COARSE_DIRT.defaultBlockState();
         private final BlockState mottled = ModBlocks.MOTTLED_CLAY.get().defaultBlockState();
         private final BlockState saprolite = ModBlocks.SAPROLITE.get().defaultBlockState();
         private final BlockState serpentine = ModBlocks.SERPENTINE_SAPROLITE.get().defaultBlockState();
@@ -175,7 +176,7 @@ public final class LateriteCarver {
                         : DIRT.contains(old.getBlock()) || old.is(ModBlocks.SERPENTINITE.get()) ? Optional.of(b.dirt)
                         : Optional.empty();
             } else if (y >= p.crustBottom()) {
-                next = b.crust;
+                next = b.crust.isPresent() ? Optional.of(roll(seed, x, y, z, "CRUST", b.coarse, "laterite_iron")) : b.crust;
             } else if (y > p.oreBottom()) {
                 next = Optional.of(p.nickel() ? roll(seed, x, y, z, "LIMONITE", b.limonite, "asbolane")
                         : p.lens() ? roll(seed, x, y, z, "BAUXITE", b.mottled, "bauxite") : b.mottled);

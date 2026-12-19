@@ -119,6 +119,33 @@ class LateriteCarverTest {
     }
 
     @Test
+    void crustFollowsItsShare() {
+        LateriteField field = new LateriteField(PARAMS);
+        List<ActiveMineral> minerals = minerals();
+        minerals.set(0, mineral("laterite_iron", "CRUST", 0.05, MOD + "laterite_iron_ore"));
+        LateriteCarver carver = carver(minerals, false);
+        int crust = 0;
+        int ore = 0;
+        for (int c = 0; c < 10; c++) {
+            ProtoChunk chunk = chunk(new ChunkPos(c * 7, c * 3));
+            carver.carve(chunk, SEED, PLATEAU);
+            ChunkPos pos = chunk.getPos();
+            for (int x = pos.getMinBlockX(); x <= pos.getMaxBlockX(); x++) {
+                for (int z = pos.getMinBlockZ(); z <= pos.getMaxBlockZ(); z++) {
+                    Profile p = field.profile(SEED, x, z, new Column(GROUND, false, 1.0, false)).orElseThrow();
+                    for (int y = p.crustBottom(); y <= p.crustTop(); y++) {
+                        Block b = at(chunk, x, y, z);
+                        assertTrue(b == ModBlocks.LATERITE_IRON_ORE.get() || b == Blocks.COARSE_DIRT, "y " + y);
+                        crust++;
+                        ore += b == ModBlocks.LATERITE_IRON_ORE.get() ? 1 : 0;
+                    }
+                }
+            }
+        }
+        assertEquals(0.05, ore / (double) crust, 0.015);
+    }
+
+    @Test
     void bauxiteOnlyInLenses() {
         LateriteField field = new LateriteField(PARAMS);
         LateriteCarver carver = carver(minerals(), false);
