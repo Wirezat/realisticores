@@ -1,10 +1,10 @@
 {
   "minerals": [
-    {"ore": "cinnabar", "zones": ["VEIN_TOP", "SINTER", "BLEACHED"], "fraction": 0.085,
+    {"ore": "cinnabar", "zones": ["VEIN_TOP", "SINTER", "BLEACHED"], "fraction": 0.0047,
      "blocks": {"SINTER": "realisticores:sinter_cinnabar_ore", "BLEACHED": "realisticores:bleached_andesite_cinnabar_ore"}},
-    {"ore": "stibnite", "zones": ["VEIN_TOP"], "fraction": 0.03},
-    {"ore": "vein_gold", "zones": ["VEIN_BOILING"], "fraction": 0.026, "graded": true},
-    {"ore": "silver", "zones": ["VEIN_BOILING", "VEIN_DEEP"], "fraction": 0.025, "graded": true},
+    {"ore": "stibnite", "zones": ["VEIN_TOP"], "fraction": 0.33},
+    {"ore": "vein_gold", "zones": ["VEIN_BOILING"], "fraction": 0.019, "graded": true},
+    {"ore": "silver", "zones": ["VEIN_BOILING", "VEIN_DEEP"], "fraction": 0.0325, "graded": true},
     {"ore": "galena", "zones": ["VEIN_DEEP"], "fraction": 0.06},
     {"ore": "sphalerite", "zones": ["VEIN_DEEP"], "fraction": 0.05,
      "blocks": {"VEIN_DEEP": "realisticores:vein_quartz_sphalerite_ore"}}

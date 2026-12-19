@@ -113,7 +113,7 @@ public record EvaporiteParams(CellParams cells, BasinParams basin, ReliefParams 
      * @return default settings
      */
     public static EvaporiteParams defaults() {
-        return new EvaporiteParams(new CellParams(1000, 1.0),
+        return new EvaporiteParams(new CellParams(1180, 1.0),
                 new BasinParams(new IntRange(150, 300), 0.6, 0.15, 250.0, new IntRange(30, 45), 0.7),
                 new ReliefParams(30, 1, 100),
                 new LayerParams(new IntRange(1, 2), new IntRange(2, 4), new IntRange(6, 12), new IntRange(1, 2), 0.5,

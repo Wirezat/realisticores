@@ -11,7 +11,7 @@ From the top down:
 | Layer | Rock | Ores |
 | --- | --- | --- |
 | Upper zone | gabbro | two layers of magnetitite, each one block thick |
-| Middle zone | norite | the platinum reef, one block thick, with platinum reef ore in three blocks out of ten; a little pentlandite below the reef |
+| Middle zone | norite | the platinum reef, one block thick, with platinum reef ore in nearly six blocks out of ten; a little pentlandite below the reef |
 | Lower zone | peridotite | two layers of chromitite, each one block thick |
 | Floor | massive pyrrhotite, at least one block | pentlandite 15 %, chalcopyrite 5 %, cobaltite 1 % |
 | Below the floor | the rock around | five narrow chalcopyrite veins, up to 12 blocks deep |

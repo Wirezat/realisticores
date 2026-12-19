@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import de.wirezat.realisticores.worldgen.Climate;
 import de.wirezat.realisticores.worldgen.CratonMask;
 import de.wirezat.realisticores.worldgen.Fault;
+import de.wirezat.realisticores.worldgen.SplitMix64;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,7 +61,7 @@ class FormationGeneratorTest {
     @Test
     void mountainousCellIsRejected() {
         FormationGenerator generator = new FormationGenerator(IronFormationParams.defaults(), EVERYWHERE);
-        TerrainProbe mountains = probe((x, z) -> 64 + (int) (30 * Math.sin(x / 40.0) + 30 * Math.sin(z / 40.0)));
+        TerrainProbe mountains = probe((x, z) -> 64 + (int) Math.floorMod(SplitMix64.hash(1L, x, z), 201L));
         assertTrue(present(generator, mountains, 50).isEmpty());
     }
 

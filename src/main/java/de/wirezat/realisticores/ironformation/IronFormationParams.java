@@ -45,7 +45,7 @@ public record IronFormationParams(int cellSize, double chance, double jitter, In
      * @return the settings of the design
      */
     public static IronFormationParams defaults() {
-        return new IronFormationParams(3000, 0.5, 0.3, new IntRange(600, 1200), new DoubleRange(5.0, 15.0),
+        return new IronFormationParams(2120, 1.0, 0.3, new IntRange(600, 1200), new DoubleRange(5.0, 15.0),
                 new IntRange(20, 40), 1.0 / 3.0, new IntRange(4, 8), new IntRange(8, 16), new IntRange(8, 16), 25, 4.0,
                 24.0, -55, 1.5, 3, new DoubleRange(4.0, 10.0), 9, 40, 0.15, 0.4, 4, 16.0, 300,
                 new PlumeParams(64.0, 1500.0, 0.8, 0.15, 20.0, 0.08, 2.5, 0.6, 0.5, 30.0,

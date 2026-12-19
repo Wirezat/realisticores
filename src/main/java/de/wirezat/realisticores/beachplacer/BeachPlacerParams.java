@@ -62,6 +62,6 @@ public record BeachPlacerParams(CoastParams coast, LensParams lens, Strip swash,
         return new BeachPlacerParams(new CoastParams(4, 32, 16), new LensParams(0.3, 3000.0, 0.5, 200.0, 24.0),
                 new Strip(8, new IntRange(1, 3), new IntRange(1, 1)),
                 new Strip(16, new IntRange(1, 2), new IntRange(1, 1)),
-                new Strip(32, new IntRange(1, 2), new IntRange(1, 3)), 0.2, 12.0, 1, 1, 4, 6000);
+                new Strip(32, new IntRange(1, 2), new IntRange(1, 3)), 0.2, 12.0, 1, 1, 16, 6000);
     }
 }

@@ -37,7 +37,7 @@ class DepositRegistryTest {
                 veins.minerals().stream().map(Mineral::ore).toList());
         Mineral cinnabar = veins.minerals().get(0);
         assertEquals(List.of("VEIN_TOP", "SINTER", "BLEACHED"), cinnabar.zones());
-        assertEquals(0.085, cinnabar.fraction());
+        assertEquals(0.0047, cinnabar.fraction());
         Mineral silver = veins.minerals().get(3);
         assertEquals(List.of("VEIN_BOILING", "VEIN_DEEP"), silver.zones());
         assertTrue(silver.graded() && veins.minerals().get(2).graded() && !cinnabar.graded());

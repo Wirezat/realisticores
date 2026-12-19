@@ -6,10 +6,10 @@ Pipes cluster in fields on old continental crust. Each pipe narrows with depth a
 
 | Ore | Zones | Share |
 | --- | --- | --- |
-| `diamond` | breccia, kimberlite, serpentinized, volcaniclastic, weathered | 0.0015, scaled by pipe grade |
-| `bort` | same as diamond | 0.004, scaled by pipe grade |
+| `diamond` | breccia, kimberlite, serpentinized, volcaniclastic, weathered | 0.00042, scaled by pipe grade |
+| `bort` | same as diamond | 0.00021, scaled by pipe grade |
 | `graphite` | breccia, kimberlite, serpentinized, peridotite | 0.004 |
-| `peridot` | peridotite | 0.15 |
+| `peridot` | peridotite | 0.117 |
 
 About half of all pipes are barren, a third poor, the rest rich. A natural diamond is its own item. It counts as a diamond everywhere (tags, beacon, anvil repair, villager trades), while the vanilla diamond becomes the *synthetic diamond* that comes out of the [crystal press](#crystal-press).
 

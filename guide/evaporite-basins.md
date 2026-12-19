@@ -4,20 +4,20 @@
 
 Where a sea or lake in a hot, dry climate loses more water than flows in, the brine thickens and its salts settle out one after the other: carbonate first, then gypsum and anhydrite, then rock salt, and last the potash salts. Salt is lighter than the rock above it and flows under load, so it rises in domes. Groundwater dissolves the top of a dome and leaves a cap rock of anhydrite, gypsum and calcite, where bacteria turn sulfate into native sulfur.
 
-Basins lie under deserts and badlands (biome tag `realisticores:evaporite_biomes`, by default `#c:is_desert` and `#minecraft:is_badlands`), on a grid of 1000 blocks: a cell holds a basin if one of nine sample points in it is dry, centred on such a point. A basin is an ellipse about 300 to 750 blocks long. Basins in high mountains, with more than 100 blocks of relief inside, do not form.
+Basins lie under deserts and badlands (biome tag `realisticores:evaporite_biomes`, by default `#c:is_desert` and `#minecraft:is_badlands`), on a grid of 1180 blocks: a cell holds a basin if one of nine sample points in it is dry, centred on such a point. A basin is an ellipse about 300 to 750 blocks long. Basins in high mountains, with more than 100 blocks of relief inside, do not form.
 
 The sequence lies flat, its top 30 to 45 blocks under the median ground of the basin, and thins out from 70 % of the radius to the rim. Under low ground it ends at least 30 blocks below the surface.
 
 | Zone | Thickness at the centre | Rock | Ore |
 | --- | --- | --- | --- |
-| Potash | 1 to 2, only in the inner half | rock salt | 60 % sylvite ore |
+| Potash | 1 to 2, only in the inner half | rock salt | 95 % sylvite ore |
 | Salt | 6 to 12 | rock salt | rock salt itself |
 | Sulfate | 2 to 4 | anhydrite | none |
 | Carbonate | 1 to 2 | calcite | none |
 
 ## Salt domes
 
-One to three domes per basin rise from the salt layer in its inner part, shaped like mushrooms: a stem of 70 % of the head width that widens in its top third to a head 30 to 60 blocks wide. The head stops 6 to 10 blocks under the surface, in streaks with 3 % sylvite ore. On top lies a cap rock 4 to 6 blocks thick: anhydrite in its lower half, then gypsum, then calcite with 15 % native sulfur ore. Where the cap rock comes within one block of the surface, gypsum shows through the soil in patches.
+One to three domes per basin rise from the salt layer in its inner part, shaped like mushrooms: a stem of 70 % of the head width that widens in its top third to a head 30 to 60 blocks wide. The head stops 6 to 10 blocks under the surface, in streaks with 5 % sylvite ore. On top lies a cap rock 4 to 6 blocks thick: anhydrite in its lower half, then gypsum, then calcite with 95 % native sulfur ore. Where the cap rock comes within one block of the surface, gypsum shows through the soil in patches.
 
 Three domes in ten in a dry spot have no cap rock: their salt reaches the surface as a salt glacier, replacing sand, dirt and sandstone. Outside dry biomes a dome always stays under its cap rock.
 

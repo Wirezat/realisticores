@@ -2,7 +2,7 @@
   "minerals": [
     {"ore": "intrusion_chromite", "zones": ["CHROMITITE"], "fraction": 1.0},
     {"ore": "titanomagnetite", "zones": ["MAGNETITITE"], "fraction": 1.0},
-    {"ore": "sperrylite", "zones": ["REEF"], "fraction": 0.30},
+    {"ore": "sperrylite", "zones": ["REEF"], "fraction": 0.57},
     {"ore": "cobaltite", "zones": ["SULFIDE"], "fraction": 0.01},
     {"ore": "intrusion_chalcopyrite", "zones": ["SULFIDE", "VEIN"], "fraction": 0.05},
     {"ore": "pentlandite", "zones": ["SULFIDE", "NORITE"], "fraction": 0.15,

@@ -72,10 +72,10 @@ class VeinCarverTest {
 
     @Test
     void cinnabarSharesPerZone() {
-        assertEquals(0.085, hits("cinnabar", Zone.VEIN_TOP, 1.0, 1.0) / (double) ROLLS, 0.006);
-        assertEquals(0.051, hits("cinnabar", Zone.SINTER, 1.0, 1.0) / (double) ROLLS, 0.005);
-        assertEquals(0.017, hits("cinnabar", Zone.BLEACHED, 1.0, 1.0) / (double) ROLLS, 0.003);
-        assertEquals(0.010, hits("silver", Zone.VEIN_DEEP, 1.0, 1.0) / (double) ROLLS, 0.003);
+        assertEquals(0.0047, hits("cinnabar", Zone.VEIN_TOP, 1.0, 1.0) / (double) ROLLS, 0.001);
+        assertEquals(0.0028, hits("cinnabar", Zone.SINTER, 1.0, 1.0) / (double) ROLLS, 0.0008);
+        assertEquals(0.00094, hits("cinnabar", Zone.BLEACHED, 1.0, 1.0) / (double) ROLLS, 0.0005);
+        assertEquals(0.013, hits("silver", Zone.VEIN_DEEP, 1.0, 1.0) / (double) ROLLS, 0.003);
     }
 
     @Test

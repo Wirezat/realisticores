@@ -20,7 +20,7 @@ A layer is one block thick with one block of light sand between layers; more lay
 
 ## Using it
 
-Heavy mineral sand falls like sand and is dug with a shovel. Mined, it drops sand; with Silk Touch, itself. Washed with the pan it is always used up and gives one sand and four draws: ilmenite 60 %, zircon 10 %, monazite 2 %, else nothing. Each mineral has its own switch; a switched-off mineral leaves its share empty.
+Heavy mineral sand falls like sand and is dug with a shovel. Mined, it drops sand; with Silk Touch, itself. Washed with the pan it is always used up and gives one sand and 16 draws: ilmenite 60 %, zircon 38 %, monazite 2 %, else nothing. Each mineral has its own switch; a switched-off mineral leaves its share empty.
 
 Zircon counts as `c:raw_materials/zircon`, monazite as `c:raw_materials/monazite`; ilmenite is the same item as from kimberlite placers.
 

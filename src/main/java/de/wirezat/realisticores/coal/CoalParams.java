@@ -203,7 +203,7 @@ public record CoalParams(BasinParams basin, ReliefParams relief, TypeParams hard
      */
     public static CoalParams defaults() {
         return new CoalParams(
-                new BasinParams(2000, 0.9, 0.13, new IntRange(400, 730), 0.6, 0.15, 250.0, 0.65),
+                new BasinParams(5590, 0.9, 0.13, new IntRange(400, 730), 0.6, 0.15, 250.0, 0.65),
                 new ReliefParams(100, 50, 2),
                 typeParams(40, 90, 1, 4, 1.0, 3.0, 5, 20, 4),
                 typeParams(15, 35, 1, 2, 3.0, 8.0, 5, 10, 1),
