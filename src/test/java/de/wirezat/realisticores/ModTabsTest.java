@@ -22,6 +22,11 @@ class ModTabsTest {
     }
 
     @Test
+    void everySectionIsASubtab() {
+        assertEquals(List.copyOf(ModTabs.sections(VanillaRegistries.createLookup()).keySet()), ModTabs.SECTIONS);
+    }
+
+    @Test
     void bogIronSectionHoldsItsFinds() {
         List<Item> bogIron = ModTabs.sections(VanillaRegistries.createLookup()).get("bog_iron").stream()
                 .map(ItemStack::getItem).toList();

@@ -25,8 +25,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModTabs {
     private static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RealisticOres.MOD_ID);
-    private static final List<String> SECTIONS = List.of("prospecting", "kimberlite", "coal", "porphyry",
-            "bog_iron", "iron_formation");
+    static final List<String> SECTIONS = List.of("prospecting", "kimberlite", "coal", "porphyry", "bog_iron",
+            "iron_formation", "granite_greisen", "ore_veins", "laterite", "mafic_intrusion", "evaporite",
+            "beach_placer");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main",
             () -> CreativeModeTab.builder()
