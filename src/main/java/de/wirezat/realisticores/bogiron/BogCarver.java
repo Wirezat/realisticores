@@ -195,7 +195,7 @@ public final class BogCarver {
         if (!BED_HOSTS.contains(bed.getBlock())) {
             return false;
         }
-        BlockState ore = roll(seed, x, y, z, "LAKE_BED", bed.getBlock(), "wad");
+        BlockState ore = roll(seed, x, y, z, "LAKE_BED", bed.getBlock(), "aquarium", "wad");
         chunk.setBlockState(pos, ore != bed ? ore : block("lake_iron", "LAKE_BED").orElse(bed), false);
         for (int k = 1; k <= params.lake().mudDepth(); k++) {
             if (!BED_HOSTS.contains(chunk.getBlockState(pos.set(x, y - k, z)).getBlock())) {

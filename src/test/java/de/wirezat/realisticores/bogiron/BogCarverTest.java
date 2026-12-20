@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.mojang.serialization.Lifecycle;
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.TestOres;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.worldgen.IntRange;
 import java.util.ArrayList;
@@ -171,6 +172,41 @@ class BogCarverTest {
             sand += chunk.getBlockState(new BlockPos(x, 60, 5)).is(Blocks.SAND) ? 1 : 0;
         }
         assertTrue(sand > 8, "bed turned to mud: " + sand);
+    }
+
+    @Test
+    void aquariumOnlyOnTheLakeBed() {
+        ProtoChunk lake = chunk(Blocks.SAND, Blocks.SAND, 3, Blocks.SAND);
+        ProtoChunk dry = chunk(Blocks.DIRT, Blocks.GRASS_BLOCK, 0, null);
+        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID, mod -> true)).carve(lake, SEED, SEA);
+        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID, mod -> true)).carve(dry, SEED, SEA);
+        int aquarium = 0;
+        for (BlockPos block : BlockPos.betweenClosed(0, -64, 0, 15, 80, 15)) {
+            assertFalse(dry.getBlockState(block).is(ModBlocks.LAKE_AQUARIUM_ORE.get()), block.toString());
+            if (lake.getBlockState(block).is(ModBlocks.LAKE_AQUARIUM_ORE.get())) {
+                assertEquals(SEA - 3, block.getY(), block.toString());
+                aquarium++;
+            }
+        }
+        assertTrue(aquarium > 0);
+    }
+
+    @Test
+    void missingModLeavesLakeIron() {
+        ProtoChunk rich = chunk(Blocks.SAND, Blocks.SAND, 3, Blocks.SAND);
+        ProtoChunk poor = chunk(Blocks.SAND, Blocks.SAND, 3, Blocks.SAND);
+        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID, mod -> true)).carve(rich, SEED, SEA);
+        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID, mod -> false)).carve(poor, SEED, SEA);
+        int aquarium = 0;
+        for (BlockPos block : BlockPos.betweenClosed(0, SEA - 3, 0, 15, SEA - 3, 15)) {
+            if (rich.getBlockState(block).is(ModBlocks.LAKE_AQUARIUM_ORE.get())) {
+                BlockState state = poor.getBlockState(block);
+                assertTrue(state.is(ModBlocks.LAKE_IRON_ORE.get()) || state.is(ModBlocks.WAD_ORE.get()),
+                        block.toString());
+                aquarium++;
+            }
+        }
+        assertTrue(aquarium > 0);
     }
 
     @Test
