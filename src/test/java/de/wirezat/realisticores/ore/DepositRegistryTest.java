@@ -41,7 +41,8 @@ class DepositRegistryTest {
         Mineral silver = veins.minerals().get(3);
         assertEquals(List.of("VEIN_BOILING", "VEIN_DEEP"), silver.zones());
         assertTrue(silver.graded() && veins.minerals().get(2).graded() && !cinnabar.graded());
-        assertEquals(List.of("gold", "cinnabar", "galena"), veins.indicators().stream().map(Indicator::id).toList());
+        assertEquals(List.of("gold", "truesilver", "cinnabar", "galena"),
+                veins.indicators().stream().map(Indicator::id).toList());
         Placer gold = indicator(veins, "gold").placer().orElseThrow();
         assertEquals(0.25, gold.share());
         assertEquals(Optional.of("vein_gold"), gold.ore());

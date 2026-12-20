@@ -13,6 +13,8 @@
   "indicators": [
     {"id": "magnetite", "item": "realisticores:raw_magnetite", "length": 800.0, "peak": 0.5, "pitch": 0.7,
      "placer": {"share": 0.4, "yield": [1, 3], "ore": "magnetite"}},
+    {"id": "quadrillum", "item": "realisticores:raw_quadrillum", "length": 800.0, "peak": 0.5, "pitch": 0.7,
+     "placer": {"share": 0.04, "yield": [1, 3], "ore": "quadrillum"}},
     {"id": "hematite", "item": "realisticores:raw_hematite", "length": 400.0, "peak": 0.4, "pitch": 1.1},
     {"id": "pyrolusite", "item": "realisticores:pyrolusite", "length": 90.0, "peak": 0.4, "pitch": 1.5}
   ]

@@ -9,6 +9,7 @@ import de.wirezat.realisticores.bogiron.BogIronDeposit;
 import de.wirezat.realisticores.coal.CoalBasin;
 import de.wirezat.realisticores.evaporite.EvaporiteBasin;
 import de.wirezat.realisticores.greisen.GraniteGreisen;
+import de.wirezat.realisticores.ironformation.IronFormationDeposit;
 import de.wirezat.realisticores.kimberlite.KimberlitePipe;
 import de.wirezat.realisticores.laterite.Laterite;
 import de.wirezat.realisticores.mafic.MaficIntrusion;
@@ -19,6 +20,7 @@ import de.wirezat.realisticores.ore.DepositSwitch;
 import de.wirezat.realisticores.ore.Mineral;
 import de.wirezat.realisticores.ore.OreDefinition;
 import de.wirezat.realisticores.saltpan.SaltPan;
+import de.wirezat.realisticores.veins.OreVeins;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -121,6 +123,23 @@ class OreConfigTest {
                 new DepositSwitch(true, Set.of("peridot", "bort", "graphite"))));
         assertTrue(resolved.indicatorsOff(KimberlitePipe.ID).contains("diamond"));
         assertFalse(resolved.indicatorsOff(KimberlitePipe.ID).contains("ilmenite"));
+    }
+
+    @Test
+    void fantasyGrainsVanishWithoutTheirMod() {
+        Map<String, String> grains = Map.of(KimberlitePipe.ID, "adamantite", OreVeins.ID, "truesilver",
+                IronFormationDeposit.ID, "quadrillum");
+        Map<String, DepositSwitch> on = grains.keySet().stream().collect(Collectors.toMap(id -> id,
+                id -> new DepositSwitch(true, OreConfig.registry().deposits().get(id).minerals().stream()
+                        .map(Mineral::ore).collect(Collectors.toSet()))));
+        OreConfig.Resolved without = OreConfig.resolve(DepositRegistry.load(), List.of(), List.of(), List.of(), on,
+                List.of(), mod -> false);
+        OreConfig.Resolved with = OreConfig.resolve(DepositRegistry.load(), List.of(), List.of(), List.of(), on,
+                List.of(), mod -> true);
+        grains.forEach((deposit, grain) -> {
+            assertTrue(without.indicatorsOff(deposit).contains(grain), grain);
+            assertFalse(with.indicatorsOff(deposit).contains(grain), grain);
+        });
     }
 
     @Test
