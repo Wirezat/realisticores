@@ -3,7 +3,10 @@ package de.wirezat.realisticores.kimberlite;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.wirezat.realisticores.TestOres;
+import de.wirezat.realisticores.ore.ActiveMineral;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -36,6 +39,24 @@ class FaciesSelectorTest {
         assertEquals(Facies.BRECCIA, dominant(histogram(0, 70, 0.3)));
         assertEquals(Facies.KIMBERLITE, dominant(histogram(-55, 70, 0.3)));
         assertEquals(Facies.VOLCANICLASTIC, dominant(histogram(100, 200, 0.3)));
+    }
+
+    @Test
+    void rootLiesBelowTheKimberlite() {
+        int boundary = PARAMS.pipe().rootY() - PARAMS.pipe().rootDepth();
+        assertEquals(Facies.ROOT, dominant(histogram(boundary, 70, 0.3)));
+        assertEquals(Facies.KIMBERLITE, dominant(histogram(boundary + 1, 70, 0.3)));
+    }
+
+    @Test
+    void adamantiteOnlyInTheRoot() {
+        List<ActiveMineral> on = TestOres.minerals(KimberlitePipe.ID, mod -> true);
+        assertEquals(List.of(Facies.ROOT.name()), on.stream().filter(m -> m.ore().equals("adamantite"))
+                .findFirst().orElseThrow().zones());
+        assertTrue(on.stream().filter(m -> m.zones().contains(Facies.KIMBERLITE.name()))
+                .allMatch(m -> m.zones().contains(Facies.ROOT.name())));
+        assertTrue(TestOres.minerals(KimberlitePipe.ID, mod -> false).stream()
+                .noneMatch(m -> m.ore().equals("adamantite")));
     }
 
     @Test

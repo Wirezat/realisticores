@@ -251,7 +251,7 @@ public final class KimberliteCarver {
      */
     private static BlockState blockFor(Facies rock) {
         return switch (rock) {
-            case KIMBERLITE -> ModBlocks.KIMBERLITE.get().defaultBlockState();
+            case KIMBERLITE, ROOT -> ModBlocks.KIMBERLITE.get().defaultBlockState();
             case BRECCIA -> ModBlocks.KIMBERLITE_BRECCIA.get().defaultBlockState();
             case VOLCANICLASTIC -> ModBlocks.VOLCANICLASTIC_KIMBERLITE.get().defaultBlockState();
             case WEATHERED -> ModBlocks.WEATHERED_KIMBERLITE.get().defaultBlockState();

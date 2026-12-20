@@ -1,9 +1,10 @@
 {
   "minerals": [
     {"ore": "peridot", "zones": ["PERIDOTITE"], "fraction": 0.117},
-    {"ore": "diamond", "zones": ["BRECCIA", "KIMBERLITE", "SERPENTINIZED", "VOLCANICLASTIC", "WEATHERED"], "fraction": 0.00042, "graded": true},
-    {"ore": "bort", "zones": ["BRECCIA", "KIMBERLITE", "SERPENTINIZED", "VOLCANICLASTIC", "WEATHERED"], "fraction": 0.00021, "graded": true},
-    {"ore": "graphite", "zones": ["BRECCIA", "KIMBERLITE", "SERPENTINIZED", "PERIDOTITE"], "fraction": 0.004}
+    {"ore": "adamantite", "zones": ["ROOT"], "fraction": 0.0003},
+    {"ore": "diamond", "zones": ["BRECCIA", "KIMBERLITE", "ROOT", "SERPENTINIZED", "VOLCANICLASTIC", "WEATHERED"], "fraction": 0.00042, "graded": true},
+    {"ore": "bort", "zones": ["BRECCIA", "KIMBERLITE", "ROOT", "SERPENTINIZED", "VOLCANICLASTIC", "WEATHERED"], "fraction": 0.00021, "graded": true},
+    {"ore": "graphite", "zones": ["BRECCIA", "KIMBERLITE", "ROOT", "SERPENTINIZED", "PERIDOTITE"], "fraction": 0.004}
   ],
   "indicators": [
     {"id": "pyrope", "item": "realisticores:pyrope", "length": 400.0, "peak": 0.6, "pitch": 0.8,

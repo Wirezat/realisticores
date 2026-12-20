@@ -13,7 +13,7 @@ class KimberliteParamsTest {
         KimberliteParams.PipeParams p = d.pipe();
         KimberliteParams broken = new KimberliteParams(d.craton(),
                 new KimberliteParams.FieldParams(3000, 0.5, 0.3, new IntRange(800, 300), new IntRange(30, 5), 80, 10),
-                new KimberliteParams.PipeParams(70, 0.5, new IntRange(300, 30), 64, 16, 1.2, 0.15, 90, 2.5, 100,
+                new KimberliteParams.PipeParams(70, 0.5, new IntRange(300, 30), 64, 16, 1.2, 0.15, 90, 16, 2.5, 100,
                         p.wallNoiseStrength(), p.minAspect(), p.outcropThreshold(), p.outcropWavelength(),
                         p.wallWavelengthFactor(), p.wallMinWavelength(), p.wallFineShare(), p.wallFineScale(),
                         p.wallVerticalStretch()),

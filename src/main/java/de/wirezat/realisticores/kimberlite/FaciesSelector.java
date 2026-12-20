@@ -60,6 +60,9 @@ public final class FaciesSelector {
         if (y > p.craterBaseY()) {
             return Facies.VOLCANICLASTIC;
         }
-        return y > p.rootY() ? Facies.BRECCIA : Facies.KIMBERLITE;
+        if (y > p.rootY()) {
+            return Facies.BRECCIA;
+        }
+        return y <= p.rootY() - p.rootDepth() ? Facies.ROOT : Facies.KIMBERLITE;
     }
 }

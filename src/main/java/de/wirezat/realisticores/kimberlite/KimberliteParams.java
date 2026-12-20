@@ -52,6 +52,7 @@ public record KimberliteParams(CratonParams craton, FieldParams field, PipeParam
      * @param craterWidening radius factor reached at the top of the crater flare
      * @param diatremeTaper fraction of the radius lost between craterBaseY and rootY
      * @param rootY Y level where the diatreme turns into the root
+     * @param rootDepth blocks below rootY from which the kimberlite is the deep root
      * @param rootMinRadius radius in blocks reached at bottomY
      * @param bottomY lowest Y level of the pipe
      * @param wallNoiseStrength fraction of the radius the wall may deviate by noise
@@ -66,7 +67,7 @@ public record KimberliteParams(CratonParams craton, FieldParams field, PipeParam
      */
     public record PipeParams(int medianDiameter, double diameterSigma, IntRange diameter, int craterBaseY,
             int craterHeight, double craterWidening, double diatremeTaper,
-            int rootY, double rootMinRadius, int bottomY, double wallNoiseStrength, double minAspect,
+            int rootY, int rootDepth, double rootMinRadius, int bottomY, double wallNoiseStrength, double minAspect,
             double outcropThreshold, double outcropWavelength, double wallWavelengthFactor,
             double wallMinWavelength, double wallFineShare, double wallFineScale, double wallVerticalStretch) {
     }
@@ -140,10 +141,10 @@ public record KimberliteParams(CratonParams craton, FieldParams field, PipeParam
         PipeParams p = pipe;
         int rootY = Math.min(p.rootY(), p.craterBaseY() - 1);
         PipeParams pipe = new PipeParams(p.medianDiameter(), p.diameterSigma(), p.diameter().ordered(),
-                p.craterBaseY(), p.craterHeight(), p.craterWidening(), p.diatremeTaper(), rootY, p.rootMinRadius(),
-                Math.min(p.bottomY(), rootY - 1), p.wallNoiseStrength(), p.minAspect(), p.outcropThreshold(),
-                p.outcropWavelength(), p.wallWavelengthFactor(), p.wallMinWavelength(), p.wallFineShare(),
-                p.wallFineScale(), p.wallVerticalStretch());
+                p.craterBaseY(), p.craterHeight(), p.craterWidening(), p.diatremeTaper(), rootY, p.rootDepth(),
+                p.rootMinRadius(), Math.min(p.bottomY(), rootY - 1), p.wallNoiseStrength(), p.minAspect(),
+                p.outcropThreshold(), p.outcropWavelength(), p.wallWavelengthFactor(), p.wallMinWavelength(),
+                p.wallFineShare(), p.wallFineScale(), p.wallVerticalStretch());
         CraterParams c = crater;
         CraterParams crater = new CraterParams(c.depthPerDiameter(), c.depth().ordered(), c.floorLayers(),
                 c.ringPoints(), c.maxWallHeight(), c.soilLayers(), c.lakeInDryBiomes());
@@ -163,8 +164,8 @@ public record KimberliteParams(CratonParams craton, FieldParams field, PipeParam
         return new KimberliteParams(
                 new CratonParams(8000.0, 0.45),
                 new FieldParams(3000, 0.5, 0.3, new IntRange(300, 800), new IntRange(5, 30), 80, 10),
-                new PipeParams(70, 0.5, new IntRange(30, 300), 64, 16, 1.2, 0.15, -40, 2.5, -64, 0.45, 0.55, 0.5, 14.0,
-                        0.3, 10.0, 0.35, 0.4, 2.0),
+                new PipeParams(70, 0.5, new IntRange(30, 300), 64, 16, 1.2, 0.15, -40, 16, 2.5, -64, 0.45, 0.55, 0.5,
+                        14.0, 0.3, 10.0, 0.35, 0.4, 2.0),
                 new FaciesParams(25.0, 6.0, 0.15, 35.0, 0.6, 0.56, 0.855, 6.0, 5.0, 3.0, 10.0, 20.0, 0.4, 0.3, 0.8,
                         0.0),
                 new CraterParams(0.08, new IntRange(4, 12), 3, 12, 8, 3, false),
