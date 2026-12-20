@@ -1,5 +1,6 @@
 {
   "minerals": [
+    {"ore": "orichalcum", "zones": ["HALO"], "fraction": 0.03},
     {"ore": "podiform_chromite", "zones": ["LENS"], "fraction": 1.0}
   ],
   "indicators": [

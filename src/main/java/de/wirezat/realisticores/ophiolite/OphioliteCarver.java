@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.ophiolite;
 
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.ore.MineralRoll;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
 import de.wirezat.realisticores.worldgen.NoiseRank;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
@@ -18,11 +19,23 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /** Writes the massifs into a chunk: serpentinite, peridotite and chromitite lenses, barren soil and outcrops. */
 public final class OphioliteCarver {
     private static final long BARREN_SALT = 0x4F50484241524EL;
+    private static final double HALO = 3.0;
 
     private final OphioliteParams params;
     private final MassifGenerator generator;
     private final Pods pods;
     private final Optional<BlockState> podOre;
+    private final Optional<Halo> halo;
+
+    /**
+     * Ore that replaces part of the peridotite around the lenses.
+     *
+     * @param ore ore id, salts the roll
+     * @param block block placed
+     * @param fraction share of the peridotite around the lenses that becomes the ore
+     */
+    public record Halo(String ore, BlockState block, double fraction) {
+    }
 
     /**
      * Creates the carver.
@@ -30,12 +43,15 @@ public final class OphioliteCarver {
      * @param params generation settings
      * @param generator source of the massifs
      * @param podOre block of the chromitite lenses, empty while their ore is off
+     * @param halo ore around the lenses, empty while it is off
      */
-    public OphioliteCarver(OphioliteParams params, MassifGenerator generator, Optional<BlockState> podOre) {
+    public OphioliteCarver(OphioliteParams params, MassifGenerator generator, Optional<BlockState> podOre,
+            Optional<Halo> halo) {
         this.params = params;
         this.generator = generator;
         this.pods = new Pods(params);
         this.podOre = podOre;
+        this.halo = halo;
     }
 
     /**
@@ -68,7 +84,7 @@ public final class OphioliteCarver {
         }
         MassifShape shape = generator.shape();
         List<List<Pod>> lenses = massifs.stream()
-                .map(m -> podOre.isPresent() ? pods.of(m, seed) : List.<Pod>of()).toList();
+                .map(m -> podOre.isPresent() || halo.isPresent() ? pods.of(m, seed) : List.<Pod>of()).toList();
         BlockState serpentinite = ModBlocks.SERPENTINITE.get().defaultBlockState();
         BlockState coarse = Blocks.COARSE_DIRT.defaultBlockState();
         BlockPos.MutableBlockPos block = new BlockPos.MutableBlockPos();
@@ -100,9 +116,7 @@ public final class OphioliteCarver {
                 }
                 Optional<Block> rock = shape.rock(m, seed, x, y, z, ground, edge);
                 if (rock.isPresent()) {
-                    chunk.setBlockState(block, rock.get() == ModBlocks.PERIDOTITE.get()
-                            && Pods.holds(lens, x, ground - y, z) ? podOre.orElseThrow()
-                            : rock.get().defaultBlockState(), false);
+                    chunk.setBlockState(block, place(rock.get(), lens, seed, x, y, z, ground - y), false);
                     changed = true;
                 }
             }
@@ -118,5 +132,31 @@ public final class OphioliteCarver {
             }
             return changed;
         });
+    }
+
+    /**
+     * Picks the block for one massif rock: lens ore inside a lens, halo ore by roll around it.
+     *
+     * @param rock serpentinite or peridotite from the massif shape
+     * @param lens lenses of the massif
+     * @param seed world seed
+     * @param x world X
+     * @param y world Y
+     * @param z world Z
+     * @param depth blocks from the surface of the column down to the block
+     * @return the block to place
+     */
+    private BlockState place(Block rock, List<Pod> lens, long seed, int x, int y, int z, int depth) {
+        if (rock != ModBlocks.PERIDOTITE.get()) {
+            return rock.defaultBlockState();
+        }
+        if (Pods.holds(lens, x, depth, z)) {
+            return podOre.orElse(rock.defaultBlockState());
+        }
+        if (halo.isPresent() && MineralRoll.roll(seed, halo.get().ore(), x, y, z) < halo.get().fraction()
+                && Pods.near(lens, x, depth, z, HALO)) {
+            return halo.get().block();
+        }
+        return rock.defaultBlockState();
     }
 }

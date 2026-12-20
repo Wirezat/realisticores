@@ -30,15 +30,42 @@ public final class Ophiolites {
         if (current == null) {
             OphioliteParams params = OphioliteConfig.params();
             MassifGenerator generator = new MassifGenerator(params);
-            Optional<BlockState> podOre = OreConfig.resolved().minerals(Ophiolite.ID).stream().findFirst()
-                    .flatMap(mineral -> BlockIds.state(mineral.block()));
-            boolean lenses = OreConfig.resolved().minerals(Ophiolite.ID).stream().anyMatch(ActiveMineral::enabled);
-            current = new State(params, generator, new OphioliteCarver(params, generator, podOre),
+            List<ActiveMineral> minerals = OreConfig.resolved().minerals(Ophiolite.ID);
+            Optional<BlockState> podOre = lens(minerals).flatMap(mineral -> BlockIds.state(mineral.block()));
+            Optional<OphioliteCarver.Halo> halo = halo(minerals).filter(ActiveMineral::enabled)
+                    .flatMap(m -> BlockIds.state(m.block())
+                            .map(block -> new OphioliteCarver.Halo(m.ore(), block, m.fraction())));
+            boolean lenses = lens(minerals).filter(ActiveMineral::enabled).isPresent();
+            current = new State(params, generator, new OphioliteCarver(params, generator, podOre, halo),
                     new Plumes<>(params.plume(), params.cells().cellSize(),
                             podSources(generator, new Pods(params), lenses)));
             state = current;
         }
         return current;
+    }
+
+    /**
+     * Picks the mineral of the lenses.
+     *
+     * @param minerals resolved minerals of the ophiolite
+     * @return the mineral with zone {@code LENS}, empty if none
+     */
+    static Optional<ActiveMineral> lens(List<ActiveMineral> minerals) {
+        return zone(minerals, "LENS");
+    }
+
+    /**
+     * Picks the mineral around the lenses.
+     *
+     * @param minerals resolved minerals of the ophiolite
+     * @return the mineral with zone {@code HALO}, empty if none
+     */
+    static Optional<ActiveMineral> halo(List<ActiveMineral> minerals) {
+        return zone(minerals, "HALO");
+    }
+
+    private static Optional<ActiveMineral> zone(List<ActiveMineral> minerals, String zone) {
+        return minerals.stream().filter(m -> m.zones().contains(zone)).findFirst();
     }
 
     /**

@@ -64,12 +64,26 @@ public final class Pods {
      * @return true inside a lens
      */
     public static boolean holds(List<Pod> pods, int x, int depth, int z) {
+        return near(pods, x, depth, z, 0.0);
+    }
+
+    /**
+     * Tells whether a block lies in one of the lenses grown by a halo on every axis.
+     *
+     * @param pods lenses of the massif
+     * @param x world X
+     * @param depth blocks from the surface of the column down to the block
+     * @param z world Z
+     * @param halo blocks added to each half axis
+     * @return true inside a grown lens
+     */
+    public static boolean near(List<Pod> pods, int x, int depth, int z, double halo) {
         for (Pod pod : pods) {
             double dx = x - pod.x();
             double dz = z - pod.z();
-            double along = (dx * pod.cos() + dz * pod.sin()) / pod.halfLong();
-            double across = (-dx * pod.sin() + dz * pod.cos()) / pod.halfWide();
-            double up = (depth - pod.depth()) / pod.halfHigh();
+            double along = (dx * pod.cos() + dz * pod.sin()) / (pod.halfLong() + halo);
+            double across = (-dx * pod.sin() + dz * pod.cos()) / (pod.halfWide() + halo);
+            double up = (depth - pod.depth()) / (pod.halfHigh() + halo);
             if (along * along + across * across + up * up <= 1.0) {
                 return true;
             }

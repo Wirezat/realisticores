@@ -25,7 +25,7 @@ public final class Ophiolite implements DepositType {
 
     @Override
     public Set<String> zones() {
-        return Set.of("LENS");
+        return Set.of("LENS", "HALO");
     }
 
     @Override
