@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.ore;
 
 import java.util.List;
+import java.util.function.Predicate;
 
 /**
  * One ore this mod can place.
@@ -11,6 +12,17 @@ import java.util.List;
  *     {@code c:ores/copper}
  * @param xpMin least experience dropped when the ore block is mined
  * @param xpMax most experience dropped when the ore block is mined
+ * @param requires ids of the mods of which one must be loaded for the ore to generate; empty for always
  */
-public record OreDefinition(String id, String block, List<String> tags, int xpMin, int xpMax) {
+public record OreDefinition(String id, String block, List<String> tags, int xpMin, int xpMax,
+        List<String> requires) {
+    /**
+     * Tells whether the ore can generate with the loaded mods.
+     *
+     * @param modLoaded tells whether a mod id is loaded
+     * @return true if the ore needs no mod or one of its mods is loaded
+     */
+    public boolean available(Predicate<String> modLoaded) {
+        return requires.isEmpty() || requires.stream().anyMatch(modLoaded);
+    }
 }
