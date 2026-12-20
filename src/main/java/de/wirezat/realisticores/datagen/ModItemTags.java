@@ -47,6 +47,11 @@ final class ModItemTags extends ItemTagsProvider {
         }
         Resources.RESOURCES.stream().flatMap(resource -> resource.itemTags().stream()).distinct().forEach(name ->
                 tag(common(name.substring(0, name.indexOf('/')))).addTag(common(name)));
+        for (Resources.Raw raw : Resources.RAWS) {
+            raw.itemTags().forEach(name -> tag(common(name)).add(raw.item().asItem()));
+            raw.itemTags().stream().filter(name -> !name.contains(":"))
+                    .forEach(name -> tag(common("raw_materials")).addTag(common(name)));
+        }
         copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
         Resources.ORES.stream().flatMap(ore -> ore.tags().stream()).distinct()
                 .forEach(name -> copy(ModBlockTags.common(name), common(name)));
@@ -65,12 +70,12 @@ final class ModItemTags extends ItemTagsProvider {
     }
 
     /**
-     * Names a common item tag.
+     * Names an item tag, common unless the name has a namespace.
      *
-     * @param path tag path such as {@code gems/peridot}
-     * @return the tag {@code c:<path>}
+     * @param path tag path such as {@code gems/peridot}, or a full id such as {@code mythicmetals:raw_materials/carmot}
+     * @return the tag {@code c:<path>}, or the tag of the full id
      */
     private static TagKey<Item> common(String path) {
-        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path));
+        return TagKey.create(Registries.ITEM, ResourceLocation.parse(path.contains(":") ? path : "c:" + path));
     }
 }

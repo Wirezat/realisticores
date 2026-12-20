@@ -52,7 +52,7 @@ final class ModBlockTags extends BlockTagsProvider {
             });
             mining(ore.block(), ore.tool(), ore.tier(), ore.carved());
         }
-        Resources.ORES.stream().flatMap(ore -> ore.tags().stream()).distinct()
+        Resources.ORES.stream().flatMap(ore -> ore.tags().stream()).filter(name -> !name.contains(":")).distinct()
                 .forEach(name -> tag(Tags.Blocks.ORES).addTag(common(name)));
         for (Resources.Rock rock : Resources.ROCKS) {
             mining(rock.block(), rock.tool(), rock.tier(), rock.carved());
@@ -109,12 +109,12 @@ final class ModBlockTags extends BlockTagsProvider {
     }
 
     /**
-     * Names a common block tag.
+     * Names a block tag, common unless the name has a namespace.
      *
-     * @param path tag path such as {@code ores/coal}
-     * @return the tag {@code c:<path>}
+     * @param path tag path such as {@code ores/coal}, or a full id such as {@code mythicmetals:ores/carmot}
+     * @return the tag {@code c:<path>}, or the tag of the full id
      */
     static TagKey<Block> common(String path) {
-        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath("c", path));
+        return TagKey.create(Registries.BLOCK, ResourceLocation.parse(path.contains(":") ? path : "c:" + path));
     }
 }

@@ -1,0 +1,14 @@
+{
+  "block": "realisticores:kimberlite_adamantite_ore",
+  "tags": [
+    "c:ores/adamantite",
+    "mythicmetals:ores/adamantite"
+  ],
+  "requires": [
+    "mythicmetals"
+  ],
+  "xp": [
+    3,
+    7
+  ]
+}

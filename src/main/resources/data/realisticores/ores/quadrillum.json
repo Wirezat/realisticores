@@ -1,0 +1,14 @@
+{
+  "block": "realisticores:banded_quadrillum_ore",
+  "tags": [
+    "c:ores/quadrillum",
+    "mythicmetals:ores/quadrillum"
+  ],
+  "requires": [
+    "mythicmetals"
+  ],
+  "xp": [
+    0,
+    1
+  ]
+}

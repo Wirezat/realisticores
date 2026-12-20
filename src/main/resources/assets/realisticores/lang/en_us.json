@@ -349,5 +349,21 @@
   "item.realisticores.raw_iridium": "Raw Iridium",
   "block.realisticores.raw_osmium_block": "Block of Raw Osmium",
   "block.realisticores.raw_iridium_block": "Block of Raw Iridium",
-  "command.realisticores.locate.mafic_intrusion": "Mafic Intrusion"
+  "command.realisticores.locate.mafic_intrusion": "Mafic Intrusion",
+  "itemGroup.realisticores.fantasy": "Fantasy Ores",
+  "block.realisticores.peridotite_orichalcum_ore": "Peridotite Orichalcum Ore",
+  "block.realisticores.kimberlite_adamantite_ore": "Kimberlite Adamantite Ore",
+  "block.realisticores.cap_carmot_ore": "Cap Rock Carmot Ore",
+  "block.realisticores.gypsum_carmot_ore": "Gypsum Carmot Ore",
+  "block.realisticores.banded_quadrillum_ore": "Banded Quadrillum Ore",
+  "block.realisticores.vein_quartz_truesilver_ore": "Vein Quartz Truesilver Ore",
+  "block.realisticores.lake_aquarium_ore": "Lake Aquarium Ore",
+  "block.realisticores.clinker_banglum_ore": "Clinker Banglum Ore",
+  "item.realisticores.raw_orichalcum": "Raw Orichalcum",
+  "item.realisticores.raw_adamantite": "Raw Adamantite",
+  "item.realisticores.raw_carmot": "Raw Carmot",
+  "item.realisticores.raw_quadrillum": "Raw Quadrillum",
+  "item.realisticores.raw_truesilver": "Raw Truesilver",
+  "item.realisticores.raw_aquarium": "Raw Aquarium",
+  "item.realisticores.raw_banglum": "Raw Banglum"
 }

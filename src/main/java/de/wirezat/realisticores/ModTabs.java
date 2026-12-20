@@ -8,16 +8,20 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.EnchantedBookItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -27,7 +31,7 @@ public final class ModTabs {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RealisticOres.MOD_ID);
     static final List<String> SECTIONS = List.of("prospecting", "kimberlite", "coal", "porphyry", "bog_iron",
             "iron_formation", "granite_greisen", "ore_veins", "laterite", "mafic_intrusion", "evaporite",
-            "beach_placer");
+            "beach_placer", "fantasy");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main",
             () -> CreativeModeTab.builder()
@@ -51,7 +55,11 @@ public final class ModTabs {
         for (String key : SECTIONS) {
             new CreativeSubTab.Builder(MAIN.get(), ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, key),
                     Component.translatable("itemGroup." + RealisticOres.MOD_ID + "." + key))
-                    .entries((parameters, output) -> output.acceptAll(sections(parameters.holders()).get(key)))
+                    .entries((parameters, output) -> {
+                        Set<Item> missing = missingFantasyItems();
+                        output.acceptAll(sections(parameters.holders()).get(key).stream()
+                                .filter(stack -> !missing.contains(stack.getItem())).toList());
+                    })
                     .build();
         }
     }
@@ -154,7 +162,36 @@ public final class ModTabs {
                 ModBlocks.SULFUR_BLOCK, ModBlocks.LITHIUM_SALT_BLOCK, ModBlocks.NITRATINE_BLOCK));
         sections.put("beach_placer", stacks(ModBlocks.HEAVY_MINERAL_SAND, ModItems.ZIRCON, ModItems.MONAZITE,
                 ModBlocks.ZIRCON_BLOCK, ModBlocks.MONAZITE_BLOCK));
+        sections.put("fantasy", fantasyItems().values().stream().flatMap(List::stream).map(ItemStack::new).toList());
         return sections;
+    }
+
+    /**
+     * Lists the items of each fantasy ore.
+     *
+     * @return ore blocks and raw item by ore id, in tab order
+     */
+    private static Map<String, List<ItemLike>> fantasyItems() {
+        Map<String, List<ItemLike>> items = new LinkedHashMap<>();
+        items.put("orichalcum", List.of(ModBlocks.PERIDOTITE_ORICHALCUM_ORE, ModItems.RAW_ORICHALCUM));
+        items.put("adamantite", List.of(ModBlocks.KIMBERLITE_ADAMANTITE_ORE, ModItems.RAW_ADAMANTITE));
+        items.put("carmot", List.of(ModBlocks.CAP_CARMOT_ORE, ModBlocks.GYPSUM_CARMOT_ORE, ModItems.RAW_CARMOT));
+        items.put("quadrillum", List.of(ModBlocks.BANDED_QUADRILLUM_ORE, ModItems.RAW_QUADRILLUM));
+        items.put("truesilver", List.of(ModBlocks.VEIN_QUARTZ_TRUESILVER_ORE, ModItems.RAW_TRUESILVER));
+        items.put("aquarium", List.of(ModBlocks.LAKE_AQUARIUM_ORE, ModItems.RAW_AQUARIUM));
+        items.put("banglum", List.of(ModBlocks.CLINKER_BANGLUM_ORE, ModItems.RAW_BANGLUM));
+        return items;
+    }
+
+    /**
+     * Lists the items of fantasy ores none of whose mods is loaded.
+     *
+     * @return items left out of the creative tab
+     */
+    private static Set<Item> missingFantasyItems() {
+        return fantasyItems().entrySet().stream()
+                .filter(ore -> !OreConfig.registry().ores().get(ore.getKey()).available(ModList.get()::isLoaded))
+                .flatMap(ore -> ore.getValue().stream()).map(ItemLike::asItem).collect(Collectors.toSet());
     }
 
     /**

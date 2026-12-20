@@ -57,7 +57,7 @@ final class Resources {
      * @param block the ore block
      * @param drop item dropped without silk touch, multiplied by fortune
      * @param maxDrops most items one block drops before fortune; at least one
-     * @param tags common block and item tags without the {@code c:} namespace, such as {@code ores/coal}
+     * @param tags block and item tags, {@code c:} unless a namespace is given, such as {@code ores/coal}
      * @param tier tool tier the block needs
      * @param tool tool that mines it
      * @param carved true if cave carvers may cut through it
@@ -89,6 +89,16 @@ final class Resources {
      * @param carved true if cave carvers may cut through it
      */
     record Rock(DeferredBlock<? extends Block> block, Tool tool, Tier tier, boolean carved) {
+    }
+
+    /**
+     * A raw material without storage block.
+     *
+     * @param item the item
+     * @param itemTags item tags, {@code c:} unless a namespace is given, such as
+     *     {@code mythicmetals:raw_materials/carmot}
+     */
+    record Raw(ItemLike item, List<String> itemTags) {
     }
 
     static final List<Resource> RESOURCES = List.of(
@@ -347,7 +357,30 @@ final class Resources {
             new Ore(ModBlocks.COBALTITE_ORE, ModItems.COBALTITE, 1,
                     List.of("ores/cobaltite", "ores/cobalt"), Tier.STONE, true),
             new Ore(ModBlocks.MAGNETITITE, ModItems.TITANOMAGNETITE, 1,
-                    List.of("ores/vanadium"), Tier.STONE, true));
+                    List.of("ores/vanadium"), Tier.STONE, true),
+            new Ore(ModBlocks.PERIDOTITE_ORICHALCUM_ORE, ModItems.RAW_ORICHALCUM, 1, fantasy("orichalcum"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.KIMBERLITE_ADAMANTITE_ORE, ModItems.RAW_ADAMANTITE, 1, fantasy("adamantite"),
+                    Tier.IRON, true),
+            new Ore(ModBlocks.CAP_CARMOT_ORE, ModItems.RAW_CARMOT, 1, fantasy("carmot"), Tier.ANY, true),
+            new Ore(ModBlocks.GYPSUM_CARMOT_ORE, ModItems.RAW_CARMOT, 1, fantasy("carmot"), Tier.ANY, true),
+            new Ore(ModBlocks.BANDED_QUADRILLUM_ORE, ModItems.RAW_QUADRILLUM, 1, fantasy("quadrillum"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.VEIN_QUARTZ_TRUESILVER_ORE, ModItems.RAW_TRUESILVER, 1,
+                    List.of("ores/mythril", "mythicmetals:ores/mythril", "ores/mithril"), Tier.IRON, true),
+            new Ore(ModBlocks.LAKE_AQUARIUM_ORE, ModItems.RAW_AQUARIUM, 1, fantasy("aquarium"), Tier.ANY,
+                    Tool.SHOVEL, true),
+            new Ore(ModBlocks.CLINKER_BANGLUM_ORE, ModItems.RAW_BANGLUM, 1, fantasy("banglum"), Tier.ANY, true));
+
+    static final List<Raw> RAWS = List.of(
+            new Raw(ModItems.RAW_ORICHALCUM, fantasy("raw_materials", "orichalcum")),
+            new Raw(ModItems.RAW_ADAMANTITE, fantasy("raw_materials", "adamantite")),
+            new Raw(ModItems.RAW_CARMOT, fantasy("raw_materials", "carmot")),
+            new Raw(ModItems.RAW_QUADRILLUM, fantasy("raw_materials", "quadrillum")),
+            new Raw(ModItems.RAW_TRUESILVER, List.of("raw_materials/mythril", "mythicmetals:raw_materials/mythril",
+                    "raw_materials/mithril")),
+            new Raw(ModItems.RAW_AQUARIUM, fantasy("raw_materials", "aquarium")),
+            new Raw(ModItems.RAW_BANGLUM, fantasy("raw_materials", "banglum")));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -425,5 +458,26 @@ final class Resources {
                 ModBlocks.MONAZITE_BLOCK, ModBlocks.SPERRYLITE_BLOCK, ModBlocks.PENTLANDITE_BLOCK,
                 ModBlocks.COBALTITE_BLOCK, ModBlocks.TITANOMAGNETITE_BLOCK, ModBlocks.NATIVE_PLATINUM_BLOCK,
                 ModBlocks.OSMIRIDIUM_BLOCK, ModBlocks.RAW_OSMIUM_BLOCK, ModBlocks.RAW_IRIDIUM_BLOCK);
+    }
+
+    /**
+     * Names the ore tags of a Mythic Metals material.
+     *
+     * @param material material name such as {@code carmot}
+     * @return the common and the Mythic Metals ore tag
+     */
+    private static List<String> fantasy(String material) {
+        return fantasy("ores", material);
+    }
+
+    /**
+     * Names the tags of a Mythic Metals material in one tag group.
+     *
+     * @param group tag group such as {@code ores} or {@code raw_materials}
+     * @param material material name such as {@code carmot}
+     * @return the common and the Mythic Metals tag
+     */
+    private static List<String> fantasy(String group, String material) {
+        return List.of(group + "/" + material, "mythicmetals:" + group + "/" + material);
     }
 }

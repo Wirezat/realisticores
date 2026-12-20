@@ -70,6 +70,13 @@ public final class ModItems {
     public static final DeferredItem<Item> OSMIRIDIUM = ITEMS.registerSimpleItem("osmiridium");
     public static final DeferredItem<Item> RAW_OSMIUM = ITEMS.registerSimpleItem("raw_osmium");
     public static final DeferredItem<Item> RAW_IRIDIUM = ITEMS.registerSimpleItem("raw_iridium");
+    public static final DeferredItem<Item> RAW_ORICHALCUM = ITEMS.registerSimpleItem("raw_orichalcum");
+    public static final DeferredItem<Item> RAW_ADAMANTITE = ITEMS.registerSimpleItem("raw_adamantite");
+    public static final DeferredItem<Item> RAW_CARMOT = ITEMS.registerSimpleItem("raw_carmot");
+    public static final DeferredItem<Item> RAW_QUADRILLUM = ITEMS.registerSimpleItem("raw_quadrillum");
+    public static final DeferredItem<Item> RAW_TRUESILVER = ITEMS.registerSimpleItem("raw_truesilver");
+    public static final DeferredItem<Item> RAW_AQUARIUM = ITEMS.registerSimpleItem("raw_aquarium");
+    public static final DeferredItem<Item> RAW_BANGLUM = ITEMS.registerSimpleItem("raw_banglum");
     public static final DeferredItem<Item> OCHRE = ITEMS.registerSimpleItem("ochre");
     public static final DeferredItem<Item> WAD = ITEMS.registerSimpleItem("wad");
     public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");

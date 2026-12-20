@@ -500,6 +500,27 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> MAGNETITITE = registerOre("magnetitite",
             "titanomagnetite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_BLACK)
                     .strength(3.0F, 6.0F));
+    public static final DeferredBlock<Block> PERIDOTITE_ORICHALCUM_ORE = registerOre("peridotite_orichalcum_ore",
+            "orichalcum", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_ORANGE)
+                    .strength(3.5F, 9.0F));
+    public static final DeferredBlock<Block> KIMBERLITE_ADAMANTITE_ORE = registerOre("kimberlite_adamantite_ore",
+            "adamantite", BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE).mapColor(MapColor.COLOR_GRAY)
+                    .strength(4.0F, 9.0F));
+    public static final DeferredBlock<Block> CAP_CARMOT_ORE = registerOre("cap_carmot_ore", "carmot",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.COLOR_MAGENTA));
+    public static final DeferredBlock<Block> GYPSUM_CARMOT_ORE = registerOre("gypsum_carmot_ore", "carmot",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CALCITE).mapColor(MapColor.COLOR_MAGENTA));
+    public static final DeferredBlock<Block> BANDED_QUADRILLUM_ORE = registerOre("banded_quadrillum_ore",
+            "quadrillum", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .strength(3.5F, 3.0F));
+    public static final DeferredBlock<Block> VEIN_QUARTZ_TRUESILVER_ORE = registerOre("vein_quartz_truesilver_ore",
+            "truesilver", BlockBehaviour.Properties.ofFullCopy(Blocks.GRANITE).mapColor(MapColor.QUARTZ));
+    public static final DeferredBlock<Block> LAKE_AQUARIUM_ORE = registerOre("lake_aquarium_ore", "aquarium",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.CLAY).mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(0.8F, 1.0F).sound(SoundType.GRAVEL));
+    public static final DeferredBlock<Block> CLINKER_BANGLUM_ORE = registerOre("clinker_banglum_ore", "banglum",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_ORANGE)
+                    .strength(2.0F, 5.0F));
     public static final DeferredBlock<CoalPiecesBlock> CHROMITITE_PIECES =
             registerPieces("chromitite_pieces", MapColor.COLOR_BLACK, ModItems.CHROMITE);
     public static final DeferredBlock<CoalPiecesBlock> MAGNETITITE_PIECES =

@@ -1,0 +1,14 @@
+{
+  "block": "realisticores:peridotite_orichalcum_ore",
+  "tags": [
+    "c:ores/orichalcum",
+    "mythicmetals:ores/orichalcum"
+  ],
+  "requires": [
+    "mythicmetals"
+  ],
+  "xp": [
+    0,
+    1
+  ]
+}

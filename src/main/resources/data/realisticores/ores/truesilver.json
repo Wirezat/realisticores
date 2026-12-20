@@ -1,0 +1,16 @@
+{
+  "block": "realisticores:vein_quartz_truesilver_ore",
+  "tags": [
+    "c:ores/mythril",
+    "mythicmetals:ores/mythril",
+    "c:ores/mithril"
+  ],
+  "requires": [
+    "mythicmetals",
+    "irons_spellbooks"
+  ],
+  "xp": [
+    0,
+    1
+  ]
+}

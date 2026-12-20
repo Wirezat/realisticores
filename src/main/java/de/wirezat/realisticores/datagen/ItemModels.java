@@ -20,5 +20,6 @@ final class ItemModels extends ItemModelProvider {
     @Override
     protected void registerModels() {
         Resources.RESOURCES.forEach(resource -> basicItem(resource.item().asItem()));
+        Resources.RAWS.forEach(raw -> basicItem(raw.item().asItem()));
     }
 }

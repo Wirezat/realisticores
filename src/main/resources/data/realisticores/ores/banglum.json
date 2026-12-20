@@ -1,0 +1,14 @@
+{
+  "block": "realisticores:clinker_banglum_ore",
+  "tags": [
+    "c:ores/banglum",
+    "mythicmetals:ores/banglum"
+  ],
+  "requires": [
+    "mythicmetals"
+  ],
+  "xp": [
+    0,
+    1
+  ]
+}

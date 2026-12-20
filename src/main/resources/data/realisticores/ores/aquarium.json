@@ -1,0 +1,14 @@
+{
+  "block": "realisticores:lake_aquarium_ore",
+  "tags": [
+    "c:ores/aquarium",
+    "mythicmetals:ores/aquarium"
+  ],
+  "requires": [
+    "mythicmetals"
+  ],
+  "xp": [
+    0,
+    0
+  ]
+}

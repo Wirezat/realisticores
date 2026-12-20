@@ -349,5 +349,21 @@
   "item.realisticores.raw_iridium": "Rohiridium",
   "block.realisticores.raw_osmium_block": "Rohosmiumblock",
   "block.realisticores.raw_iridium_block": "Rohiridiumblock",
-  "command.realisticores.locate.mafic_intrusion": "Mafische Intrusion"
+  "command.realisticores.locate.mafic_intrusion": "Mafische Intrusion",
+  "itemGroup.realisticores.fantasy": "Fantasie-Erze",
+  "block.realisticores.peridotite_orichalcum_ore": "Peridotit-Orichalcum-Erz",
+  "block.realisticores.kimberlite_adamantite_ore": "Kimberlit-Adamantit-Erz",
+  "block.realisticores.cap_carmot_ore": "Gipshut-Carmot-Erz",
+  "block.realisticores.gypsum_carmot_ore": "Gips-Carmot-Erz",
+  "block.realisticores.banded_quadrillum_ore": "Gebändertes Quadrillum-Erz",
+  "block.realisticores.vein_quartz_truesilver_ore": "Gangquarz-Wahrsilber-Erz",
+  "block.realisticores.lake_aquarium_ore": "See-Aquarizium-Erz",
+  "block.realisticores.clinker_banglum_ore": "Klinker-Penglum-Erz",
+  "item.realisticores.raw_orichalcum": "Rohes Orichalcum",
+  "item.realisticores.raw_adamantite": "Rohes Adamantit",
+  "item.realisticores.raw_carmot": "Rohes Carmot",
+  "item.realisticores.raw_quadrillum": "Rohes Quadrillum",
+  "item.realisticores.raw_truesilver": "Rohes Wahrsilber",
+  "item.realisticores.raw_aquarium": "Rohes Aquarizium",
+  "item.realisticores.raw_banglum": "Rohes Penglum"
 }

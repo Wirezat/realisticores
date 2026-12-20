@@ -1,0 +1,14 @@
+{
+  "block": "realisticores:cap_carmot_ore",
+  "tags": [
+    "c:ores/carmot",
+    "mythicmetals:ores/carmot"
+  ],
+  "requires": [
+    "mythicmetals"
+  ],
+  "xp": [
+    0,
+    1
+  ]
+}
