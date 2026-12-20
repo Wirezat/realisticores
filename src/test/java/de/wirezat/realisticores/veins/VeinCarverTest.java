@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.wirezat.realisticores.TestOres;
 import de.wirezat.realisticores.greisen.DomeGrade;
 import de.wirezat.realisticores.indicator.IndicatorLook;
 import de.wirezat.realisticores.indicator.PlumePath;
@@ -45,10 +46,14 @@ class VeinCarverTest {
     }
 
     private static int hits(String ore, Zone zone, double grade, double shoot) {
+        return hits(ore, zone, grade, shoot, VeinShape.BOILING_DEPTH + 20);
+    }
+
+    private static int hits(String ore, Zone zone, double grade, double shoot, int depth) {
         List<VeinCarver.OreBlock> ores = VeinCarver.oreBlocks(on(Set.of(ore))).get(zone);
         int hits = 0;
         for (int i = 0; i < ROLLS; i++) {
-            hits += VeinCarver.ore(3L, district(grade), ores, zone, shoot, i, i % 97, i * 7) != null ? 1 : 0;
+            hits += VeinCarver.ore(3L, district(grade), ores, zone, shoot, depth, i, i % 97, i * 7) != null ? 1 : 0;
         }
         return hits;
     }
@@ -59,7 +64,7 @@ class VeinCarverTest {
         Map<Zone, Set<String>> expected = Map.of(
                 Zone.VEIN_TOP, Set.of("cinnabar", "stibnite"),
                 Zone.VEIN_BOILING, Set.of("vein_gold", "silver"),
-                Zone.VEIN_DEEP, Set.of("galena", "sphalerite", "silver"),
+                Zone.VEIN_DEEP, Set.of("truesilver", "galena", "sphalerite", "silver"),
                 Zone.SINTER, Set.of("cinnabar"),
                 Zone.BLEACHED, Set.of("cinnabar"),
                 Zone.ANDESITE, Set.of());
@@ -95,9 +100,28 @@ class VeinCarverTest {
     }
 
     @Test
+    void truesilverGetsRicherWithDepth() {
+        assertEquals(0.0, VeinCarver.deepening(VeinShape.BOILING_DEPTH));
+        assertEquals(1.0, VeinCarver.deepening(VeinShape.BOILING_DEPTH + 20), 1e-9);
+        assertEquals(2.0, VeinCarver.deepening(VeinShape.BOILING_DEPTH + 80));
+        int boiling = VeinShape.BOILING_DEPTH;
+        assertEquals(0, hits("truesilver", Zone.VEIN_DEEP, 1.0, 1.0, boiling));
+        assertEquals(2.0, hits("truesilver", Zone.VEIN_DEEP, 1.0, 1.0, boiling + 80)
+                / (double) hits("truesilver", Zone.VEIN_DEEP, 1.0, 1.0, boiling + 20), 0.3);
+    }
+
+    @Test
+    void missingModLeavesTheVeinQuartz() {
+        assertTrue(VeinCarver.oreBlocks(TestOres.minerals(OreVeins.ID, mod -> true)).get(Zone.VEIN_DEEP).stream()
+                .anyMatch(ore -> ore.mineral().ore().equals("truesilver")));
+        assertTrue(VeinCarver.oreBlocks(TestOres.minerals(OreVeins.ID, mod -> false)).get(Zone.VEIN_DEEP).stream()
+                .noneMatch(ore -> ore.mineral().ore().equals("truesilver")));
+    }
+
+    @Test
     void switchedOffOreLeavesTheHost() {
         for (int i = 0; i < 1000; i++) {
-            assertNull(VeinCarver.ore(5L, district(1.0), List.of(), Zone.SINTER, 1.0, i, 70, i * 3));
+            assertNull(VeinCarver.ore(5L, district(1.0), List.of(), Zone.SINTER, 1.0, 0, i, 70, i * 3));
         }
     }
 

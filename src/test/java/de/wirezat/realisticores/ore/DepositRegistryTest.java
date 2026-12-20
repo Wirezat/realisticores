@@ -33,7 +33,7 @@ class DepositRegistryTest {
     @Test
     void readsOreVeins() {
         Deposit veins = DepositRegistry.load().deposits().get("ore_veins");
-        assertEquals(List.of("cinnabar", "stibnite", "vein_gold", "silver", "galena", "sphalerite"),
+        assertEquals(List.of("cinnabar", "stibnite", "vein_gold", "silver", "truesilver", "galena", "sphalerite"),
                 veins.minerals().stream().map(Mineral::ore).toList());
         Mineral cinnabar = veins.minerals().get(0);
         assertEquals(List.of("VEIN_TOP", "SINTER", "BLEACHED"), cinnabar.zones());

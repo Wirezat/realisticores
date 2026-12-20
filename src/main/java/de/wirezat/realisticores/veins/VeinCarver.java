@@ -13,6 +13,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
@@ -26,6 +27,9 @@ public final class VeinCarver {
     private static final Map<String, Map<Zone, Double>> ZONE_FACTORS = Map.of(
             "cinnabar", Map.of(Zone.SINTER, 0.6, Zone.BLEACHED, 0.2),
             "silver", Map.of(Zone.VEIN_DEEP, 0.4));
+    private static final Set<String> DEEPENING = Set.of("truesilver");
+    private static final double DEEPENING_SPAN = 40.0;
+    private static final double DEEPENING_MAX = 2.0;
 
     private VeinCarver() {
     }
@@ -87,7 +91,8 @@ public final class VeinCarver {
                     Optional<VeinShape.Part> part = shape.partAt(column, x, y, z);
                     if (part.isPresent()) {
                         Zone zone = part.get().zone();
-                        BlockState ore = ore(seed, district, ores.get(zone), zone, part.get().shoot(), x, y, z);
+                        BlockState ore = ore(seed, district, ores.get(zone), zone, part.get().shoot(),
+                                surfaceY - y, x, y, z);
                         chunk.setBlockState(pos, ore != null ? ore : rock(zone), false);
                         changed = true;
                     }
@@ -225,7 +230,7 @@ public final class VeinCarver {
      * @return the block
      */
     private static BlockState sinterBlock(long seed, District district, List<OreBlock> ores, int x, int y, int z) {
-        BlockState ore = ore(seed, district, ores, Zone.SINTER, 1.0, x, y, z);
+        BlockState ore = ore(seed, district, ores, Zone.SINTER, 1.0, 0, x, y, z);
         return ore != null ? ore : rock(Zone.SINTER);
     }
 
@@ -237,18 +242,20 @@ public final class VeinCarver {
      * @param ores ore blocks of the zone
      * @param zone the zone
      * @param shoot ore shoot factor at the position
+     * @param depth blocks below the surface of the column
      * @param x world X
      * @param y world Y
      * @param z world Z
      * @return the ore block, null for plain rock
      */
-    static BlockState ore(long seed, District district, List<OreBlock> ores, Zone zone, double shoot, int x, int y,
-            int z) {
+    static BlockState ore(long seed, District district, List<OreBlock> ores, Zone zone, double shoot, int depth,
+            int x, int y, int z) {
         double taken = 0.0;
         for (OreBlock ore : ores) {
             ActiveMineral mineral = ore.mineral();
             double share = mineral.fraction() * ZONE_FACTORS.getOrDefault(mineral.ore(), Map.of())
-                    .getOrDefault(zone, 1.0) * (mineral.graded() ? district.grade() : 1.0) * shoot;
+                    .getOrDefault(zone, 1.0) * (mineral.graded() ? district.grade() : 1.0) * shoot
+                    * (DEEPENING.contains(mineral.ore()) ? deepening(depth) : 1.0);
             if (share <= 0.0) {
                 continue;
             }
@@ -258,6 +265,16 @@ public final class VeinCarver {
             taken += share;
         }
         return null;
+    }
+
+    /**
+     * Gives the factor on the share of ores that get richer with depth.
+     *
+     * @param depth blocks below the surface of the column
+     * @return 0 at the boiling depth, rising linearly to 2 within 40 blocks below it, 2 further down
+     */
+    static double deepening(int depth) {
+        return Math.clamp((depth - VeinShape.BOILING_DEPTH) / DEEPENING_SPAN * DEEPENING_MAX, 0.0, DEEPENING_MAX);
     }
 
     /**
