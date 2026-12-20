@@ -5,6 +5,7 @@ import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.beachplacer.BeachPlacer;
 import de.wirezat.realisticores.beachplacer.BeachPlacerConfig;
 import de.wirezat.realisticores.beachplacer.BeachYield;
+import de.wirezat.realisticores.client.PanScreen;
 import de.wirezat.realisticores.ore.Indicator;
 import de.wirezat.realisticores.placer.PlacerYield;
 import de.wirezat.realisticores.placer.Placers;
@@ -54,7 +55,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 
 /** The pan: washes sediment, measures its indicator grains and collects them. */
 public class PanItem extends Item {
-    static final int CAPACITY = 1000;
+    public static final int CAPACITY = 1000;
     static final int WASH_COST = 100;
 
     private static final int USE_TICKS = 60;
@@ -241,7 +242,10 @@ public class PanItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack pan = player.getItemInHand(hand);
         if (!canDip(level, player, pan)) {
-            return InteractionResultHolder.pass(pan);
+            if (level.isClientSide) {
+                PanScreen.open(pan, hand);
+            }
+            return InteractionResultHolder.sidedSuccess(pan, level.isClientSide);
         }
         setWater(pan, CAPACITY);
         playFill(player);
@@ -250,8 +254,7 @@ public class PanItem extends Item {
 
     @Override
     public Optional<TooltipComponent> getTooltipImage(ItemStack stack) {
-        return Optional.of(new PanTooltip(water(stack) * 100 / CAPACITY, Optional.ofNullable(stack.get(ModPan.LAST)),
-                stack.get(ModPan.LOOK), stack.getOrDefault(ModPan.CONTENT, Grains.NONE), 0));
+        return Optional.of(new PanTooltip(water(stack) * 100 / CAPACITY, 0));
     }
 
     @Override

@@ -16,7 +16,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
-/** Explains the enchantments on the pan's tooltip and stretches its picture to the tooltip's width. */
+/** Explains the enchantments and the overview on the pan's tooltip and stretches its picture to its width. */
 @EventBusSubscriber(modid = RealisticOres.MOD_ID, value = Dist.CLIENT)
 public final class PanTooltips {
     private static final Map<ResourceKey<Enchantment>, String> LINES = Map.of(
@@ -24,11 +24,13 @@ public final class PanTooltips {
             Enchantments.FORTUNE, "tooltip.realisticores.pan.fortune",
             Enchantments.SILK_TOUCH, "tooltip.realisticores.pan.silk_touch");
 
+    private static final String HINT_KEY = "tooltip.realisticores.pan.hint";
+
     private PanTooltips() {
     }
 
     /**
-     * Adds a line for each enchantment of a pan that changes its meaning on the pan.
+     * Adds a line for each enchantment of a pan that changes its meaning on the pan, then the hint to its overview.
      *
      * @param event the tooltip event
      */
@@ -40,6 +42,7 @@ public final class PanTooltips {
         event.getItemStack().getTagEnchantments().keySet().forEach(holder -> holder.unwrapKey()
                 .map(LINES::get)
                 .ifPresent(key -> event.getToolTip().add(Component.translatable(key).withStyle(ChatFormatting.GRAY))));
+        event.getToolTip().add(Component.translatable(HINT_KEY).withStyle(ChatFormatting.DARK_GRAY));
     }
 
     /**
@@ -56,6 +59,6 @@ public final class PanTooltips {
                 .mapToInt(Minecraft.getInstance().font::width).max().orElse(0);
         int textWidth = Math.min(widest, event.getScreenWidth() / 2);
         event.getTooltipElements().replaceAll(element -> element.mapRight(picture -> picture instanceof PanTooltip pan
-                ? new PanTooltip(pan.water(), pan.last(), pan.look(), pan.content(), textWidth) : picture));
+                ? new PanTooltip(pan.water(), textWidth) : picture));
     }
 }
