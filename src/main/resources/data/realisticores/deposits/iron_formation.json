@@ -4,6 +4,7 @@
     {"ore": "hematite", "zones": ["CAP"], "fraction": 0.30},
     {"ore": "siderite", "zones": ["TACONITE"], "fraction": 0.02,
      "blocks": {"TACONITE": "realisticores:taconite_siderite_ore"}},
+    {"ore": "quadrillum", "zones": ["TACONITE"], "fraction": 0.015},
     {"ore": "magnetite", "zones": ["TACONITE"], "fraction": 0.25},
     {"ore": "pyrolusite", "zones": ["MANGANESE_CAP"], "fraction": 0.54},
     {"ore": "braunite", "zones": ["MANGANESE"], "fraction": 0.36},

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.TestOres;
 import de.wirezat.realisticores.coal.CoalBasin;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositRegistry;
@@ -94,7 +95,7 @@ class EvaporiteCarverTest {
 
     @Test
     void readsEvaporiteBasin() {
-        assertEquals(Set.of("sylvite", "rock_salt", "native_sulfur", "emerald", "pyrite"),
+        assertEquals(Set.of("sylvite", "rock_salt", "carmot", "native_sulfur", "emerald", "pyrite"),
                 minerals(Set.of()).stream().map(ActiveMineral::ore).collect(Collectors.toSet()));
         assertEquals(Deposits.ALL.indexOf(CoalBasin.INSTANCE) - 1, Deposits.ALL.indexOf(EvaporiteBasin.INSTANCE));
     }
@@ -150,6 +151,35 @@ class EvaporiteCarverTest {
         assertEquals(0, count(off, ModBlocks.SYLVITE_ORE.get()));
         assertEquals(count(on, ModBlocks.SYLVITE_ORE.get()) + count(on, ModBlocks.ROCK_SALT.get()),
                 count(off, ModBlocks.ROCK_SALT.get()));
+    }
+
+    @Test
+    void carmotAppearsInTheCapRock() {
+        Evaporite b = basin(PARAMS);
+        ProtoChunk chunk = domeChunk(b);
+        new EvaporiteCarver(PARAMS, new EvaporiteGenerator(PARAMS), TestOres.minerals(EvaporiteBasin.ID, mod -> true))
+                .carve(chunk, SEED, PROBE);
+        assertTrue(count(chunk, ModBlocks.CAP_CARMOT_ORE.get()) > 0);
+    }
+
+    @Test
+    void missingModLeavesTheCapRock() {
+        Evaporite b = basin(PARAMS);
+        ProtoChunk on = domeChunk(b);
+        ProtoChunk off = domeChunk(b);
+        new EvaporiteCarver(PARAMS, new EvaporiteGenerator(PARAMS), TestOres.minerals(EvaporiteBasin.ID, mod -> true))
+                .carve(on, SEED, PROBE);
+        new EvaporiteCarver(PARAMS, new EvaporiteGenerator(PARAMS), TestOres.minerals(EvaporiteBasin.ID, mod -> false))
+                .carve(off, SEED, PROBE);
+        assertEquals(0, count(off, ModBlocks.CAP_CARMOT_ORE.get()));
+        int capOn = count(on, ModBlocks.CAP_CARMOT_ORE.get()) + count(on, ModBlocks.NATIVE_SULFUR_ORE.get())
+                + count(on, Blocks.CALCITE);
+        assertEquals(capOn, count(off, ModBlocks.NATIVE_SULFUR_ORE.get()) + count(off, Blocks.CALCITE));
+    }
+
+    private static ProtoChunk domeChunk(Evaporite b) {
+        SaltDome dome = b.domes().get(0);
+        return chunk(new ChunkPos(new BlockPos(dome.x(), 0, dome.z())));
     }
 
     @Test

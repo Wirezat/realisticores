@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.TestOres;
 import de.wirezat.realisticores.beachplacer.BeachPlacer;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositRegistry;
@@ -94,6 +95,10 @@ class SaltPanCarverTest {
         return new SaltPanCarver(PARAMS, new PanArea(PARAMS), minerals);
     }
 
+    private static SaltPanCarver carver(boolean modLoaded) {
+        return new SaltPanCarver(PARAMS, new PanArea(PARAMS), TestOres.minerals(SaltPan.ID, mod -> modLoaded));
+    }
+
     private static int count(ProtoChunk chunk, int y, Block block) {
         int found = 0;
         for (int x = 0; x < 16; x++) {
@@ -162,8 +167,8 @@ class SaltPanCarverTest {
 
     @Test
     void readsSaltPan() {
-        assertEquals(List.of("lithium_crust", "nitratine_crust", "salt_crust"), DepositRegistry.load().deposits()
-                .get(SaltPan.ID).minerals().stream().map(m -> m.ore()).toList());
+        assertEquals(List.of("lithium_crust", "nitratine_crust", "salt_crust", "carmot"),
+                DepositRegistry.load().deposits().get(SaltPan.ID).minerals().stream().map(m -> m.ore()).toList());
         assertEquals(List.of(SaltPan.INSTANCE, BeachPlacer.INSTANCE),
                 Deposits.ALL.subList(Deposits.ALL.size() - 2, Deposits.ALL.size()));
     }
@@ -180,7 +185,9 @@ class SaltPanCarverTest {
                     Block crust = chunk.getBlockState(top).getBlock();
                     if (isCrust(crust)) {
                         crusts++;
-                        assertTrue(chunk.getBlockState(top.below()).is(ModBlocks.GYPSUM.get()), top.toString());
+                        assertTrue(chunk.getBlockState(top.below()).is(ModBlocks.GYPSUM.get())
+                                || chunk.getBlockState(top.below()).is(ModBlocks.GYPSUM_CARMOT_ORE.get()),
+                                top.toString());
                     } else {
                         assertTrue(crust == Blocks.SAND, crust.toString());
                     }
@@ -188,6 +195,37 @@ class SaltPanCarverTest {
             }
         }
         assertTrue(crusts > 100, "crusts " + crusts);
+    }
+
+    @Test
+    void carmotAppearsInTheGypsum() {
+        SaltPanCarver carver = carver(true);
+        int carmot = 0;
+        for (int cx = 0; cx < 4; cx++) {
+            ProtoChunk chunk = chunk(new ChunkPos(cx, 0));
+            carver.carve(chunk, SEED, PROBE, SEA);
+            for (int y = GROUND - 8; y < GROUND; y++) {
+                carmot += count(chunk, y, ModBlocks.GYPSUM_CARMOT_ORE.get());
+            }
+        }
+        assertTrue(carmot > 0);
+    }
+
+    @Test
+    void missingModLeavesTheGypsum() {
+        SaltPanCarver on = carver(true);
+        SaltPanCarver off = carver(false);
+        for (int cx = 0; cx < 4; cx++) {
+            ProtoChunk withMod = chunk(new ChunkPos(cx, 0));
+            ProtoChunk without = chunk(new ChunkPos(cx, 0));
+            on.carve(withMod, SEED, PROBE, SEA);
+            off.carve(without, SEED, PROBE, SEA);
+            for (int y = GROUND - 8; y < GROUND; y++) {
+                assertEquals(0, count(without, y, ModBlocks.GYPSUM_CARMOT_ORE.get()));
+                assertEquals(count(withMod, y, ModBlocks.GYPSUM_CARMOT_ORE.get())
+                        + count(withMod, y, ModBlocks.GYPSUM.get()), count(without, y, ModBlocks.GYPSUM.get()));
+            }
+        }
     }
 
     @Test

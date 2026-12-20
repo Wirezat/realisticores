@@ -3,6 +3,7 @@
     {"ore": "sylvite", "zones": ["POTASH", "DOME_POTASH"], "fraction": 0.95, "replacement": "realisticores:rock_salt"},
     {"ore": "rock_salt", "zones": ["SALT", "DOME_SALT", "POTASH", "DOME_POTASH"], "fraction": 1.0,
      "replacement": "realisticores:anhydrite"},
+    {"ore": "carmot", "zones": ["CAP_CALCITE"], "fraction": 0.04},
     {"ore": "native_sulfur", "zones": ["CAP_CALCITE"], "fraction": 0.95, "replacement": "minecraft:calcite"},
     {"ore": "emerald", "zones": ["EMERALD_VEIN"], "fraction": 0.1, "replacement": "minecraft:calcite"},
     {"ore": "pyrite", "zones": ["VEIN_HALO"], "fraction": 0.05}

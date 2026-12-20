@@ -1,10 +1,12 @@
 package de.wirezat.realisticores.ironformation;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.mojang.serialization.Lifecycle;
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.TestOres;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.DepositRegistry;
 import de.wirezat.realisticores.ore.DepositSetup;
@@ -80,6 +82,11 @@ class IronFormationCarverTest {
 
     private static ProtoChunk carved(IronFormationParams params, FormationGenerator generator, int x, int z,
             Set<String> enabled) {
+        return carved(params, generator, x, z, minerals(enabled));
+    }
+
+    private static ProtoChunk carved(IronFormationParams params, FormationGenerator generator, int x, int z,
+            List<ActiveMineral> minerals) {
         BuiltInRegistries.BLOCK.bindTags(Map.of(
                 BlockTags.BASE_STONE_OVERWORLD, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.STONE)),
                 BlockTags.DIRT, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.DIRT),
@@ -104,7 +111,7 @@ class IronFormationCarverTest {
             }
         }
         Heightmap.primeHeightmaps(chunk, EnumSet.of(Heightmap.Types.OCEAN_FLOOR_WG, Heightmap.Types.WORLD_SURFACE_WG));
-        new IronFormationCarver(params, generator, minerals(enabled)).carve(chunk, SEED, FLAT);
+        new IronFormationCarver(params, generator, minerals).carve(chunk, SEED, FLAT);
         return chunk;
     }
 
@@ -141,6 +148,39 @@ class IronFormationCarverTest {
         ProtoChunk chunk = carved(far.getX(), far.getZ(), allOres());
         assertTrue(holds(chunk, ModBlocks.TACONITE.get(), -64, GROUND)
                 || holds(chunk, ModBlocks.JASPILITE.get(), -64, GROUND));
+    }
+
+    @Test
+    void quadrillumAppearsInTheTaconite() {
+        Formation formation = formation();
+        BlockPos deep = point(formation, 0.0, 40.0 / Math.tan(formation.dip()));
+        ProtoChunk chunk = carved(PARAMS, GENERATOR, deep.getX(), deep.getZ(),
+                TestOres.minerals(IronFormationDeposit.ID, mod -> true));
+        assertTrue(holds(chunk, ModBlocks.BANDED_QUADRILLUM_ORE.get(), -64, GROUND));
+    }
+
+    @Test
+    void missingModLeavesTheTaconite() {
+        Formation formation = formation();
+        BlockPos deep = point(formation, 0.0, 40.0 / Math.tan(formation.dip()));
+        ProtoChunk on = carved(PARAMS, GENERATOR, deep.getX(), deep.getZ(),
+                TestOres.minerals(IronFormationDeposit.ID, mod -> true));
+        ProtoChunk off = carved(PARAMS, GENERATOR, deep.getX(), deep.getZ(),
+                TestOres.minerals(IronFormationDeposit.ID, mod -> false));
+        assertEquals(0, count(off, ModBlocks.BANDED_QUADRILLUM_ORE.get()));
+        assertEquals(count(on, ModBlocks.BANDED_QUADRILLUM_ORE.get()) + count(on, ModBlocks.MAGNETITE_ORE.get())
+                + count(on, ModBlocks.TACONITE.get()),
+                count(off, ModBlocks.MAGNETITE_ORE.get()) + count(off, ModBlocks.TACONITE.get()));
+    }
+
+    private static int count(ProtoChunk chunk, Block wanted) {
+        int found = 0;
+        ChunkPos pos = chunk.getPos();
+        for (BlockPos block : BlockPos.betweenClosed(pos.getMinBlockX(), -64, pos.getMinBlockZ(), pos.getMaxBlockX(),
+                GROUND, pos.getMaxBlockZ())) {
+            found += chunk.getBlockState(block).is(wanted) ? 1 : 0;
+        }
+        return found;
     }
 
     @Test

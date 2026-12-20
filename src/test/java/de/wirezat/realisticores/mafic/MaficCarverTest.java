@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.TestOres;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.worldgen.CratonMask;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
@@ -59,6 +60,21 @@ class MaficCarverTest {
         IntrusionShape shape = new IntrusionShape(PARAMS);
         return new MaficCarver(PARAMS, generator, shape, new MaficHints(PARAMS, shape, !off.contains(
                 "intrusion_chromite"), !off.contains("titanomagnetite")), minerals(off));
+    }
+
+    private static MaficCarver carver(IntrusionGenerator generator, List<ActiveMineral> minerals) {
+        IntrusionShape shape = new IntrusionShape(PARAMS);
+        return new MaficCarver(PARAMS, generator, shape, new MaficHints(PARAMS, shape, true, true), minerals);
+    }
+
+    private static int count(ProtoChunk chunk, Block block) {
+        int found = 0;
+        ChunkPos pos = chunk.getPos();
+        for (BlockPos b : BlockPos.betweenClosed(pos.getMinBlockX(), -64, pos.getMinBlockZ(), pos.getMaxBlockX(),
+                GROUND, pos.getMaxBlockZ())) {
+            found += chunk.getBlockState(b).is(block) ? 1 : 0;
+        }
+        return found;
     }
 
     private static ProtoChunk chunk(ChunkPos pos) {
@@ -146,6 +162,29 @@ class MaficCarverTest {
                 assertTrue(hints.hint(intrusion, x, GROUND - SOIL, z) != MaficHints.Hint.CHROMITITE_PIECES);
             }
         }
+    }
+
+    @Test
+    void orichalcumAppearsInItsZone() {
+        IntrusionGenerator generator = generator();
+        Site s = site(generator);
+        ProtoChunk chunk = chunk(new ChunkPos(new BlockPos(s.x(), 0, s.z())));
+        carver(generator, TestOres.minerals(MaficIntrusion.ID, mod -> true)).carve(chunk, SEED, PROBE);
+        assertTrue(count(chunk, ModBlocks.PERIDOTITE_ORICHALCUM_ORE.get()) > 0);
+    }
+
+    @Test
+    void missingModLeavesTheZoneRock() {
+        IntrusionGenerator generator = generator();
+        Site s = site(generator);
+        ChunkPos pos = new ChunkPos(new BlockPos(s.x(), 0, s.z()));
+        ProtoChunk on = chunk(pos);
+        ProtoChunk off = chunk(pos);
+        carver(generator, TestOres.minerals(MaficIntrusion.ID, mod -> true)).carve(on, SEED, PROBE);
+        carver(generator, TestOres.minerals(MaficIntrusion.ID, mod -> false)).carve(off, SEED, PROBE);
+        assertEquals(0, count(off, ModBlocks.PERIDOTITE_ORICHALCUM_ORE.get()));
+        assertEquals(count(on, ModBlocks.PERIDOTITE_ORICHALCUM_ORE.get())
+                + count(on, ModBlocks.PERIDOTITE.get()), count(off, ModBlocks.PERIDOTITE.get()));
     }
 
     @Test

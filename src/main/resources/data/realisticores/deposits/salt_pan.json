@@ -3,6 +3,8 @@
     {"ore": "lithium_crust", "zones": ["CRUST_INLAND"], "fraction": 0.03, "replacement": "realisticores:salt_crust"},
     {"ore": "nitratine_crust", "zones": ["CRUST_INLAND"], "fraction": 0.03,
      "replacement": "realisticores:salt_crust"},
-    {"ore": "salt_crust", "zones": ["CRUST", "CRUST_INLAND"], "fraction": 1.0, "replacement": "minecraft:sand"}
+    {"ore": "salt_crust", "zones": ["CRUST", "CRUST_INLAND"], "fraction": 1.0, "replacement": "minecraft:sand"},
+    {"ore": "carmot", "zones": ["PAN_GYPSUM"], "fraction": 0.02,
+     "blocks": {"PAN_GYPSUM": "realisticores:gypsum_carmot_ore"}}
   ]
 }

@@ -4,6 +4,7 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.evaporite.EvaporiteGenerator;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.BlockIds;
+import de.wirezat.realisticores.ore.MineralRoll;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.List;
@@ -18,9 +19,13 @@ import net.minecraft.world.level.levelgen.Heightmap;
 
 /** Writes the salt pans into a chunk: a level crust over a thin gypsum layer, the ground brought to its height. */
 public final class SaltPanCarver {
+    private record GypsumOre(ActiveMineral mineral, BlockState block) {
+    }
+
     private final SaltPanField field;
     private final PanArea area;
     private final List<ActiveMineral> minerals;
+    private final List<GypsumOre> gypsumOres;
 
     /**
      * Creates the carver.
@@ -33,6 +38,9 @@ public final class SaltPanCarver {
         this.field = new SaltPanField(params);
         this.area = area;
         this.minerals = minerals;
+        this.gypsumOres = minerals.stream().filter(m -> m.zones().contains(SaltPan.PAN_GYPSUM))
+                .flatMap(m -> BlockIds.state(m.blockFor(SaltPan.PAN_GYPSUM)).map(b -> new GypsumOre(m, b)).stream())
+                .toList();
     }
 
     /**
@@ -130,7 +138,8 @@ public final class SaltPanCarver {
                 chunk.setBlockState(block.set(x, y, z), air, false);
             }
             for (int y = ground + 1; y <= top; y++) {
-                chunk.setBlockState(block.set(x, y, z), fill, false);
+                chunk.setBlockState(block.set(x, y, z), crust.isPresent() ? gypsum(seed, gypsum, x, y, z) : fill,
+                        false);
             }
             if (crust.isEmpty()) {
                 return top != ground;
@@ -141,10 +150,29 @@ public final class SaltPanCarver {
                 if (!host(chunk.getBlockState(block.set(x, y, z)))) {
                     break;
                 }
-                chunk.setBlockState(block, gypsum, false);
+                chunk.setBlockState(block, gypsum(seed, gypsum, x, y, z), false);
             }
             return true;
         });
+    }
+
+    /**
+     * Picks the block of one gypsum position under the crust: the first gypsum ore that hits, else gypsum.
+     *
+     * @param seed world seed
+     * @param gypsum the gypsum block
+     * @param x world X
+     * @param y world Y
+     * @param z world Z
+     * @return ore or gypsum block
+     */
+    private BlockState gypsum(long seed, BlockState gypsum, int x, int y, int z) {
+        for (GypsumOre ore : gypsumOres) {
+            if (MineralRoll.roll(seed, ore.mineral().ore(), x, y, z) < ore.mineral().fraction()) {
+                return ore.block();
+            }
+        }
+        return gypsum;
     }
 
     /**
