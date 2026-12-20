@@ -20,7 +20,7 @@ public final class CoalBasin implements DepositType {
     private static final int SEARCH_LIMIT = 100000;
     private static final Set<String> ZONES = Stream.concat(Stream.concat(Stream.of(Rank.values()).map(Rank::name),
             Stream.of(Rock.values()).filter(rock -> rock != Rock.SEAM).map(Rock::name)),
-            Stream.of(CoalCarver.SEAM_FIRE))
+            Stream.of(CoalCarver.SEAM_FIRE, CoalCarver.CLINKER, CoalCarver.BURNING_SEAM))
             .collect(Collectors.toUnmodifiableSet());
 
     private CoalBasin() {

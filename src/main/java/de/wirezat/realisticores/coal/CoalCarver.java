@@ -24,6 +24,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public final class CoalCarver {
     private static final int SOIL_DEPTH = 4;
     static final String SEAM_FIRE = "SEAM_FIRE";
+    static final String CLINKER = "CLINKER";
+    static final String BURNING_SEAM = "BURNING_SEAM";
     private static final int SOIL_SEARCH = 8;
 
     private CoalCarver() {
@@ -61,8 +63,10 @@ public final class CoalCarver {
             Optional<BlockState> seam = seamBlocks.get(column.get().rank());
             write(chunk, seed, x, z, surfaceY, column.get(), seam, model.isOutcrop(seed, x, z), accents);
             if (burns(chunk, seed, column.get(), x, z, surfaceY)) {
-                burn(chunk, seed, x, z, surfaceY, column.get(), coal ? seam : Optional.empty(),
-                        accents.get(SEAM_FIRE));
+                burn(chunk, seed, x, z, surfaceY, Coal.params().accessories().fireDepth(),
+                        (column.get().rank() == Rank.LIGNITE ? ModBlocks.BURNING_LIGNITE_SEAM
+                                : ModBlocks.BURNING_COAL_SEAM).get().defaultBlockState(),
+                        coal ? seam : Optional.empty(), accents);
             } else if (coal && Coal.surface().soil(seed, column.get(), surfaceY, x, z)) {
                 writeSoil(chunk, x, z, surfaceY, column.get().rank() == Rank.LIGNITE);
             }
@@ -70,7 +74,7 @@ public final class CoalCarver {
         });
     }
 
-    private record Accent(String ore, BlockState block, double fraction) {
+    record Accent(String ore, BlockState block, double fraction) {
     }
 
     /**
@@ -79,7 +83,7 @@ public final class CoalCarver {
      * @param minerals accompanying minerals
      * @return block, ore and share by zone name; minerals whose block is missing are left out
      */
-    private static Map<String, Accent> accents(List<ActiveMineral> minerals) {
+    static Map<String, Accent> accents(List<ActiveMineral> minerals) {
         Map<String, Accent> accents = new HashMap<>();
         for (ActiveMineral mineral : minerals) {
             for (String zone : mineral.zones()) {
@@ -221,36 +225,54 @@ public final class CoalCarver {
     }
 
     /**
-     * Sets the top of a column on fire: the seam burns, the rock around it turns to clinker with a crust on top.
+     * Sets the top of a column on fire: the seam burns, the rock around it turns to clinker with a crust on top;
+     * nodules of the fire accents replace part of both.
      *
      * @param chunk the chunk
      * @param seed world seed
      * @param x world X
      * @param z world Z
      * @param surfaceY Y of the surface
-     * @param column the column
+     * @param depth blocks below and including the surface that burn
+     * @param burning block of the burning seam
      * @param seam seam block, empty if its coal is off
-     * @param crust crust accent, null while sal ammoniac is off
+     * @param accents accents by zone; {@code SEAM_FIRE}, {@code CLINKER} and {@code BURNING_SEAM} are used
      */
-    private static void burn(ChunkAccess chunk, long seed, int x, int z, int surfaceY, SeamColumn column,
-            Optional<BlockState> seam, Accent crust) {
-        BlockState burning = (column.rank() == Rank.LIGNITE ? ModBlocks.BURNING_LIGNITE_SEAM
-                : ModBlocks.BURNING_COAL_SEAM).get().defaultBlockState();
+    static void burn(ChunkAccess chunk, long seed, int x, int z, int surfaceY, int depth, BlockState burning,
+            Optional<BlockState> seam, Map<String, Accent> accents) {
         BlockState clinker = ModBlocks.CLINKER.get().defaultBlockState();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        int depth = Coal.params().accessories().fireDepth();
+        boolean clinkerTop = false;
         for (int y = surfaceY; y > surfaceY - depth; y--) {
             BlockState old = chunk.getBlockState(pos.set(x, y, z));
             if (seam.isPresent() && old == seam.get()) {
-                chunk.setBlockState(pos, burning, false);
+                chunk.setBlockState(pos, fireNodule(seed, accents.get(BURNING_SEAM), burning, x, y, z), false);
             } else if (old.is(BlockTags.BASE_STONE_OVERWORLD) || old.is(BlockTags.DIRT) || isBasinRock(old)) {
-                chunk.setBlockState(pos, clinker, false);
+                chunk.setBlockState(pos, fireNodule(seed, accents.get(CLINKER), clinker, x, y, z), false);
+                clinkerTop |= y == surfaceY;
             }
         }
-        if (crust != null && chunk.getBlockState(pos.set(x, surfaceY, z)) == clinker
+        Accent crust = accents.get(SEAM_FIRE);
+        if (crust != null && clinkerTop
                 && MineralRoll.roll(seed, crust.ore(), x, surfaceY, z) < crust.fraction()) {
             chunk.setBlockState(pos, crust.block(), false);
         }
+    }
+
+    /**
+     * Rolls an accent for one burnt block.
+     *
+     * @param seed world seed
+     * @param accent the accent, null while its ore is off
+     * @param burnt block placed when the accent misses
+     * @param x world X
+     * @param y world Y
+     * @param z world Z
+     * @return the accent block on a hit, else the burnt block
+     */
+    private static BlockState fireNodule(long seed, Accent accent, BlockState burnt, int x, int y, int z) {
+        return accent != null && MineralRoll.roll(seed, accent.ore(), x, y, z) < accent.fraction() ? accent.block()
+                : burnt;
     }
 
     /**
