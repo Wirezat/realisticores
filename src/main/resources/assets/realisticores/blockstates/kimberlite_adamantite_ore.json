@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/kimberlite_adamantite_ore"
+      },
+      {
+        "model": "realisticores:block/kimberlite_adamantite_ore_1"
+      },
+      {
+        "model": "realisticores:block/kimberlite_adamantite_ore_2"
+      },
+      {
+        "model": "realisticores:block/kimberlite_adamantite_ore_3"
+      }
+    ]
+  }
+}

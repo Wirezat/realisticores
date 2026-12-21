@@ -15,6 +15,7 @@
     {"id": "diamond", "item": "realisticores:natural_diamond", "length": 150.0, "peak": 0.02, "pitch": 1.8,
      "placer": {"share": 0.03, "yield": [1, 1], "ore": "diamond"}},
     {"id": "adamantite", "item": "realisticores:raw_adamantite", "length": 150.0, "peak": 0.02, "pitch": 1.8,
-     "placer": {"share": 0.003, "yield": [1, 1], "ore": "adamantite"}}
+     "placer": {"share": 0.003, "yield": [1, 1], "ore": "adamantite"},
+     "look": {"by": "way", "sprites": ["adamantite_angular", "adamantite_rounded"]}}
   ]
 }

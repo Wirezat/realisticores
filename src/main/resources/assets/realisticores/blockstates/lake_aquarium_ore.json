@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/lake_aquarium_ore"
+      },
+      {
+        "model": "realisticores:block/lake_aquarium_ore_1"
+      },
+      {
+        "model": "realisticores:block/lake_aquarium_ore_2"
+      },
+      {
+        "model": "realisticores:block/lake_aquarium_ore_3"
+      }
+    ]
+  }
+}

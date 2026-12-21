@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/gypsum_carmot_ore"
+      },
+      {
+        "model": "realisticores:block/gypsum_carmot_ore_1"
+      },
+      {
+        "model": "realisticores:block/gypsum_carmot_ore_2"
+      },
+      {
+        "model": "realisticores:block/gypsum_carmot_ore_3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/clinker_banglum_ore"
+      },
+      {
+        "model": "realisticores:block/clinker_banglum_ore_1"
+      },
+      {
+        "model": "realisticores:block/clinker_banglum_ore_2"
+      },
+      {
+        "model": "realisticores:block/clinker_banglum_ore_3"
+      }
+    ]
+  }
+}
