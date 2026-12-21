@@ -140,6 +140,8 @@
     "realisticores:banded_quadrillum_ore",
     "realisticores:vein_quartz_truesilver_ore",
     "realisticores:clinker_banglum_ore",
+    "realisticores:morkite_budding_coal",
+    "realisticores:morkite_budding_anthracite",
     "realisticores:kimberlite",
     "realisticores:kimberlite_breccia",
     "realisticores:volcaniclastic_kimberlite",
@@ -172,6 +174,10 @@
     "realisticores:gypsum",
     "realisticores:gabbro",
     "realisticores:norite",
-    "realisticores:pyrrhotite"
+    "realisticores:pyrrhotite",
+    "realisticores:small_morkite_bud",
+    "realisticores:medium_morkite_bud",
+    "realisticores:large_morkite_bud",
+    "realisticores:morkite_cluster"
   ]
 }

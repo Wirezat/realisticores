@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "realisticores:block/morkite_budding_coal_top",
+    "side": "realisticores:block/morkite_budding_coal",
+    "top": "realisticores:block/morkite_budding_coal_top"
+  }
+}

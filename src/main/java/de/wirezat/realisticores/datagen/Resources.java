@@ -370,7 +370,12 @@ final class Resources {
                     List.of("ores/mythril", "mythicmetals:ores/mythril", "ores/mithril"), Tier.IRON, true),
             new Ore(ModBlocks.LAKE_AQUARIUM_ORE, ModItems.RAW_AQUARIUM, 1, fantasy("aquarium"), Tier.ANY,
                     Tool.SHOVEL, true),
-            new Ore(ModBlocks.CLINKER_BANGLUM_ORE, ModItems.RAW_BANGLUM, 1, fantasy("banglum"), Tier.ANY, true));
+            new Ore(ModBlocks.CLINKER_BANGLUM_ORE, ModItems.RAW_BANGLUM, 1, fantasy("banglum"), Tier.ANY, true),
+            new Ore(ModBlocks.MORKITE_BUDDING_COAL, ModItems.MORKITE_CRYSTAL, 1, fantasy("morkite"), Tier.ANY, true),
+            new Ore(ModBlocks.MORKITE_BUDDING_ANTHRACITE, ModItems.MORKITE_CRYSTAL, 1, fantasy("morkite"), Tier.STONE,
+                    true),
+            new Ore(ModBlocks.PROMETHEUM_ROOT_SOIL, ModItems.RAW_PROMETHEUM, 1, fantasy("prometheum"), Tier.ANY,
+                    Tool.SHOVEL, false));
 
     static final List<Raw> RAWS = List.of(
             new Raw(ModItems.RAW_ORICHALCUM, fantasy("raw_materials", "orichalcum")),
@@ -380,7 +385,9 @@ final class Resources {
             new Raw(ModItems.RAW_TRUESILVER, List.of("raw_materials/mythril", "mythicmetals:raw_materials/mythril",
                     "raw_materials/mithril")),
             new Raw(ModItems.RAW_AQUARIUM, fantasy("raw_materials", "aquarium")),
-            new Raw(ModItems.RAW_BANGLUM, fantasy("raw_materials", "banglum")));
+            new Raw(ModItems.RAW_BANGLUM, fantasy("raw_materials", "banglum")),
+            new Raw(ModItems.RAW_PROMETHEUM, fantasy("raw_materials", "prometheum")),
+            new Raw(ModItems.MORKITE_CRYSTAL, List.of("mythicmetals:morkite")));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -457,7 +464,8 @@ final class Resources {
                 ModBlocks.SULFUR_BLOCK, ModBlocks.LITHIUM_SALT_BLOCK, ModBlocks.NITRATINE_BLOCK, ModBlocks.ZIRCON_BLOCK,
                 ModBlocks.MONAZITE_BLOCK, ModBlocks.SPERRYLITE_BLOCK, ModBlocks.PENTLANDITE_BLOCK,
                 ModBlocks.COBALTITE_BLOCK, ModBlocks.TITANOMAGNETITE_BLOCK, ModBlocks.NATIVE_PLATINUM_BLOCK,
-                ModBlocks.OSMIRIDIUM_BLOCK, ModBlocks.RAW_OSMIUM_BLOCK, ModBlocks.RAW_IRIDIUM_BLOCK);
+                ModBlocks.OSMIRIDIUM_BLOCK, ModBlocks.RAW_OSMIUM_BLOCK, ModBlocks.RAW_IRIDIUM_BLOCK,
+                ModBlocks.PROMETHEUM_ROOT_SOIL);
     }
 
     /**

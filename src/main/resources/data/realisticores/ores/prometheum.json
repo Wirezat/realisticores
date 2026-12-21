@@ -1,0 +1,14 @@
+{
+  "block": "realisticores:prometheum_root_soil",
+  "tags": [
+    "c:ores/prometheum",
+    "mythicmetals:ores/prometheum"
+  ],
+  "requires": [
+    "mythicmetals"
+  ],
+  "xp": [
+    0,
+    1
+  ]
+}

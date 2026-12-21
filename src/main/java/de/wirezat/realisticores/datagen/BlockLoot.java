@@ -4,9 +4,11 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.coal.CoalPiecesBlock;
+import de.wirezat.realisticores.fantasy.PrometheumTuberBlock;
 import de.wirezat.realisticores.placer.Placers;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Stream;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
@@ -80,7 +82,11 @@ final class BlockLoot extends BlockLootSubProvider {
                 ModBlocks.BLACKBAND_IRONSTONE.get(), ModBlocks.MARBLE_LAPIS_ORE.get(),
                 ModBlocks.VEIN_QUARTZ_CINNABAR_ORE.get(), ModBlocks.SINTER_CINNABAR_ORE.get(),
                 ModBlocks.BLEACHED_ANDESITE_CINNABAR_ORE.get(), ModBlocks.ASBOLANE_ORE.get());
-        Resources.ORES.stream().filter(ore -> !special.contains(ore.block().get()))
+        Set<Block> mothers = Set.of(ModBlocks.MORKITE_BUDDING_COAL.get(), ModBlocks.MORKITE_BUDDING_ANTHRACITE.get(),
+                ModBlocks.PROMETHEUM_ROOT_SOIL.get());
+        mothers.forEach(block -> add(block, noDrop()));
+        Resources.ORES.stream()
+                .filter(ore -> !special.contains(ore.block().get()) && !mothers.contains(ore.block().get()))
                 .forEach(ore -> add(ore.block().get(), block -> oreDrop(block, ore)));
         add(ModBlocks.MARBLE_LAPIS_ORE.get(), this::createLapisOreDrops);
         add(ModBlocks.VEIN_QUARTZ_CINNABAR_ORE.get(), this::createRedstoneOreDrops);
@@ -96,9 +102,46 @@ final class BlockLoot extends BlockLootSubProvider {
                         .when(doesNotHaveSilkTouch())
                         .when(LootItemRandomChanceCondition.randomChance(BLACKBAND_COAL_CHANCE))
                         .when(ExplosionCondition.survivesExplosion())));
+        Stream.of(ModBlocks.SMALL_MORKITE_BUD, ModBlocks.MEDIUM_MORKITE_BUD, ModBlocks.LARGE_MORKITE_BUD)
+                .forEach(bud -> add(bud.get(), this::createSilkTouchOnlyTable));
+        add(ModBlocks.MORKITE_CLUSTER.get(), this::cluster);
+        add(ModBlocks.PROMETHEUM_TUBER.get(), this::tuber);
         for (CoalPiecesBlock pieces : ModBlocks.coalPieces()) {
             add(pieces, this::pieces);
         }
+    }
+
+    /**
+     * Builds the table of the morkite cluster like the amethyst cluster: itself with silk touch, four crystals with
+     * fortune for a cluster harvesting tool, two otherwise.
+     *
+     * @param block the cluster
+     * @return the loot table
+     */
+    private LootTable.Builder cluster(Block block) {
+        Item crystal = ModItems.MORKITE_CRYSTAL.get();
+        return createSilkTouchDispatchTable(block, LootItem.lootTableItem(crystal)
+                .apply(SetItemCountFunction.setCount(ConstantValue.exactly(4.0F)))
+                .apply(ApplyBonusCount.addOreBonusCount(
+                        registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE)))
+                .when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ItemTags.CLUSTER_MAX_HARVESTABLES)))
+                .otherwise(applyExplosionDecay(block, LootItem.lootTableItem(crystal)
+                        .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2.0F))))));
+    }
+
+    /**
+     * Builds the table of the prometheum tuber: one raw prometheum, only when fully grown.
+     *
+     * @param block the tuber
+     * @return the loot table
+     */
+    private LootTable.Builder tuber(Block block) {
+        return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1.0F))
+                .add(LootItem.lootTableItem(ModItems.RAW_PROMETHEUM.get()))
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block).setProperties(
+                        StatePropertiesPredicate.Builder.properties().hasProperty(PrometheumTuberBlock.AGE,
+                                PrometheumTuberBlock.MAX_AGE)))
+                .when(ExplosionCondition.survivesExplosion()));
     }
 
     /**

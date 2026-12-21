@@ -6,6 +6,9 @@ import de.wirezat.realisticores.coal.BurningSeamBlock;
 import de.wirezat.realisticores.coal.CoalPiecesBlock;
 import de.wirezat.realisticores.coal.CoalyDirtBlock;
 import de.wirezat.realisticores.coal.CoalyGrassBlock;
+import de.wirezat.realisticores.fantasy.BuddingMorkiteBlock;
+import de.wirezat.realisticores.fantasy.PrometheumRootSoilBlock;
+import de.wirezat.realisticores.fantasy.PrometheumTuberBlock;
 import de.wirezat.realisticores.ore.OreDefinition;
 import de.wirezat.realisticores.press.CrystalPressBlock;
 import java.util.ArrayList;
@@ -17,6 +20,7 @@ import net.minecraft.util.ColorRGBA;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.AmethystClusterBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColoredFallingBlock;
@@ -521,6 +525,32 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> CLINKER_BANGLUM_ORE = registerOre("clinker_banglum_ore", "banglum",
             BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.TERRACOTTA_ORANGE)
                     .strength(2.0F, 5.0F));
+    public static final DeferredBlock<BuddingMorkiteBlock> MORKITE_BUDDING_COAL = withItem("morkite_budding_coal",
+            BuddingMorkiteBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_ORE)
+                    .mapColor(MapColor.COLOR_BLACK).randomTicks().pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<BuddingMorkiteBlock> MORKITE_BUDDING_ANTHRACITE =
+            withItem("morkite_budding_anthracite", BuddingMorkiteBlock::new,
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_ORE).mapColor(MapColor.COLOR_BLACK)
+                            .strength(4.0F, 4.0F).randomTicks().pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<AmethystClusterBlock> SMALL_MORKITE_BUD = withItem("small_morkite_bud",
+            props -> new AmethystClusterBlock(3.0F, 4.0F, props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SMALL_AMETHYST_BUD));
+    public static final DeferredBlock<AmethystClusterBlock> MEDIUM_MORKITE_BUD = withItem("medium_morkite_bud",
+            props -> new AmethystClusterBlock(4.0F, 3.0F, props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.MEDIUM_AMETHYST_BUD));
+    public static final DeferredBlock<AmethystClusterBlock> LARGE_MORKITE_BUD = withItem("large_morkite_bud",
+            props -> new AmethystClusterBlock(5.0F, 3.0F, props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.LARGE_AMETHYST_BUD));
+    public static final DeferredBlock<AmethystClusterBlock> MORKITE_CLUSTER = withItem("morkite_cluster",
+            props -> new AmethystClusterBlock(7.0F, 3.0F, props),
+            BlockBehaviour.Properties.ofFullCopy(Blocks.AMETHYST_CLUSTER));
+    public static final DeferredBlock<PrometheumRootSoilBlock> PROMETHEUM_ROOT_SOIL =
+            withItem("prometheum_root_soil", PrometheumRootSoilBlock::new, BlockBehaviour.Properties
+                    .ofFullCopy(Blocks.ROOTED_DIRT).randomTicks().pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<PrometheumTuberBlock> PROMETHEUM_TUBER = BLOCKS.registerBlock(
+            "prometheum_tuber", PrometheumTuberBlock::new, BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_CYAN).sound(SoundType.HANGING_ROOTS).instabreak().noCollission()
+                    .noOcclusion().pushReaction(PushReaction.DESTROY));
     public static final DeferredBlock<CoalPiecesBlock> CHROMITITE_PIECES =
             registerPieces("chromitite_pieces", MapColor.COLOR_BLACK, ModItems.CHROMITE);
     public static final DeferredBlock<CoalPiecesBlock> MAGNETITITE_PIECES =

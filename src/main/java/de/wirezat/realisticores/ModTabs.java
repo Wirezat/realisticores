@@ -180,6 +180,10 @@ public final class ModTabs {
         items.put("truesilver", List.of(ModBlocks.VEIN_QUARTZ_TRUESILVER_ORE, ModItems.RAW_TRUESILVER));
         items.put("aquarium", List.of(ModBlocks.LAKE_AQUARIUM_ORE, ModItems.RAW_AQUARIUM));
         items.put("banglum", List.of(ModBlocks.CLINKER_BANGLUM_ORE, ModItems.RAW_BANGLUM));
+        items.put("morkite", List.of(ModBlocks.MORKITE_BUDDING_COAL, ModBlocks.MORKITE_BUDDING_ANTHRACITE,
+                ModBlocks.SMALL_MORKITE_BUD, ModBlocks.MEDIUM_MORKITE_BUD, ModBlocks.LARGE_MORKITE_BUD,
+                ModBlocks.MORKITE_CLUSTER, ModItems.MORKITE_CRYSTAL));
+        items.put("prometheum", List.of(ModBlocks.PROMETHEUM_ROOT_SOIL, ModItems.RAW_PROMETHEUM));
         return items;
     }
 

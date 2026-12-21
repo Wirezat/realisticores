@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.datagen;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -44,5 +45,29 @@ class FantasyDataTest {
         }
         assertTrue(data("c/tags/item/raw_materials/mithril").contains("realisticores:raw_truesilver"));
         assertTrue(data("c/tags/block/ores/mithril").contains("realisticores:vein_quartz_truesilver_ore"));
+    }
+
+    @Test
+    void motherBlocksDropNothing() throws IOException {
+        for (String block : List.of("morkite_budding_coal", "morkite_budding_anthracite", "prometheum_root_soil")) {
+            assertFalse(data("realisticores/loot_table/blocks/" + block).contains("pools"), block);
+        }
+    }
+
+    @Test
+    void clusterGivesCrystalAndTuberGivesRawOnlyWhenRipe() throws IOException {
+        assertTrue(data("realisticores/loot_table/blocks/morkite_cluster").contains("realisticores:morkite_crystal"));
+        String tuber = data("realisticores/loot_table/blocks/prometheum_tuber");
+        assertTrue(tuber.contains("realisticores:raw_prometheum"));
+        assertTrue(tuber.contains("\"age\": \"2\""), tuber);
+    }
+
+    @Test
+    void growingOresHaveTags() throws IOException {
+        assertTrue(data("mythicmetals/tags/item/morkite").contains("realisticores:morkite_crystal"));
+        assertTrue(data("c/tags/item/raw_materials/prometheum").contains("realisticores:raw_prometheum"));
+        assertTrue(data("mythicmetals/tags/item/raw_materials/prometheum").contains("realisticores:raw_prometheum"));
+        assertTrue(data("c/tags/block/ores/morkite").contains("realisticores:morkite_budding_coal"));
+        assertTrue(data("mythicmetals/tags/block/ores/prometheum").contains("realisticores:prometheum_root_soil"));
     }
 }

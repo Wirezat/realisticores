@@ -77,6 +77,8 @@ public final class ModItems {
     public static final DeferredItem<Item> RAW_TRUESILVER = ITEMS.registerSimpleItem("raw_truesilver");
     public static final DeferredItem<Item> RAW_AQUARIUM = ITEMS.registerSimpleItem("raw_aquarium");
     public static final DeferredItem<Item> RAW_BANGLUM = ITEMS.registerSimpleItem("raw_banglum");
+    public static final DeferredItem<Item> MORKITE_CRYSTAL = ITEMS.registerSimpleItem("morkite_crystal");
+    public static final DeferredItem<Item> RAW_PROMETHEUM = ITEMS.registerSimpleItem("raw_prometheum");
     public static final DeferredItem<Item> OCHRE = ITEMS.registerSimpleItem("ochre");
     public static final DeferredItem<Item> WAD = ITEMS.registerSimpleItem("wad");
     public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");

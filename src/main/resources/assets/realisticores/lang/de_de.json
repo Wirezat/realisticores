@@ -365,5 +365,15 @@
   "item.realisticores.raw_quadrillum": "Rohes Quadrillum",
   "item.realisticores.raw_truesilver": "Rohes Wahrsilber",
   "item.realisticores.raw_aquarium": "Rohes Aquarizium",
-  "item.realisticores.raw_banglum": "Rohes Penglum"
+  "item.realisticores.raw_banglum": "Rohes Penglum",
+  "block.realisticores.morkite_budding_coal": "Knospende Morkite-Steinkohle",
+  "block.realisticores.morkite_budding_anthracite": "Knospender Morkite-Anthrazit",
+  "block.realisticores.small_morkite_bud": "Kleine Morkite-Knospe",
+  "block.realisticores.medium_morkite_bud": "Mittlere Morkite-Knospe",
+  "block.realisticores.large_morkite_bud": "Große Morkite-Knospe",
+  "block.realisticores.morkite_cluster": "Morkite-Cluster",
+  "block.realisticores.prometheum_root_soil": "Prometheum-Wurzelerde",
+  "block.realisticores.prometheum_tuber": "Prometheum-Knolle",
+  "item.realisticores.morkite_crystal": "Morkite-Kristall",
+  "item.realisticores.raw_prometheum": "Rohes Prometheum"
 }

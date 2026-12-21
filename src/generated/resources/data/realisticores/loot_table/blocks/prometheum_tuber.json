@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "block": "realisticores:prometheum_tuber",
+          "condition": "minecraft:block_state_property",
+          "properties": {
+            "age": "2"
+          }
+        },
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "realisticores:raw_prometheum"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "realisticores:blocks/prometheum_tuber"
+}

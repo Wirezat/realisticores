@@ -365,5 +365,15 @@
   "item.realisticores.raw_quadrillum": "Raw Quadrillum",
   "item.realisticores.raw_truesilver": "Raw Truesilver",
   "item.realisticores.raw_aquarium": "Raw Aquarium",
-  "item.realisticores.raw_banglum": "Raw Banglum"
+  "item.realisticores.raw_banglum": "Raw Banglum",
+  "block.realisticores.morkite_budding_coal": "Budding Morkite Coal",
+  "block.realisticores.morkite_budding_anthracite": "Budding Morkite Anthracite",
+  "block.realisticores.small_morkite_bud": "Small Morkite Bud",
+  "block.realisticores.medium_morkite_bud": "Medium Morkite Bud",
+  "block.realisticores.large_morkite_bud": "Large Morkite Bud",
+  "block.realisticores.morkite_cluster": "Morkite Cluster",
+  "block.realisticores.prometheum_root_soil": "Prometheum Root Soil",
+  "block.realisticores.prometheum_tuber": "Prometheum Tuber",
+  "item.realisticores.morkite_crystal": "Morkite Crystal",
+  "item.realisticores.raw_prometheum": "Raw Prometheum"
 }
