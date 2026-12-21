@@ -54,6 +54,16 @@ public final class Placers {
     }
 
     /**
+     * Tells whether a mineral has placer blocks.
+     *
+     * @param mineral indicator id
+     * @return true if it forms a placer in gravel or sand
+     */
+    public static boolean forms(String mineral) {
+        return ENTRIES.stream().anyMatch(entry -> entry.mineral().equals(mineral));
+    }
+
+    /**
      * Finds the placer of a mineral in a host.
      *
      * @param mineral indicator id

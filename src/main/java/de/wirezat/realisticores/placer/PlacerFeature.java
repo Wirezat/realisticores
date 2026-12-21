@@ -16,6 +16,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ChunkPos;
@@ -58,7 +59,8 @@ public class PlacerFeature extends Feature<NoneFeatureConfiguration> {
         }
         int centreX = chunk.getMiddleBlockX();
         int centreZ = chunk.getMiddleBlockZ();
-        List<PlacerSite.Chance> chances = chances(trails, centreX, centreZ, params);
+        List<PlacerSite.Chance> chances = chances(trails, OreConfig.resolved()::indicatorsOff, centreX, centreZ,
+                params);
         if (chances.isEmpty()) {
             return false;
         }
@@ -97,12 +99,13 @@ public class PlacerFeature extends Feature<NoneFeatureConfiguration> {
      * Gives the indicators of a deposit that form placers, worked out once per deposit.
      *
      * @param deposit deposit id
-     * @return indicators with placer data
+     * @return indicators with placer data and placer blocks
      */
     private static List<Indicator> placers(String deposit) {
         return PLACERS.computeIfAbsent(deposit, id -> {
             Deposit data = OreConfig.registry().deposits().get(id);
-            return data == null ? List.of() : data.indicators().stream().filter(i -> i.placer().isPresent()).toList();
+            return data == null ? List.of() : data.indicators().stream()
+                    .filter(i -> i.placer().isPresent() && Placers.forms(i.id())).toList();
         });
     }
 
@@ -110,18 +113,19 @@ public class PlacerFeature extends Feature<NoneFeatureConfiguration> {
      * Rates every placer mineral at the chunk centre, keeping the best trail per mineral.
      *
      * @param trails trails touching the chunk
+     * @param off indicator ids whose placer ore is switched off, by deposit id
      * @param x centre X
      * @param z centre Z
      * @param params placer settings
      * @return chances above zero
      */
-    private static List<PlacerSite.Chance> chances(List<PlacerTrail> trails, int x, int z, PlacerParams params) {
-        OreConfig.Resolved config = OreConfig.resolved();
+    static List<PlacerSite.Chance> chances(List<PlacerTrail> trails, Function<String, Set<String>> off, int x, int z,
+            PlacerParams params) {
         Map<String, PlacerSite.Chance> best = new HashMap<>();
         for (PlacerTrail trail : trails) {
-            Set<String> off = config.indicatorsOff(trail.deposit());
+            Set<String> offHere = off.apply(trail.deposit());
             for (Indicator indicator : placers(trail.deposit())) {
-                boolean oreOn = !off.contains(indicator.id());
+                boolean oreOn = !offHere.contains(indicator.id());
                 PlacerSite.Chance chance = PlacerSite.Chance.of(indicator.id(), trail.density(indicator.id(), x, z),
                         indicator.placer().orElseThrow().share(), oreOn, trail.params().maxSeaDepth(), params);
                 if (chance.value() > 0.0) {
