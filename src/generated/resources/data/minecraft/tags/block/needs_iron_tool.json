@@ -21,6 +21,8 @@
     "realisticores:vein_quartz_galena_ore",
     "realisticores:vein_quartz_sphalerite_ore",
     "realisticores:calcite_emerald_ore",
-    "realisticores:platinum_reef_ore"
+    "realisticores:platinum_reef_ore",
+    "realisticores:kimberlite_adamantite_ore",
+    "realisticores:vein_quartz_truesilver_ore"
   ]
 }

@@ -55,6 +55,14 @@
     "#c:raw_materials/vanadium",
     "#c:raw_materials/osmiridium",
     "#c:raw_materials/osmium",
-    "#c:raw_materials/iridium"
+    "#c:raw_materials/iridium",
+    "#c:raw_materials/orichalcum",
+    "#c:raw_materials/adamantite",
+    "#c:raw_materials/carmot",
+    "#c:raw_materials/quadrillum",
+    "#c:raw_materials/mythril",
+    "#c:raw_materials/mithril",
+    "#c:raw_materials/aquarium",
+    "#c:raw_materials/banglum"
   ]
 }

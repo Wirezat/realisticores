@@ -68,6 +68,14 @@
     "#c:ores/platinum",
     "#c:ores/pentlandite",
     "#c:ores/cobaltite",
-    "#c:ores/vanadium"
+    "#c:ores/vanadium",
+    "#c:ores/orichalcum",
+    "#c:ores/adamantite",
+    "#c:ores/carmot",
+    "#c:ores/quadrillum",
+    "#c:ores/mythril",
+    "#c:ores/mithril",
+    "#c:ores/aquarium",
+    "#c:ores/banglum"
   ]
 }
