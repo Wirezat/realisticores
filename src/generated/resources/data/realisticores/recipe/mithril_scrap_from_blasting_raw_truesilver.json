@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "irons_spellbooks"
+    }
+  ],
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 40.0,
+  "ingredient": {
+    "item": "realisticores:raw_truesilver"
+  },
+  "result": {
+    "count": 1,
+    "id": "irons_spellbooks:mithril_scrap"
+  }
+}

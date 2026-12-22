@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mythicmetals"
+    }
+  ],
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 1.5,
+  "ingredient": {
+    "item": "realisticores:raw_adamantite"
+  },
+  "result": {
+    "count": 1,
+    "id": "mythicmetals:adamantite_ingot"
+  }
+}
