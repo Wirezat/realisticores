@@ -84,6 +84,11 @@ public final class ModItems {
     public static final DeferredItem<Item> STARRITE_CRYSTAL = ITEMS.registerSimpleItem("starrite_crystal");
     public static final DeferredItem<Item> RAW_UNOBTAINIUM = ITEMS.registerItem("raw_unobtainium", FloatingItem::new);
     public static final DeferredItem<Item> STELLARITE_PIECE_RAW = ITEMS.registerSimpleItem("stellarite_piece_raw");
+    public static final DeferredItem<Item> RAW_RUNITE = ITEMS.registerSimpleItem("raw_runite");
+    public static final DeferredItem<Item> RUNIC_SHARD = ITEMS.registerSimpleItem("runic_shard");
+    public static final DeferredItem<Item> ARCANE_CRYSTAL_RAW = ITEMS.registerSimpleItem("arcane_crystal_raw");
+    public static final DeferredItem<Item> LUNAR_SHARD = ITEMS.registerSimpleItem("lunar_shard");
+    public static final DeferredItem<Item> VERGLAS_SHARD = ITEMS.registerSimpleItem("verglas_shard");
     public static final DeferredItem<Item> OCHRE = ITEMS.registerSimpleItem("ochre");
     public static final DeferredItem<Item> WAD = ITEMS.registerSimpleItem("wad");
     public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");

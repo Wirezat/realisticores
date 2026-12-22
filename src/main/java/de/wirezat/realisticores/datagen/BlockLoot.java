@@ -82,7 +82,7 @@ final class BlockLoot extends BlockLootSubProvider {
                 ModBlocks.BLACKBAND_IRONSTONE.get(), ModBlocks.MARBLE_LAPIS_ORE.get(),
                 ModBlocks.VEIN_QUARTZ_CINNABAR_ORE.get(), ModBlocks.SINTER_CINNABAR_ORE.get(),
                 ModBlocks.BLEACHED_ANDESITE_CINNABAR_ORE.get(), ModBlocks.ASBOLANE_ORE.get(),
-                ModBlocks.STELLARITE_ORE.get());
+                ModBlocks.STELLARITE_ORE.get(), ModBlocks.LEY_RUNITE_ORE.get());
         Set<Block> mothers = Set.of(ModBlocks.MORKITE_BUDDING_COAL.get(), ModBlocks.MORKITE_BUDDING_ANTHRACITE.get(),
                 ModBlocks.PROMETHEUM_ROOT_SOIL.get());
         mothers.forEach(block -> add(block, noDrop()));
@@ -96,6 +96,10 @@ final class BlockLoot extends BlockLootSubProvider {
         add(ModBlocks.ASBOLANE_ORE.get(), block -> createSingleItemTableWithSilkTouch(block, ModItems.ASBOLANE.get()));
         add(ModBlocks.STELLARITE_ORE.get(),
                 block -> createSingleItemTableWithSilkTouch(block, ModItems.STELLARITE_PIECE_RAW.get()));
+        add(ModBlocks.LEY_RUNITE_ORE.get(), block -> LootTable.lootTable().withPool(LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1.0F)).add(LootItem.lootTableItem(ModItems.RAW_RUNITE.get()))
+                .when(ExplosionCondition.survivesExplosion())));
+        add(ModBlocks.DEPLETED_RUNITE_ROCK.get(), noDrop());
         add(ModBlocks.BURNING_COAL_SEAM.get(), block -> burningSeam(block, ModBlocks.COAL_SEAM.get(), Items.COAL));
         add(ModBlocks.BURNING_LIGNITE_SEAM.get(),
                 block -> burningSeam(block, ModBlocks.LIGNITE_SEAM.get(), ModItems.LIGNITE.get()));

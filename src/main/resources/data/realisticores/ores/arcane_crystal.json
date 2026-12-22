@@ -1,0 +1,13 @@
+{
+  "block": "realisticores:ley_arcane_crystal_ore",
+  "tags": [
+    "c:ores/arcane_crystal"
+  ],
+  "requires": [
+    "forbidden_arcanus"
+  ],
+  "xp": [
+    3,
+    7
+  ]
+}

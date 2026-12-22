@@ -390,5 +390,18 @@
   "item.realisticores.raw_meteoric_iron": "Raw Meteoric Iron",
   "item.realisticores.starrite_crystal": "Starrite Crystal",
   "item.realisticores.raw_unobtainium": "Raw Unobtainium",
-  "item.realisticores.stellarite_piece_raw": "Raw Stellarite"
+  "item.realisticores.stellarite_piece_raw": "Raw Stellarite",
+  "itemGroup.realisticores.ley_line": "Ley Line",
+  "block.realisticores.ley_stone": "Ley Stone",
+  "block.realisticores.ley_runic_stone_ore": "Ley Runic Stone Ore",
+  "block.realisticores.ley_arcane_crystal_ore": "Ley Arcane Crystal Ore",
+  "block.realisticores.ley_runite_ore": "Ley Runite Ore",
+  "block.realisticores.depleted_runite_rock": "Depleted Runite Rock",
+  "block.realisticores.lunar_ore": "Lunar Ore",
+  "block.realisticores.verglas_crust": "Verglas Crust",
+  "item.realisticores.raw_runite": "Raw Runite",
+  "item.realisticores.runic_shard": "Runic Shard",
+  "item.realisticores.arcane_crystal_raw": "Raw Arcane Crystal",
+  "item.realisticores.lunar_shard": "Lunar Shard",
+  "item.realisticores.verglas_shard": "Verglas Shard"
 }

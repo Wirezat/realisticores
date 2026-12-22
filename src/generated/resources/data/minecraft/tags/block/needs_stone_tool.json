@@ -96,11 +96,13 @@
     "realisticores:morkite_budding_anthracite",
     "realisticores:meteorite",
     "realisticores:meteorite_quadrillum_ore",
+    "realisticores:verglas_crust",
     "realisticores:kimberlite",
     "realisticores:peridotite",
     "realisticores:tourmaline_breccia",
     "realisticores:taconite",
     "realisticores:crystal_press",
-    "realisticores:pyrrhotite"
+    "realisticores:pyrrhotite",
+    "realisticores:ley_stone"
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/depleted_runite_rock"
+      },
+      {
+        "model": "realisticores:block/depleted_runite_rock_1"
+      },
+      {
+        "model": "realisticores:block/depleted_runite_rock_2"
+      },
+      {
+        "model": "realisticores:block/depleted_runite_rock_3"
+      }
+    ]
+  }
+}

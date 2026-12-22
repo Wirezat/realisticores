@@ -97,6 +97,11 @@
     "realisticores:meteorite_unobtainium_ore",
     "realisticores:meteorite_quadrillum_ore",
     "realisticores:breccia_adamantite_ore",
+    "realisticores:ley_runic_stone_ore",
+    "realisticores:ley_arcane_crystal_ore",
+    "realisticores:ley_runite_ore",
+    "realisticores:lunar_ore",
+    "realisticores:verglas_crust",
     "realisticores:kimberlite",
     "realisticores:kimberlite_breccia",
     "realisticores:volcaniclastic_kimberlite",
@@ -134,6 +139,7 @@
     "realisticores:norite",
     "realisticores:pyrrhotite",
     "realisticores:impact_breccia",
-    "realisticores:impact_melt_glass"
+    "realisticores:impact_melt_glass",
+    "realisticores:ley_stone"
   ]
 }

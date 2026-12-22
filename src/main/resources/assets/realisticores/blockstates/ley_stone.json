@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/ley_stone"
+      },
+      {
+        "model": "realisticores:block/ley_stone_1"
+      },
+      {
+        "model": "realisticores:block/ley_stone_2"
+      },
+      {
+        "model": "realisticores:block/ley_stone_3"
+      }
+    ]
+  }
+}

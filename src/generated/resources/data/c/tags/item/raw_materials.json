@@ -65,6 +65,7 @@
     "#c:raw_materials/aquarium",
     "#c:raw_materials/banglum",
     "#c:raw_materials/prometheum",
-    "#c:raw_materials/iron"
+    "#c:raw_materials/iron",
+    "#c:raw_materials/runite"
   ]
 }

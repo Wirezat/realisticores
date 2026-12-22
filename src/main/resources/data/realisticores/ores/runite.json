@@ -1,0 +1,14 @@
+{
+  "block": "realisticores:ley_runite_ore",
+  "tags": [
+    "c:ores/runite",
+    "mythicmetals:ores/runite"
+  ],
+  "requires": [
+    "mythicmetals"
+  ],
+  "xp": [
+    3,
+    7
+  ]
+}

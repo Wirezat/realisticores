@@ -111,4 +111,31 @@ class FantasyDataTest {
                 .contains("realisticores:raw_meteoric_iron"));
         assertTrue(data("c/tags/item/raw_materials/iron").contains("realisticores:raw_meteoric_iron"));
     }
+
+    @Test
+    void everyLeyBlockHasLoot() throws IOException {
+        for (String block : List.of("ley_stone", "ley_runic_stone_ore", "ley_arcane_crystal_ore", "ley_runite_ore",
+                "depleted_runite_rock", "lunar_ore", "verglas_crust")) {
+            data("realisticores/loot_table/blocks/" + block);
+        }
+    }
+
+    @Test
+    void depletedRuniteRockDropsNothing() throws IOException {
+        assertFalse(data("realisticores/loot_table/blocks/depleted_runite_rock").contains("pools"));
+    }
+
+    @Test
+    void leyOresDropTheirMineral() throws IOException {
+        assertTrue(data("realisticores/loot_table/blocks/verglas_crust").contains("realisticores:verglas_shard"));
+        assertTrue(data("realisticores/loot_table/blocks/lunar_ore").contains("realisticores:lunar_shard"));
+    }
+
+    @Test
+    void runiteOreGivesOnlyRawRuniteEvenWithSilkTouch() throws IOException {
+        String loot = data("realisticores/loot_table/blocks/ley_runite_ore");
+        assertTrue(loot.contains("realisticores:raw_runite"));
+        assertFalse(loot.contains("silk_touch"));
+        assertFalse(loot.contains("\"name\": \"realisticores:ley_runite_ore\""));
+    }
 }

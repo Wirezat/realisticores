@@ -52,10 +52,20 @@ class OreConfigTest {
         Deposit deposit = new Deposit("test_deposit", List.of(new Mineral("test_fantasy", List.of("ZONE"), 0.1, false,
                 Map.of(), "minecraft:stone")), List.of());
         DepositRegistry registry = new DepositRegistry(Map.of("test_fantasy", new OreDefinition("test_fantasy",
-                "minecraft:emerald_ore", List.of("c:ores/test_fantasy"), 0, 0, List.of("mod_a", "mod_b"))),
-                Map.of("test_deposit", deposit));
+                "minecraft:emerald_ore", List.of("c:ores/test_fantasy"), 0, 0, List.of("mod_a", "mod_b"),
+                List.of())), Map.of("test_deposit", deposit));
         return OreConfig.resolve(registry, List.of(), List.of(), List.of(),
                 Map.of("test_deposit", new DepositSwitch(true, Set.of("test_fantasy"))), List.of(), modLoaded);
+    }
+
+    private static OreMatcher resolveLunar(Predicate<String> modLoaded) {
+        Deposit deposit = new Deposit("test_deposit", List.of(new Mineral("lunar", List.of("ZONE"), 0.1, false,
+                Map.of(), "minecraft:stone")), List.of());
+        DepositRegistry registry = new DepositRegistry(Map.of("lunar", new OreDefinition("lunar",
+                "minecraft:emerald_ore", List.of(), 0, 0, List.of("soulsweapons"),
+                List.of("minecraft:emerald_ore"))), Map.of("test_deposit", deposit));
+        return OreConfig.resolve(registry, List.of(), List.of(), List.of(),
+                Map.of("test_deposit", new DepositSwitch(true, Set.of("lunar"))), List.of(), modLoaded).matcher();
     }
 
     private static void bindFantasyTag() {
@@ -64,6 +74,14 @@ class OreConfigTest {
         BuiltInRegistries.BLOCK.bindTags(Map.of(
                 TagKey.create(Registries.BLOCK, ResourceLocation.parse("c:ores/test_fantasy")),
                 List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.EMERALD_ORE))));
+    }
+
+    @Test
+    void moonstoneOreIsSuppressedByBlockId() {
+        bindFantasyTag();
+        assertTrue(resolveLunar("soulsweapons"::equals).suppresses(Level.OVERWORLD,
+                Holder.direct(ore(Blocks.EMERALD_ORE))));
+        assertFalse(resolveLunar(mod -> false).suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.EMERALD_ORE))));
     }
 
     @Test

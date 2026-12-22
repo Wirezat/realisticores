@@ -329,6 +329,10 @@ public final class OreConfig {
                 .filter(id -> registry.ores().containsKey(id))
                 .flatMap(id -> registry.ores().get(id).tags().stream())
                 .forEach(tag -> suppressedEntries.add("#" + tag));
+        enabledOres.stream()
+                .filter(id -> registry.ores().containsKey(id))
+                .flatMap(id -> registry.ores().get(id).suppresses().stream())
+                .forEach(suppressedEntries::add);
         return new Resolved(new OreMatcher(suppressedEntries, exemptMods, featureOres), Set.copyOf(active),
                 Map.copyOf(minerals));
     }

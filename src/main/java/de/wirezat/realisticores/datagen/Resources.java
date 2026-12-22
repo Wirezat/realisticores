@@ -388,7 +388,13 @@ final class Resources {
             new Ore(ModBlocks.METEORITE_QUADRILLUM_ORE, ModItems.RAW_QUADRILLUM, 1, fantasy("quadrillum"),
                     Tier.STONE, true),
             new Ore(ModBlocks.BRECCIA_ADAMANTITE_ORE, ModItems.RAW_ADAMANTITE, 1, fantasy("adamantite"), Tier.IRON,
-                    true));
+                    true),
+            new Ore(ModBlocks.LEY_RUNIC_STONE_ORE, ModItems.RUNIC_SHARD, 1, List.of("ores/runic"), Tier.IRON, true),
+            new Ore(ModBlocks.LEY_ARCANE_CRYSTAL_ORE, ModItems.ARCANE_CRYSTAL_RAW, 1,
+                    List.of("ores/arcane_crystal"), Tier.IRON, true),
+            new Ore(ModBlocks.LEY_RUNITE_ORE, ModItems.RAW_RUNITE, 1, fantasy("runite"), Tier.IRON, true),
+            new Ore(ModBlocks.LUNAR_ORE, ModItems.LUNAR_SHARD, 1, List.of(), Tier.IRON, true),
+            new Ore(ModBlocks.VERGLAS_CRUST, ModItems.VERGLAS_SHARD, 1, List.of(), Tier.STONE, true));
 
     static final List<Raw> RAWS = List.of(
             new Raw(ModItems.RAW_ORICHALCUM, fantasy("raw_materials", "orichalcum")),
@@ -404,7 +410,12 @@ final class Resources {
             new Raw(ModItems.RAW_METEORIC_IRON, List.of("raw_materials/iron")),
             new Raw(ModItems.STARRITE_CRYSTAL, List.of("mythicmetals:starrite")),
             new Raw(ModItems.RAW_UNOBTAINIUM, List.of("mythicmetals:unobtainium")),
-            new Raw(ModItems.STELLARITE_PIECE_RAW, List.of()));
+            new Raw(ModItems.STELLARITE_PIECE_RAW, List.of()),
+            new Raw(ModItems.RAW_RUNITE, fantasy("raw_materials", "runite")),
+            new Raw(ModItems.RUNIC_SHARD, List.of()),
+            new Raw(ModItems.ARCANE_CRYSTAL_RAW, List.of()),
+            new Raw(ModItems.LUNAR_SHARD, List.of()),
+            new Raw(ModItems.VERGLAS_SHARD, List.of()));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -458,7 +469,9 @@ final class Resources {
             new Rock(ModBlocks.NORITE, Tool.PICKAXE, Tier.ANY, true),
             new Rock(ModBlocks.PYRRHOTITE, Tool.PICKAXE, Tier.STONE, true),
             new Rock(ModBlocks.IMPACT_BRECCIA, Tool.PICKAXE, Tier.ANY, true),
-            new Rock(ModBlocks.IMPACT_MELT_GLASS, Tool.PICKAXE, Tier.ANY, true));
+            new Rock(ModBlocks.IMPACT_MELT_GLASS, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.LEY_STONE, Tool.PICKAXE, Tier.STONE, true),
+            new Rock(ModBlocks.DEPLETED_RUNITE_ROCK, Tool.PICKAXE, Tier.ANY, false));
 
     /**
      * Lists blocks whose model is one texture on all sides.

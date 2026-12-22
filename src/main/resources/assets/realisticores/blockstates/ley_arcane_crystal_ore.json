@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/ley_arcane_crystal_ore"
+      },
+      {
+        "model": "realisticores:block/ley_arcane_crystal_ore_1"
+      },
+      {
+        "model": "realisticores:block/ley_arcane_crystal_ore_2"
+      },
+      {
+        "model": "realisticores:block/ley_arcane_crystal_ore_3"
+      }
+    ]
+  }
+}

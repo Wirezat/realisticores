@@ -31,7 +31,7 @@ public final class ModTabs {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RealisticOres.MOD_ID);
     static final List<String> SECTIONS = List.of("prospecting", "kimberlite", "coal", "porphyry", "bog_iron",
             "iron_formation", "granite_greisen", "ore_veins", "laterite", "mafic_intrusion", "evaporite",
-            "beach_placer", "impact_crater", "fantasy");
+            "beach_placer", "impact_crater", "ley_line", "fantasy");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main",
             () -> CreativeModeTab.builder()
@@ -164,6 +164,7 @@ public final class ModTabs {
                 ModBlocks.ZIRCON_BLOCK, ModBlocks.MONAZITE_BLOCK));
         sections.put("impact_crater", stacks(ModBlocks.IMPACT_BRECCIA, ModBlocks.IMPACT_MELT_GLASS,
                 ModBlocks.METEORITE, ModItems.RAW_METEORIC_IRON));
+        sections.put("ley_line", stacks(ModBlocks.LEY_STONE, ModBlocks.DEPLETED_RUNITE_ROCK));
         sections.put("fantasy", fantasyItems().values().stream().flatMap(List::stream).map(ItemStack::new).toList());
         return sections;
     }
@@ -192,6 +193,11 @@ public final class ModTabs {
                 ModItems.STARRITE_CRYSTAL));
         items.put("stellarite", List.of(ModBlocks.STELLARITE_ORE, ModItems.STELLARITE_PIECE_RAW));
         items.put("unobtainium", List.of(ModBlocks.METEORITE_UNOBTAINIUM_ORE, ModItems.RAW_UNOBTAINIUM));
+        items.put("runic_stone", List.of(ModBlocks.LEY_RUNIC_STONE_ORE, ModItems.RUNIC_SHARD));
+        items.put("arcane_crystal", List.of(ModBlocks.LEY_ARCANE_CRYSTAL_ORE, ModItems.ARCANE_CRYSTAL_RAW));
+        items.put("runite", List.of(ModBlocks.LEY_RUNITE_ORE, ModItems.RAW_RUNITE));
+        items.put("lunar", List.of(ModBlocks.LUNAR_ORE, ModItems.LUNAR_SHARD));
+        items.put("verglas", List.of(ModBlocks.VERGLAS_CRUST, ModItems.VERGLAS_SHARD));
         return items;
     }
 

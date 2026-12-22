@@ -60,6 +60,8 @@
     "realisticores:gabbro",
     "realisticores:norite",
     "realisticores:pyrrhotite",
+    "realisticores:ley_stone",
+    "realisticores:depleted_runite_rock",
     {
       "id": "alpinewhispers:alpine_gneiss",
       "required": false

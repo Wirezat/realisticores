@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/ley_runic_stone_ore"
+      },
+      {
+        "model": "realisticores:block/ley_runic_stone_ore_1"
+      },
+      {
+        "model": "realisticores:block/ley_runic_stone_ore_2"
+      },
+      {
+        "model": "realisticores:block/ley_runic_stone_ore_3"
+      }
+    ]
+  }
+}

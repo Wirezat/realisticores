@@ -13,9 +13,11 @@ import java.util.function.Predicate;
  * @param xpMin least experience dropped when the ore block is mined
  * @param xpMax most experience dropped when the ore block is mined
  * @param requires ids of the mods of which one must be loaded for the ore to generate; empty for always
+ * @param suppresses ids of blocks whose natural generation this ore replaces, for blocks that carry no tag; empty for
+ *     none
  */
 public record OreDefinition(String id, String block, List<String> tags, int xpMin, int xpMax,
-        List<String> requires) {
+        List<String> requires, List<String> suppresses) {
     /**
      * Tells whether the ore can generate with the loaded mods.
      *

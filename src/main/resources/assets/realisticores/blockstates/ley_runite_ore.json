@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/ley_runite_ore"
+      },
+      {
+        "model": "realisticores:block/ley_runite_ore_1"
+      },
+      {
+        "model": "realisticores:block/ley_runite_ore_2"
+      },
+      {
+        "model": "realisticores:block/ley_runite_ore_3"
+      }
+    ]
+  }
+}

@@ -10,6 +10,10 @@ import de.wirezat.realisticores.fantasy.BuddingMorkiteBlock;
 import de.wirezat.realisticores.fantasy.PrometheumRootSoilBlock;
 import de.wirezat.realisticores.fantasy.PrometheumTuberBlock;
 import de.wirezat.realisticores.impact.StellariteOreBlock;
+import de.wirezat.realisticores.ley.DepletedRuniteBlock;
+import de.wirezat.realisticores.ley.LunarOreBlock;
+import de.wirezat.realisticores.ley.RuniteOreBlock;
+import de.wirezat.realisticores.ley.VerglasCrustBlock;
 import de.wirezat.realisticores.ore.OreDefinition;
 import de.wirezat.realisticores.press.CrystalPressBlock;
 import java.util.ArrayList;
@@ -577,6 +581,25 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> BRECCIA_ADAMANTITE_ORE = registerOre("breccia_adamantite_ore",
             "adamantite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_GRAY)
                     .strength(2.5F, 6.0F));
+    public static final DeferredBlock<Block> LEY_STONE = register("ley_stone",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_PURPLE).strength(3.0F, 6.0F));
+    public static final DeferredBlock<Block> LEY_RUNIC_STONE_ORE = registerOre("ley_runic_stone_ore", "runic_stone",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_PURPLE).strength(3.0F, 6.0F));
+    public static final DeferredBlock<Block> LEY_ARCANE_CRYSTAL_ORE = registerOre("ley_arcane_crystal_ore",
+            "arcane_crystal", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_PURPLE)
+                    .strength(3.0F, 6.0F));
+    public static final DeferredBlock<RuniteOreBlock> LEY_RUNITE_ORE = registerOre("ley_runite_ore", "runite",
+            RuniteOreBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE).mapColor(MapColor.COLOR_PURPLE)
+                    .strength(4.0F, 6.0F));
+    public static final DeferredBlock<DepletedRuniteBlock> DEPLETED_RUNITE_ROCK = withItem("depleted_runite_rock",
+            DepletedRuniteBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE)
+                    .mapColor(MapColor.COLOR_GRAY).strength(3.0F, 1200.0F).randomTicks());
+    public static final DeferredBlock<LunarOreBlock> LUNAR_ORE = registerOre("lunar_ore", "lunar",
+            LunarOreBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_LIGHT_BLUE)
+                    .strength(3.0F, 6.0F).randomTicks().lightLevel(state -> state.getValue(LunarOreBlock.LIGHT)));
+    public static final DeferredBlock<VerglasCrustBlock> VERGLAS_CRUST = registerOre("verglas_crust", "verglas",
+            VerglasCrustBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLUE_ICE)
+                    .mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2.0F, 3.0F));
     public static final DeferredBlock<CoalPiecesBlock> CHROMITITE_PIECES =
             registerPieces("chromitite_pieces", MapColor.COLOR_BLACK, ModItems.CHROMITE);
     public static final DeferredBlock<CoalPiecesBlock> MAGNETITITE_PIECES =

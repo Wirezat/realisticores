@@ -390,5 +390,18 @@
   "item.realisticores.raw_meteoric_iron": "Rohes Meteoreisen",
   "item.realisticores.starrite_crystal": "Starrit-Kristall",
   "item.realisticores.raw_unobtainium": "Rohes Unobtainium",
-  "item.realisticores.stellarite_piece_raw": "Roher Stellarit"
+  "item.realisticores.stellarite_piece_raw": "Roher Stellarit",
+  "itemGroup.realisticores.ley_line": "Kraftlinie",
+  "block.realisticores.ley_stone": "Kraftlinienstein",
+  "block.realisticores.ley_runic_stone_ore": "Kraftlinien-Runenstein-Erz",
+  "block.realisticores.ley_arcane_crystal_ore": "Kraftlinien-Arkankristall-Erz",
+  "block.realisticores.ley_runite_ore": "Kraftlinien-Runit-Erz",
+  "block.realisticores.depleted_runite_rock": "Erschöpftes Runit-Gestein",
+  "block.realisticores.lunar_ore": "Lunar-Erz",
+  "block.realisticores.verglas_crust": "Verglas-Kruste",
+  "item.realisticores.raw_runite": "Rohes Runit",
+  "item.realisticores.runic_shard": "Runensplitter",
+  "item.realisticores.arcane_crystal_raw": "Roher Arkankristall",
+  "item.realisticores.lunar_shard": "Lunar-Splitter",
+  "item.realisticores.verglas_shard": "Verglas-Splitter"
 }

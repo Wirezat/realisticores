@@ -27,8 +27,8 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
 
     /**
      * Loads the registry from the mod resources: the index {@code registry.json} names the ore files in
-     * {@code ores/} (block, replaced ore tags, experience range, mods one of which it needs) and the deposit files
-     * in {@code deposits/} (minerals and indicator minerals).
+     * {@code ores/} (block, replaced ore tags and blocks, experience range, mods one of which it needs) and the
+     * deposit files in {@code deposits/} (minerals and indicator minerals).
      *
      * @return the registry
      * @throws IllegalStateException if a resource is missing or malformed
@@ -41,9 +41,8 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
             JsonArray xp = file.getAsJsonArray("xp");
             ores.put(id.getAsString(), new OreDefinition(id.getAsString(), file.get("block").getAsString(),
                     file.getAsJsonArray("tags").asList().stream().map(JsonElement::getAsString).toList(),
-                    xp.get(0).getAsInt(), xp.get(1).getAsInt(), file.has("requires")
-                            ? file.getAsJsonArray("requires").asList().stream().map(JsonElement::getAsString).toList()
-                            : List.of()));
+                    xp.get(0).getAsInt(), xp.get(1).getAsInt(), strings(file, "requires"),
+                    strings(file, "suppresses")));
         }
         Map<String, Deposit> deposits = new LinkedHashMap<>();
         for (JsonElement id : index.getAsJsonArray("deposits")) {
@@ -52,6 +51,18 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
                     file.has("indicators") ? indicators(file.getAsJsonArray("indicators")) : List.of()));
         }
         return new DepositRegistry(Collections.unmodifiableMap(ores), Collections.unmodifiableMap(deposits));
+    }
+
+    /**
+     * Reads an optional list of strings of an ore file.
+     *
+     * @param file the ore file
+     * @param key name of the array
+     * @return the strings, empty if the file has no such array
+     */
+    private static List<String> strings(JsonObject file, String key) {
+        return file.has(key) ? file.getAsJsonArray(key).asList().stream().map(JsonElement::getAsString).toList()
+                : List.of();
     }
 
     /**

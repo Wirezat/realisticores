@@ -1,0 +1,228 @@
+{
+  "variants": {
+    "light=0": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=1": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=2": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=3": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=4": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=5": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=6": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=7": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=8": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=9": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=10": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=11": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=12": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=13": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=14": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ],
+    "light=15": [
+      {
+        "model": "realisticores:block/lunar_ore"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_1"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_2"
+      },
+      {
+        "model": "realisticores:block/lunar_ore_3"
+      }
+    ]
+  }
+}

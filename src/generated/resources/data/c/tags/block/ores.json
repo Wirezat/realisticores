@@ -81,6 +81,9 @@
     "#c:ores/prometheum",
     "#c:ores/starrite",
     "#c:ores/stellarite",
-    "#c:ores/unobtainium"
+    "#c:ores/unobtainium",
+    "#c:ores/runic",
+    "#c:ores/arcane_crystal",
+    "#c:ores/runite"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "block": "realisticores:ley_runic_stone_ore",
+  "tags": [
+    "c:ores/runic"
+  ],
+  "requires": [
+    "forbidden_arcanus"
+  ],
+  "xp": [
+    3,
+    7
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/verglas_crust"
+      },
+      {
+        "model": "realisticores:block/verglas_crust_1"
+      },
+      {
+        "model": "realisticores:block/verglas_crust_2"
+      },
+      {
+        "model": "realisticores:block/verglas_crust_3"
+      }
+    ]
+  }
+}
