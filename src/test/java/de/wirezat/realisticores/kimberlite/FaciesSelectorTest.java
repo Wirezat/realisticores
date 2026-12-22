@@ -37,7 +37,7 @@ class FaciesSelectorTest {
     @Test
     void dominantRockFollowsDepthZone() {
         assertEquals(Facies.BRECCIA, dominant(histogram(0, 70, 0.3)));
-        assertEquals(Facies.KIMBERLITE, dominant(histogram(-55, 70, 0.3)));
+        assertEquals(Facies.KIMBERLITE, dominant(histogram(-45, 70, 0.3)));
         assertEquals(Facies.VOLCANICLASTIC, dominant(histogram(100, 200, 0.3)));
     }
 

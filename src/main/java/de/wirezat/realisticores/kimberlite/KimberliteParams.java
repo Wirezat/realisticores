@@ -164,7 +164,7 @@ public record KimberliteParams(CratonParams craton, FieldParams field, PipeParam
         return new KimberliteParams(
                 new CratonParams(8000.0, 0.45),
                 new FieldParams(3000, 0.5, 0.3, new IntRange(300, 800), new IntRange(5, 30), 80, 10),
-                new PipeParams(70, 0.5, new IntRange(30, 300), 64, 16, 1.2, 0.15, -40, 16, 2.5, -64, 0.45, 0.55, 0.5,
+                new PipeParams(70, 0.5, new IntRange(30, 300), 64, 16, 1.2, 0.15, -40, 8, 2.5, -64, 0.45, 0.55, 0.5,
                         14.0, 0.3, 10.0, 0.35, 0.4, 2.0),
                 new FaciesParams(25.0, 6.0, 0.15, 35.0, 0.6, 0.56, 0.855, 6.0, 5.0, 3.0, 10.0, 20.0, 0.4, 0.3, 0.8,
                         0.0),
