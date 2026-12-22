@@ -13,6 +13,8 @@ import de.wirezat.realisticores.evaporite.EvaporiteConfig;
 import de.wirezat.realisticores.evaporite.EvaporiteParams;
 import de.wirezat.realisticores.greisen.GreisenConfig;
 import de.wirezat.realisticores.greisen.GreisenParams;
+import de.wirezat.realisticores.impact.ImpactConfig;
+import de.wirezat.realisticores.impact.ImpactParams;
 import de.wirezat.realisticores.ironformation.IronFormationConfig;
 import de.wirezat.realisticores.ironformation.IronFormationParams;
 import de.wirezat.realisticores.kimberlite.KimberliteConfig;
@@ -41,6 +43,7 @@ class ScaledTest {
         assertEquals(CoalParams.defaults().sanitized(), CoalConfig.params());
         assertEquals(EvaporiteParams.defaults(), EvaporiteConfig.params());
         assertEquals(GreisenParams.defaults(), GreisenConfig.params());
+        assertEquals(ImpactParams.defaults(), ImpactConfig.params());
         assertEquals(IronFormationParams.defaults(), IronFormationConfig.params());
         assertEquals(KimberliteParams.defaults().sanitized(), KimberliteConfig.params());
         assertEquals(LateriteParams.defaults(), LateriteConfig.params());

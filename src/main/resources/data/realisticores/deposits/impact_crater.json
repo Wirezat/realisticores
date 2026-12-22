@@ -1,0 +1,14 @@
+{
+  "minerals": [
+    {"ore": "unobtainium", "zones": ["METEORITE"], "fraction": 0.09},
+    {"ore": "quadrillum", "zones": ["METEORITE"], "fraction": 0.05,
+     "blocks": {"METEORITE": "realisticores:meteorite_quadrillum_ore"}},
+    {"ore": "meteoric_iron", "zones": ["METEORITE"], "fraction": 1.0},
+    {"ore": "starrite", "zones": ["MELT_GLASS", "STREWN"], "fraction": 0.15,
+     "blocks": {"STREWN": "realisticores:strewn_starrite_ore"}},
+    {"ore": "stellarite", "zones": ["CENTRAL_PEAK"], "fraction": 0.02},
+    {"ore": "adamantite", "zones": ["SHOCK"], "fraction": 0.0005,
+     "blocks": {"SHOCK": "realisticores:breccia_adamantite_ore"}}
+  ],
+  "indicators": []
+}

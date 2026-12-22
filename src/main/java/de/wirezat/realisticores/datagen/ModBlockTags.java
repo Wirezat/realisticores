@@ -2,6 +2,7 @@ package de.wirezat.realisticores.datagen;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.impact.ImpactCarver;
 import de.wirezat.realisticores.indicator.ModPan;
 import de.wirezat.realisticores.placer.Placers;
 import java.util.List;
@@ -10,10 +11,12 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -23,6 +26,8 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 final class ModBlockTags extends BlockTagsProvider {
     private static final Map<String, TagKey<Block>> VANILLA_ORES = Map.of("ores/iron", BlockTags.IRON_ORES,
             "ores/copper", BlockTags.COPPER_ORES, "ores/gold", BlockTags.GOLD_ORES);
+    private static final List<String> FOREIGN_ROCKS = List.of("alpinewhispers:alpine_gneiss", "create:asurine",
+            "create:crimsite", "create:limestone", "create:ochrum", "create:scoria", "create:veridium");
 
     /**
      * Creates the provider.
@@ -84,8 +89,24 @@ final class ModBlockTags extends BlockTagsProvider {
             tag(Placers.TAG).add(placer.get());
             tag(BlockTags.MINEABLE_WITH_SHOVEL).add(placer.get());
         });
+        impactReplaceable();
         tag(ModPan.PANNABLE).addTag(Tags.Blocks.SANDS).addTag(Tags.Blocks.GRAVELS)
                 .addTag(BlockTags.DIRT).addTag(Placers.TAG);
+    }
+
+    /**
+     * Fills the tag of the blocks impact craters and ley lines rewrite: natural ground and every host rock.
+     */
+    private void impactReplaceable() {
+        IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> tag = tag(ImpactCarver.REPLACEABLE)
+                .addTags(BlockTags.BASE_STONE_OVERWORLD, BlockTags.DIRT, BlockTags.SAND, BlockTags.TERRACOTTA,
+                        Tags.Blocks.SANDSTONE_BLOCKS, Tags.Blocks.STONES)
+                .add(Blocks.GRAVEL, Blocks.CLAY, Blocks.CALCITE, Blocks.DRIPSTONE_BLOCK, Blocks.SMOOTH_BASALT);
+        Resources.ROCKS.stream().map(rock -> rock.block().get())
+                .filter(block -> block != ModBlocks.CRYSTAL_PRESS.get() && block != ModBlocks.IMPACT_BRECCIA.get()
+                        && block != ModBlocks.IMPACT_MELT_GLASS.get())
+                .forEach(tag::add);
+        FOREIGN_ROCKS.forEach(id -> tag.addOptional(ResourceLocation.parse(id)));
     }
 
     /**

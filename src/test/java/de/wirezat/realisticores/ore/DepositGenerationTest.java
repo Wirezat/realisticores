@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.beachplacer.BeachPlacerCarver;
+import de.wirezat.realisticores.impact.ImpactCarver;
 import de.wirezat.realisticores.worldgen.Climate;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import de.wirezat.realisticores.worldgen.TestBiomes;
@@ -83,7 +84,11 @@ class DepositGenerationTest {
                 BlockTags.DIRT, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.DIRT),
                         BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.GRASS_BLOCK)),
                 BlockTags.SAND, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.SAND)),
-                BeachPlacerCarver.HOSTS, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.SAND))));
+                BeachPlacerCarver.HOSTS, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.SAND)),
+                ImpactCarver.REPLACEABLE, List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.STONE),
+                        BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.DIRT),
+                        BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.GRASS_BLOCK),
+                        BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.SAND))));
     }
 
     private static ProtoChunk flatChunk(ChunkPos pos, Registry<Biome> biomes) {

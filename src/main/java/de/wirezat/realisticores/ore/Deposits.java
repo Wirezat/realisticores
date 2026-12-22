@@ -5,6 +5,7 @@ import de.wirezat.realisticores.bogiron.BogIronDeposit;
 import de.wirezat.realisticores.coal.CoalBasin;
 import de.wirezat.realisticores.evaporite.EvaporiteBasin;
 import de.wirezat.realisticores.greisen.GraniteGreisen;
+import de.wirezat.realisticores.impact.ImpactCrater;
 import de.wirezat.realisticores.ironformation.IronFormationDeposit;
 import de.wirezat.realisticores.kimberlite.KimberlitePipe;
 import de.wirezat.realisticores.laterite.Laterite;
@@ -19,9 +20,9 @@ import java.util.List;
 /** All deposit kinds of the mod, in the order they are carved into a chunk. */
 public final class Deposits {
     public static final List<DepositType> ALL = List.of(Ophiolite.INSTANCE, MaficIntrusion.INSTANCE,
-            KimberlitePipe.INSTANCE, EvaporiteBasin.INSTANCE, CoalBasin.INSTANCE, PorphyryCopper.INSTANCE,
-            BogIronDeposit.INSTANCE, IronFormationDeposit.INSTANCE, GraniteGreisen.INSTANCE, OreVeins.INSTANCE,
-            Laterite.INSTANCE, SaltPan.INSTANCE, BeachPlacer.INSTANCE);
+            KimberlitePipe.INSTANCE, ImpactCrater.INSTANCE, EvaporiteBasin.INSTANCE, CoalBasin.INSTANCE,
+            PorphyryCopper.INSTANCE, BogIronDeposit.INSTANCE, IronFormationDeposit.INSTANCE, GraniteGreisen.INSTANCE,
+            OreVeins.INSTANCE, Laterite.INSTANCE, SaltPan.INSTANCE, BeachPlacer.INSTANCE);
 
     private Deposits() {
     }

@@ -1,0 +1,92 @@
+{
+  "values": [
+    "#minecraft:base_stone_overworld",
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#minecraft:terracotta",
+    "#c:sandstone/blocks",
+    "#c:stones",
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:calcite",
+    "minecraft:dripstone_block",
+    "minecraft:smooth_basalt",
+    "realisticores:kimberlite",
+    "realisticores:kimberlite_breccia",
+    "realisticores:volcaniclastic_kimberlite",
+    "realisticores:weathered_kimberlite",
+    "realisticores:serpentinized_kimberlite",
+    "realisticores:peridotite",
+    "realisticores:pyrope_dirt",
+    "realisticores:pyrope_grass_block",
+    "realisticores:fireclay",
+    "realisticores:shale",
+    "realisticores:black_shale",
+    "realisticores:mudstone",
+    "realisticores:clinker",
+    "realisticores:rust_stained_shale",
+    "realisticores:porphyry",
+    "realisticores:potassic_porphyry",
+    "realisticores:phyllic_rock",
+    "realisticores:propylite",
+    "realisticores:gossan",
+    "realisticores:bleached_porphyry",
+    "realisticores:tourmaline_breccia",
+    "realisticores:coaly_dirt",
+    "realisticores:lignitic_dirt",
+    "realisticores:coaly_grass_block",
+    "realisticores:lignitic_grass_block",
+    "realisticores:ochre_dirt",
+    "realisticores:ochre_grass_block",
+    "realisticores:quartzite",
+    "realisticores:jaspilite",
+    "realisticores:taconite",
+    "realisticores:red_earth",
+    "realisticores:greisen",
+    "realisticores:vein_quartz",
+    "realisticores:skarn",
+    "realisticores:marble",
+    "realisticores:red_grass_block",
+    "realisticores:bleached_andesite",
+    "realisticores:sinter",
+    "realisticores:serpentinite",
+    "realisticores:mottled_clay",
+    "realisticores:saprolite",
+    "realisticores:serpentine_saprolite",
+    "realisticores:laterite_dirt",
+    "realisticores:laterite_grass_block",
+    "realisticores:anhydrite",
+    "realisticores:gypsum",
+    "realisticores:gabbro",
+    "realisticores:norite",
+    "realisticores:pyrrhotite",
+    {
+      "id": "alpinewhispers:alpine_gneiss",
+      "required": false
+    },
+    {
+      "id": "create:asurine",
+      "required": false
+    },
+    {
+      "id": "create:crimsite",
+      "required": false
+    },
+    {
+      "id": "create:limestone",
+      "required": false
+    },
+    {
+      "id": "create:ochrum",
+      "required": false
+    },
+    {
+      "id": "create:scoria",
+      "required": false
+    },
+    {
+      "id": "create:veridium",
+      "required": false
+    }
+  ]
+}
