@@ -21,6 +21,8 @@ import de.wirezat.realisticores.kimberlite.KimberliteConfig;
 import de.wirezat.realisticores.kimberlite.KimberliteParams;
 import de.wirezat.realisticores.laterite.LateriteConfig;
 import de.wirezat.realisticores.laterite.LateriteParams;
+import de.wirezat.realisticores.ley.LeyConfig;
+import de.wirezat.realisticores.ley.LeyParams;
 import de.wirezat.realisticores.mafic.MaficConfig;
 import de.wirezat.realisticores.mafic.MaficParams;
 import de.wirezat.realisticores.ophiolite.OphioliteConfig;
@@ -47,6 +49,7 @@ class ScaledTest {
         assertEquals(IronFormationParams.defaults(), IronFormationConfig.params());
         assertEquals(KimberliteParams.defaults().sanitized(), KimberliteConfig.params());
         assertEquals(LateriteParams.defaults(), LateriteConfig.params());
+        assertEquals(LeyParams.defaults(), LeyConfig.params());
         assertEquals(MaficParams.defaults(), MaficConfig.params());
         assertEquals(OphioliteParams.defaults(), OphioliteConfig.params());
         assertEquals(PorphyryParams.defaults(), PorphyryConfig.params());

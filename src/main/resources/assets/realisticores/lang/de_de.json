@@ -351,6 +351,7 @@
   "block.realisticores.raw_iridium_block": "Rohiridiumblock",
   "command.realisticores.locate.mafic_intrusion": "Mafische Intrusion",
   "command.realisticores.locate.impact_crater": "Einschlagkrater",
+  "command.realisticores.locate.ley_line": "Kraftlinie",
   "itemGroup.realisticores.fantasy": "Fantasie-Erze",
   "block.realisticores.peridotite_orichalcum_ore": "Peridotit-Orichalcum-Erz",
   "block.realisticores.kimberlite_adamantite_ore": "Kimberlit-Adamantit-Erz",

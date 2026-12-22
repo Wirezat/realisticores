@@ -61,12 +61,13 @@ public final class LeyLines {
      * @param seed world seed
      * @param x world X
      * @param z world Z
+     * @param margin distance beyond the longest line still searched, in blocks
      * @param exists tells whether a crater was carved
      * @return the lines
      */
-    public List<LeyLine> near(long seed, int x, int z, Predicate<Impact> exists) {
+    public List<LeyLine> near(long seed, int x, int z, int margin, Predicate<Impact> exists) {
         List<LeyLine> out = new ArrayList<>();
-        for (Impact impact : craters.near(seed, x, z, (int) Math.ceil(params.length().max()))) {
+        for (Impact impact : craters.near(seed, x, z, (int) Math.ceil(params.length().max()) + margin)) {
             if (impact.size() == ImpactSize.LARGE && exists.test(impact)) {
                 out.addAll(of(impact));
             }
@@ -81,11 +82,22 @@ public final class LeyLines {
      * @param seed world seed
      * @param x world X
      * @param z world Z
+     * @param margin distance beyond the longest line still searched, in blocks
      * @param exists tells whether a crater was carved
      * @return the nodes, each once
      */
-    public List<LeyNode> nodes(long seed, int x, int z, Predicate<Impact> exists) {
-        List<LeyLine> near = near(seed, x, z, exists);
+    public List<LeyNode> nodes(long seed, int x, int z, int margin, Predicate<Impact> exists) {
+        return nodes(near(seed, x, z, margin, exists));
+    }
+
+    /**
+     * Lists the nodes of some lines: the centres of their craters and the points where lines of different craters
+     * cross.
+     *
+     * @param near the lines
+     * @return the nodes, each once
+     */
+    public static List<LeyNode> nodes(List<LeyLine> near) {
         Set<LeyNode> nodes = new LinkedHashSet<>();
         for (LeyLine line : near) {
             nodes.add(new LeyNode((int) line.x0(), (int) line.z0(), true));

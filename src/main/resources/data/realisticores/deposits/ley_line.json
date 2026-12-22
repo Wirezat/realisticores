@@ -1,0 +1,9 @@
+{
+  "minerals": [
+    {"ore": "lunar", "zones": ["NODE_SURFACE"], "fraction": 0.05},
+    {"ore": "runite", "zones": ["NODE"], "fraction": 0.03},
+    {"ore": "runic_stone", "zones": ["BAND", "NODE"], "fraction": 0.04},
+    {"ore": "arcane_crystal", "zones": ["GEODE"], "fraction": 0.5},
+    {"ore": "verglas", "zones": ["RIFT_WALL"], "fraction": 0.3}
+  ]
+}

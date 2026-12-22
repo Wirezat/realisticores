@@ -2,6 +2,7 @@ package de.wirezat.realisticores.ore;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.beachplacer.BeachPlacerCarver;
 import de.wirezat.realisticores.impact.ImpactCarver;
@@ -141,6 +142,9 @@ class DepositGenerationTest {
         bindGroundTags();
         Registry<Biome> biomes = TestBiomes.REGISTRY;
         for (DepositType deposit : Deposits.ALL) {
+            if (OreConfig.resolved().minerals(deposit.id()).stream().noneMatch(ActiveMineral::enabled)) {
+                continue;
+            }
             for (LocateTarget target : deposit.locateTargets()) {
                 Optional<BlockPos> found = target.search().nearest(SEED, HILLS, BlockPos.ZERO, SEARCH_LIMIT);
                 assertTrue(found.isPresent(), target.name() + " not found");

@@ -27,7 +27,7 @@ class LeyLinesTest {
 
     @Test
     void everyLargeCraterSendsThreeToFiveLines() {
-        Map<String, Long> perStart = lines().near(SEED, 0, 0, i -> true).stream()
+        Map<String, Long> perStart = lines().near(SEED, 0, 0, 0, i -> true).stream()
                 .collect(Collectors.groupingBy(l -> l.x0() + "/" + l.z0(), Collectors.counting()));
         assertEquals(largeCraters(0, 0, (int) LeyParams.defaults().length().max()).size(), perStart.size());
         perStart.values().forEach(n -> assertTrue(n >= 3 && n <= 5, "lines " + n));
@@ -37,7 +37,7 @@ class LeyLinesTest {
     void linesStartAtTheirCrater() {
         Set<String> centres = largeCraters(0, 0, (int) LeyParams.defaults().length().max()).stream()
                 .map(i -> i.x() + "/" + i.z()).collect(Collectors.toSet());
-        List<LeyLine> near = lines().near(SEED, 0, 0, i -> true);
+        List<LeyLine> near = lines().near(SEED, 0, 0, 0, i -> true);
         assertTrue(!near.isEmpty());
         for (LeyLine line : near) {
             assertTrue(centres.contains((int) line.x0() + "/" + (int) line.z0()), line.toString());
@@ -60,7 +60,7 @@ class LeyLinesTest {
         }
         assertTrue(crossing != null, "no crossing within 60 km");
         double[] at = crossing;
-        assertTrue(ley.nodes(SEED, (int) at[0], (int) at[1], i -> true).stream()
+        assertTrue(ley.nodes(SEED, (int) at[0], (int) at[1], 0, i -> true).stream()
                 .anyMatch(n -> !n.craterCentre() && Math.hypot(n.x() - at[0], n.z() - at[1]) <= 1.0));
     }
 
@@ -80,8 +80,8 @@ class LeyLinesTest {
 
     @Test
     void sameLinesFromEveryChunk() {
-        Set<LeyLine> here = Set.copyOf(lines().near(SEED, 0, 0, i -> true));
-        Set<LeyLine> there = Set.copyOf(lines().near(SEED, 3000, -2000, i -> true));
+        Set<LeyLine> here = Set.copyOf(lines().near(SEED, 0, 0, 0, i -> true));
+        Set<LeyLine> there = Set.copyOf(lines().near(SEED, 3000, -2000, 0, i -> true));
         Set<LeyLine> shared = there.stream().filter(here::contains).collect(Collectors.toSet());
         assertTrue(shared.size() > 0);
         for (LeyLine line : here) {
