@@ -40,7 +40,7 @@ public final class CoalOres {
      */
     public static Map<Rank, String> blocks(List<ActiveMineral> active) {
         Map<Rank, String> blocks = new EnumMap<>(Rank.class);
-        for (ActiveMineral mineral : active) {
+        for (ActiveMineral mineral : active.stream().filter(CoalOres::isSeam).toList()) {
             mineral.zones().stream().filter(CoalOres::isRank)
                     .forEach(zone -> blocks.put(Rank.valueOf(zone), mineral.block()));
         }
@@ -55,7 +55,7 @@ public final class CoalOres {
      */
     public static Set<Rank> coalRanks(List<ActiveMineral> active) {
         Set<Rank> ranks = EnumSet.noneOf(Rank.class);
-        active.stream().filter(ActiveMineral::enabled).flatMap(mineral -> mineral.zones().stream())
+        active.stream().filter(ActiveMineral::enabled).filter(CoalOres::isSeam).flatMap(m -> m.zones().stream())
                 .filter(CoalOres::isRank).forEach(zone -> ranks.add(Rank.valueOf(zone)));
         return ranks;
     }
@@ -64,20 +64,20 @@ public final class CoalOres {
      * Lists the minerals that accompany the coal instead of forming a seam.
      *
      * @param active minerals of the coal basin, enabled or replaced
-     * @return minerals none of whose zones is a coal rank
+     * @return minerals that form no seam
      */
     public static List<ActiveMineral> accessories(List<ActiveMineral> active) {
-        return active.stream().filter(mineral -> isAccessory(mineral.zones())).toList();
+        return active.stream().filter(mineral -> !isSeam(mineral)).toList();
     }
 
     /**
-     * Tells whether a mineral accompanies the coal instead of forming a seam.
+     * Tells whether a mineral forms a seam rather than accompanying it.
      *
-     * @param zones rock zones of the mineral
-     * @return true if none of the zones is a coal rank
+     * @param mineral the mineral
+     * @return true if it fills whole coal rank zones
      */
-    private static boolean isAccessory(List<String> zones) {
-        return zones.stream().noneMatch(CoalOres::isRank);
+    private static boolean isSeam(ActiveMineral mineral) {
+        return mineral.fraction() >= 1.0 && mineral.zones().stream().anyMatch(CoalOres::isRank);
     }
 
     /**

@@ -3,6 +3,8 @@
     {"ore": "coal", "zones": ["HARD_COAL"], "fraction": 1.0, "replacement": "realisticores:black_shale"},
     {"ore": "lignite", "zones": ["LIGNITE"], "fraction": 1.0, "replacement": "realisticores:mudstone"},
     {"ore": "anthracite", "zones": ["ANTHRACITE"], "fraction": 1.0, "replacement": "realisticores:black_shale"},
+    {"ore": "morkite", "zones": ["HARD_COAL", "ANTHRACITE"], "fraction": 0.02,
+     "blocks": {"ANTHRACITE": "realisticores:morkite_budding_anthracite"}},
     {"ore": "uranium", "zones": ["SANDSTONE"], "fraction": 0.35},
     {"ore": "pyrite", "zones": ["BLACK_SHALE"], "fraction": 0.03},
     {"ore": "banglum", "zones": ["CLINKER", "BURNING_SEAM"], "fraction": 0.03},

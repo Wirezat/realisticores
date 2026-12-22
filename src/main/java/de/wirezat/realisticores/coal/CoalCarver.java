@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.coal;
 
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.fantasy.BuddingMorkiteBlock;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.BlockIds;
 import de.wirezat.realisticores.ore.MineralRoll;
@@ -61,7 +62,8 @@ public final class CoalCarver {
             int surfaceY = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, localX, localZ);
             boolean coal = seams.coal().contains(column.get().rank());
             Optional<BlockState> seam = seamBlocks.get(column.get().rank());
-            write(chunk, seed, x, z, surfaceY, column.get(), seam, model.isOutcrop(seed, x, z), accents);
+            write(chunk, seed, x, z, surfaceY, column.get(), seam, bud(column.get().rank(), seams, accents),
+                    model.isOutcrop(seed, x, z), accents);
             if (burns(chunk, seed, column.get(), x, z, surfaceY)) {
                 burn(chunk, seed, x, z, surfaceY, Coal.params().accessories().fireDepth(),
                         (column.get().rank() == Rank.LIGNITE ? ModBlocks.BURNING_LIGNITE_SEAM
@@ -104,11 +106,12 @@ public final class CoalCarver {
      * @param surfaceY Y of the surface
      * @param column layers of the column
      * @param seam seam block, empty to keep the rock
+     * @param bud morkite accent of the seam, empty without one
      * @param outcrop true if the seam shows through the soil
      * @param accents blocks of the accompanying minerals
      */
     private static void write(ChunkAccess chunk, long seed, int x, int z, int surfaceY, SeamColumn column,
-            Optional<BlockState> seam, boolean outcrop, Map<String, Accent> accents) {
+            Optional<BlockState> seam, Optional<Accent> bud, boolean outcrop, Map<String, Accent> accents) {
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
         Accessories.Sand sand = Coal.accessories().sandstone(column, x, z);
         int rust = rockTop(chunk, x, z, surfaceY) - Coal.params().accessories().rustDepth();
@@ -121,7 +124,7 @@ public final class CoalCarver {
             for (int y = Math.max(layer.minY(), chunk.getMinBuildHeight()); y <= topY; y++) {
                 BlockState old = chunk.getBlockState(pos.set(x, y, z));
                 if (old.is(BlockTags.BASE_STONE_OVERWORLD) || throughSoil && old.is(BlockTags.DIRT)) {
-                    BlockState block = layerBlock(seed, layer.rock(), seam, sand, accents, x, y, z);
+                    BlockState block = layerBlock(seed, layer.rock(), seam, bud, sand, accents, x, y, z);
                     chunk.setBlockState(pos, y > rust && block.is(ModBlocks.SHALE.get())
                             ? ModBlocks.RUST_STAINED_SHALE.get().defaultBlockState() : block, false);
                 }
@@ -130,11 +133,24 @@ public final class CoalCarver {
     }
 
     /**
+     * Picks the morkite accent of a seam: only for a coal rank that is switched on and has one.
+     *
+     * @param rank rank of the column
+     * @param seams seam blocks and coal ranks of the basin
+     * @param accents blocks of the accompanying minerals, by zone
+     * @return the accent of the rank, empty for other ranks or a switched-off coal
+     */
+    static Optional<Accent> bud(Rank rank, CoalOres.Seams seams, Map<String, Accent> accents) {
+        return seams.coal().contains(rank) ? Optional.ofNullable(accents.get(rank.name())) : Optional.empty();
+    }
+
+    /**
      * Picks the block of one layer at a position.
      *
      * @param seed world seed
      * @param rock rock of the layer
      * @param seam seam block
+     * @param bud morkite accent of the seam, empty without one
      * @param sand state of the sandstone relative to the roll front
      * @param accents blocks of the accompanying minerals
      * @param x world X
@@ -142,10 +158,11 @@ public final class CoalCarver {
      * @param z world Z
      * @return the block to place
      */
-    private static BlockState layerBlock(long seed, Rock rock, Optional<BlockState> seam, Accessories.Sand sand,
-            Map<String, Accent> accents, int x, int y, int z) {
+    static BlockState layerBlock(long seed, Rock rock, Optional<BlockState> seam, Optional<Accent> bud,
+            Accessories.Sand sand, Map<String, Accent> accents, int x, int y, int z) {
         return switch (rock) {
-            case SEAM -> seam.orElseThrow();
+            case SEAM -> bud.filter(b -> MineralRoll.roll(seed, b.ore(), x, y, z) < b.fraction()).map(Accent::block)
+                    .orElseGet(seam::orElseThrow);
             case SANDSTONE -> {
                 if (sand == Accessories.Sand.OXIDIZED) {
                     yield Blocks.RED_SANDSTONE.defaultBlockState();
@@ -225,8 +242,8 @@ public final class CoalCarver {
     }
 
     /**
-     * Sets the top of a column on fire: the seam burns, the rock around it turns to clinker with a crust on top;
-     * nodules of the fire accents replace part of both.
+     * Sets the top of a column on fire: the seam and its morkite buds burn, the rock around it turns to clinker
+     * with a crust on top; nodules of the fire accents replace part of both.
      *
      * @param chunk the chunk
      * @param seed world seed
@@ -245,7 +262,7 @@ public final class CoalCarver {
         boolean clinkerTop = false;
         for (int y = surfaceY; y > surfaceY - depth; y--) {
             BlockState old = chunk.getBlockState(pos.set(x, y, z));
-            if (seam.isPresent() && old == seam.get()) {
+            if (seam.isPresent() && (old == seam.get() || old.getBlock() instanceof BuddingMorkiteBlock)) {
                 chunk.setBlockState(pos, fireNodule(seed, accents.get(BURNING_SEAM), burning, x, y, z), false);
             } else if (old.is(BlockTags.BASE_STONE_OVERWORLD) || old.is(BlockTags.DIRT) || isBasinRock(old)) {
                 chunk.setBlockState(pos, fireNodule(seed, accents.get(CLINKER), clinker, x, y, z), false);
