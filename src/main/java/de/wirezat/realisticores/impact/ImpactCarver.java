@@ -47,6 +47,7 @@ public final class ImpactCarver {
     private final int reach;
     private final Map<Zone, List<OreBlock>> ores;
     private final Memo<Impact, Boolean> land = new Memo<>(CACHE);
+    private final Memo<Impact, List<ImpactShape.Piece>> meteorites = new Memo<>(CACHE);
 
     /**
      * An ore with its resolved block.
@@ -149,10 +150,12 @@ public final class ImpactCarver {
                     > REACH * impact.diameter() + CHUNK_REACH) {
                 continue;
             }
+            List<ImpactShape.Piece> meteorite = meteorites.get(impact,
+                    key -> ImpactShape.meteorite(impact, probe::terrainHeight));
             changed |= ChunkColumns.forEach(chunkPos, (localX, localZ, x, z) -> {
                 int ground = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, localX, localZ);
                 int surface = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, localX, localZ);
-                return column(chunk, pos, seed, impact, x, z, ground, surface);
+                return column(chunk, pos, seed, impact, meteorite, x, z, ground, surface);
             });
         }
         return changed;
@@ -165,14 +168,15 @@ public final class ImpactCarver {
      * @param pos reusable position
      * @param seed world seed
      * @param impact the crater
+     * @param meteorite balls of the crater's meteorite
      * @param x world X
      * @param z world Z
      * @param ground Y of the top solid block of the column
      * @param surface Y of the top block of the column, water included
      * @return true if any block changed
      */
-    private boolean column(ChunkAccess chunk, BlockPos.MutableBlockPos pos, long seed, Impact impact, int x, int z,
-            int ground, int surface) {
+    private boolean column(ChunkAccess chunk, BlockPos.MutableBlockPos pos, long seed, Impact impact,
+            List<ImpactShape.Piece> meteorite, int x, int z, int ground, int surface) {
         int top = ImpactShape.floor(impact, x, z, ground);
         BlockState fill = surface > ground && !chunk.getBlockState(pos.set(x, surface, z)).getFluidState().isEmpty()
                 ? Blocks.WATER.defaultBlockState() : Blocks.AIR.defaultBlockState();
@@ -186,7 +190,7 @@ public final class ImpactCarver {
         int low = Math.max(chunk.getMinBuildHeight(),
                 ground - (int) Math.ceil(DEPTH_SHARE * impact.diameter()) - DEPTH_MARGIN);
         for (int y = low; y <= top; y++) {
-            Optional<Zone> zone = ImpactShape.zone(impact, x, y, z, ground);
+            Optional<Zone> zone = ImpactShape.zone(impact, meteorite, x, y, z, ground);
             if (zone.isEmpty()) {
                 continue;
             }

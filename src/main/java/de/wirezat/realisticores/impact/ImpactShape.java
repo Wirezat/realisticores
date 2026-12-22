@@ -4,6 +4,7 @@ import de.wirezat.realisticores.worldgen.SplitMix64;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.function.IntBinaryOperator;
 
 /** Shape of an impact crater: bowl, rim, central peak, lens, meteorite, ejecta rays, strewn field and furrow. */
 public final class ImpactShape {
@@ -23,7 +24,7 @@ public final class ImpactShape {
     private static final double OBLIQUE_SHIFT = 0.9;
     private static final int SPLINTER_STEP = 6;
     private static final int SPLINTER_DEPTH = 2;
-    private static final double MAX_PIECE = 5.0;
+    private static final double MAX_PIECE = 6.0;
 
     private ImpactShape() {
     }
@@ -46,7 +47,7 @@ public final class ImpactShape {
      * @param y world Y of the ball's centre
      * @param radius radius of the ball in blocks
      */
-    private record Piece(double u, double v, double y, double radius) {
+    record Piece(double u, double v, int y, double radius) {
     }
 
     /**
@@ -215,20 +216,21 @@ public final class ImpactShape {
      * Gives the zone of a block, relative to the original ground of the crater site.
      *
      * @param impact the crater
+     * @param meteorite balls of the meteorite from {@link #meteorite(Impact, IntBinaryOperator)}
      * @param x world X
      * @param y world Y
      * @param z world Z
      * @param ground original ground height of the crater site
      * @return the zone, empty outside the crater or above its new ground
      */
-    public static Optional<Zone> zone(Impact impact, int x, int y, int z, int ground) {
+    static Optional<Zone> zone(Impact impact, List<Piece> meteorite, int x, int y, int z, int ground) {
         Frame f = frame(impact, x - impact.x(), z - impact.z());
-        if (inMeteorite(impact, f, y, ground)) {
-            return Optional.of(Zone.METEORITE);
-        }
         int top = (int) Math.round(surface(impact, f, ground));
         if (y > top) {
             return Optional.empty();
+        }
+        if (inMeteorite(meteorite, f, y)) {
+            return Optional.of(Zone.METEORITE);
         }
         if (f.rho() < 1.0) {
             return inBowl(impact, f, y, top, ground);
@@ -306,17 +308,16 @@ public final class ImpactShape {
     /**
      * Tells whether a block lies in one of the meteorite's balls.
      *
-     * @param impact the crater
+     * @param meteorite balls of the meteorite
      * @param f the position
      * @param y world Y
-     * @param ground original ground height
      * @return true inside the meteorite
      */
-    private static boolean inMeteorite(Impact impact, Frame f, int y, int ground) {
+    private static boolean inMeteorite(List<Piece> meteorite, Frame f, int y) {
         if (Math.abs(f.v()) > MAX_PIECE) {
             return false;
         }
-        for (Piece piece : pieces(impact, ground)) {
+        for (Piece piece : meteorite) {
             double du = f.u() - piece.u();
             double dv = f.v() - piece.v();
             double dy = y - piece.y();
@@ -332,25 +333,43 @@ public final class ImpactShape {
      * the furrow.
      *
      * @param impact the crater
-     * @param ground original ground height
-     * @return the balls of the meteorite
+     * @param groundAt original ground height at a world X and Z, read from the terrain noise
+     * @return the balls of the meteorite, each centred on a whole block
      */
-    private static List<Piece> pieces(Impact impact, int ground) {
+    static List<Piece> meteorite(Impact impact, IntBinaryOperator groundAt) {
         double r = impact.size() == ImpactSize.LARGE ? 4 + (impact.seed() & 1) : 1 + (impact.seed() >>> 1 & 1);
         List<Piece> pieces = new ArrayList<>();
         switch (impact.angle()) {
-            case STEEP -> pieces.add(new Piece(0.0, 0.0, lensBottom(impact, new Frame(0, 0, 0), ground) - r, r));
-            case OBLIQUE -> {
-                double u = OBLIQUE_SHIFT * radius(impact);
-                pieces.add(new Piece(u, 0.0, lensBottom(impact, new Frame(u, 0, OBLIQUE_SHIFT), ground) - r, r));
-            }
+            case STEEP -> pieces.add(ball(impact, 0.0, r, groundAt));
+            case OBLIQUE -> pieces.add(ball(impact, OBLIQUE_SHIFT * radius(impact), r, groundAt));
             case GRAZING -> {
                 for (double u = -(radius(impact) + furrowLength(impact)); u <= radius(impact); u += SPLINTER_STEP) {
-                    Frame at = new Frame(u, 0.0, Math.abs(u) / radius(impact));
-                    pieces.add(new Piece(u, 0.0, surface(impact, at, ground) - SPLINTER_DEPTH, 1.0));
+                    int dx = (int) Math.round(u * Math.cos(impact.azimuth()));
+                    int dz = (int) Math.round(u * Math.sin(impact.azimuth()));
+                    Frame at = frame(impact, dx, dz);
+                    int ground = groundAt.applyAsInt(impact.x() + dx, impact.z() + dz);
+                    pieces.add(new Piece(at.u(), at.v(), (int) Math.round(surface(impact, at, ground))
+                            - SPLINTER_DEPTH, 1.0));
                 }
             }
         }
         return pieces;
+    }
+
+    /**
+     * Places one ball on the block nearest to a point on the flight line, touching the lens bottom from below.
+     *
+     * @param impact the crater
+     * @param u blocks along the flight direction from the centre
+     * @param r radius of the ball in blocks
+     * @param groundAt original ground height at a world X and Z
+     * @return the ball
+     */
+    private static Piece ball(Impact impact, double u, double r, IntBinaryOperator groundAt) {
+        int dx = (int) Math.round(u * Math.cos(impact.azimuth()));
+        int dz = (int) Math.round(u * Math.sin(impact.azimuth()));
+        Frame at = frame(impact, dx, dz);
+        int ground = groundAt.applyAsInt(impact.x() + dx, impact.z() + dz);
+        return new Piece(at.u(), at.v(), (int) Math.round(lensBottom(impact, at, ground) - r), r);
     }
 }

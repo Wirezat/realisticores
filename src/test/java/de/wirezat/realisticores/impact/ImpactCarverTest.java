@@ -13,6 +13,7 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.IntBinaryOperator;
 import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -59,14 +60,19 @@ class ImpactCarverTest {
     }
 
     private static ProtoChunk chunk(ChunkPos pos) {
+        return chunk(pos, (x, z) -> GROUND);
+    }
+
+    private static ProtoChunk chunk(ChunkPos pos, IntBinaryOperator height) {
         ProtoChunk chunk = new ProtoChunk(pos, UpgradeData.EMPTY, LevelHeightAccessor.create(-64, 384),
                 TestBiomes.REGISTRY, null);
         chunk.setPersistedStatus(ChunkStatus.SURFACE);
         BlockPos.MutableBlockPos block = new BlockPos.MutableBlockPos();
         for (int x = pos.getMinBlockX(); x <= pos.getMaxBlockX(); x++) {
             for (int z = pos.getMinBlockZ(); z <= pos.getMaxBlockZ(); z++) {
-                for (int y = 0; y <= GROUND; y++) {
-                    Block b = y == GROUND ? Blocks.GRASS_BLOCK : y > GROUND - SOIL ? Blocks.DIRT : Blocks.STONE;
+                int ground = height.applyAsInt(x, z);
+                for (int y = 0; y <= ground; y++) {
+                    Block b = y == ground ? Blocks.GRASS_BLOCK : y > ground - SOIL ? Blocks.DIRT : Blocks.STONE;
                     chunk.setBlockState(block.set(x, y, z), b.defaultBlockState(), false);
                 }
             }
@@ -76,11 +82,16 @@ class ImpactCarverTest {
     }
 
     private static List<ProtoChunk> carveAll(ImpactCarver carver, Impact impact, TerrainProbe probe) {
+        return carveAll(carver, impact, probe, (x, z) -> GROUND);
+    }
+
+    private static List<ProtoChunk> carveAll(ImpactCarver carver, Impact impact, TerrainProbe probe,
+            IntBinaryOperator height) {
         int reach = impact.diameter() / 2 + 8;
         List<ProtoChunk> chunks = new ArrayList<>();
         for (int cx = (impact.x() - reach) >> 4; cx <= (impact.x() + reach) >> 4; cx++) {
             for (int cz = (impact.z() - reach) >> 4; cz <= (impact.z() + reach) >> 4; cz++) {
-                ProtoChunk chunk = chunk(new ChunkPos(cx, cz));
+                ProtoChunk chunk = chunk(new ChunkPos(cx, cz), height);
                 carver.carve(chunk, SEED, probe);
                 chunks.add(chunk);
             }
@@ -133,8 +144,9 @@ class ImpactCarverTest {
         List<BlockPos> stellarite = find(carveAll(carver(mod -> true), impact, LAND), ModBlocks.STELLARITE_ORE.get());
         assertTrue(stellarite.size() > 0);
         for (BlockPos pos : stellarite) {
-            assertEquals(Optional.of(Zone.CENTRAL_PEAK), ImpactShape.zone(impact, pos.getX(), pos.getY(), pos.getZ(),
-                    GROUND), pos.toString());
+            assertEquals(Optional.of(Zone.CENTRAL_PEAK), ImpactShape.zone(impact,
+                    ImpactShape.meteorite(impact, (a, b) -> GROUND), pos.getX(), pos.getY(), pos.getZ(), GROUND),
+                    pos.toString());
         }
     }
 
@@ -156,6 +168,50 @@ class ImpactCarverTest {
             changed += pristine.getBlockState(block).equals(first.getBlockState(block)) ? 0 : 1;
         }
         assertTrue(changed > 500, "changed blocks: " + changed);
+    }
+
+    private static IntBinaryOperator slope(Impact impact, int rise) {
+        return (x, z) -> GROUND + rise * (x - impact.x());
+    }
+
+    private static TerrainProbe slopeProbe(IntBinaryOperator height) {
+        return TestBiomes.probe(63, height::applyAsInt, (x, z) -> Biomes.PLAINS);
+    }
+
+    @Test
+    void meteoriteIsNotShearedOnASlope() {
+        Impact impact = find(ImpactSize.LARGE, ImpactAngle.STEEP);
+        IntBinaryOperator height = slope(impact, 1);
+        List<BlockPos> meteorite = find(carveAll(carver(mod -> false), impact, slopeProbe(height), height),
+                ModBlocks.METEORITE.get());
+        int low = meteorite.stream().filter(b -> b.getX() == impact.x() && b.getZ() == impact.z())
+                .mapToInt(BlockPos::getY).min().orElseThrow();
+        int high = meteorite.stream().filter(b -> b.getX() == impact.x() && b.getZ() == impact.z())
+                .mapToInt(BlockPos::getY).max().orElseThrow();
+        double centre = (low + high) / 2.0;
+        double radius = (high - low) / 2.0;
+        for (BlockPos b : meteorite) {
+            double dx = b.getX() - impact.x();
+            double dz = b.getZ() - impact.z();
+            double dy = b.getY() - centre;
+            assertTrue(dx * dx + dz * dz + dy * dy <= radius * radius, b.toString());
+        }
+    }
+
+    @Test
+    void noMeteoriteAboveTheNewFloorOnASlope() {
+        Impact impact = new ImpactGenerator(ImpactParams.defaults()).near(SEED, 0, 0, 60000).stream()
+                .filter(i -> i.size() == ImpactSize.SMALL && i.angle() == ImpactAngle.STEEP
+                        && (i.seed() >>> 1 & 1) == 1 && i.diameter() <= 20)
+                .findFirst().orElseThrow();
+        IntBinaryOperator height = slope(impact, 6);
+        List<BlockPos> meteorite = find(carveAll(carver(mod -> false), impact, slopeProbe(height), height),
+                ModBlocks.METEORITE.get());
+        assertTrue(meteorite.size() > 0);
+        for (BlockPos b : meteorite) {
+            int floor = ImpactShape.floor(impact, b.getX(), b.getZ(), height.applyAsInt(b.getX(), b.getZ()));
+            assertTrue(b.getY() <= floor, b + " floor " + floor);
+        }
     }
 
     @Test

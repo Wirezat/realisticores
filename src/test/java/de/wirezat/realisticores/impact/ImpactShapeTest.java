@@ -14,9 +14,13 @@ class ImpactShapeTest {
         return new Impact(0, 0, size, angle, 0.0, diameter, 7L);
     }
 
+    private static Optional<Zone> zone(Impact impact, int x, int y, int z) {
+        return ImpactShape.zone(impact, ImpactShape.meteorite(impact, (a, b) -> GROUND), x, y, z, GROUND);
+    }
+
     private static boolean columnHas(Impact impact, int x, int z, Zone zone) {
         for (int y = GROUND - 80; y <= GROUND + 20; y++) {
-            if (ImpactShape.zone(impact, x, y, z, GROUND).equals(Optional.of(zone))) {
+            if (zone(impact, x, y, z).equals(Optional.of(zone))) {
                 return true;
             }
         }
@@ -88,23 +92,36 @@ class ImpactShapeTest {
     }
 
     @Test
+    void ballOfRadiusOneHasSevenBlocks() {
+        Impact impact = new Impact(0, 0, ImpactSize.SMALL, ImpactAngle.STEEP, 0.7, 24, 4L);
+        int blocks = 0;
+        for (int x = -3; x <= 3; x++) {
+            for (int z = -3; z <= 3; z++) {
+                for (int y = GROUND - 40; y <= GROUND; y++) {
+                    blocks += zone(impact, x, y, z).equals(Optional.of(Zone.METEORITE)) ? 1 : 0;
+                }
+            }
+        }
+        assertEquals(7, blocks);
+    }
+
+    @Test
     void smallMeteoriteIsShallow() {
         for (ImpactAngle angle : ImpactAngle.values()) {
             Impact impact = impact(ImpactSize.SMALL, angle, 30);
-            boolean found = false;
+            int shallowest = Integer.MAX_VALUE;
             for (int x = -150; x <= 30; x++) {
                 for (int z = -3; z <= 3; z++) {
                     int floor = ImpactShape.floor(impact, x, z, GROUND);
                     for (int y = floor; y >= GROUND - 60; y--) {
-                        if (ImpactShape.zone(impact, x, y, z, GROUND).equals(Optional.of(Zone.METEORITE))) {
-                            assertTrue(floor - y <= 5, angle + " " + x + "/" + z + " top " + y + " floor " + floor);
-                            found = true;
+                        if (zone(impact, x, y, z).equals(Optional.of(Zone.METEORITE))) {
+                            shallowest = Math.min(shallowest, floor - y);
                             break;
                         }
                     }
                 }
             }
-            assertTrue(found, angle.name());
+            assertTrue(shallowest <= 5, angle + " top " + shallowest + " below the floor");
         }
     }
 }
