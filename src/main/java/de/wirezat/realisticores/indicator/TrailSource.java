@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.indicator;
 
+import java.util.OptionalDouble;
+
 /** A deposit at the head of an indicator trail. */
 public interface TrailSource {
     /**
@@ -41,5 +43,14 @@ public interface TrailSource {
      */
     default double placerFactor(String indicator) {
         return 1.0;
+    }
+
+    /**
+     * Gives the fixed heading of the trail.
+     *
+     * @return heading in radians, empty to follow the regional flow direction
+     */
+    default OptionalDouble heading() {
+        return OptionalDouble.empty();
     }
 }

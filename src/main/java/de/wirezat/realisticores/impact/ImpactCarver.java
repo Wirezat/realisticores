@@ -106,8 +106,27 @@ public final class ImpactCarver {
      * @return the crater, empty if none lies within the radius
      */
     public Optional<Impact> nearest(long seed, TerrainProbe probe, int x, int z, int limit) {
-        return generator.near(seed, x, z, limit).stream().filter(impact -> onLand(impact, probe))
+        return landNear(seed, probe, x - limit, z - limit, x + limit, z + limit).stream()
                 .min(Comparator.comparingDouble(impact -> Math.hypot(impact.x() - x, impact.z() - z)));
+    }
+
+    /**
+     * Lists the land craters whose centre lies in a rectangle.
+     *
+     * @param seed world seed
+     * @param probe reader for the biomes
+     * @param minX west edge in blocks
+     * @param minZ north edge in blocks
+     * @param maxX east edge in blocks
+     * @param maxZ south edge in blocks
+     * @return the craters on land
+     */
+    public List<Impact> landNear(long seed, TerrainProbe probe, int minX, int minZ, int maxX, int maxZ) {
+        int half = Math.max(maxX - minX, maxZ - minZ) / 2 + 1;
+        int x = Math.floorDiv(minX + maxX, 2);
+        int z = Math.floorDiv(minZ + maxZ, 2);
+        return generator.near(seed, x, z, half).stream().filter(impact -> impact.x() >= minX && impact.x() <= maxX
+                && impact.z() >= minZ && impact.z() <= maxZ && onLand(impact, probe)).toList();
     }
 
     /**

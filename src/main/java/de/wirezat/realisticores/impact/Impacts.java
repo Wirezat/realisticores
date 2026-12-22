@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.impact;
 
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.indicator.Plumes;
 
 /** Holds the shared impact crater objects and rebuilds them after a config change. */
 public final class Impacts {
@@ -15,8 +16,10 @@ public final class Impacts {
      * @param params generation settings
      * @param generator source of the craters
      * @param carver the carver
+     * @param plumes trails of the crater dust
      */
-    private record State(ImpactParams params, ImpactGenerator generator, ImpactCarver carver) {
+    private record State(ImpactParams params, ImpactGenerator generator, ImpactCarver carver,
+            Plumes<Impact> plumes) {
     }
 
     /**
@@ -29,8 +32,9 @@ public final class Impacts {
         if (current == null) {
             ImpactParams params = ImpactConfig.params();
             ImpactGenerator generator = new ImpactGenerator(params);
-            current = new State(params, generator,
-                    new ImpactCarver(params, generator, OreConfig.resolved().minerals(ImpactCrater.ID)));
+            ImpactCarver carver = new ImpactCarver(params, generator, OreConfig.resolved().minerals(ImpactCrater.ID));
+            current = new State(params, generator, carver,
+                    new Plumes<>(params.plume(), params.large().cellSize(), carver::landNear));
             state = current;
         }
         return current;
@@ -66,5 +70,14 @@ public final class Impacts {
      */
     public static ImpactCarver carver() {
         return state().carver();
+    }
+
+    /**
+     * Gives the trails of the crater dust.
+     *
+     * @return the trail cache
+     */
+    public static Plumes<Impact> plumes() {
+        return state().plumes();
     }
 }

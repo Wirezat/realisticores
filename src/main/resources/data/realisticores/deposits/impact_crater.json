@@ -10,5 +10,9 @@
     {"ore": "adamantite", "zones": ["SHOCK"], "fraction": 0.0005,
      "blocks": {"SHOCK": "realisticores:breccia_adamantite_ore"}}
   ],
-  "indicators": []
+  "indicators": [
+    {"id": "meteoric_iron", "item": "realisticores:raw_meteoric_iron", "length": 150.0, "peak": 0.3, "pitch": 1.2},
+    {"id": "starrite", "item": "realisticores:starrite_crystal", "length": 150.0, "peak": 0.2, "pitch": 1.6,
+     "placer": {"share": 0.04, "yield": [1, 3], "ore": "starrite"}}
+  ]
 }

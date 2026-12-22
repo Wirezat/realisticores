@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.impact;
 
+import de.wirezat.realisticores.indicator.PlumeParams;
 import de.wirezat.realisticores.worldgen.IntRange;
 
 /**
@@ -7,8 +8,9 @@ import de.wirezat.realisticores.worldgen.IntRange;
  *
  * @param small settings of the small craters
  * @param large settings of the large craters
+ * @param plume trail of the crater dust, straight in the flight direction
  */
-public record ImpactParams(SizeParams small, SizeParams large) {
+public record ImpactParams(SizeParams small, SizeParams large, PlumeParams plume) {
     /**
      * Settings of one size class.
      *
@@ -35,6 +37,8 @@ public record ImpactParams(SizeParams small, SizeParams large) {
      */
     public static ImpactParams defaults() {
         return new ImpactParams(new SizeParams(4472, new IntRange(15, 30)),
-                new SizeParams(14142, new IntRange(60, 90)));
+                new SizeParams(14142, new IntRange(60, 90)),
+                new PlumeParams(16.0, 400.0, 1.0, Double.POSITIVE_INFINITY, 20.0, 0.1, 2.5, 0.6, 0.5, 30.0,
+                        PlumeParams.indicatorsOf(ImpactCrater.ID)));
     }
 }

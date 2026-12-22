@@ -164,8 +164,8 @@ public final class Plumes<S extends TrailSource> {
         CompletableFuture<PlumePath<S>> first = paths.get(source, key -> own);
         if (first == own) {
             try {
-                own.complete(Plume.trace(source, Plume.fallbackAngle(seed, source, areaSize), probe, seaLevel,
-                        params));
+                own.complete(Plume.trace(source, source.heading().orElseGet(() -> Plume.fallbackAngle(seed, source,
+                        areaSize)), probe, seaLevel, params));
             } catch (RuntimeException | Error failure) {
                 own.completeExceptionally(failure);
                 throw failure;
