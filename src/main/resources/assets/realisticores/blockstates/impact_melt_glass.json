@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/impact_melt_glass"
+      },
+      {
+        "model": "realisticores:block/impact_melt_glass_1"
+      },
+      {
+        "model": "realisticores:block/impact_melt_glass_2"
+      },
+      {
+        "model": "realisticores:block/impact_melt_glass_3"
+      }
+    ]
+  }
+}

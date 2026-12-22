@@ -1,0 +1,14 @@
+{
+  "block": "realisticores:melt_glass_starrite_ore",
+  "tags": [
+    "c:ores/starrite",
+    "mythicmetals:ores/starrite"
+  ],
+  "requires": [
+    "mythicmetals"
+  ],
+  "xp": [
+    3,
+    7
+  ]
+}

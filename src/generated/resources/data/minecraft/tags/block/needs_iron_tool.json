@@ -23,6 +23,10 @@
     "realisticores:calcite_emerald_ore",
     "realisticores:platinum_reef_ore",
     "realisticores:kimberlite_adamantite_ore",
-    "realisticores:vein_quartz_truesilver_ore"
+    "realisticores:vein_quartz_truesilver_ore",
+    "realisticores:melt_glass_starrite_ore",
+    "realisticores:stellarite_ore",
+    "realisticores:meteorite_unobtainium_ore",
+    "realisticores:breccia_adamantite_ore"
   ]
 }

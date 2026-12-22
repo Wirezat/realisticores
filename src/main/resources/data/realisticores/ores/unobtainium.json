@@ -1,0 +1,14 @@
+{
+  "block": "realisticores:meteorite_unobtainium_ore",
+  "tags": [
+    "c:ores/unobtainium",
+    "mythicmetals:ores/unobtainium"
+  ],
+  "requires": [
+    "mythicmetals"
+  ],
+  "xp": [
+    3,
+    7
+  ]
+}

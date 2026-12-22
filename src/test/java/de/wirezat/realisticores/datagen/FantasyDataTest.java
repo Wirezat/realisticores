@@ -70,4 +70,45 @@ class FantasyDataTest {
         assertTrue(data("c/tags/block/ores/morkite").contains("realisticores:morkite_budding_coal"));
         assertTrue(data("mythicmetals/tags/block/ores/prometheum").contains("realisticores:prometheum_root_soil"));
     }
+
+    @Test
+    void everyImpactBlockHasLootAndMiningTag() throws IOException {
+        String mining = data("minecraft/tags/block/mineable/pickaxe") + data("minecraft/tags/block/mineable/shovel");
+        for (String block : List.of("impact_breccia", "impact_melt_glass", "meteorite", "melt_glass_starrite_ore",
+                "strewn_starrite_ore", "stellarite_ore", "meteorite_unobtainium_ore", "meteorite_quadrillum_ore",
+                "breccia_adamantite_ore")) {
+            data("realisticores/loot_table/blocks/" + block);
+            assertTrue(mining.contains("realisticores:" + block), block);
+        }
+    }
+
+    @Test
+    void impactOresCarryTheirOreTags() throws IOException {
+        assertTrue(data("c/tags/block/ores/starrite").contains("realisticores:strewn_starrite_ore"));
+        assertTrue(data("mythicmetals/tags/block/ores/starrite").contains("realisticores:melt_glass_starrite_ore"));
+        assertTrue(data("c/tags/block/ores/stellarite").contains("realisticores:stellarite_ore"));
+        assertTrue(data("mythicmetals/tags/block/ores/unobtainium")
+                .contains("realisticores:meteorite_unobtainium_ore"));
+        assertTrue(data("c/tags/block/ores/quadrillum").contains("realisticores:meteorite_quadrillum_ore"));
+        assertTrue(data("mythicmetals/tags/block/ores/adamantite").contains("realisticores:breccia_adamantite_ore"));
+        assertTrue(data("mythicmetals/tags/item/starrite").contains("realisticores:starrite_crystal"));
+        assertTrue(data("mythicmetals/tags/item/unobtainium").contains("realisticores:raw_unobtainium"));
+    }
+
+    @Test
+    void stellariteDropsItsPieceOnlyWithoutSilkTouch() throws IOException {
+        String loot = data("realisticores/loot_table/blocks/stellarite_ore");
+        assertTrue(loot.contains("minecraft:silk_touch"));
+        assertTrue(loot.contains("realisticores:stellarite_piece_raw"));
+        assertTrue(loot.contains("minecraft:survives_explosion"));
+    }
+
+    @Test
+    void rawMeteoricIronSmeltsToIronIngot() throws IOException {
+        assertTrue(data("realisticores/recipe/iron_ingot_from_smelting_raw_meteoric_iron")
+                .contains("minecraft:iron_ingot"));
+        assertTrue(data("realisticores/recipe/iron_ingot_from_blasting_raw_meteoric_iron")
+                .contains("realisticores:raw_meteoric_iron"));
+        assertTrue(data("c/tags/item/raw_materials/iron").contains("realisticores:raw_meteoric_iron"));
+    }
 }

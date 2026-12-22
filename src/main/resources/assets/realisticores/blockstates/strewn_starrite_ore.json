@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/strewn_starrite_ore"
+      },
+      {
+        "model": "realisticores:block/strewn_starrite_ore_1"
+      },
+      {
+        "model": "realisticores:block/strewn_starrite_ore_2"
+      },
+      {
+        "model": "realisticores:block/strewn_starrite_ore_3"
+      }
+    ]
+  }
+}

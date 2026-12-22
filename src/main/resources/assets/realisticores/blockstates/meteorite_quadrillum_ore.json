@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/meteorite_quadrillum_ore"
+      },
+      {
+        "model": "realisticores:block/meteorite_quadrillum_ore_1"
+      },
+      {
+        "model": "realisticores:block/meteorite_quadrillum_ore_2"
+      },
+      {
+        "model": "realisticores:block/meteorite_quadrillum_ore_3"
+      }
+    ]
+  }
+}

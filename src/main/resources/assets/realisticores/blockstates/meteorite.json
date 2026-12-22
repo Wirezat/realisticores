@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/meteorite"
+      },
+      {
+        "model": "realisticores:block/meteorite_1"
+      },
+      {
+        "model": "realisticores:block/meteorite_2"
+      },
+      {
+        "model": "realisticores:block/meteorite_3"
+      }
+    ]
+  }
+}

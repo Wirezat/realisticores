@@ -31,7 +31,7 @@ public final class ModTabs {
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RealisticOres.MOD_ID);
     static final List<String> SECTIONS = List.of("prospecting", "kimberlite", "coal", "porphyry", "bog_iron",
             "iron_formation", "granite_greisen", "ore_veins", "laterite", "mafic_intrusion", "evaporite",
-            "beach_placer", "fantasy");
+            "beach_placer", "impact_crater", "fantasy");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main",
             () -> CreativeModeTab.builder()
@@ -162,6 +162,8 @@ public final class ModTabs {
                 ModBlocks.SULFUR_BLOCK, ModBlocks.LITHIUM_SALT_BLOCK, ModBlocks.NITRATINE_BLOCK));
         sections.put("beach_placer", stacks(ModBlocks.HEAVY_MINERAL_SAND, ModItems.ZIRCON, ModItems.MONAZITE,
                 ModBlocks.ZIRCON_BLOCK, ModBlocks.MONAZITE_BLOCK));
+        sections.put("impact_crater", stacks(ModBlocks.IMPACT_BRECCIA, ModBlocks.IMPACT_MELT_GLASS,
+                ModBlocks.METEORITE, ModItems.RAW_METEORIC_IRON));
         sections.put("fantasy", fantasyItems().values().stream().flatMap(List::stream).map(ItemStack::new).toList());
         return sections;
     }
@@ -174,9 +176,11 @@ public final class ModTabs {
     private static Map<String, List<ItemLike>> fantasyItems() {
         Map<String, List<ItemLike>> items = new LinkedHashMap<>();
         items.put("orichalcum", List.of(ModBlocks.PERIDOTITE_ORICHALCUM_ORE, ModItems.RAW_ORICHALCUM));
-        items.put("adamantite", List.of(ModBlocks.KIMBERLITE_ADAMANTITE_ORE, ModItems.RAW_ADAMANTITE));
+        items.put("adamantite", List.of(ModBlocks.KIMBERLITE_ADAMANTITE_ORE,
+                ModBlocks.BRECCIA_ADAMANTITE_ORE, ModItems.RAW_ADAMANTITE));
         items.put("carmot", List.of(ModBlocks.CAP_CARMOT_ORE, ModBlocks.GYPSUM_CARMOT_ORE, ModItems.RAW_CARMOT));
-        items.put("quadrillum", List.of(ModBlocks.BANDED_QUADRILLUM_ORE, ModItems.RAW_QUADRILLUM));
+        items.put("quadrillum", List.of(ModBlocks.BANDED_QUADRILLUM_ORE,
+                ModBlocks.METEORITE_QUADRILLUM_ORE, ModItems.RAW_QUADRILLUM));
         items.put("truesilver", List.of(ModBlocks.VEIN_QUARTZ_TRUESILVER_ORE, ModItems.RAW_TRUESILVER));
         items.put("aquarium", List.of(ModBlocks.LAKE_AQUARIUM_ORE, ModItems.RAW_AQUARIUM));
         items.put("banglum", List.of(ModBlocks.CLINKER_BANGLUM_ORE, ModItems.RAW_BANGLUM));
@@ -184,6 +188,10 @@ public final class ModTabs {
                 ModBlocks.SMALL_MORKITE_BUD, ModBlocks.MEDIUM_MORKITE_BUD, ModBlocks.LARGE_MORKITE_BUD,
                 ModBlocks.MORKITE_CLUSTER, ModItems.MORKITE_CRYSTAL));
         items.put("prometheum", List.of(ModBlocks.PROMETHEUM_ROOT_SOIL, ModItems.RAW_PROMETHEUM));
+        items.put("starrite", List.of(ModBlocks.MELT_GLASS_STARRITE_ORE, ModBlocks.STREWN_STARRITE_ORE,
+                ModItems.STARRITE_CRYSTAL));
+        items.put("stellarite", List.of(ModBlocks.STELLARITE_ORE, ModItems.STELLARITE_PIECE_RAW));
+        items.put("unobtainium", List.of(ModBlocks.METEORITE_UNOBTAINIUM_ORE, ModItems.RAW_UNOBTAINIUM));
         return items;
     }
 

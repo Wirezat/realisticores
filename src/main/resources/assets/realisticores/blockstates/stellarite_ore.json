@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/stellarite_ore"
+      },
+      {
+        "model": "realisticores:block/stellarite_ore_1"
+      },
+      {
+        "model": "realisticores:block/stellarite_ore_2"
+      },
+      {
+        "model": "realisticores:block/stellarite_ore_3"
+      }
+    ]
+  }
+}

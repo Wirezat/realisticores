@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/impact_breccia"
+      },
+      {
+        "model": "realisticores:block/impact_breccia_1"
+      },
+      {
+        "model": "realisticores:block/impact_breccia_2"
+      },
+      {
+        "model": "realisticores:block/impact_breccia_3"
+      }
+    ]
+  }
+}

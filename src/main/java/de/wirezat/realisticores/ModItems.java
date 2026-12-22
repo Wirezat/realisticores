@@ -1,5 +1,6 @@
 package de.wirezat.realisticores;
 
+import de.wirezat.realisticores.impact.FloatingItem;
 import de.wirezat.realisticores.indicator.PanItem;
 import de.wirezat.realisticores.survey.MapTargets;
 import de.wirezat.realisticores.survey.TrailMapItem;
@@ -79,6 +80,10 @@ public final class ModItems {
     public static final DeferredItem<Item> RAW_BANGLUM = ITEMS.registerSimpleItem("raw_banglum");
     public static final DeferredItem<Item> MORKITE_CRYSTAL = ITEMS.registerSimpleItem("morkite_crystal");
     public static final DeferredItem<Item> RAW_PROMETHEUM = ITEMS.registerSimpleItem("raw_prometheum");
+    public static final DeferredItem<Item> RAW_METEORIC_IRON = ITEMS.registerSimpleItem("raw_meteoric_iron");
+    public static final DeferredItem<Item> STARRITE_CRYSTAL = ITEMS.registerSimpleItem("starrite_crystal");
+    public static final DeferredItem<Item> RAW_UNOBTAINIUM = ITEMS.registerItem("raw_unobtainium", FloatingItem::new);
+    public static final DeferredItem<Item> STELLARITE_PIECE_RAW = ITEMS.registerSimpleItem("stellarite_piece_raw");
     public static final DeferredItem<Item> OCHRE = ITEMS.registerSimpleItem("ochre");
     public static final DeferredItem<Item> WAD = ITEMS.registerSimpleItem("wad");
     public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");

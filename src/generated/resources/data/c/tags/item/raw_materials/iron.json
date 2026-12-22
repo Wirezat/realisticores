@@ -4,6 +4,7 @@
     "realisticores:raw_limonite",
     "realisticores:raw_hematite",
     "realisticores:raw_magnetite",
-    "realisticores:titanomagnetite"
+    "realisticores:titanomagnetite",
+    "realisticores:raw_meteoric_iron"
   ]
 }

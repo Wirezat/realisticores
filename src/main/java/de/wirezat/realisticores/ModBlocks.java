@@ -9,10 +9,12 @@ import de.wirezat.realisticores.coal.CoalyGrassBlock;
 import de.wirezat.realisticores.fantasy.BuddingMorkiteBlock;
 import de.wirezat.realisticores.fantasy.PrometheumRootSoilBlock;
 import de.wirezat.realisticores.fantasy.PrometheumTuberBlock;
+import de.wirezat.realisticores.impact.StellariteOreBlock;
 import de.wirezat.realisticores.ore.OreDefinition;
 import de.wirezat.realisticores.press.CrystalPressBlock;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -551,6 +553,30 @@ public final class ModBlocks {
             "prometheum_tuber", PrometheumTuberBlock::new, BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_CYAN).sound(SoundType.HANGING_ROOTS).instabreak().noCollission()
                     .noOcclusion().pushReaction(PushReaction.DESTROY));
+    public static final DeferredBlock<Block> IMPACT_BRECCIA = register("impact_breccia",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_GRAY).strength(2.5F, 6.0F));
+    public static final DeferredBlock<Block> IMPACT_MELT_GLASS = register("impact_melt_glass",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF).mapColor(MapColor.COLOR_BLACK).strength(1.5F, 3.0F)
+                    .sound(SoundType.GLASS));
+    public static final DeferredBlock<Block> METEORITE = registerOre("meteorite", "meteoric_iron",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE).mapColor(MapColor.COLOR_GRAY).strength(4.0F, 6.0F));
+    public static final DeferredBlock<Block> MELT_GLASS_STARRITE_ORE = registerOre("melt_glass_starrite_ore",
+            "starrite", BlockBehaviour.Properties.ofFullCopy(Blocks.TUFF).mapColor(MapColor.COLOR_BLACK)
+                    .strength(1.5F, 3.0F).sound(SoundType.GLASS));
+    public static final DeferredBlock<Block> STREWN_STARRITE_ORE = registerOre("strewn_starrite_ore", "starrite",
+            BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT).mapColor(MapColor.COLOR_BROWN));
+    public static final DeferredBlock<StellariteOreBlock> STELLARITE_ORE = registerOre("stellarite_ore",
+            "stellarite", StellariteOreBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_GRAY).strength(2.5F, 6.0F));
+    public static final DeferredBlock<Block> METEORITE_UNOBTAINIUM_ORE = registerOre("meteorite_unobtainium_ore",
+            "unobtainium", BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE).mapColor(MapColor.COLOR_GRAY)
+                    .strength(4.0F, 6.0F));
+    public static final DeferredBlock<Block> METEORITE_QUADRILLUM_ORE = registerOre("meteorite_quadrillum_ore",
+            "quadrillum", BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE).mapColor(MapColor.COLOR_GRAY)
+                    .strength(4.0F, 6.0F));
+    public static final DeferredBlock<Block> BRECCIA_ADAMANTITE_ORE = registerOre("breccia_adamantite_ore",
+            "adamantite", BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).mapColor(MapColor.COLOR_GRAY)
+                    .strength(2.5F, 6.0F));
     public static final DeferredBlock<CoalPiecesBlock> CHROMITITE_PIECES =
             registerPieces("chromitite_pieces", MapColor.COLOR_BLACK, ModItems.CHROMITE);
     public static final DeferredBlock<CoalPiecesBlock> MAGNETITITE_PIECES =
@@ -656,9 +682,22 @@ public final class ModBlocks {
      * @return the registered block
      */
     private static DeferredBlock<Block> registerOre(String name, String oreId, BlockBehaviour.Properties properties) {
+        return registerOre(name, oreId, DropExperienceBlock::new, properties);
+    }
+
+    /**
+     * Registers an ore block of a custom class that drops the experience of its ore data, with its block item.
+     *
+     * @param name block id
+     * @param oreId ore id in the shipped ore data
+     * @param factory creates the block from its experience range and properties
+     * @param properties block properties
+     * @return the registered block
+     */
+    private static <B extends Block> DeferredBlock<B> registerOre(String name, String oreId,
+            BiFunction<UniformInt, BlockBehaviour.Properties, B> factory, BlockBehaviour.Properties properties) {
         OreDefinition ore = OreConfig.registry().ores().get(oreId);
-        return withItem(name, props -> new DropExperienceBlock(UniformInt.of(ore.xpMin(), ore.xpMax()), props),
-                properties);
+        return withItem(name, props -> factory.apply(UniformInt.of(ore.xpMin(), ore.xpMax()), props), properties);
     }
 
     /**

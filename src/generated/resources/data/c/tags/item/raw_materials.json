@@ -64,6 +64,7 @@
     "#c:raw_materials/mithril",
     "#c:raw_materials/aquarium",
     "#c:raw_materials/banglum",
-    "#c:raw_materials/prometheum"
+    "#c:raw_materials/prometheum",
+    "#c:raw_materials/iron"
   ]
 }

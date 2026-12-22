@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "realisticores:block/melt_glass_starrite_ore"
+      },
+      {
+        "model": "realisticores:block/melt_glass_starrite_ore_1"
+      },
+      {
+        "model": "realisticores:block/melt_glass_starrite_ore_2"
+      },
+      {
+        "model": "realisticores:block/melt_glass_starrite_ore_3"
+      }
+    ]
+  }
+}

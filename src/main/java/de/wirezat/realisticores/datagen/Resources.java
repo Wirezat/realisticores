@@ -375,7 +375,20 @@ final class Resources {
             new Ore(ModBlocks.MORKITE_BUDDING_ANTHRACITE, ModItems.MORKITE_CRYSTAL, 1, fantasy("morkite"), Tier.STONE,
                     true),
             new Ore(ModBlocks.PROMETHEUM_ROOT_SOIL, ModItems.RAW_PROMETHEUM, 1, fantasy("prometheum"), Tier.ANY,
-                    Tool.SHOVEL, false));
+                    Tool.SHOVEL, false),
+            new Ore(ModBlocks.METEORITE, ModItems.RAW_METEORIC_IRON, 1, List.of(), Tier.STONE, true),
+            new Ore(ModBlocks.MELT_GLASS_STARRITE_ORE, ModItems.STARRITE_CRYSTAL, 1, fantasy("starrite"), Tier.IRON,
+                    true),
+            new Ore(ModBlocks.STREWN_STARRITE_ORE, ModItems.STARRITE_CRYSTAL, 1, fantasy("starrite"), Tier.ANY,
+                    Tool.SHOVEL, false),
+            new Ore(ModBlocks.STELLARITE_ORE, ModItems.STELLARITE_PIECE_RAW, 1, List.of("ores/stellarite"),
+                    Tier.IRON, true),
+            new Ore(ModBlocks.METEORITE_UNOBTAINIUM_ORE, ModItems.RAW_UNOBTAINIUM, 1, fantasy("unobtainium"),
+                    Tier.IRON, true),
+            new Ore(ModBlocks.METEORITE_QUADRILLUM_ORE, ModItems.RAW_QUADRILLUM, 1, fantasy("quadrillum"),
+                    Tier.STONE, true),
+            new Ore(ModBlocks.BRECCIA_ADAMANTITE_ORE, ModItems.RAW_ADAMANTITE, 1, fantasy("adamantite"), Tier.IRON,
+                    true));
 
     static final List<Raw> RAWS = List.of(
             new Raw(ModItems.RAW_ORICHALCUM, fantasy("raw_materials", "orichalcum")),
@@ -387,7 +400,11 @@ final class Resources {
             new Raw(ModItems.RAW_AQUARIUM, fantasy("raw_materials", "aquarium")),
             new Raw(ModItems.RAW_BANGLUM, fantasy("raw_materials", "banglum")),
             new Raw(ModItems.RAW_PROMETHEUM, fantasy("raw_materials", "prometheum")),
-            new Raw(ModItems.MORKITE_CRYSTAL, List.of("mythicmetals:morkite")));
+            new Raw(ModItems.MORKITE_CRYSTAL, List.of("mythicmetals:morkite")),
+            new Raw(ModItems.RAW_METEORIC_IRON, List.of("raw_materials/iron")),
+            new Raw(ModItems.STARRITE_CRYSTAL, List.of("mythicmetals:starrite")),
+            new Raw(ModItems.RAW_UNOBTAINIUM, List.of("mythicmetals:unobtainium")),
+            new Raw(ModItems.STELLARITE_PIECE_RAW, List.of()));
 
     static final List<Rock> ROCKS = List.of(
             new Rock(ModBlocks.KIMBERLITE, Tool.PICKAXE, Tier.STONE, true),
@@ -439,7 +456,9 @@ final class Resources {
             new Rock(ModBlocks.GYPSUM, Tool.PICKAXE, Tier.ANY, true),
             new Rock(ModBlocks.GABBRO, Tool.PICKAXE, Tier.ANY, true),
             new Rock(ModBlocks.NORITE, Tool.PICKAXE, Tier.ANY, true),
-            new Rock(ModBlocks.PYRRHOTITE, Tool.PICKAXE, Tier.STONE, true));
+            new Rock(ModBlocks.PYRRHOTITE, Tool.PICKAXE, Tier.STONE, true),
+            new Rock(ModBlocks.IMPACT_BRECCIA, Tool.PICKAXE, Tier.ANY, true),
+            new Rock(ModBlocks.IMPACT_MELT_GLASS, Tool.PICKAXE, Tier.ANY, true));
 
     /**
      * Lists blocks whose model is one texture on all sides.

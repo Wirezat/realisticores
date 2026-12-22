@@ -375,5 +375,19 @@
   "block.realisticores.prometheum_root_soil": "Prometheum Root Soil",
   "block.realisticores.prometheum_tuber": "Prometheum Tuber",
   "item.realisticores.morkite_crystal": "Morkite Crystal",
-  "item.realisticores.raw_prometheum": "Raw Prometheum"
+  "item.realisticores.raw_prometheum": "Raw Prometheum",
+  "itemGroup.realisticores.impact_crater": "Impact Crater",
+  "block.realisticores.impact_breccia": "Impact Breccia",
+  "block.realisticores.impact_melt_glass": "Impact Melt Glass",
+  "block.realisticores.meteorite": "Meteorite",
+  "block.realisticores.melt_glass_starrite_ore": "Melt Glass Starrite Ore",
+  "block.realisticores.strewn_starrite_ore": "Strewn Starrite Ore",
+  "block.realisticores.stellarite_ore": "Stellarite Ore",
+  "block.realisticores.meteorite_unobtainium_ore": "Meteorite Unobtainium Ore",
+  "block.realisticores.meteorite_quadrillum_ore": "Meteorite Quadrillum Ore",
+  "block.realisticores.breccia_adamantite_ore": "Breccia Adamantite Ore",
+  "item.realisticores.raw_meteoric_iron": "Raw Meteoric Iron",
+  "item.realisticores.starrite_crystal": "Starrite Crystal",
+  "item.realisticores.raw_unobtainium": "Raw Unobtainium",
+  "item.realisticores.stellarite_piece_raw": "Raw Stellarite"
 }

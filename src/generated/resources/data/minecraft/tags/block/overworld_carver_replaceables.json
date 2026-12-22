@@ -91,6 +91,12 @@
     "realisticores:clinker_banglum_ore",
     "realisticores:morkite_budding_coal",
     "realisticores:morkite_budding_anthracite",
+    "realisticores:meteorite",
+    "realisticores:melt_glass_starrite_ore",
+    "realisticores:stellarite_ore",
+    "realisticores:meteorite_unobtainium_ore",
+    "realisticores:meteorite_quadrillum_ore",
+    "realisticores:breccia_adamantite_ore",
     "realisticores:kimberlite",
     "realisticores:kimberlite_breccia",
     "realisticores:volcaniclastic_kimberlite",
@@ -126,6 +132,8 @@
     "realisticores:gypsum",
     "realisticores:gabbro",
     "realisticores:norite",
-    "realisticores:pyrrhotite"
+    "realisticores:pyrrhotite",
+    "realisticores:impact_breccia",
+    "realisticores:impact_melt_glass"
   ]
 }

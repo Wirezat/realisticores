@@ -375,5 +375,19 @@
   "block.realisticores.prometheum_root_soil": "Prometheum-Wurzelerde",
   "block.realisticores.prometheum_tuber": "Prometheum-Knolle",
   "item.realisticores.morkite_crystal": "Morkite-Kristall",
-  "item.realisticores.raw_prometheum": "Rohes Prometheum"
+  "item.realisticores.raw_prometheum": "Rohes Prometheum",
+  "itemGroup.realisticores.impact_crater": "Einschlagkrater",
+  "block.realisticores.impact_breccia": "Impaktbrekzie",
+  "block.realisticores.impact_melt_glass": "Impakt-Schmelzglas",
+  "block.realisticores.meteorite": "Meteorit",
+  "block.realisticores.melt_glass_starrite_ore": "Schmelzglas-Starrit-Erz",
+  "block.realisticores.strewn_starrite_ore": "Streufeld-Starrit-Erz",
+  "block.realisticores.stellarite_ore": "Stellarit-Erz",
+  "block.realisticores.meteorite_unobtainium_ore": "Meteorit-Unobtainium-Erz",
+  "block.realisticores.meteorite_quadrillum_ore": "Meteorit-Quadrillum-Erz",
+  "block.realisticores.breccia_adamantite_ore": "Brekzien-Adamantit-Erz",
+  "item.realisticores.raw_meteoric_iron": "Rohes Meteoreisen",
+  "item.realisticores.starrite_crystal": "Starrit-Kristall",
+  "item.realisticores.raw_unobtainium": "Rohes Unobtainium",
+  "item.realisticores.stellarite_piece_raw": "Roher Stellarit"
 }
