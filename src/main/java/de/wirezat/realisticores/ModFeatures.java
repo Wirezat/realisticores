@@ -2,6 +2,7 @@ package de.wirezat.realisticores;
 
 import de.wirezat.realisticores.bogiron.BogSurfaceFeature;
 import de.wirezat.realisticores.coal.LooseCoalFeature;
+import de.wirezat.realisticores.fantasy.PrometheumRootsFeature;
 import de.wirezat.realisticores.laterite.LateriteSurfaceFeature;
 import de.wirezat.realisticores.mafic.MaficPiecesFeature;
 import de.wirezat.realisticores.placer.PlacerFeature;
@@ -21,6 +22,7 @@ public final class ModFeatures {
         FEATURES.register("placer", PlacerFeature::new);
         FEATURES.register("laterite_surface", LateriteSurfaceFeature::new);
         FEATURES.register("mafic_pieces", MaficPiecesFeature::new);
+        FEATURES.register("prometheum_roots", PrometheumRootsFeature::new);
     }
 
     private ModFeatures() {

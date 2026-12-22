@@ -71,10 +71,16 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
                 mineral.getAsJsonObject("blocks").entrySet()
                         .forEach(entry -> zoneBlocks.put(entry.getKey(), entry.getValue().getAsString()));
             }
+            Map<String, Double> zoneFractions = new LinkedHashMap<>();
+            if (mineral.has("fractions")) {
+                mineral.getAsJsonObject("fractions").entrySet()
+                        .forEach(entry -> zoneFractions.put(entry.getKey(), entry.getValue().getAsDouble()));
+            }
             minerals.add(new Mineral(mineral.get("ore").getAsString(), List.copyOf(zones),
                     mineral.get("fraction").getAsDouble(),
                     mineral.has("graded") && mineral.get("graded").getAsBoolean(), Map.copyOf(zoneBlocks),
-                    mineral.has("replacement") ? mineral.get("replacement").getAsString() : ""));
+                    mineral.has("replacement") ? mineral.get("replacement").getAsString() : "",
+                    Map.copyOf(zoneFractions)));
         }
         return List.copyOf(minerals);
     }

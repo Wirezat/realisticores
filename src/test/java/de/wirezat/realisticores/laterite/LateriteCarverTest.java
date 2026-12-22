@@ -14,9 +14,11 @@ import java.util.Map;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -95,6 +97,43 @@ class LateriteCarverTest {
 
     private static Block at(ProtoChunk chunk, int x, int y, int z) {
         return chunk.getBlockState(new BlockPos(x, y, z)).getBlock();
+    }
+
+    private static List<ActiveMineral> withPrometheum() {
+        List<ActiveMineral> minerals = minerals();
+        minerals.add(mineral("prometheum", "ROOT_SOIL", 0.03, MOD + "prometheum_root_soil"));
+        return minerals;
+    }
+
+    private static TerrainProbe plateau(ResourceKey<Biome> biome) {
+        return TestBiomes.probe(63, (x, z) -> GROUND, (x, z) -> biome);
+    }
+
+    @Test
+    void rootSoilOnlyUnderJungle() {
+        ProtoChunk savanna = chunk(new ChunkPos(4, 4));
+        carver(withPrometheum(), false).carve(savanna, SEED, PLATEAU);
+        assertEquals(0, count(savanna, ModBlocks.PROMETHEUM_ROOT_SOIL.get()));
+        ProtoChunk jungle = chunk(new ChunkPos(4, 4));
+        carver(withPrometheum(), false).carve(jungle, SEED, plateau(Biomes.JUNGLE));
+        assertTrue(count(jungle, ModBlocks.PROMETHEUM_ROOT_SOIL.get()) > 0);
+    }
+
+    @Test
+    void rootSoilStaysAboveTheCrust() {
+        LateriteField field = new LateriteField(PARAMS);
+        ProtoChunk chunk = chunk(new ChunkPos(4, 4));
+        carver(withPrometheum(), false).carve(chunk, SEED, plateau(Biomes.JUNGLE));
+        for (int x = 64; x < 80; x++) {
+            for (int z = 64; z < 80; z++) {
+                Profile p = field.profile(SEED, x, z, new Column(GROUND, false, 1.0, false)).orElseThrow();
+                for (int y = GROUND - 40; y <= GROUND; y++) {
+                    if (at(chunk, x, y, z) == ModBlocks.PROMETHEUM_ROOT_SOIL.get()) {
+                        assertTrue(y > p.crustTop() && y < GROUND, "y " + y + " in " + p);
+                    }
+                }
+            }
+        }
     }
 
     @Test

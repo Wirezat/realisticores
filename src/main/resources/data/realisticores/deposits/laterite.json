@@ -5,6 +5,7 @@
     {"ore": "asbolane", "zones": ["LIMONITE"], "fraction": 0.22},
     {"ore": "nickel_limonite", "zones": ["LIMONITE"], "fraction": 1.0, "replacement": "realisticores:mottled_clay"},
     {"ore": "garnierite", "zones": ["NICKEL_SAPROLITE"], "fraction": 0.08,
-     "replacement": "realisticores:serpentine_saprolite"}
+     "replacement": "realisticores:serpentine_saprolite"},
+    {"ore": "prometheum", "zones": ["ROOT_SOIL", "LUSH_ROOTS"], "fraction": 0.03, "fractions": {"LUSH_ROOTS": 0.05}}
   ]
 }

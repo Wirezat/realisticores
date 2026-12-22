@@ -66,6 +66,16 @@ class DepositSetupTest {
     }
 
     @Test
+    void zoneFractionOverridesTheShareOnlyInItsZone() {
+        DepositRegistry registry = DepositRegistry.load();
+        ActiveMineral prometheum = DepositSetup.activeMinerals(registry.deposits().get("laterite"), registry,
+                Set.of("prometheum"), Map.of()).stream().filter(m -> m.ore().equals("prometheum")).findFirst()
+                .orElseThrow();
+        assertEquals(0.05, prometheum.fractionFor("LUSH_ROOTS"));
+        assertEquals(0.03, prometheum.fractionFor("ROOT_SOIL"));
+    }
+
+    @Test
     void shippedOresHaveAValidExperienceRange() {
         for (OreDefinition ore : DepositRegistry.load().ores().values()) {
             assertTrue(ore.xpMin() >= 0 && ore.xpMin() <= ore.xpMax(), ore.id());

@@ -19,7 +19,7 @@ public final class Laterite implements DepositType {
 
     private static final int SEARCH_LIMIT = 14000;
     private static final Set<String> ZONES = Set.of("CRUST", "BAUXITE", "MOTTLED", "SAPROLITE", "LIMONITE",
-            "NICKEL_SAPROLITE");
+            "NICKEL_SAPROLITE", "ROOT_SOIL", "LUSH_ROOTS");
 
     private Laterite() {
     }

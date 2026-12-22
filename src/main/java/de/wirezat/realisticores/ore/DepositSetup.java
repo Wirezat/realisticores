@@ -37,7 +37,7 @@ public final class DepositSetup {
             Map<String, String> zoneBlocks = enabled && !overrides.containsKey(mineral.ore()) ? mineral.zoneBlocks()
                     : Map.of();
             active.add(new ActiveMineral(mineral.ore(), mineral.zones(), mineral.fraction(), mineral.graded(), block,
-                    enabled, zoneBlocks));
+                    enabled, zoneBlocks, mineral.zoneFractions()));
         }
         return List.copyOf(active);
     }

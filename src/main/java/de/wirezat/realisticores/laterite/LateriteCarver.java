@@ -13,6 +13,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -24,6 +25,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 public final class LateriteCarver {
     private static final Set<Block> SOIL_HOSTS = Set.of(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.COARSE_DIRT,
             Blocks.PODZOL, Blocks.ROOTED_DIRT, Blocks.CLAY, Blocks.SAND);
+    private static final String PROMETHEUM = "prometheum";
     private static final Set<Block> DIRT = Set.of(Blocks.DIRT, Blocks.COARSE_DIRT, Blocks.PODZOL, Blocks.ROOTED_DIRT);
 
     /** Tells whether an ophiolite massif lies under a column. */
@@ -132,8 +134,24 @@ public final class LateriteCarver {
             int ground = chunk.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, localX, localZ);
             boolean water = !chunk.getFluidState(pos.set(x, ground + 1, z)).isEmpty();
             return field.profile(seed, x, z, column(seed, probe, x, z, ground, water, factor))
-                    .map(profile -> write(chunk, pos, seed, x, z, ground, profile, blocks)).orElse(false);
+                    .map(profile -> write(chunk, pos, seed, x, z, ground, profile, blocks,
+                            jungle(probe, x, ground, z)))
+                    .orElse(false);
         });
+    }
+
+    /**
+     * Tells whether prometheum root soil can form in a column: the mineral is placed and the ground is jungle.
+     *
+     * @param probe reader for the original terrain and biomes
+     * @param x world X
+     * @param ground top solid block of the column
+     * @param z world Z
+     * @return true if the soil of the column rolls for root soil
+     */
+    private boolean jungle(TerrainProbe probe, int x, int ground, int z) {
+        return minerals.containsKey(PROMETHEUM)
+                && probe.biome(x, ground, z).map(biome -> biome.is(BiomeTags.IS_JUNGLE)).orElse(false);
     }
 
     /** Blocks resolved once per chunk. */
@@ -160,10 +178,11 @@ public final class LateriteCarver {
      * @param ground top solid block of the column
      * @param p the profile of the column
      * @param b blocks resolved for this chunk
+     * @param jungle true if the soil rolls for prometheum root soil
      * @return true if any block changed
      */
     private boolean write(ChunkAccess chunk, BlockPos.MutableBlockPos pos, long seed, int x, int z, int ground,
-            Profile p, Palette b) {
+            Profile p, Palette b, boolean jungle) {
         boolean changed = false;
         for (int y = ground; y > p.saproliteBottom(); y--) {
             BlockState old = chunk.getBlockState(pos.set(x, y, z));
@@ -173,7 +192,8 @@ public final class LateriteCarver {
             Optional<BlockState> next;
             if (y > p.crustTop()) {
                 next = old.is(Blocks.GRASS_BLOCK) ? Optional.of(b.grass)
-                        : DIRT.contains(old.getBlock()) || old.is(ModBlocks.SERPENTINITE.get()) ? Optional.of(b.dirt)
+                        : DIRT.contains(old.getBlock()) || old.is(ModBlocks.SERPENTINITE.get())
+                        ? Optional.of(jungle ? roll(seed, x, y, z, "ROOT_SOIL", b.dirt, PROMETHEUM) : b.dirt)
                         : Optional.empty();
             } else if (y >= p.crustBottom()) {
                 next = b.crust.isPresent()
@@ -210,7 +230,7 @@ public final class LateriteCarver {
      */
     private BlockState roll(long seed, int x, int y, int z, String zone, BlockState host, String ore) {
         ActiveMineral mineral = minerals.get(ore);
-        if (mineral != null && MineralRoll.roll(seed, ore, x, y, z) < mineral.fraction()) {
+        if (mineral != null && MineralRoll.roll(seed, ore, x, y, z) < mineral.fractionFor(zone)) {
             return BlockIds.state(mineral.blockFor(zone)).orElse(host);
         }
         return host;
