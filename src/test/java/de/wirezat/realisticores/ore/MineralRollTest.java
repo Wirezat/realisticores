@@ -35,4 +35,28 @@ class MineralRollTest {
         }
         assertEquals(0.68, same / 1000.0, 0.05);
     }
+
+    @Test
+    void fantasyOreIsRicherNearALine() {
+        for (int x = 0; x < 100; x++) {
+            double far = MineralRoll.roll(3L, "adamantite", x, 10, 0, (seed, lx, lz) -> false);
+            assertEquals(far / 2.0, MineralRoll.roll(3L, "adamantite", x, 10, 0, (seed, lx, lz) -> true));
+        }
+    }
+
+    @Test
+    void realOreIsUnchangedNearALine() {
+        for (int x = 0; x < 100; x++) {
+            assertEquals(MineralRoll.roll(3L, "diamond", x, 10, 0, (seed, lx, lz) -> false),
+                    MineralRoll.roll(3L, "diamond", x, 10, 0, (seed, lx, lz) -> true));
+        }
+    }
+
+    @Test
+    void oreAtTheSourceOfTheLinesIsUnchanged() {
+        for (int x = 0; x < 100; x++) {
+            assertEquals(MineralRoll.roll(3L, "unobtainium", x, 10, 0, (seed, lx, lz) -> false),
+                    MineralRoll.atSource(3L, "unobtainium", x, 10, 0));
+        }
+    }
 }

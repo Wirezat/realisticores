@@ -7,6 +7,7 @@ import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.BlockIds;
 import de.wirezat.realisticores.ore.MineralRoll;
 import de.wirezat.realisticores.worldgen.ChunkColumns;
+import de.wirezat.realisticores.worldgen.Memo;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -28,6 +29,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 /** Writes the ley lines into a chunk: rock band, ores, geodes, stone circles and frost rifts. */
 public final class LeyCarver {
     private static final int CHUNK_REACH = 12;
+    private static final double ENRICH_RADIUS = 16.0;
+    private static final int CACHE = 4096;
     private static final double RUNIC_NODE_FACTOR = 3.0;
     private static final String RUNIC = "runic_stone";
     private static final Set<Block> ICE = Set.of(Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.SNOW_BLOCK);
@@ -39,6 +42,7 @@ public final class LeyCarver {
     private final boolean active;
     private final boolean frost;
     private final int margin;
+    private final Memo<Long, List<LeyLine>> enriching = new Memo<>(CACHE);
 
     /**
      * An ore with its resolved block.
@@ -131,6 +135,29 @@ public final class LeyCarver {
         return layout.nodes(seed, x, z, limit, exists(probe)).stream()
                 .filter(node -> Math.abs(node.x() - x) <= limit && Math.abs(node.z() - z) <= limit)
                 .min(Comparator.comparingDouble(node -> Math.hypot(node.x() - x, node.z() - z)));
+    }
+
+    /**
+     * Tells whether a column lies close enough to a ley line for the fantasy ores there to be richer.
+     *
+     * @param seed world seed
+     * @param x world X
+     * @param z world Z
+     * @param probe reader for the biomes of the world
+     * @return true within the enrichment radius of a line of a land crater, false while none of the deposit's ores
+     *     is switched on
+     */
+    public boolean enriched(long seed, int x, int z, TerrainProbe probe) {
+        if (!active) {
+            return false;
+        }
+        List<LeyLine> lines = enriching.get(ChunkPos.asLong(x >> 4, z >> 4), key -> {
+            int cx = (x & ~15) + 8;
+            int cz = (z & ~15) + 8;
+            return layout.near(seed, cx, cz, (int) ENRICH_RADIUS + CHUNK_REACH, exists(probe)).stream()
+                    .filter(line -> LeyShape.distance(line, cx, cz) <= ENRICH_RADIUS + CHUNK_REACH).toList();
+        });
+        return lines.stream().anyMatch(line -> LeyShape.distance(line, x, z) <= ENRICH_RADIUS);
     }
 
     /**
@@ -322,7 +349,7 @@ public final class LeyCarver {
         for (OreBlock ore : ores.get(zone)) {
             String id = ore.mineral().ore();
             double factor = RUNIC.equals(id) ? runic : 1.0;
-            if (MineralRoll.roll(seed, id, x, y, z) < ore.mineral().fractionFor(zone.name()) * factor) {
+            if (MineralRoll.atSource(seed, id, x, y, z) < ore.mineral().fractionFor(zone.name()) * factor) {
                 return ore.block();
             }
         }

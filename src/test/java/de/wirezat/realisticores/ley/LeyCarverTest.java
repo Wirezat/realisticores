@@ -368,6 +368,21 @@ class LeyCarverTest {
     }
 
     @Test
+    void oresAreRicherOnlyNearALineOfALandCrater() {
+        LeyLine line = LAYOUT.of(CRATER).get(0);
+        int[] on = along(line, 2000);
+        double length = Math.hypot(line.x1() - line.x0(), line.z1() - line.z0());
+        int offX = on[0] + (int) Math.round(-(line.z1() - line.z0()) / length * 30);
+        int offZ = on[1] + (int) Math.round((line.x1() - line.x0()) / length * 30);
+        TerrainProbe seaCrater = TestBiomes.probe(63, (x, z) -> GROUND,
+                (x, z) -> Math.hypot(x - CRATER.x(), z - CRATER.z()) < 1000 ? Biomes.OCEAN : Biomes.PLAINS);
+        assertTrue(carver(mod -> true).enriched(SEED, on[0], on[1], LAND));
+        assertTrue(!carver(mod -> true).enriched(SEED, offX, offZ, LAND));
+        assertTrue(!carver(mod -> true).enriched(SEED, on[0], on[1], seaCrater));
+        assertTrue(!carver(mod -> false).enriched(SEED, on[0], on[1], LAND));
+    }
+
+    @Test
     void locateFindsTheNearestNode() {
         LeyCarver carver = carver(mod -> true);
         assertEquals(new LeyNode(CRATER.x(), CRATER.z(), true),

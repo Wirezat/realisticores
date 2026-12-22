@@ -225,7 +225,7 @@ public final class ImpactCarver {
             if (LARGE_ONLY.contains(id) && impact.size() != ImpactSize.LARGE) {
                 continue;
             }
-            if (MineralRoll.roll(seed, id, x, y, z) < ore.mineral().fractionFor(zone.name()) * factor) {
+            if (MineralRoll.atSource(seed, id, x, y, z) < ore.mineral().fractionFor(zone.name()) * factor) {
                 return ore.block();
             }
         }

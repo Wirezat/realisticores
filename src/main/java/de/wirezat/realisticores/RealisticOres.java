@@ -3,6 +3,7 @@ package de.wirezat.realisticores;
 import de.wirezat.realisticores.coal.PlacePieces;
 import de.wirezat.realisticores.indicator.ModPan;
 import de.wirezat.realisticores.indicator.TrailEffects;
+import de.wirezat.realisticores.ley.Leys;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.Deposits;
 import de.wirezat.realisticores.placer.PlacerTrails;
@@ -43,6 +44,8 @@ public class RealisticOres {
         ModPan.register(modBus);
         NeoForge.EVENT_BUS.addListener(TrailEffects::tick);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> invalidateConfig());
+        NeoForge.EVENT_BUS.addListener(Leys::onLevelLoad);
+        NeoForge.EVENT_BUS.addListener(Leys::onServerStopped);
         NeoForge.EVENT_BUS.addListener(PlacePieces::onUse);
         NeoForge.EVENT_BUS.addListener(SurveyEvents::onTrades);
         NeoForge.EVENT_BUS.addListener(MineralTrades::onTrades);
