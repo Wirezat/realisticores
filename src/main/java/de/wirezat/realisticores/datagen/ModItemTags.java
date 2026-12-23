@@ -2,6 +2,7 @@ package de.wirezat.realisticores.datagen;
 
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.metal.Metal;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -52,6 +53,15 @@ final class ModItemTags extends ItemTagsProvider {
             raw.itemTags().stream().filter(name -> !name.contains(":"))
                     .forEach(name -> tag(common("raw_materials")).addTag(common(name)));
         }
+        for (Metal metal : Metal.values()) {
+            tag(common("ingots/" + metal.id())).add(metal.ingot().get());
+            tag(common("nuggets/" + metal.id())).add(metal.nugget().get());
+            tag(Tags.Items.INGOTS).addTag(common("ingots/" + metal.id()));
+            tag(Tags.Items.NUGGETS).addTag(common("nuggets/" + metal.id()));
+            copy(ModBlockTags.common("storage_blocks/" + metal.id()), common("storage_blocks/" + metal.id()));
+        }
+        tag(common("nuggets/copper")).add(ModItems.COPPER_NUGGET.get());
+        tag(Tags.Items.NUGGETS).addTag(common("nuggets/copper"));
         copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
         Resources.ORES.stream().flatMap(ore -> ore.tags().stream()).distinct()
                 .forEach(name -> copy(ModBlockTags.common(name), common(name)));

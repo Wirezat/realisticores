@@ -4,6 +4,7 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.impact.ImpactCarver;
 import de.wirezat.realisticores.indicator.ModPan;
+import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.placer.Placers;
 import java.util.List;
 import java.util.Map;
@@ -47,6 +48,12 @@ final class ModBlockTags extends BlockTagsProvider {
             tag(storage).add(resource.block().get());
             tag(Tags.Blocks.STORAGE_BLOCKS).addTag(storage);
             mining(resource.block(), Resources.Tool.PICKAXE, resource.tier(), false);
+        }
+        for (Metal metal : Metal.values()) {
+            TagKey<Block> storage = common("storage_blocks/" + metal.id());
+            tag(storage).add(metal.block().get());
+            tag(Tags.Blocks.STORAGE_BLOCKS).addTag(storage);
+            mining(metal.block(), Resources.Tool.PICKAXE, Resources.Tier.STONE, false);
         }
         for (Resources.Ore ore : Resources.ORES) {
             ore.tags().forEach(name -> tag(common(name)).add(ore.block().get()));

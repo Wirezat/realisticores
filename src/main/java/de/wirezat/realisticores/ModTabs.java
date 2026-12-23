@@ -3,6 +3,7 @@ package de.wirezat.realisticores;
 import de.dafuqs.fractal.api.CreativeSubTab;
 import de.dafuqs.fractal.interfaces.ICreativeTabParent;
 import de.wirezat.realisticores.indicator.PanEnchantments;
+import de.wirezat.realisticores.metal.Metal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -29,8 +30,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModTabs {
     private static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RealisticOres.MOD_ID);
-    static final List<String> SECTIONS = List.of("prospecting", "kimberlite", "coal", "porphyry", "bog_iron",
-            "iron_formation", "granite_greisen", "ore_veins", "laterite", "mafic_intrusion", "evaporite",
+    static final List<String> SECTIONS = List.of("prospecting", "metals", "kimberlite", "coal", "porphyry",
+            "bog_iron", "iron_formation", "granite_greisen", "ore_veins", "laterite", "mafic_intrusion", "evaporite",
             "beach_placer", "impact_crater", "ley_line", "fantasy");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main",
@@ -65,7 +66,7 @@ public final class ModTabs {
     }
 
     /**
-     * Lists the items of each section: prospecting tools, then one section per deposit with rocks, ores,
+     * Lists the items of each section: prospecting tools, metals, then one section per deposit with rocks, ores,
      * resources and storage blocks.
      *
      * @param holders registry lookup for the enchanted books
@@ -77,6 +78,11 @@ public final class ModTabs {
                 ModItems.PORPHYRY_MAP, ModBlocks.CRYSTAL_PRESS));
         prospecting.addAll(trailSenseBooks(holders));
         sections.put("prospecting", prospecting);
+        List<ItemStack> metals = new ArrayList<>(stacks(ModItems.COPPER_NUGGET));
+        for (Metal metal : Metal.values()) {
+            metals.addAll(stacks(metal.ingot(), metal.nugget(), metal.block()));
+        }
+        sections.put("metals", metals);
         sections.put("kimberlite", stacks(ModBlocks.KIMBERLITE, ModBlocks.KIMBERLITE_BRECCIA,
                 ModBlocks.VOLCANICLASTIC_KIMBERLITE, ModBlocks.WEATHERED_KIMBERLITE, ModBlocks.SERPENTINIZED_KIMBERLITE,
                 ModBlocks.PERIDOTITE, ModBlocks.PYROPE_DIRT, ModBlocks.PYROPE_GRASS_BLOCK,

@@ -36,7 +36,8 @@ final class BlockModels extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        Set<Block> cubes = Resources.cubes().stream().map(DeferredBlock::get).collect(Collectors.toSet());
+        Set<Block> cubes = Stream.concat(Resources.cubes().stream(), ModBlocks.METAL_BLOCKS.values().stream())
+                .map(DeferredBlock::get).collect(Collectors.toSet());
         cubes.forEach(block -> simpleBlockWithItem(block, cubeAll(block)));
         BUDDING.forEach(block -> {
             String name = block.getId().getPath();

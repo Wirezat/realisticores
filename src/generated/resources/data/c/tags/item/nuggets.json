@@ -1,0 +1,31 @@
+{
+  "values": [
+    "#c:nuggets/tin",
+    "#c:nuggets/bronze",
+    "#c:nuggets/steel",
+    "#c:nuggets/lead",
+    "#c:nuggets/silver",
+    "#c:nuggets/antimony",
+    "#c:nuggets/zinc",
+    "#c:nuggets/nickel",
+    "#c:nuggets/cobalt",
+    "#c:nuggets/manganese",
+    "#c:nuggets/tungsten",
+    "#c:nuggets/chromium",
+    "#c:nuggets/molybdenum",
+    "#c:nuggets/titanium",
+    "#c:nuggets/aluminum",
+    "#c:nuggets/platinum",
+    "#c:nuggets/osmium",
+    "#c:nuggets/iridium",
+    "#c:nuggets/uranium",
+    "#c:nuggets/zirconium",
+    "#c:nuggets/lithium",
+    "#c:nuggets/vanadium",
+    "#c:nuggets/arsenic",
+    "#c:nuggets/palladium",
+    "#c:nuggets/cerium",
+    "#c:nuggets/thorium",
+    "#c:nuggets/copper"
+  ]
+}

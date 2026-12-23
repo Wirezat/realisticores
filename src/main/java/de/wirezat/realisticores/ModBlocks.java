@@ -14,10 +14,13 @@ import de.wirezat.realisticores.ley.DepletedRuniteBlock;
 import de.wirezat.realisticores.ley.LunarOreBlock;
 import de.wirezat.realisticores.ley.RuniteOreBlock;
 import de.wirezat.realisticores.ley.VerglasCrustBlock;
+import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.ore.OreDefinition;
 import de.wirezat.realisticores.press.CrystalPressBlock;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
@@ -654,7 +657,23 @@ public final class ModBlocks {
     public static final DeferredBlock<ColoredFallingBlock> TOPAZ_PLACER_SAND =
             placer("topaz_placer_sand", Blocks.SAND, SAND_DUST);
 
+    public static final Map<Metal, DeferredBlock<Block>> METAL_BLOCKS = metalBlocks();
+
     private ModBlocks() {
+    }
+
+    /**
+     * Registers one storage block per metal, built like the iron block, with its block item.
+     *
+     * @return the blocks by metal
+     */
+    private static Map<Metal, DeferredBlock<Block>> metalBlocks() {
+        Map<Metal, DeferredBlock<Block>> blocks = new EnumMap<>(Metal.class);
+        for (Metal metal : Metal.values()) {
+            blocks.put(metal, register(metal.id() + "_block",
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK)));
+        }
+        return blocks;
     }
 
     /**

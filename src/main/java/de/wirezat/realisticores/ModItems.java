@@ -2,9 +2,13 @@ package de.wirezat.realisticores;
 
 import de.wirezat.realisticores.impact.FloatingItem;
 import de.wirezat.realisticores.indicator.PanItem;
+import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.survey.MapTargets;
 import de.wirezat.realisticores.survey.TrailMapItem;
 import java.util.Collection;
+import java.util.EnumMap;
+import java.util.Map;
+import java.util.function.Function;
 import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
@@ -102,8 +106,25 @@ public final class ModItems {
                     "item.realisticores.porphyry_map.filled"));
     public static final DeferredItem<Item> IRON_PAN = ITEMS.register("iron_pan",
             () -> new PanItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> COPPER_NUGGET = ITEMS.registerSimpleItem("copper_nugget");
+    public static final Map<Metal, DeferredItem<Item>> METAL_INGOTS = metalItems(Metal::ingotId);
+    public static final Map<Metal, DeferredItem<Item>> METAL_NUGGETS = metalItems(Metal::nuggetId);
 
     private ModItems() {
+    }
+
+    /**
+     * Registers one plain item per metal.
+     *
+     * @param itemId item id of a metal, such as {@link Metal#ingotId()}
+     * @return the items by metal
+     */
+    private static Map<Metal, DeferredItem<Item>> metalItems(Function<Metal, String> itemId) {
+        Map<Metal, DeferredItem<Item>> items = new EnumMap<>(Metal.class);
+        for (Metal metal : Metal.values()) {
+            items.put(metal, ITEMS.registerSimpleItem(itemId.apply(metal)));
+        }
+        return items;
     }
 
     /**
