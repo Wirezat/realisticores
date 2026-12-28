@@ -497,5 +497,6 @@
   "item.realisticores.roasted_pentlandite": "Gerösteter Pentlandit",
   "item.realisticores.roasted_cobaltite": "Gerösteter Cobaltit",
   "block.realisticores.crucible": "Tiegel",
-  "block.realisticores.shaft_furnace": "Schachtofen"
+  "block.realisticores.shaft_furnace": "Schachtofen",
+  "block.realisticores.bronze_anvil": "Bronzeamboss"
 }

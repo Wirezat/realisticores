@@ -70,6 +70,7 @@ final class ModItemTags extends ItemTagsProvider {
         copy(BlockTags.COPPER_ORES, ItemTags.COPPER_ORES);
         copy(BlockTags.GOLD_ORES, ItemTags.GOLD_ORES);
         copy(BlockTags.DIRT, ItemTags.DIRT);
+        copy(BlockTags.ANVIL, ItemTags.ANVIL);
         tag(ItemTags.BEACON_PAYMENT_ITEMS).add(ModItems.NATURAL_DIAMOND.get());
         tag(ItemTags.COALS).add(ModItems.LIGNITE.get(), ModItems.ANTHRACITE.get());
         tag(common("slag")).add(ModItems.SLAG.get());

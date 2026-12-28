@@ -497,5 +497,6 @@
   "item.realisticores.roasted_pentlandite": "Roasted Pentlandite",
   "item.realisticores.roasted_cobaltite": "Roasted Cobaltite",
   "block.realisticores.crucible": "Crucible",
-  "block.realisticores.shaft_furnace": "Shaft Furnace"
+  "block.realisticores.shaft_furnace": "Shaft Furnace",
+  "block.realisticores.bronze_anvil": "Bronze Anvil"
 }

@@ -19,8 +19,8 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
- * Block states and models of cube blocks, smelters, morkite crystals and prometheum tubers, and item models of block
- * items.
+ * Block states and models of cube blocks, smelters, the bronze anvil, morkite crystals and prometheum tubers, and item
+ * models of block items.
  */
 final class BlockModels extends BlockStateProvider {
     private static final List<DeferredBlock<? extends Block>> BUDDING =
@@ -55,6 +55,10 @@ final class BlockModels extends BlockStateProvider {
         });
         smelter(ModBlocks.CRUCIBLE);
         smelter(ModBlocks.SHAFT_FURNACE);
+        horizontalBlock(ModBlocks.BRONZE_ANVIL.get(), models()
+                .withExistingParent("bronze_anvil", mcLoc("block/template_anvil"))
+                .texture("particle", modLoc("block/bronze_anvil")).texture("body", modLoc("block/bronze_anvil"))
+                .texture("top", modLoc("block/bronze_anvil_top")), 0);
         ModelFile[] tuber = new ModelFile[PrometheumTuberBlock.MAX_AGE + 1];
         for (int age = 0; age < tuber.length; age++) {
             tuber[age] = models().withExistingParent("prometheum_tuber_stage" + age, mcLoc("block/cross"))

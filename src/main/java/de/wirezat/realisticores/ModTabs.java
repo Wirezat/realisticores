@@ -66,8 +66,8 @@ public final class ModTabs {
     }
 
     /**
-     * Lists the items of each section: prospecting tools, smelters and their products, metals, then one section per
-     * deposit with rocks, ores, resources and storage blocks.
+     * Lists the items of each section: prospecting tools, smelters, anvil and their products, metals, then one section
+     * per deposit with rocks, ores, resources and storage blocks.
      *
      * @param holders registry lookup for the enchanted books
      * @return items per section key, in tab order
@@ -78,7 +78,7 @@ public final class ModTabs {
                 ModItems.PORPHYRY_MAP, ModBlocks.CRYSTAL_PRESS));
         prospecting.addAll(trailSenseBooks(holders));
         sections.put("prospecting", prospecting);
-        sections.put("smelting", stacks(ModBlocks.CRUCIBLE, ModBlocks.SHAFT_FURNACE,
+        sections.put("smelting", stacks(ModBlocks.CRUCIBLE, ModBlocks.SHAFT_FURNACE, ModBlocks.BRONZE_ANVIL,
                 ModItems.ROASTED_CHALCOCITE, ModItems.ROASTED_CHALCOPYRITE,
                 ModItems.ROASTED_LIMONITE, ModItems.ROASTED_SIDERITE, ModItems.ROASTED_GALENA,
                 ModItems.ROASTED_SPHALERITE, ModItems.ROASTED_PENTLANDITE, ModItems.ROASTED_COBALTITE,

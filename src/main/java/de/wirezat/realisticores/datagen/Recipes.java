@@ -141,6 +141,13 @@ final class Recipes extends RecipeProvider {
                 .pattern("CBC")
                 .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BRONZE_ANVIL)
+                .define('B', tag("c:ingots/bronze"))
+                .pattern("BBB")
+                .pattern(" B ")
+                .pattern("BBB")
+                .unlockedBy("has_bronze_ingot", has(tag("c:ingots/bronze")))
+                .save(output);
         press(output, "crystal_press_graphite", ModItems.GRAPHITE, 9, Tags.Items.INGOTS_IRON, 1, 4800);
         press(output, "crystal_press_graphite_block", ModBlocks.GRAPHITE_BLOCK, 1, Tags.Items.INGOTS_IRON, 1, 4800);
         press(output, "crystal_press_graphite_chromite", ModItems.GRAPHITE, 36, tag("c:raw_materials/chromite"), 6,

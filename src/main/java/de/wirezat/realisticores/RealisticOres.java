@@ -1,6 +1,7 @@
 package de.wirezat.realisticores;
 
 import de.wirezat.realisticores.coal.PlacePieces;
+import de.wirezat.realisticores.forge.ForgingEvents;
 import de.wirezat.realisticores.indicator.ModPan;
 import de.wirezat.realisticores.indicator.TrailEffects;
 import de.wirezat.realisticores.ley.Leys;
@@ -43,6 +44,7 @@ public class RealisticOres {
         ModConditions.register(modBus);
         ModPress.register(modBus);
         ModSmelter.register(modBus);
+        ForgingEvents.register(modBus);
         ModPan.register(modBus);
         NeoForge.EVENT_BUS.addListener(TrailEffects::tick);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> invalidateConfig());

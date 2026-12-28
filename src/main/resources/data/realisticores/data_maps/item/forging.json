@@ -1,0 +1,6 @@
+{
+  "values": {
+    "realisticores:iron_bloom": {"result": "minecraft:iron_ingot"},
+    "realisticores:raw_meteoric_iron": {"result": "minecraft:iron_ingot"}
+  }
+}

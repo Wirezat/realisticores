@@ -32,6 +32,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.AmethystClusterBlock;
+import net.minecraft.world.level.block.AnvilBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColoredFallingBlock;
@@ -634,6 +635,8 @@ public final class ModBlocks {
                     .lightLevel(state -> state.getValue(CrystalPressBlock.LIT) ? 13 : 0));
     public static final DeferredBlock<SmelterBlock> CRUCIBLE = smelter("crucible", Station.CRUCIBLE);
     public static final DeferredBlock<SmelterBlock> SHAFT_FURNACE = smelter("shaft_furnace", Station.SHAFT_FURNACE);
+    public static final DeferredBlock<AnvilBlock> BRONZE_ANVIL = withItem("bronze_anvil", AnvilBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.ANVIL).mapColor(MapColor.COLOR_BROWN));
 
     public static final DeferredBlock<ColoredFallingBlock> GOLD_PLACER_GRAVEL =
             placer("gold_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
