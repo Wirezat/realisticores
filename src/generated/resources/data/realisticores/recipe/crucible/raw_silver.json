@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:raw_silver"
+  },
+  "result": {
+    "count": 24,
+    "id": "realisticores:silver_nugget"
+  },
+  "station": "crucible",
+  "time": 800
+}

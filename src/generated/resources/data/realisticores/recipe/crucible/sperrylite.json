@@ -1,0 +1,21 @@
+{
+  "type": "realisticores:smelter",
+  "byproduct": {
+    "count": 4,
+    "id": "realisticores:palladium_nugget"
+  },
+  "primary": {
+    "count": 4,
+    "item": "realisticores:sperrylite"
+  },
+  "result": {
+    "count": 16,
+    "id": "realisticores:platinum_nugget"
+  },
+  "secondary": {
+    "count": 1,
+    "item": "realisticores:nitratine"
+  },
+  "station": "crucible",
+  "time": 800
+}

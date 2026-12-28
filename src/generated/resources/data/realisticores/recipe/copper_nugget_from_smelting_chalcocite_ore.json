@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.3,
+  "group": "copper_nugget",
+  "ingredient": {
+    "item": "realisticores:chalcocite_ore"
+  },
+  "result": {
+    "count": 3,
+    "id": "realisticores:copper_nugget"
+  }
+}

@@ -29,11 +29,4 @@ class MaficDataTest {
         assertTrue(json.contains("realisticores:gabbro"), json);
         assertTrue(json.contains("realisticores:norite"), json);
     }
-
-    @Test
-    void titanomagnetiteSmeltsToFiveNuggets() throws IOException {
-        String json = data("realisticores/recipe/iron_nugget_from_smelting_titanomagnetite");
-        assertTrue(json.contains("realisticores:titanomagnetite") && json.contains("minecraft:iron_nugget"), json);
-        assertTrue(json.contains("\"count\": 5"), json);
-    }
 }

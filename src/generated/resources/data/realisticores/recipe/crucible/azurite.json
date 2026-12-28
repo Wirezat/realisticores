@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:azurite"
+  },
+  "result": {
+    "count": 16,
+    "id": "realisticores:copper_nugget"
+  },
+  "station": "crucible",
+  "time": 800
+}

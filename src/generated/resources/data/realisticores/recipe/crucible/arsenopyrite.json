@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:arsenopyrite"
+  },
+  "result": {
+    "count": 16,
+    "id": "realisticores:arsenic_fragment"
+  },
+  "station": "crucible",
+  "time": 800
+}

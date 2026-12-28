@@ -16,22 +16,6 @@ class LateriteRecipesTest {
         }
     }
 
-    private static String recipe(String name) throws IOException {
-        return data("realisticores/recipe/" + name);
-    }
-
-    @Test
-    void limoniteOresSmeltToIron() throws IOException {
-        for (String way : new String[] {"smelting", "blasting"}) {
-            String raw = recipe("iron_ingot_from_" + way + "_raw_nickel_limonite");
-            assertTrue(raw.contains("realisticores:raw_nickel_limonite") && raw.contains("minecraft:iron_ingot"), raw);
-            String ores = recipe("iron_ingot_from_" + way + "_laterite_ore");
-            assertTrue(ores.contains("realisticores:laterite_iron_ore"), ores);
-            assertTrue(ores.contains("realisticores:nickel_limonite_ore"), ores);
-            assertTrue(ores.contains("minecraft:iron_ingot"), ores);
-        }
-    }
-
     @Test
     void massifRocksCountAsBaseStone() throws IOException {
         String json = data("minecraft/tags/block/base_stone_overworld");

@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:cassiterite"
+  },
+  "result": {
+    "count": 24,
+    "id": "realisticores:tin_nugget"
+  },
+  "station": "crucible",
+  "time": 800
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.4,
+  "group": "tungsten_nugget",
+  "ingredient": {
+    "item": "realisticores:scheelite"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:tungsten_nugget"
+  }
+}

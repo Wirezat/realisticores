@@ -1,0 +1,27 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mythicmetals"
+    }
+  ],
+  "type": "realisticores:smelter",
+  "byproduct": {
+    "count": 1,
+    "id": "realisticores:slag"
+  },
+  "primary": {
+    "count": 4,
+    "item": "realisticores:raw_aquarium"
+  },
+  "result": {
+    "count": 16,
+    "id": "mythicmetals:aquarium_nugget"
+  },
+  "secondary": {
+    "count": 1,
+    "tag": "minecraft:sand"
+  },
+  "station": "shaft_furnace",
+  "time": 800
+}

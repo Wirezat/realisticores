@@ -1,0 +1,17 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:wad"
+  },
+  "result": {
+    "count": 12,
+    "id": "realisticores:manganese_chip"
+  },
+  "secondary": {
+    "count": 1,
+    "tag": "minecraft:coals"
+  },
+  "station": "crucible",
+  "time": 800
+}

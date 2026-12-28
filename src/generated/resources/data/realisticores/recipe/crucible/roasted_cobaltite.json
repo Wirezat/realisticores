@@ -1,0 +1,17 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:roasted_cobaltite"
+  },
+  "result": {
+    "count": 12,
+    "id": "realisticores:cobalt_nugget"
+  },
+  "secondary": {
+    "count": 1,
+    "tag": "minecraft:coals"
+  },
+  "station": "crucible",
+  "time": 800
+}

@@ -1,0 +1,17 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:roasted_sphalerite"
+  },
+  "result": {
+    "count": 16,
+    "id": "realisticores:zinc_nugget"
+  },
+  "secondary": {
+    "count": 1,
+    "tag": "minecraft:coals"
+  },
+  "station": "crucible",
+  "time": 800
+}

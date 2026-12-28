@@ -29,7 +29,6 @@ import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ICondition;
@@ -42,7 +41,6 @@ final class Recipes extends RecipeProvider {
     private static final int BLASTING_TIME = 100;
     private static final float GRAPHITE_EXPERIENCE = 0.2F;
     private static final int GRAPHITE_TIME = 800;
-    private static final int LEAN_NUGGETS = 5;
 
     /**
      * Creates the provider.
@@ -68,21 +66,7 @@ final class Recipes extends RecipeProvider {
                     id(metal.ingotId() + "_from_block").toString(), metal.ingotId());
         }
         nuggetRecipes(output, ModItems.COPPER_NUGGET, Items.COPPER_INGOT);
-        Ingredient ironstone = Ingredient.of(ModBlocks.SHALE_IRONSTONE_ORE, ModBlocks.MUDSTONE_IRONSTONE_ORE,
-                ModBlocks.BLACKBAND_IRONSTONE, ModBlocks.CLAY_IRONSTONE_ORE, ModBlocks.TACONITE_SIDERITE_ORE);
-        smelt(output, ironstone, Items.IRON_INGOT, "ironstone_ore", ModBlocks.SHALE_IRONSTONE_ORE);
-        smelt(output, Ingredient.of(ModItems.RAW_SIDERITE), Items.IRON_INGOT, "raw_siderite", ModItems.RAW_SIDERITE);
-        smelt(output, Ingredient.of(ModItems.RAW_LIMONITE), Items.IRON_INGOT, "raw_limonite", ModItems.RAW_LIMONITE);
-        smelt(output, Ingredient.of(ModBlocks.BOG_IRON_ORE, ModBlocks.GRASSY_BOG_IRON_ORE, ModBlocks.LAKE_IRON_ORE),
-                Items.IRON_INGOT, "bog_iron_ore", ModBlocks.BOG_IRON_ORE);
-        smelt(output, Ingredient.of(ModItems.RAW_METEORIC_IRON), Items.IRON_INGOT, "raw_meteoric_iron",
-                ModItems.RAW_METEORIC_IRON);
-        smelt(output, Ingredient.of(ModItems.RAW_HEMATITE), Items.IRON_INGOT, "raw_hematite", ModItems.RAW_HEMATITE);
-        smelt(output, Ingredient.of(ModBlocks.HEMATITE_ORE), Items.IRON_INGOT, "hematite_ore", ModBlocks.HEMATITE_ORE);
-        nuggets(output, Ingredient.of(ModItems.RAW_MAGNETITE), "raw_magnetite", ModItems.RAW_MAGNETITE);
-        nuggets(output, Ingredient.of(ModBlocks.MAGNETITE_ORE), "magnetite_ore", ModBlocks.MAGNETITE_ORE);
-        nuggets(output, Ingredient.of(ModItems.TITANOMAGNETITE), "titanomagnetite", ModItems.TITANOMAGNETITE);
-        nuggets(output, Ingredient.of(ModBlocks.MAGNETITITE), "magnetitite", ModBlocks.MAGNETITITE);
+        MetalRecipes.add(output);
         smelt(output.withConditions(new RefiningCondition("iridium")), Ingredient.of(ModItems.OSMIRIDIUM),
                 ModItems.RAW_IRIDIUM, "osmiridium", ModItems.OSMIRIDIUM);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.RAW_OSMIUM)
@@ -90,18 +74,6 @@ final class Recipes extends RecipeProvider {
                 .requires(ModItems.NITRATINE)
                 .unlockedBy("has_osmiridium", has(ModItems.OSMIRIDIUM))
                 .save(output.withConditions(new RefiningCondition("osmium")), id("raw_osmium"));
-        smelt(output, Ingredient.of(ModItems.RAW_NICKEL_LIMONITE), Items.IRON_INGOT, "raw_nickel_limonite",
-                ModItems.RAW_NICKEL_LIMONITE);
-        smelt(output, Ingredient.of(ModBlocks.LATERITE_IRON_ORE, ModBlocks.NICKEL_LIMONITE_ORE), Items.IRON_INGOT,
-                "laterite_ore", ModBlocks.LATERITE_IRON_ORE);
-        Ingredient copperOres = Ingredient.of(ModBlocks.MALACHITE_ORE, ModBlocks.AZURITE_ORE,
-                ModBlocks.LEACHED_CHALCOPYRITE_ORE, ModBlocks.POTASSIC_CHALCOPYRITE_ORE,
-                ModBlocks.PHYLLIC_CHALCOPYRITE_ORE, ModBlocks.BRECCIA_CHALCOPYRITE_ORE, ModBlocks.CHALCOCITE_ORE);
-        smelt(output, copperOres, Items.COPPER_INGOT, "porphyry_copper_ore", ModBlocks.POTASSIC_CHALCOPYRITE_ORE);
-        smelt(output, Ingredient.of(ModItems.MALACHITE), Items.COPPER_INGOT, "malachite", ModItems.MALACHITE);
-        smelt(output, Ingredient.of(ModItems.AZURITE), Items.COPPER_INGOT, "azurite", ModItems.AZURITE);
-        smelt(output, Ingredient.of(ModItems.CHALCOPYRITE), Items.COPPER_INGOT, "chalcopyrite", ModItems.CHALCOPYRITE);
-        smelt(output, Ingredient.of(ModItems.CHALCOCITE), Items.COPPER_INGOT, "chalcocite", ModItems.CHALCOCITE);
         SingleItemRecipeBuilder.stonecutting(Ingredient.of(ModBlocks.VEIN_QUARTZ), RecipeCategory.BUILDING_BLOCKS,
                         Items.QUARTZ_BLOCK)
                 .unlockedBy("has_vein_quartz", has(ModBlocks.VEIN_QUARTZ))
@@ -222,26 +194,6 @@ final class Recipes extends RecipeProvider {
     }
 
     /**
-     * Adds smelting and blasting of a lean iron ore into five iron nuggets, half an ingot.
-     *
-     * @param output recipe output
-     * @param ingredient the ore or raw ore
-     * @param name recipe id suffix
-     * @param unlock item that unlocks the recipes
-     */
-    private static void nuggets(RecipeOutput output, Ingredient ingredient, String name, ItemLike unlock) {
-        ItemStack result = new ItemStack(Items.IRON_NUGGET, LEAN_NUGGETS);
-        SimpleCookingRecipeBuilder.generic(ingredient, RecipeCategory.MISC, result, INGOT_EXPERIENCE, SMELTING_TIME,
-                        RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new)
-                .unlockedBy(getHasName(unlock), has(unlock))
-                .save(output, id("iron_nugget_from_smelting_" + name));
-        SimpleCookingRecipeBuilder.generic(ingredient, RecipeCategory.MISC, result.copy(), INGOT_EXPERIENCE,
-                        BLASTING_TIME, RecipeSerializer.BLASTING_RECIPE, BlastingRecipe::new)
-                .unlockedBy(getHasName(unlock), has(unlock))
-                .save(output, id("iron_nugget_from_blasting_" + name));
-    }
-
-    /**
      * Adds blasting of a coal storage block into graphite.
      *
      * @param output recipe output
@@ -280,7 +232,7 @@ final class Recipes extends RecipeProvider {
      * @param output recipe output
      * @return output that drops the advancement of each recipe
      */
-    private static RecipeOutput withoutAdvancements(RecipeOutput output) {
+    static RecipeOutput withoutAdvancements(RecipeOutput output) {
         return new RecipeOutput() {
             @Override
             public Advancement.Builder advancement() {
@@ -301,7 +253,7 @@ final class Recipes extends RecipeProvider {
      * @param name recipe name
      * @return the recipe id in the mod's namespace
      */
-    private static ResourceLocation id(String name) {
+    static ResourceLocation id(String name) {
         return ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, name);
     }
 
@@ -311,7 +263,7 @@ final class Recipes extends RecipeProvider {
      * @param id tag id such as {@code c:raw_materials/chromite}
      * @return the tag key
      */
-    private static TagKey<Item> tag(String id) {
+    static TagKey<Item> tag(String id) {
         return TagKey.create(Registries.ITEM, ResourceLocation.parse(id));
     }
 }

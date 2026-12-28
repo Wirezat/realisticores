@@ -1,0 +1,21 @@
+{
+  "type": "realisticores:smelter",
+  "byproduct": {
+    "count": 1,
+    "id": "realisticores:slag"
+  },
+  "primary": {
+    "count": 4,
+    "item": "realisticores:roasted_pentlandite"
+  },
+  "result": {
+    "count": 12,
+    "id": "realisticores:nickel_nugget"
+  },
+  "secondary": {
+    "count": 1,
+    "tag": "minecraft:sand"
+  },
+  "station": "shaft_furnace",
+  "time": 800
+}

@@ -104,11 +104,7 @@ class FantasyDataTest {
     }
 
     @Test
-    void rawMeteoricIronSmeltsToIronIngot() throws IOException {
-        assertTrue(data("realisticores/recipe/iron_ingot_from_smelting_raw_meteoric_iron")
-                .contains("minecraft:iron_ingot"));
-        assertTrue(data("realisticores/recipe/iron_ingot_from_blasting_raw_meteoric_iron")
-                .contains("realisticores:raw_meteoric_iron"));
+    void rawMeteoricIronIsARawIron() throws IOException {
         assertTrue(data("c/tags/item/raw_materials/iron").contains("realisticores:raw_meteoric_iron"));
     }
 

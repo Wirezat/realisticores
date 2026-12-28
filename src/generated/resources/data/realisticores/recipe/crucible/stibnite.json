@@ -1,0 +1,21 @@
+{
+  "type": "realisticores:smelter",
+  "byproduct": {
+    "count": 1,
+    "id": "realisticores:slag"
+  },
+  "primary": {
+    "count": 4,
+    "item": "realisticores:stibnite"
+  },
+  "result": {
+    "count": 24,
+    "id": "realisticores:antimony_nugget"
+  },
+  "secondary": {
+    "count": 2,
+    "tag": "c:ingots/iron"
+  },
+  "station": "crucible",
+  "time": 800
+}

@@ -1,0 +1,17 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "tag": "c:ingots/iron"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:steel_ingot"
+  },
+  "secondary": {
+    "count": 1,
+    "tag": "minecraft:coals"
+  },
+  "station": "crucible",
+  "time": 800
+}

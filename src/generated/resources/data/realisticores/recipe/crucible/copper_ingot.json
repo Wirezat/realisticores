@@ -1,0 +1,17 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 3,
+    "tag": "c:ingots/copper"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:bronze_ingot"
+  },
+  "secondary": {
+    "count": 1,
+    "tag": "c:ingots/tin"
+  },
+  "station": "crucible",
+  "time": 800
+}
