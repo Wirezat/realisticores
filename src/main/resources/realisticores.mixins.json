@@ -3,6 +3,7 @@
   "package": "de.wirezat.realisticores.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AbstractCookingRecipeAccessor",
     "AnvilMenuMixin",
     "NoiseBasedChunkGeneratorMixin",
     "OreVeinifierMixin",

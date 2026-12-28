@@ -1,8 +1,10 @@
 package de.wirezat.realisticores.datagen;
 
+import de.wirezat.realisticores.ForeignCooking;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.metal.Metal;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -75,10 +77,32 @@ final class ModItemTags extends ItemTagsProvider {
         tag(ItemTags.COALS).add(ModItems.LIGNITE.get(), ModItems.ANTHRACITE.get());
         tag(common("slag")).add(ModItems.SLAG.get());
         tag(common("salts")).add(ModItems.SALT.get());
+        addOwnCookingOnly();
         tag(PANS).add(ModItems.IRON_PAN.get());
         tag(ItemTags.MINING_ENCHANTABLE).addTag(PANS);
         tag(ItemTags.MINING_LOOT_ENCHANTABLE).addTag(PANS);
         tag(ItemTags.VANISHING_ENCHANTABLE).addTag(PANS);
+    }
+
+    /** Lists every ore and raw material of the mod that a foreign cooking recipe could take over a common tag. */
+    private void addOwnCookingOnly() {
+        var ownCookingOnly = tag(ForeignCooking.OWN_COOKING_ONLY);
+        Resources.ORES.stream().filter(ore -> !ore.tags().isEmpty())
+                .forEach(ore -> ownCookingOnly.add(ore.block().asItem()));
+        Resources.RESOURCES.stream().filter(resource -> isRawMaterial(resource.itemTags()))
+                .forEach(resource -> ownCookingOnly.add(resource.item().asItem()));
+        Resources.RAWS.stream().filter(raw -> isRawMaterial(raw.itemTags()))
+                .forEach(raw -> ownCookingOnly.add(raw.item().asItem()));
+    }
+
+    /**
+     * Tells whether an item with these tags is a raw material.
+     *
+     * @param itemTags tag names as given in {@link Resources}
+     * @return true if one of them is a common raw material tag
+     */
+    private static boolean isRawMaterial(List<String> itemTags) {
+        return itemTags.stream().anyMatch(name -> name.startsWith("raw_materials/"));
     }
 
     /**

@@ -11,6 +11,7 @@ import de.wirezat.realisticores.placer.PlacerTrails;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
 import de.wirezat.realisticores.survey.SurveyEvents;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -54,6 +55,8 @@ public class RealisticOres {
         NeoForge.EVENT_BUS.addListener(SurveyEvents::onTrades);
         NeoForge.EVENT_BUS.addListener(MineralTrades::onTrades);
         NeoForge.EVENT_BUS.addListener(SurveyEvents::onLoot);
+        NeoForge.EVENT_BUS.addListener(ForeignCooking::onReload);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ForeignCooking::onTagsUpdated);
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
                 LocateDepositCommand.register(event.getDispatcher()));
     }
