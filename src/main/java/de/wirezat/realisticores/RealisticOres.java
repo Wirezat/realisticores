@@ -8,6 +8,7 @@ import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.Deposits;
 import de.wirezat.realisticores.placer.PlacerTrails;
 import de.wirezat.realisticores.press.ModPress;
+import de.wirezat.realisticores.smelter.ModSmelter;
 import de.wirezat.realisticores.survey.SurveyEvents;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -41,6 +42,7 @@ public class RealisticOres {
         ModFeatures.register(modBus);
         ModConditions.register(modBus);
         ModPress.register(modBus);
+        ModSmelter.register(modBus);
         ModPan.register(modBus);
         NeoForge.EVENT_BUS.addListener(TrailEffects::tick);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> invalidateConfig());
