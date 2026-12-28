@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "lithium_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:lithium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:lithium_ingot"
+  }
+}

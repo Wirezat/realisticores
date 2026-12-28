@@ -484,5 +484,16 @@
   "block.realisticores.cerium_block": "Cerblock",
   "item.realisticores.thorium_ingot": "Thoriumbarren",
   "item.realisticores.thorium_nugget": "Thoriumklumpen",
-  "block.realisticores.thorium_block": "Thoriumblock"
+  "block.realisticores.thorium_block": "Thoriumblock",
+  "itemGroup.realisticores.smelting": "Verhüttung",
+  "item.realisticores.slag": "Schlacke",
+  "item.realisticores.iron_bloom": "Eisenluppe",
+  "item.realisticores.roasted_chalcocite": "Gerösteter Chalkosin",
+  "item.realisticores.roasted_chalcopyrite": "Gerösteter Kupferkies",
+  "item.realisticores.roasted_limonite": "Gerösteter Brauneisenstein",
+  "item.realisticores.roasted_siderite": "Gerösteter Eisenstein",
+  "item.realisticores.roasted_galena": "Gerösteter Bleiglanz",
+  "item.realisticores.roasted_sphalerite": "Gerösteter Sphalerit",
+  "item.realisticores.roasted_pentlandite": "Gerösteter Pentlandit",
+  "item.realisticores.roasted_cobaltite": "Gerösteter Cobaltit"
 }

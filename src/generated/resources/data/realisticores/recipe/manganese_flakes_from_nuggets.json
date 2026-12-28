@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "manganese_flakes",
+  "key": {
+    "#": {
+      "item": "realisticores:manganese_chip"
+    }
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "realisticores:manganese_flakes"
+  }
+}

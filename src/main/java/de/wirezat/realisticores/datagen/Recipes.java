@@ -3,6 +3,7 @@ package de.wirezat.realisticores.datagen;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.ophiolite.RefiningCondition;
 import de.wirezat.realisticores.press.PressRecipe;
 import java.util.concurrent.CompletableFuture;
@@ -60,6 +61,13 @@ final class Recipes extends RecipeProvider {
                     resource.block(), id(getItemName(resource.block())).toString(), null,
                     id(getItemName(resource.item()) + "_from_block").toString(), null);
         }
+        for (Metal metal : Metal.values()) {
+            nuggetRecipes(output, metal.nugget(), metal.ingot());
+            nineBlockStorageRecipes(output, RecipeCategory.MISC, metal.ingot(), RecipeCategory.BUILDING_BLOCKS,
+                    metal.block(), id(getItemName(metal.block())).toString(), null,
+                    id(metal.ingotId() + "_from_block").toString(), metal.ingotId());
+        }
+        nuggetRecipes(output, ModItems.COPPER_NUGGET, Items.COPPER_INGOT);
         Ingredient ironstone = Ingredient.of(ModBlocks.SHALE_IRONSTONE_ORE, ModBlocks.MUDSTONE_IRONSTONE_ORE,
                 ModBlocks.BLACKBAND_IRONSTONE, ModBlocks.CLAY_IRONSTONE_ORE, ModBlocks.TACONITE_SIDERITE_ORE);
         smelt(output, ironstone, Items.IRON_INGOT, "ironstone_ore", ModBlocks.SHALE_IRONSTONE_ORE);
@@ -154,6 +162,19 @@ final class Recipes extends RecipeProvider {
                 .requires(ItemTags.COALS)
                 .unlockedBy("has_coal", has(ItemTags.COALS))
                 .save(vanilla, ResourceLocation.withDefaultNamespace("fire_charge"));
+    }
+
+    /**
+     * Adds crafting of nine nuggets into an ingot and back.
+     *
+     * @param output recipe output
+     * @param nugget nugget-sized piece of the metal
+     * @param ingot ingot-sized piece of the metal
+     */
+    private static void nuggetRecipes(RecipeOutput output, ItemLike nugget, ItemLike ingot) {
+        String ingotName = getItemName(ingot);
+        nineBlockStorageRecipes(output, RecipeCategory.MISC, nugget, RecipeCategory.MISC, ingot,
+                id(ingotName + "_from_nuggets").toString(), ingotName, id(getItemName(nugget)).toString(), null);
     }
 
     /**

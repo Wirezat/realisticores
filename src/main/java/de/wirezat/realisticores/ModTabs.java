@@ -30,9 +30,9 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class ModTabs {
     private static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, RealisticOres.MOD_ID);
-    static final List<String> SECTIONS = List.of("prospecting", "metals", "kimberlite", "coal", "porphyry",
-            "bog_iron", "iron_formation", "granite_greisen", "ore_veins", "laterite", "mafic_intrusion", "evaporite",
-            "beach_placer", "impact_crater", "ley_line", "fantasy");
+    static final List<String> SECTIONS = List.of("prospecting", "smelting", "metals", "kimberlite", "coal",
+            "porphyry", "bog_iron", "iron_formation", "granite_greisen", "ore_veins", "laterite", "mafic_intrusion",
+            "evaporite", "beach_placer", "impact_crater", "ley_line", "fantasy");
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN = TABS.register("main",
             () -> CreativeModeTab.builder()
@@ -66,8 +66,8 @@ public final class ModTabs {
     }
 
     /**
-     * Lists the items of each section: prospecting tools, metals, then one section per deposit with rocks, ores,
-     * resources and storage blocks.
+     * Lists the items of each section: prospecting tools, smelting products, metals, then one section per deposit
+     * with rocks, ores, resources and storage blocks.
      *
      * @param holders registry lookup for the enchanted books
      * @return items per section key, in tab order
@@ -78,6 +78,10 @@ public final class ModTabs {
                 ModItems.PORPHYRY_MAP, ModBlocks.CRYSTAL_PRESS));
         prospecting.addAll(trailSenseBooks(holders));
         sections.put("prospecting", prospecting);
+        sections.put("smelting", stacks(ModItems.ROASTED_CHALCOCITE, ModItems.ROASTED_CHALCOPYRITE,
+                ModItems.ROASTED_LIMONITE, ModItems.ROASTED_SIDERITE, ModItems.ROASTED_GALENA,
+                ModItems.ROASTED_SPHALERITE, ModItems.ROASTED_PENTLANDITE, ModItems.ROASTED_COBALTITE,
+                ModItems.IRON_BLOOM, ModItems.SLAG));
         List<ItemStack> metals = new ArrayList<>(stacks(ModItems.COPPER_NUGGET));
         for (Metal metal : Metal.values()) {
             metals.addAll(stacks(metal.ingot(), metal.nugget(), metal.block()));

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_arsenic_chunk": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:arsenic_chunk"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:arsenic_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_arsenic_chunk"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:arsenic_block"
+    ]
+  }
+}

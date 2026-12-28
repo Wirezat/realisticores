@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "molybdenum_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:molybdenum_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:molybdenum_ingot"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "thorium_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:thorium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:thorium_ingot"
+  }
+}

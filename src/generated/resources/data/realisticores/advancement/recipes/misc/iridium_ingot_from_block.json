@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_iridium_block": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:iridium_block"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:iridium_ingot_from_block"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_iridium_block"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:iridium_ingot_from_block"
+    ]
+  }
+}

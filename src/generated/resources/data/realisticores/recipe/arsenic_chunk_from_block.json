@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "arsenic_chunk",
+  "ingredients": [
+    {
+      "item": "realisticores:arsenic_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:arsenic_chunk"
+  }
+}

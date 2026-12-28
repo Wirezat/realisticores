@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "chromium_chunk",
+  "ingredients": [
+    {
+      "item": "realisticores:chromium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:chromium_chunk"
+  }
+}

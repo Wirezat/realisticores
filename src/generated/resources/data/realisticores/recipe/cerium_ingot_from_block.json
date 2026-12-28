@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "cerium_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:cerium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:cerium_ingot"
+  }
+}

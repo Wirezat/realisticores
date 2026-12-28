@@ -106,6 +106,16 @@ public final class ModItems {
                     "item.realisticores.porphyry_map.filled"));
     public static final DeferredItem<Item> IRON_PAN = ITEMS.register("iron_pan",
             () -> new PanItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> SLAG = ITEMS.registerSimpleItem("slag");
+    public static final DeferredItem<Item> IRON_BLOOM = ITEMS.registerSimpleItem("iron_bloom");
+    public static final DeferredItem<Item> ROASTED_CHALCOCITE = ITEMS.registerSimpleItem("roasted_chalcocite");
+    public static final DeferredItem<Item> ROASTED_CHALCOPYRITE = ITEMS.registerSimpleItem("roasted_chalcopyrite");
+    public static final DeferredItem<Item> ROASTED_LIMONITE = ITEMS.registerSimpleItem("roasted_limonite");
+    public static final DeferredItem<Item> ROASTED_SIDERITE = ITEMS.registerSimpleItem("roasted_siderite");
+    public static final DeferredItem<Item> ROASTED_GALENA = ITEMS.registerSimpleItem("roasted_galena");
+    public static final DeferredItem<Item> ROASTED_SPHALERITE = ITEMS.registerSimpleItem("roasted_sphalerite");
+    public static final DeferredItem<Item> ROASTED_PENTLANDITE = ITEMS.registerSimpleItem("roasted_pentlandite");
+    public static final DeferredItem<Item> ROASTED_COBALTITE = ITEMS.registerSimpleItem("roasted_cobaltite");
     public static final DeferredItem<Item> COPPER_NUGGET = ITEMS.registerSimpleItem("copper_nugget");
     public static final Map<Metal, DeferredItem<Item>> METAL_INGOTS = metalItems(Metal::ingotId);
     public static final Map<Metal, DeferredItem<Item>> METAL_NUGGETS = metalItems(Metal::nuggetId);

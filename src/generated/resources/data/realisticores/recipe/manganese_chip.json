@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "realisticores:manganese_flakes"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:manganese_chip"
+  }
+}

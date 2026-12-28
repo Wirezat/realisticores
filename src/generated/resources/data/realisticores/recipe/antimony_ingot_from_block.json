@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "antimony_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:antimony_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:antimony_ingot"
+  }
+}

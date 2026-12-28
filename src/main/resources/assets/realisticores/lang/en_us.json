@@ -484,5 +484,16 @@
   "block.realisticores.cerium_block": "Block of Cerium",
   "item.realisticores.thorium_ingot": "Thorium Ingot",
   "item.realisticores.thorium_nugget": "Thorium Nugget",
-  "block.realisticores.thorium_block": "Block of Thorium"
+  "block.realisticores.thorium_block": "Block of Thorium",
+  "itemGroup.realisticores.smelting": "Smelting",
+  "item.realisticores.slag": "Slag",
+  "item.realisticores.iron_bloom": "Iron Bloom",
+  "item.realisticores.roasted_chalcocite": "Roasted Chalcocite",
+  "item.realisticores.roasted_chalcopyrite": "Roasted Chalcopyrite",
+  "item.realisticores.roasted_limonite": "Roasted Limonite",
+  "item.realisticores.roasted_siderite": "Roasted Siderite",
+  "item.realisticores.roasted_galena": "Roasted Galena",
+  "item.realisticores.roasted_sphalerite": "Roasted Sphalerite",
+  "item.realisticores.roasted_pentlandite": "Roasted Pentlandite",
+  "item.realisticores.roasted_cobaltite": "Roasted Cobaltite"
 }

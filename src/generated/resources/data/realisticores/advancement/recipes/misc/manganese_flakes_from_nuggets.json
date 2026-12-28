@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_manganese_chip": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:manganese_chip"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:manganese_flakes_from_nuggets"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_manganese_chip"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:manganese_flakes_from_nuggets"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "palladium_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:palladium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:palladium_ingot"
+  }
+}

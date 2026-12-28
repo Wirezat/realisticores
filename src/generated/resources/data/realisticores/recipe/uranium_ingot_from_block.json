@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "uranium_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:uranium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:uranium_ingot"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "zirconium_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:zirconium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:zirconium_ingot"
+  }
+}

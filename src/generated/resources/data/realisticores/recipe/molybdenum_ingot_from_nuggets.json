@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "molybdenum_ingot",
+  "key": {
+    "#": {
+      "item": "realisticores:molybdenum_nugget"
+    }
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "realisticores:molybdenum_ingot"
+  }
+}
