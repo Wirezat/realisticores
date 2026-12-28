@@ -70,7 +70,8 @@ final class ModBlockTags extends BlockTagsProvider {
             mining(rock.block(), rock.tool(), rock.tier(), rock.carved());
         }
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.SMALL_MORKITE_BUD.get(), ModBlocks.MEDIUM_MORKITE_BUD.get(),
-                ModBlocks.LARGE_MORKITE_BUD.get(), ModBlocks.MORKITE_CLUSTER.get());
+                ModBlocks.LARGE_MORKITE_BUD.get(), ModBlocks.MORKITE_CLUSTER.get(), ModBlocks.CRUCIBLE.get(),
+                ModBlocks.SHAFT_FURNACE.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.NATURAL_DIAMOND_BLOCK.get());
         tag(BlockTags.BASE_STONE_OVERWORLD).add(ModBlocks.SERPENTINITE.get(), ModBlocks.PERIDOTITE.get(),
                 ModBlocks.GABBRO.get(), ModBlocks.NORITE.get());

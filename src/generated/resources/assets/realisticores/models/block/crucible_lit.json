@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "realisticores:block/crucible_side",
+    "front": "realisticores:block/crucible_front_lit",
+    "side": "realisticores:block/crucible_side",
+    "top": "realisticores:block/crucible_top_lit"
+  }
+}

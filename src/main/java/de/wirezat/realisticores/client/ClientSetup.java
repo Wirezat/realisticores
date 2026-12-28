@@ -5,6 +5,7 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.indicator.PanItem;
 import de.wirezat.realisticores.indicator.PanTooltip;
 import de.wirezat.realisticores.press.ModPress;
+import de.wirezat.realisticores.smelter.ModSmelter;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -22,13 +23,14 @@ public final class ClientSetup {
     }
 
     /**
-     * Registers the crystal press screen.
+     * Registers the screens of the crystal press and the smelters.
      *
      * @param event the screen registration event
      */
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModPress.PRESS_MENU.get(), CrystalPressScreen::new);
+        event.register(ModSmelter.SMELTER_MENU.get(), SmelterScreen::new);
     }
 
     /**

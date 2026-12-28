@@ -495,5 +495,7 @@
   "item.realisticores.roasted_galena": "Roasted Galena",
   "item.realisticores.roasted_sphalerite": "Roasted Sphalerite",
   "item.realisticores.roasted_pentlandite": "Roasted Pentlandite",
-  "item.realisticores.roasted_cobaltite": "Roasted Cobaltite"
+  "item.realisticores.roasted_cobaltite": "Roasted Cobaltite",
+  "block.realisticores.crucible": "Crucible",
+  "block.realisticores.shaft_furnace": "Shaft Furnace"
 }

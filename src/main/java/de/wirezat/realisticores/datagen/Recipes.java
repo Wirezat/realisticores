@@ -124,6 +124,23 @@ final class Recipes extends RecipeProvider {
                 .pattern("IAI")
                 .unlockedBy("has_blast_furnace", has(Items.BLAST_FURNACE))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRUCIBLE)
+                .define('B', Items.BRICK)
+                .define('F', Items.FURNACE)
+                .pattern("B B")
+                .pattern("BFB")
+                .pattern("BBB")
+                .unlockedBy("has_brick", has(Items.BRICK))
+                .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SHAFT_FURNACE)
+                .define('C', Tags.Items.INGOTS_COPPER)
+                .define('B', Items.BRICK)
+                .define('L', Items.LEATHER)
+                .pattern("CCC")
+                .pattern("BLB")
+                .pattern("CBC")
+                .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER))
+                .save(output);
         press(output, "crystal_press_graphite", ModItems.GRAPHITE, 9, Tags.Items.INGOTS_IRON, 1, 4800);
         press(output, "crystal_press_graphite_block", ModBlocks.GRAPHITE_BLOCK, 1, Tags.Items.INGOTS_IRON, 1, 4800);
         press(output, "crystal_press_graphite_chromite", ModItems.GRAPHITE, 36, tag("c:raw_materials/chromite"), 6,

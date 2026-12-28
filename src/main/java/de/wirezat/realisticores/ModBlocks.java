@@ -17,6 +17,8 @@ import de.wirezat.realisticores.ley.VerglasCrustBlock;
 import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.ore.OreDefinition;
 import de.wirezat.realisticores.press.CrystalPressBlock;
+import de.wirezat.realisticores.smelter.SmelterBlock;
+import de.wirezat.realisticores.smelter.Station;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -630,6 +632,8 @@ public final class ModBlocks {
     public static final DeferredBlock<CrystalPressBlock> CRYSTAL_PRESS = withItem("crystal_press",
             CrystalPressBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE)
                     .lightLevel(state -> state.getValue(CrystalPressBlock.LIT) ? 13 : 0));
+    public static final DeferredBlock<SmelterBlock> CRUCIBLE = smelter("crucible", Station.CRUCIBLE);
+    public static final DeferredBlock<SmelterBlock> SHAFT_FURNACE = smelter("shaft_furnace", Station.SHAFT_FURNACE);
 
     public static final DeferredBlock<ColoredFallingBlock> GOLD_PLACER_GRAVEL =
             placer("gold_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
@@ -689,6 +693,19 @@ public final class ModBlocks {
         DeferredBlock<B> block = BLOCKS.registerBlock(name, factory, properties);
         BLOCK_ITEMS.add(ITEMS.registerSimpleBlockItem(name, block));
         return block;
+    }
+
+    /**
+     * Registers a brick smelter that glows while it burns, with its block item.
+     *
+     * @param name block id
+     * @param station station whose recipes it runs
+     * @return the registered block
+     */
+    private static DeferredBlock<SmelterBlock> smelter(String name, Station station) {
+        return withItem(name, properties -> new SmelterBlock(station, properties),
+                BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE).mapColor(MapColor.COLOR_RED)
+                        .lightLevel(state -> state.getValue(SmelterBlock.LIT) ? 13 : 0));
     }
 
     /**

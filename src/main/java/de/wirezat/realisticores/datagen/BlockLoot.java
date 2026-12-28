@@ -53,6 +53,8 @@ final class BlockLoot extends BlockLootSubProvider {
     protected void generate() {
         Resources.RESOURCES.forEach(resource -> dropSelf(resource.block().get()));
         ModBlocks.METAL_BLOCKS.values().forEach(block -> dropSelf(block.get()));
+        dropSelf(ModBlocks.CRUCIBLE.get());
+        dropSelf(ModBlocks.SHAFT_FURNACE.get());
         Resources.ROCKS.stream().map(rock -> rock.block().get())
                 .filter(block -> block != ModBlocks.COALY_GRASS_BLOCK.get()
                         && block != ModBlocks.LIGNITIC_GRASS_BLOCK.get() && block != ModBlocks.OCHRE_DIRT.get()

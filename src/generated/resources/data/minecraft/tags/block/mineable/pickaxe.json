@@ -219,6 +219,8 @@
     "realisticores:small_morkite_bud",
     "realisticores:medium_morkite_bud",
     "realisticores:large_morkite_bud",
-    "realisticores:morkite_cluster"
+    "realisticores:morkite_cluster",
+    "realisticores:crucible",
+    "realisticores:shaft_furnace"
   ]
 }

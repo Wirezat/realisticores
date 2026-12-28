@@ -495,5 +495,7 @@
   "item.realisticores.roasted_galena": "Gerösteter Bleiglanz",
   "item.realisticores.roasted_sphalerite": "Gerösteter Sphalerit",
   "item.realisticores.roasted_pentlandite": "Gerösteter Pentlandit",
-  "item.realisticores.roasted_cobaltite": "Gerösteter Cobaltit"
+  "item.realisticores.roasted_cobaltite": "Gerösteter Cobaltit",
+  "block.realisticores.crucible": "Tiegel",
+  "block.realisticores.shaft_furnace": "Schachtofen"
 }

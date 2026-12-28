@@ -1,21 +1,36 @@
 package de.wirezat.realisticores.smelter;
 
+import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Registries of the crucible and the shaft furnace. */
 public final class ModSmelter {
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, RealisticOres.MOD_ID);
+    private static final DeferredRegister<MenuType<?>> MENUS =
+            DeferredRegister.create(Registries.MENU, RealisticOres.MOD_ID);
     private static final DeferredRegister<RecipeType<?>> RECIPE_TYPES =
             DeferredRegister.create(Registries.RECIPE_TYPE, RealisticOres.MOD_ID);
     private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
             DeferredRegister.create(Registries.RECIPE_SERIALIZER, RealisticOres.MOD_ID);
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmelterBlockEntity>> SMELTER_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("smelter", () -> BlockEntityType.Builder.of(SmelterBlockEntity::new,
+                    ModBlocks.CRUCIBLE.get(), ModBlocks.SHAFT_FURNACE.get()).build(null));
+    public static final DeferredHolder<MenuType<?>, MenuType<SmelterMenu>> SMELTER_MENU =
+            MENUS.register("smelter", () -> IMenuTypeExtension.create(SmelterMenu::new));
     public static final DeferredHolder<RecipeType<?>, RecipeType<SmelterRecipe>> SMELTER_TYPE =
             RECIPE_TYPES.register("smelter", () -> RecipeType.simple(
                     ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "smelter")));
@@ -26,12 +41,18 @@ public final class ModSmelter {
     }
 
     /**
-     * Registers the smelter registries on the mod event bus.
+     * Registers the smelter registries and the item handler capability on the mod event bus.
      *
      * @param modBus the mod event bus
      */
     public static void register(IEventBus modBus) {
+        BLOCK_ENTITIES.register(modBus);
+        MENUS.register(modBus);
         RECIPE_TYPES.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
+        modBus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK, SMELTER_BLOCK_ENTITY.get(),
+                (smelter, side) -> SmelterSides.handlerFor(smelter.inventory(), side,
+                        smelter.getBlockState().getValue(SmelterBlock.FACING))));
     }
 }

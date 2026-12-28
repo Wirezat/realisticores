@@ -3,6 +3,7 @@ package de.wirezat.realisticores.datagen;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.fantasy.PrometheumTuberBlock;
+import de.wirezat.realisticores.smelter.SmelterBlock;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -17,7 +18,10 @@ import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
-/** Block states and models of cube blocks, morkite crystals and prometheum tubers, and item models of block items. */
+/**
+ * Block states and models of cube blocks, smelters, morkite crystals and prometheum tubers, and item models of block
+ * items.
+ */
 final class BlockModels extends BlockStateProvider {
     private static final List<DeferredBlock<? extends Block>> BUDDING =
             List.of(ModBlocks.MORKITE_BUDDING_COAL, ModBlocks.MORKITE_BUDDING_ANTHRACITE);
@@ -49,6 +53,8 @@ final class BlockModels extends BlockStateProvider {
             directionalBlock(bud.get(), models().cross(name, modLoc("block/" + name)).renderType("cutout"));
             itemModels().singleTexture(name, mcLoc("item/generated"), "layer0", modLoc("block/" + name));
         });
+        smelter(ModBlocks.CRUCIBLE);
+        smelter(ModBlocks.SHAFT_FURNACE);
         ModelFile[] tuber = new ModelFile[PrometheumTuberBlock.MAX_AGE + 1];
         for (int age = 0; age < tuber.length; age++) {
             tuber[age] = models().withExistingParent("prometheum_tuber_stage" + age, mcLoc("block/cross"))
@@ -64,5 +70,30 @@ final class BlockModels extends BlockStateProvider {
                         && !handled.contains(item.getBlock()))
                 .forEach(entry -> simpleBlockItem(((BlockItem) entry.getValue()).getBlock(),
                         models().getExistingFile(modLoc("block/" + entry.getKey().location().getPath()))));
+    }
+
+    /**
+     * Adds the block state and both models of a smelter, whose front and top change while it burns.
+     *
+     * @param block the smelter
+     */
+    private void smelter(DeferredBlock<SmelterBlock> block) {
+        String name = block.getId().getPath();
+        ModelFile idle = smelterModel(name, "");
+        ModelFile lit = smelterModel(name, "_lit");
+        horizontalBlock(block.get(), state -> state.getValue(SmelterBlock.LIT) ? lit : idle);
+    }
+
+    /**
+     * Adds one model of a smelter.
+     *
+     * @param name block id
+     * @param suffix suffix of the model and its front and top textures, empty while idle
+     * @return the model
+     */
+    private ModelFile smelterModel(String name, String suffix) {
+        String texture = "block/" + name;
+        return models().orientableWithBottom(name + suffix, modLoc(texture + "_side"),
+                modLoc(texture + "_front" + suffix), modLoc(texture + "_side"), modLoc(texture + "_top" + suffix));
     }
 }
