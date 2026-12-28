@@ -11,6 +11,7 @@ import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 
@@ -52,12 +53,13 @@ final class JerOres {
      * Lists the vanilla blocks whose overworld generation is suppressed.
      *
      * @param matcher matcher of the suppressed ores
-     * @return suppressed vanilla blocks except nether ores
+     * @return suppressed vanilla blocks except nether ores and blocks without an item
      */
     static List<Block> hidden(OreMatcher matcher) {
         return BuiltInRegistries.BLOCK.stream()
                 .filter(block -> BuiltInRegistries.BLOCK.getKey(block).getNamespace()
                         .equals(ResourceLocation.DEFAULT_NAMESPACE))
+                .filter(block -> block.asItem() != Items.AIR)
                 .filter(block -> matcher.matches(block.defaultBlockState()))
                 .filter(block -> !block.defaultBlockState().is(Tags.Blocks.ORES_IN_GROUND_NETHERRACK)).toList();
     }

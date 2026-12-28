@@ -42,4 +42,9 @@ class JerOresTest {
         assertFalse(hidden.contains(Blocks.NETHER_GOLD_ORE));
         assertFalse(hidden.contains(Blocks.COAL_ORE));
     }
+
+    @Test
+    void leavesOutBlocksWithoutItem() {
+        assertTrue(JerOres.hidden(new OreMatcher(List.of("minecraft:water"), List.of(), List.of())).isEmpty());
+    }
 }
