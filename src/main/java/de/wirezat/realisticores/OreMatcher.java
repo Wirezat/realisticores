@@ -1,14 +1,24 @@
 package de.wirezat.realisticores;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.mojang.logging.LogUtils;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
+import com.mojang.serialization.JsonOps;
 import de.wirezat.realisticores.ore.BlockIds;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
@@ -18,9 +28,13 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+import org.slf4j.Logger;
 
 /** Decides whether a configured feature places one of the configured ores. */
 public final class OreMatcher {
+    private static final Logger LOGGER = LogUtils.getLogger();
+    private static final DynamicOps<JsonElement> OPS =
+            RegistryOps.create(JsonOps.INSTANCE, RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY));
     private static final Map<Block, Block> VEIN_ORES = Map.of(Blocks.DEEPSLATE_IRON_ORE, Blocks.DEEPSLATE_IRON_ORE,
             Blocks.RAW_IRON_BLOCK, Blocks.DEEPSLATE_IRON_ORE, Blocks.COPPER_ORE, Blocks.COPPER_ORE,
             Blocks.RAW_COPPER_BLOCK, Blocks.COPPER_ORE);
@@ -29,6 +43,7 @@ public final class OreMatcher {
     private final Set<TagKey<Block>> tags = new HashSet<>();
     private final Set<String> exemptMods;
     private final Map<ResourceLocation, BlockState> featureOres = new HashMap<>();
+    private final Map<Object, Boolean> otherFeatures = new ConcurrentHashMap<>();
 
     /**
      * Builds a matcher from config entries.
@@ -59,7 +74,7 @@ public final class OreMatcher {
      * Checks a configured feature against the ore list. Only the overworld is affected, so ores of other
      * dimensions that share a tag with a replaced ore stay. A feature of an exempt mod is only suppressed
      * by block ids listed one by one. A feature of another kind counts as an ore feature of the block the
-     * config names for it.
+     * config names for it, or else of every block its encoded config places.
      *
      * @param dimension the dimension the feature is placed in
      * @param feature the feature about to be placed, with its id if it is registered
@@ -78,7 +93,85 @@ public final class OreMatcher {
             return false;
         }
         BlockState named = feature.unwrapKey().map(key -> featureOres.get(key.location())).orElse(null);
-        return named != null && suppressesTarget(feature, named);
+        if (named != null) {
+            return suppressesTarget(feature, named);
+        }
+        Object key = feature.unwrapKey().<Object>map(id -> id).orElse(feature.value());
+        return otherFeatures.computeIfAbsent(key, ignored -> suppressesPlacedBlock(feature));
+    }
+
+    /**
+     * Encodes a feature of another kind and checks every block its config places. Logs once which block
+     * suppresses it, or that it cannot be encoded.
+     *
+     * @param feature the feature, with its id if it is registered
+     * @return true if a placed block makes it suppressed; false also if it cannot be encoded
+     */
+    private boolean suppressesPlacedBlock(Holder<ConfiguredFeature<?, ?>> feature) {
+        String id = feature.unwrapKey().map(key -> key.location().toString()).orElse("inline feature");
+        DataResult<JsonElement> data;
+        try {
+            data = ConfiguredFeature.DIRECT_CODEC.encodeStart(OPS, feature.value());
+        } catch (RuntimeException e) {
+            data = DataResult.error(e::toString);
+        }
+        if (data.error().isPresent()) {
+            LOGGER.warn("Cannot encode feature {} to look for ores: {}", id, data.error().get().message());
+            return false;
+        }
+        List<BlockState> placed = new ArrayList<>();
+        placedStates(data.getOrThrow(), placed);
+        for (BlockState state : placed) {
+            if (suppressesTarget(feature, state)) {
+                LOGGER.info("Suppressing feature {} that places {}", id, state);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Collects the block states an encoded config places, as state objects or block ids, skipping type ids, rule
+     * tests, block predicates and structure processors.
+     *
+     * @param json encoded config or part of it
+     * @param out receives every block state found
+     */
+    private static void placedStates(JsonElement json, List<BlockState> out) {
+        if (json.isJsonArray()) {
+            json.getAsJsonArray().forEach(element -> placedStates(element, out));
+        } else if (json.isJsonObject()) {
+            JsonObject object = json.getAsJsonObject();
+            if (object.has("predicate_type") || object.has("processor_type") || isBlockPredicate(object)) {
+                return;
+            }
+            if (object.has("Name")) {
+                BlockState.CODEC.parse(JsonOps.INSTANCE, object).result().ifPresent(out::add);
+                return;
+            }
+            object.asMap().forEach((key, element) -> {
+                if (!key.equals("type") || !element.isJsonPrimitive()) {
+                    placedStates(element, out);
+                }
+            });
+        } else if (json.isJsonPrimitive() && json.getAsJsonPrimitive().isString()) {
+            ResourceLocation id = ResourceLocation.tryParse(json.getAsString());
+            if (id != null) {
+                BuiltInRegistries.BLOCK.getOptional(id).ifPresent(block -> out.add(block.defaultBlockState()));
+            }
+        }
+    }
+
+    /**
+     * Tells whether an encoded object is a block predicate.
+     *
+     * @param object encoded part of a config
+     * @return true if its type is a registered block predicate type
+     */
+    private static boolean isBlockPredicate(JsonObject object) {
+        ResourceLocation type = object.get("type") instanceof JsonElement element && element.isJsonPrimitive()
+                ? ResourceLocation.tryParse(element.getAsString()) : null;
+        return type != null && BuiltInRegistries.BLOCK_PREDICATE_TYPE.containsKey(type);
     }
 
     /**

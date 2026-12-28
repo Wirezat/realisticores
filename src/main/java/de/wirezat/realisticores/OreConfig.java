@@ -106,11 +106,10 @@ public final class OreConfig {
                 .defineListAllowEmpty("exemptMods", List.of("alexscaves", "spectrum"), () -> "create",
                         entry -> entry instanceof String text && ResourceLocation.isValidNamespace(text));
         FEATURE_ORES = builder
-                .comment("Ore generation that is no ore feature, as feature=block. Such a feature is suppressed",
-                        "whenever an ore feature placing that block would be.")
-                .defineListAllowEmpty("featureOres",
-                        List.of("oritech:uranium_patch=oritech:deepslate_uranium_ore"),
-                        () -> "othermod:ore_patch=othermod:some_ore", OreConfig::isValidFeatureOre);
+                .comment("Ore generation whose config does not name its ore block, as feature=block. Such a",
+                        "feature is suppressed whenever an ore feature placing that block would be.")
+                .defineListAllowEmpty("featureOres", List.of(), () -> "othermod:ore_patch=othermod:some_ore",
+                        OreConfig::isValidFeatureOre);
         ORE_OVERRIDES = builder
                 .comment("Replaces the block placed for an ore, as ore=block, e.g. peridot=othermod:peridot_ore.")
                 .defineListAllowEmpty("oreBlockOverrides", List.of(), () -> "peridot=othermod:peridot_ore",
