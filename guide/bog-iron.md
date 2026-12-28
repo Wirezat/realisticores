@@ -13,7 +13,7 @@ Where iron-rich groundwater meets air just below the surface, it precipitates as
 
 The crust shows itself: ochre dirt and ochre grass stain the soil above it, limonite pieces lie on the ground, and a faint iridescent iron sheen floats on the water over lake ore and swamp crust. The sheen regrows on still water above bog iron or lake iron ore, even ore you sink yourself.
 
-Bog iron, lake iron ore and grassy bog iron ore are dug with a shovel and drop raw limonite, which counts as iron (`c:raw_materials/iron`) and smelts to iron ingots. Pyrite and flint make a pyrite striker that lights fires like flint and steel. Wad also counts as manganese for other mods (`c:raw_materials/manganese`).
+Bog iron, lake iron ore and grassy bog iron ore are dug with a shovel and drop raw limonite, which counts as iron (`c:raw_materials/iron`) and becomes iron through roasting, the shaft furnace and the anvil, see [Metals](metals.md). Pyrite and flint make a pyrite striker that lights fires like flint and steel. Wad gives manganese in the crucible (`c:raw_materials/manganese`).
 
 In `main.toml`, `abundance` sets the share of the lowland with crust and lake ore, `size` the size of the patches; both shares grow with the area.
 

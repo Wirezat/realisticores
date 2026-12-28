@@ -32,7 +32,7 @@ Pipes cluster in fields on old continental crust and narrow with depth. Diamond,
 
 <img src=".github/assets/coal.png" alt="Coaly dirt, shale, coal seam, anthracite seam, lignite seam, black shale pyrite ore, blackband ironstone, sal ammoniac crust" width="568">
 
-Basins of hard coal, lignite or anthracite hold whole seams between shale, mudstone and fireclay. Coaly soil and loose coal pieces mark where a seam comes up. Around the seams lie uranium at the roll front of the sandstone, pyrite in black shale, ironstone that smelts to iron, and burning seams crusted with sal ammoniac. [Details](guide/coal-basins.md)
+Basins of hard coal, lignite or anthracite hold whole seams between shale, mudstone and fireclay. Coaly soil and loose coal pieces mark where a seam comes up. Around the seams lie uranium at the roll front of the sandstone, pyrite in black shale, ironstone for iron, and burning seams crusted with sal ammoniac. [Details](guide/coal-basins.md)
 
 ### Porphyry copper
 
@@ -44,7 +44,7 @@ Groups of porphyry stocks on high ground, wrapped in shells of altered rock. Wea
 
 <img src=".github/assets/bog_iron.png" alt="Ochre dirt, bog iron ore, clay ironstone ore, vivianite ore, lake iron ore, wad ore, mud pyrite ore" width="496">
 
-Early iron from wet lowlands near sea level. A crust of bog iron lies just under the sod, lake ore on the bed of shallow lakes and rivers. Ochre soil, limonite pieces and an iron sheen on the water give it away. Dug with a shovel, it smelts to iron. [Details](guide/bog-iron.md)
+Early iron from wet lowlands near sea level. A crust of bog iron lies just under the sod, lake ore on the bed of shallow lakes and rivers. Ochre soil, limonite pieces and an iron sheen on the water give it away. Dug with a shovel, roasted, smelted and forged, it becomes iron. [Details](guide/bog-iron.md)
 
 ### Iron formations
 
@@ -118,6 +118,17 @@ Deposits shed **indicator minerals** that erosion carries downhill. Wash sedimen
 - **Trail Sense.** An enchantment for the pan, found as a book in shipwreck and buried treasure. After a wash, a trail of ghostly flames leads from the panning spot toward the source of the grains.
 - **Kimberlite map and porphyry map.** Sold by cartographers, found in mineshafts and desert pyramids. Used, each turns into a map to a trail point of the nearest kimberlite field or porphyry copper deposit.
 
+## Metals
+
+No metal ore of this mod turns into an ingot in the furnace. Ores give nuggets, and better furnaces win more of them:
+
+- **Campfire.** Roasts sulfide ores, limonite and siderite.
+- **Crucible.** Smelts copper, tin, silver, gold and more, and alloys bronze and steel.
+- **Shaft furnace.** Smelts iron ore to iron bloom, and lead, nickel and chalcopyrite.
+- **Bronze anvil.** Forges iron bloom and meteoric iron into iron ingots without experience, as every anvil does, but breaks at the first damage.
+
+Copper comes first, then tin, bronze and iron. All recipes are in the [guide](guide/metals.md).
+
 ## Crystal press
 
 A fuel-burning block that presses graphite into synthetic diamond. Five slots: material, catalyst, fuel, output and a seed crystal.
@@ -181,8 +192,8 @@ Everything is in **`main.toml`**; depth, thicknesses and inner structure of the 
 - **`oreBlockOverrides`** places another mod's block instead of this mod's ore while the ore is enabled, e.g. `peridot=othermod:peridot_ore`.
 - **C2ME with Lithosphere.** Together they generate chunks at about half the speed, with or without this mod, because of C2ME's density function compiler. Set `useDensityFunctionCompiler = false` under `[vanillaWorldGenOptimizations]` in `config/c2me.toml`;
 - **Tags.** Every resource carries the common `c:` tags (`c:ores/*`, `c:gems/*`, `c:raw_materials/*`, `c:storage_blocks/*`). Gems, ornamental stones and silver (natural diamond, peridot, pyrope, malachite, azurite, pyrite, tourmaline, tiger's eye, cassiterite, fluorite, topaz, sphalerite, raw silver) are armor trim materials; the other raw ores and the coals are not, as in vanilla.
-- **JEI and EMI** show the crystal press recipes. JEI also shows, under Prospecting, which grains each deposit sheds and how far they travel. Both are optional.
-- **Creative tab.** One tab with a subtab per section: Prospecting and one per deposit. The subtabs come from [Fractal](https://github.com/DaFuqs/Fractal), which ships inside the jar, so there is nothing extra to install.
+- **JEI and EMI** show the recipes of the crystal press, the crucible, the shaft furnace and forging. JEI also shows, under Prospecting, which grains each deposit sheds and how far they travel. Both are optional.
+- **Creative tab.** One tab with a subtab per section: Prospecting, Smelting, Metals and one per deposit. The subtabs come from [Fractal](https://github.com/DaFuqs/Fractal), which ships inside the jar, so there is nothing extra to install.
 
 ## Building from source
 

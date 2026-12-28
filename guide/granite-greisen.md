@@ -11,7 +11,7 @@ Granite domes form in groups on hilly ground (terrain at the centre at least Y 7
 | Veins | vein quartz | cassiterite, wolframite, arsenopyrite, fluorite, tourmaline; leaner than the cap but far larger, so most of the tin |
 | Skarn lens, a fifth of the domes | skarn toward the dome, marble outside | skarn: cassiterite, scheelite, sphalerite, chalcopyrite, magnetite; marble: lapis lazuli in layers |
 
-A third of the domes are barren (traces of tin), a third poor and a third rich in tin and tungsten. Cassiterite counts as tin for other mods (`c:raw_materials/tin`), wolframite and scheelite as tungsten, sphalerite as zinc and zinnwaldite as lithium.
+A third of the domes are barren (traces of tin), a third poor and a third rich in tin and tungsten. Cassiterite counts as tin for other mods (`c:raw_materials/tin`), wolframite and scheelite as tungsten, sphalerite as zinc and zinnwaldite as lithium; how they become metal is listed under [Metals](metals.md).
 
 Cassiterite, fluorite, topaz and sphalerite are armor trim materials. Pyrite and flint make a pyrite striker, as in [bog iron](bog-iron.md).
 

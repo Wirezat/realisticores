@@ -21,13 +21,13 @@ Chromitite and magnetitite are layers made of ore from end to end.
 | Ore | Drops | Use |
 | --- | --- | --- |
 | Chromitite | chromite | chromium (`c:raw_materials/chromite`), catalyst of the crystal press |
-| Magnetitite | titanomagnetite | iron and vanadium for other mods; smelts to five iron nuggets |
+| Magnetitite | titanomagnetite | vanadium in the shaft furnace, or five iron nuggets in the blast furnace |
 | Platinum Reef Ore | sperrylite | platinum (`c:raw_materials/platinum`) |
 | Pentlandite Ore, Norite Pentlandite Ore | pentlandite | nickel |
 | Cobaltite Ore | cobaltite | cobalt |
 | Sulfide Chalcopyrite Ore | chalcopyrite | copper, like the chalcopyrite of the porphyries |
 
-The platinum reef needs an iron pickaxe, everything else a stone pickaxe; gabbro and norite break with any pickaxe. Sperrylite, pentlandite and cobaltite have no smelting recipe in this mod.
+The platinum reef needs an iron pickaxe, everything else a stone pickaxe; gabbro and norite break with any pickaxe. How each ore becomes metal is listed under [Metals](metals.md).
 
 ## Finding one
 
@@ -46,7 +46,7 @@ The rim shows in the ground:
 | Chromite | 600 blocks | an intrusion is somewhere upstream |
 | Native platinum | 200 blocks | rare; the intrusion is near |
 
-Chromite alone also leads to a kimberlite pipe, where pyrope lies with it, or to an ophiolite massif with chromitite lenses. Native platinum counts as platinum for other mods. Intrusions form no placers; their grains only show in the pan.
+Chromite alone also leads to a kimberlite pipe, where pyrope lies with it, or to an ophiolite massif with chromitite lenses. Native platinum gives platinum nuggets in the blast furnace, see [Metals](metals.md). Intrusions form no placers; their grains only show in the pan.
 
 ## Switching off
 

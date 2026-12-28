@@ -18,7 +18,7 @@ The top has been weathered. Rain leached the copper out of the upper rock and ca
 
 Erosion has cut each deposit to a different depth. Slightly eroded ones still hide the potassic dome under a thick cap, deeply eroded ones have lost most of their weathered top and expose the core. Patches of gossan and coarse dirt in the soil mark a cap below. Copper sits in a ring around the barren core: the weathered ores lie above that ring and thin out toward the rim, and molybdenite stays deep in the potassic shell.
 
-All copper ores count as copper for other mods (`c:ores/copper`) and smelt to copper ingots; gossan gold drops gold nuggets. While enabled, they suppress vanilla copper and gold ores.
+All copper ores count as copper for other mods (`c:ores/copper`) and smelt to a few copper nuggets, far more in the crucible and the shaft furnace, see [Metals](metals.md); gossan gold drops gold nuggets. While enabled, they suppress vanilla copper and gold ores.
 
 Malachite, azurite, pyrite and tourmaline are armor trim materials.
 

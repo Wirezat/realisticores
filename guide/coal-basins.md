@@ -16,7 +16,7 @@ What else lies in a basin, and how to read it:
 
 - **Sandstone and uranium.** A lens of sandstone lies above each seam. Near the rim it is oxidized and red, further in it is yellow. Uranium sits in a narrow band of yellow sandstone right inside this colour change, the roll front. Follow the red sandstone inwards and dig where it turns yellow.
 - **Pyrite.** Black shale lies directly above every hard coal and anthracite seam, and a share of it holds pyrite nests. Lignite basins have no black shale and no pyrite.
-- **Ironstone.** Shale and mudstone hold flat nests of clay ironstone. On the topmost hard coal seam lies, in places, a one-block bed of blackband ironstone that drops raw siderite and sometimes coal. Where shale comes up under the soil it is rust-stained: dig there. Siderite counts as iron for other mods (`c:ores/iron`, `c:raw_materials/iron`) and smelts to iron ingots.
+- **Ironstone.** Shale and mudstone hold flat nests of clay ironstone. On the topmost hard coal seam lies, in places, a one-block bed of blackband ironstone that drops raw siderite and sometimes coal. Where shale comes up under the soil it is rust-stained: dig there. Siderite counts as iron (`c:ores/iron`, `c:raw_materials/iron`); roasted, smelted in the shaft furnace and forged it becomes iron ingots, see [Metals](metals.md).
 - **Seam fires and sal ammoniac.** Here and there a hard coal or lignite outcrop burns. The seam glows, smokes and hurts like magma, the rock above is baked to red clinker, and sal ammoniac crusts the clinker at the surface.
 
 Sandstone, black shale and seam fires are part of every basin, whether or not their ores are switched on.
