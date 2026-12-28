@@ -26,6 +26,7 @@ import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -87,6 +88,11 @@ public class PressJeiPlugin implements IModPlugin {
             registration.addRecipeCatalyst(new ItemStack(ModSmelter.block(station)), SmelterCategory.type(station));
         }
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.BRONZE_ANVIL.get()), RecipeTypes.ANVIL);
+    }
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        JerOres.hide(runtime);
     }
 
     @Override

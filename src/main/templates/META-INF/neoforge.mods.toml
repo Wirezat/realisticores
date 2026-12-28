@@ -13,6 +13,10 @@ Ores and their processing, as realistic as the game allows.
 [[mixins]]
 config="${mod_id}.mixins.json"
 
+[[mixins]]
+config="${mod_id}.jeiworldgen.mixins.json"
+requiredMods=["jeiworldgen"]
+
 [[dependencies.${mod_id}]]
     modId="neoforge"
     type="required"

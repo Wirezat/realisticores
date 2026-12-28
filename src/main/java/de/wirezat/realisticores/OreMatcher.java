@@ -203,7 +203,7 @@ public final class OreMatcher {
      * @param state target state of an ore feature
      * @return true if the block or one of its tags is listed
      */
-    private boolean matches(BlockState state) {
+    public boolean matches(BlockState state) {
         return blocks.contains(state.getBlock()) || matchesTag(state);
     }
 

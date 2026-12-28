@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "package": "de.wirezat.realisticores.compat.jeiworldgen.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "OreGenDataBuilderMixin"
+  ]
+}
