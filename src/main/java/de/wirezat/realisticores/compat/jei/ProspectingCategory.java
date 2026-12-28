@@ -24,14 +24,15 @@ import net.minecraft.world.item.Items;
 /** JEI category explaining, per deposit, which grains the pan finds on its trail and how far each travels. */
 public class ProspectingCategory implements IRecipeCategory<ProspectingCategory.Recipe> {
     public static final RecipeType<Recipe> TYPE = RecipeType.create(RealisticOres.MOD_ID, "prospecting", Recipe.class);
-    private static final int WIDTH = 160;
-    private static final int HEIGHT = 88;
+    private static final int WIDTH = 184;
+    private static final int HEIGHT = 176;
     static final int TEXT_COLOR = 0xFF404040;
     private static final int SLOT_ROW = 12;
     private static final int FIRST_GRAIN_X = 70;
     private static final int GRAIN_STEP = 24;
-    private static final int MAP_X = 142;
-    private static final int DESCRIPTION_Y = 44;
+    private static final int MAP_X = 1;
+    private static final int MAP_Y = 34;
+    private static final int DESCRIPTION_Y = 54;
 
     private final IDrawable icon;
 
@@ -99,7 +100,7 @@ public class ProspectingCategory implements IRecipeCategory<ProspectingCategory.
             builder.addSlot(RecipeIngredientRole.OUTPUT, FIRST_GRAIN_X + i * GRAIN_STEP, SLOT_ROW)
                     .setStandardSlotBackground().addItemLike(Indicators.item(grains.get(i)));
         }
-        recipe.map().forEach(map -> builder.addSlot(RecipeIngredientRole.CATALYST, MAP_X, SLOT_ROW)
+        recipe.map().forEach(map -> builder.addSlot(RecipeIngredientRole.CATALYST, MAP_X, MAP_Y)
                 .setStandardSlotBackground().addItemLike(map));
     }
 
@@ -117,6 +118,6 @@ public class ProspectingCategory implements IRecipeCategory<ProspectingCategory.
                     .setTextAlignment(HorizontalAlignment.CENTER).setColor(TEXT_COLOR);
         }
         builder.addText(Component.translatable("jei.realisticores.prospecting." + id), WIDTH,
-                HEIGHT - DESCRIPTION_Y).setPosition(0, DESCRIPTION_Y).setColor(TEXT_COLOR);
+                HEIGHT - DESCRIPTION_Y).setPosition(0, DESCRIPTION_Y).setLineSpacing(1).setColor(TEXT_COLOR);
     }
 }
