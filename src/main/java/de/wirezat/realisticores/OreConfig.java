@@ -300,7 +300,7 @@ public final class OreConfig {
      * @param modLoaded tells whether a mod id is loaded; ores whose mods are all missing count as switched off
      * @return the resolved setup
      */
-    static Resolved resolve(DepositRegistry registry, List<? extends String> suppressed,
+    public static Resolved resolve(DepositRegistry registry, List<? extends String> suppressed,
             List<? extends String> exemptMods, List<? extends String> featureOres,
             Map<String, DepositSwitch> switches, List<? extends String> overrides, Predicate<String> modLoaded) {
         Map<String, String> overrideBlocks = new HashMap<>();

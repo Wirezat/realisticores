@@ -35,7 +35,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
-/** JEI plugin: recipes of the press, the smelters and forging, the trail of each deposit and info pages. */
+/** JEI plugin: recipes of the press, the smelters and forging, deposits, their trails and info pages. */
 @JeiPlugin
 public class PressJeiPlugin implements IModPlugin {
     @Override
@@ -47,7 +47,8 @@ public class PressJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new PressCategory(helper), new ProspectingCategory(helper),
-                new SmelterCategory(helper, Station.CRUCIBLE), new SmelterCategory(helper, Station.SHAFT_FURNACE));
+                new DepositCategory(helper), new SmelterCategory(helper, Station.CRUCIBLE),
+                new SmelterCategory(helper, Station.SHAFT_FURNACE));
     }
 
     @Override
@@ -73,6 +74,7 @@ public class PressJeiPlugin implements IModPlugin {
                 .map(deposit -> new ProspectingCategory.Recipe(deposit,
                         Optional.ofNullable(maps.get(deposit.id())).stream().toList()))
                 .toList());
+        registration.addRecipes(DepositCategory.TYPE, DepositCategory.Recipe.all(OreConfig.resolved()));
         registration.addIngredientInfo(ModItems.IRON_PAN.get(), Component.translatable("jei.realisticores.pan"));
         registration.addIngredientInfo(ModItems.KIMBERLITE_MAP.get(),
                 Component.translatable("jei.realisticores.kimberlite_map"));

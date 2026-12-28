@@ -26,7 +26,7 @@ public class ProspectingCategory implements IRecipeCategory<ProspectingCategory.
     public static final RecipeType<Recipe> TYPE = RecipeType.create(RealisticOres.MOD_ID, "prospecting", Recipe.class);
     private static final int WIDTH = 160;
     private static final int HEIGHT = 88;
-    private static final int TEXT_COLOR = 0xFF404040;
+    static final int TEXT_COLOR = 0xFF404040;
     private static final int SLOT_ROW = 12;
     private static final int FIRST_GRAIN_X = 70;
     private static final int GRAIN_STEP = 24;
@@ -106,7 +106,7 @@ public class ProspectingCategory implements IRecipeCategory<ProspectingCategory.
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, Recipe recipe, IFocusGroup focuses) {
         String id = recipe.deposit().id();
-        builder.addText(Component.translatable("jei.realisticores.prospecting." + id + ".name"), WIDTH, 10)
+        builder.addText(Component.translatable(DepositCategory.KEY + "." + id + ".name"), WIDTH, 10)
                 .setColor(TEXT_COLOR);
         builder.addRecipeArrowWidget().setPosition(43, SLOT_ROW + 1);
         List<Indicator> grains = recipe.farthestFirst();

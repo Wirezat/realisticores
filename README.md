@@ -192,7 +192,7 @@ Everything is in **`main.toml`**; depth, thicknesses and inner structure of the 
 - **`oreBlockOverrides`** places another mod's block instead of this mod's ore while the ore is enabled, e.g. `peridot=othermod:peridot_ore`.
 - **C2ME with Lithosphere.** Together they generate chunks at about half the speed, with or without this mod, because of C2ME's density function compiler. Set `useDensityFunctionCompiler = false` under `[vanillaWorldGenOptimizations]` in `config/c2me.toml`;
 - **Tags.** Every resource carries the common `c:` tags (`c:ores/*`, `c:gems/*`, `c:raw_materials/*`, `c:storage_blocks/*`). Gems, ornamental stones and silver (natural diamond, peridot, pyrope, malachite, azurite, pyrite, tourmaline, tiger's eye, cassiterite, fluorite, topaz, sphalerite, raw silver) are armor trim materials; the other raw ores and the coals are not, as in vanilla.
-- **JEI and EMI** show the recipes of the crystal press, the crucible, the shaft furnace and forging. JEI also shows, under Prospecting, which grains each deposit sheds and how far they travel. Both are optional.
+- **JEI and EMI** show the recipes of the crystal press, the crucible, the shaft furnace and forging. JEI also shows, under Prospecting, which grains each deposit sheds and how far they travel, and, under Ore Deposits, the ores of each deposit with a cut-away picture and how it formed. With JEIWorldGen or Just Enough Resources installed, their pages leave out the ores this mod suppresses. All of them are optional.
 - **Creative tab.** One tab with a subtab per section: Prospecting, Smelting, Metals and one per deposit. The subtabs come from [Fractal](https://github.com/DaFuqs/Fractal), which ships inside the jar, so there is nothing extra to install.
 
 ## Building from source
