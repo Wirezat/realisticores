@@ -498,5 +498,8 @@
   "item.realisticores.roasted_cobaltite": "Gerösteter Cobaltit",
   "block.realisticores.crucible": "Tiegel",
   "block.realisticores.shaft_furnace": "Schachtofen",
-  "block.realisticores.bronze_anvil": "Bronzeamboss"
+  "block.realisticores.bronze_anvil": "Bronzeamboss",
+  "gui.realisticores.smelter.time": "%s s",
+  "emi.category.realisticores.crucible": "Tiegel",
+  "emi.category.realisticores.shaft_furnace": "Schachtofen"
 }

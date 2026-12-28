@@ -98,7 +98,7 @@ public class SmelterBlockEntity extends BlockEntity implements MenuProvider {
      *
      * @return the station whose recipes run here
      */
-    private Station station() {
+    public Station station() {
         return ((SmelterBlock) getBlockState().getBlock()).station();
     }
 

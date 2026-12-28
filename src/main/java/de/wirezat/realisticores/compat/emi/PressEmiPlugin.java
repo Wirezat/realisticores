@@ -2,17 +2,23 @@ package de.wirezat.realisticores.compat.emi;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.forge.Forging;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.press.PressRecipe;
+import de.wirezat.realisticores.smelter.ModSmelter;
+import de.wirezat.realisticores.smelter.SmelterRecipe;
+import de.wirezat.realisticores.smelter.Station;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
+import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.stack.EmiStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
-/** EMI plugin of the crystal press. */
+/** EMI plugin of the crystal press, the smelters and forging. */
 @EmiEntrypoint
 public class PressEmiPlugin implements EmiPlugin {
     public static final ResourceLocation CATEGORY_ID =
@@ -27,6 +33,33 @@ public class PressEmiPlugin implements EmiPlugin {
         for (RecipeHolder<PressRecipe> holder
                 : registry.getRecipeManager().getAllRecipesFor(ModPress.PRESS_TYPE.get())) {
             registry.addRecipe(new PressEmiRecipe(category, holder.id(), holder.value()));
+        }
+        for (Station station : Station.values()) {
+            registerSmelter(registry, station);
+        }
+        registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING,
+                EmiStack.of(ModBlocks.BRONZE_ANVIL.get()));
+        Forging.all().forEach((input, result) -> registry.addRecipe(new ForgingEmiRecipe(
+                BuiltInRegistries.ITEM.getKey(input).withPrefix("/forging/"), input, result)));
+    }
+
+    /**
+     * Adds the category of a furnace with its recipes.
+     *
+     * @param registry the EMI registry
+     * @param station the furnace
+     */
+    private static void registerSmelter(EmiRegistry registry, Station station) {
+        EmiStack icon = EmiStack.of(ModSmelter.block(station));
+        EmiRecipeCategory category = new EmiRecipeCategory(
+                ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, station.getSerializedName()), icon);
+        registry.addCategory(category);
+        registry.addWorkstation(category, icon);
+        for (RecipeHolder<SmelterRecipe> holder
+                : registry.getRecipeManager().getAllRecipesFor(ModSmelter.SMELTER_TYPE.get())) {
+            if (holder.value().station() == station) {
+                registry.addRecipe(new SmelterEmiRecipe(category, holder.id(), holder.value()));
+            }
         }
     }
 }

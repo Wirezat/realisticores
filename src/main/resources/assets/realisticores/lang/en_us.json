@@ -498,5 +498,8 @@
   "item.realisticores.roasted_cobaltite": "Roasted Cobaltite",
   "block.realisticores.crucible": "Crucible",
   "block.realisticores.shaft_furnace": "Shaft Furnace",
-  "block.realisticores.bronze_anvil": "Bronze Anvil"
+  "block.realisticores.bronze_anvil": "Bronze Anvil",
+  "gui.realisticores.smelter.time": "%s s",
+  "emi.category.realisticores.crucible": "Crucible",
+  "emi.category.realisticores.shaft_furnace": "Shaft Furnace"
 }

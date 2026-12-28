@@ -41,6 +41,16 @@ public final class ModSmelter {
     }
 
     /**
+     * Gives the block of a furnace.
+     *
+     * @param station the furnace
+     * @return its block
+     */
+    public static SmelterBlock block(Station station) {
+        return (station == Station.CRUCIBLE ? ModBlocks.CRUCIBLE : ModBlocks.SHAFT_FURNACE).get();
+    }
+
+    /**
      * Registers the smelter registries and the item handler capability on the mod event bus.
      *
      * @param modBus the mod event bus

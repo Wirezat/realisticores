@@ -57,6 +57,15 @@ public class SmelterMenu extends AbstractContainerMenu {
     }
 
     /**
+     * Gives the furnace the menu belongs to.
+     *
+     * @return the station whose recipes run here
+     */
+    public Station station() {
+        return smelter.station();
+    }
+
+    /**
      * Tells whether the smelter is burning.
      *
      * @return true while fuel burns

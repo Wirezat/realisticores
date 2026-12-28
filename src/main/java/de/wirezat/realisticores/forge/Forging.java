@@ -3,6 +3,8 @@ package de.wirezat.realisticores.forge;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.wirezat.realisticores.RealisticOres;
+import java.util.Map;
+import java.util.stream.Collectors;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -23,6 +25,16 @@ public record Forging(Item result) {
     public static final DataMapType<Item, Forging> DATA = DataMapType.builder(
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "forging"), Registries.ITEM, CODEC)
             .synced(CODEC, true).build();
+
+    /**
+     * Lists what can be forged, for the recipe viewers.
+     *
+     * @return forged item by input item
+     */
+    public static Map<Item, Item> all() {
+        return BuiltInRegistries.ITEM.getDataMap(DATA).entrySet().stream().collect(Collectors.toMap(
+                entry -> BuiltInRegistries.ITEM.get(entry.getKey()), entry -> entry.getValue().result()));
+    }
 
     /**
      * Forges the stacks in the two input slots of an anvil.
