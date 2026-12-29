@@ -2,13 +2,17 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "I": {
+    "M": {
       "tag": "c:ingots/iron"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
     }
   },
   "pattern": [
-    "I I",
-    " I "
+    "  S",
+    "M M",
+    " M "
   ],
   "result": {
     "count": 1,

@@ -80,12 +80,7 @@ final class Recipes extends RecipeProvider {
                 .save(output, id("quartz_block_from_vein_quartz_stonecutting"));
         graphite(output, "c:storage_blocks/coal", 2, "graphite_from_coal_block");
         graphite(output, "c:storage_blocks/anthracite", 4, "graphite_from_anthracite_block");
-        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.IRON_PAN)
-                .define('I', Tags.Items.INGOTS_IRON)
-                .pattern("I I")
-                .pattern(" I ")
-                .unlockedBy("has_iron_ingot", has(Tags.Items.INGOTS_IRON))
-                .save(output);
+        pan(output, ModItems.IRON_PAN, Tags.Items.INGOTS_IRON, "has_iron_ingot");
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYSTAL_PRESS)
                 .define('I', Items.IRON_BLOCK)
                 .define('A', Items.ANVIL)
@@ -207,6 +202,25 @@ final class Recipes extends RecipeProvider {
                 RecipeSerializer.BLASTING_RECIPE, BlastingRecipe::new)
                 .unlockedBy("has_storage_block", has(tag(blocks)))
                 .save(output, id(name));
+    }
+
+    /**
+     * Adds the crafting recipe of a pan: three pieces of its material and a stick.
+     *
+     * @param output recipe output
+     * @param pan the crafted pan
+     * @param material tag of the material
+     * @param unlock name of the criterion that unlocks the recipe
+     */
+    private static void pan(RecipeOutput output, ItemLike pan, TagKey<Item> material, String unlock) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, pan)
+                .define('M', material)
+                .define('S', Tags.Items.RODS_WOODEN)
+                .pattern("  S")
+                .pattern("M M")
+                .pattern(" M ")
+                .unlockedBy(unlock, has(material))
+                .save(output);
     }
 
     /**
