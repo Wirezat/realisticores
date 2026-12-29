@@ -24,7 +24,7 @@ final class ForeignRecipes implements DataProvider {
     private static final String IRONS = "irons_spellbooks";
     private static final int BLASTING_TIME = 100;
     private static final int MITHRIL_BLASTING_TIME = 200;
-    private static final int SMELTER_TIME = 800;
+    private static final int SMELTER_TIME = 200;
     private static final float EXPERIENCE_PER_NUGGET = 0.1F;
     private static final float MITHRIL_EXPERIENCE = 40.0F;
 

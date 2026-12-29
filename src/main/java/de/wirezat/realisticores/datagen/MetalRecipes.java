@@ -23,8 +23,7 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 /** Recipes that take the ores of the mod to nuggets: roasting, crucible, shaft furnace and the vanilla furnaces. */
 final class MetalRecipes {
     private static final int ORES_PER_RUN = 4;
-    private static final int RUN_TIME = 800;
-    private static final int MAGNETITE_TIME = 1600;
+    private static final int RUN_TIME = 200;
     private static final int CAMPFIRE_TIME = 600;
     private static final int SMOKER_TIME = 200;
 
@@ -132,18 +131,18 @@ final class MetalRecipes {
         crucible(output, ModItems.WAD, coal, Metal.MANGANESE.nugget(), 12);
         smelter(output, Station.CRUCIBLE, "copper_ingot", SizedIngredient.of(Tags.Items.INGOTS_COPPER, 3),
                 SizedIngredient.of(Recipes.tag("c:ingots/tin"), 1), new ItemStack(Metal.BRONZE.ingot().get(), 4),
-                ItemStack.EMPTY, RUN_TIME);
+                ItemStack.EMPTY);
         smelter(output, Station.CRUCIBLE, "iron_ingot", SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), coal,
-                new ItemStack(Metal.STEEL.ingot().get(), 4), ItemStack.EMPTY, RUN_TIME);
+                new ItemStack(Metal.STEEL.ingot().get(), 4), ItemStack.EMPTY);
         smelter(output, Station.CRUCIBLE, "stibnite", ores(ModItems.STIBNITE),
                 SizedIngredient.of(Tags.Items.INGOTS_IRON, 2), new ItemStack(Metal.ANTIMONY.nugget().get(), 24),
-                new ItemStack(ModItems.SLAG.get()), RUN_TIME);
+                new ItemStack(ModItems.SLAG.get()));
         smelter(output, Station.CRUCIBLE, "sperrylite", ores(ModItems.SPERRYLITE),
                 SizedIngredient.of(ModItems.NITRATINE, 1), new ItemStack(Metal.PLATINUM.nugget().get(), 16),
-                new ItemStack(Metal.PALLADIUM.nugget().get(), 4), RUN_TIME);
+                new ItemStack(Metal.PALLADIUM.nugget().get(), 4));
         smelter(output, Station.CRUCIBLE, "monazite", ores(ModItems.MONAZITE),
                 SizedIngredient.of(ModItems.SULFUR, 1), new ItemStack(Metal.CERIUM.nugget().get(), 12),
-                new ItemStack(Metal.THORIUM.nugget().get(), 4), RUN_TIME);
+                new ItemStack(Metal.THORIUM.nugget().get(), 4));
     }
 
     /**
@@ -153,17 +152,16 @@ final class MetalRecipes {
      */
     private static void shaftFurnace(RecipeOutput output) {
         SizedIngredient sand = SizedIngredient.of(ItemTags.SAND, 1);
-        shaft(output, ModItems.ROASTED_CHALCOPYRITE, sand, ModItems.COPPER_NUGGET, 12, RUN_TIME);
-        shaft(output, ModItems.RAW_HEMATITE, sand, ModItems.IRON_BLOOM, 3, RUN_TIME);
-        shaft(output, ModItems.RAW_MAGNETITE, sand, ModItems.IRON_BLOOM, 3, MAGNETITE_TIME);
-        shaft(output, ModItems.ROASTED_LIMONITE, sand, ModItems.IRON_BLOOM, 2, RUN_TIME);
-        shaft(output, ModItems.ROASTED_SIDERITE, sand, ModItems.IRON_BLOOM, 2, RUN_TIME);
-        shaft(output, ModItems.ROASTED_GALENA, sand, Metal.LEAD.nugget(), 24, RUN_TIME);
-        shaft(output, ModItems.GARNIERITE, sand, Metal.NICKEL.nugget(), 12, RUN_TIME);
-        shaft(output, ModItems.RAW_NICKEL_LIMONITE, sand, Metal.NICKEL.nugget(), 4, RUN_TIME);
-        shaft(output, ModItems.ROASTED_PENTLANDITE, sand, Metal.NICKEL.nugget(), 12, RUN_TIME);
-        shaft(output, ModItems.TITANOMAGNETITE, SizedIngredient.of(ModItems.SALT, 1), Metal.VANADIUM.nugget(), 4,
-                RUN_TIME);
+        shaft(output, ModItems.ROASTED_CHALCOPYRITE, sand, ModItems.COPPER_NUGGET, 12);
+        shaft(output, ModItems.RAW_HEMATITE, sand, ModItems.IRON_BLOOM, 3);
+        shaft(output, ModItems.RAW_MAGNETITE, sand, ModItems.IRON_BLOOM, 3);
+        shaft(output, ModItems.ROASTED_LIMONITE, sand, ModItems.IRON_BLOOM, 2);
+        shaft(output, ModItems.ROASTED_SIDERITE, sand, ModItems.IRON_BLOOM, 2);
+        shaft(output, ModItems.ROASTED_GALENA, sand, Metal.LEAD.nugget(), 24);
+        shaft(output, ModItems.GARNIERITE, sand, Metal.NICKEL.nugget(), 12);
+        shaft(output, ModItems.RAW_NICKEL_LIMONITE, sand, Metal.NICKEL.nugget(), 4);
+        shaft(output, ModItems.ROASTED_PENTLANDITE, sand, Metal.NICKEL.nugget(), 12);
+        shaft(output, ModItems.TITANOMAGNETITE, SizedIngredient.of(ModItems.SALT, 1), Metal.VANADIUM.nugget(), 4);
     }
 
     /**
@@ -224,7 +222,7 @@ final class MetalRecipes {
     private static void crucible(RecipeOutput output, ItemLike ore, SizedIngredient secondary, ItemLike nugget,
             int count) {
         smelter(output, Station.CRUCIBLE, path(ore), ores(ore), secondary, new ItemStack(nugget, count),
-                ItemStack.EMPTY, RUN_TIME);
+                ItemStack.EMPTY);
     }
 
     /**
@@ -235,12 +233,10 @@ final class MetalRecipes {
      * @param flux second input that binds the gangue
      * @param result the nugget or bloom it yields
      * @param count results per run
-     * @param time duration of a run in ticks
      */
-    private static void shaft(RecipeOutput output, ItemLike ore, SizedIngredient flux, ItemLike result, int count,
-            int time) {
+    private static void shaft(RecipeOutput output, ItemLike ore, SizedIngredient flux, ItemLike result, int count) {
         smelter(output, Station.SHAFT_FURNACE, path(ore), ores(ore), flux, new ItemStack(result, count),
-                new ItemStack(ModItems.SLAG.get()), time);
+                new ItemStack(ModItems.SLAG.get()));
     }
 
     /**
@@ -253,12 +249,11 @@ final class MetalRecipes {
      * @param secondary second input, or null if the recipe needs none
      * @param result first output
      * @param byproduct second output, or an empty stack
-     * @param time duration of a run in ticks
      */
     private static void smelter(RecipeOutput output, Station station, String source, SizedIngredient primary,
-            SizedIngredient secondary, ItemStack result, ItemStack byproduct, int time) {
+            SizedIngredient secondary, ItemStack result, ItemStack byproduct) {
         output.accept(Recipes.id(station.getSerializedName() + "/" + source), new SmelterRecipe(station, primary,
-                Optional.ofNullable(secondary), result, byproduct, time), null);
+                Optional.ofNullable(secondary), result, byproduct, RUN_TIME), null);
     }
 
     /**

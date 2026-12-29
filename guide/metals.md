@@ -30,7 +30,7 @@ Put iron bloom or raw meteoric iron alone into the left slot of any anvil and ta
 
 ## Crucible recipes
 
-A run takes 40 seconds.
+A run takes 10 seconds.
 
 | First input | Second input | Result | Byproduct |
 | --- | --- | --- | --- |
@@ -57,7 +57,7 @@ Coal stands for everything in `minecraft:coals`, charcoal included.
 
 ## Shaft furnace recipes
 
-A run takes 40 seconds, with raw magnetite 80 seconds. Every run leaves one slag (`c:slag`), a material for other mods.
+A run takes 10 seconds. Every run leaves one slag (`c:slag`), a material for other mods.
 
 | First input | Second input | Result |
 | --- | --- | --- |
