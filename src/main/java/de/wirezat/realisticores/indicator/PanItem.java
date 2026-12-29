@@ -361,6 +361,17 @@ public class PanItem extends TieredItem {
     }
 
     /**
+     * Tells whether a finished wash breaks the block.
+     *
+     * @param found grains measured in the wash
+     * @param keepBlock whether the pan leaves the block in place, see {@link #keepsBlock}
+     * @return true for a find, unless the pan keeps the block
+     */
+    static boolean breaksBlock(Grains found, boolean keepBlock) {
+        return !keepBlock && !found.isEmpty();
+    }
+
+    /**
      * Washes a placer block: breaks it and gives its heavy mineral and one block of its host.
      *
      * @param level the world
@@ -412,7 +423,7 @@ public class PanItem extends TieredItem {
 
     /**
      * Finishes a wash on the server thread: breaks the block, adds the grains to the pan, hands out full items and
-     * plays the feedback. The pan wears last.
+     * plays the feedback. The pan wears last. A wash without grains leaves the block and the pan as they are.
      *
      * @param level the world
      * @param player the player
@@ -433,16 +444,17 @@ public class PanItem extends TieredItem {
                 || !canPan(level, pos)) {
             return;
         }
-        if (!keepBlock && CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos,
+        Grains grains = result.grains();
+        boolean breaksBlock = breaksBlock(grains, keepBlock);
+        if (breaksBlock && CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos,
                 level.getBlockState(pos)).isCanceled()) {
             return;
         }
-        Grains grains = result.grains();
         Grains sum = pan.getOrDefault(ModPan.CONTENT, Grains.NONE).plus(grains.gain(fortune, keepBlock));
         pan.set(ModPan.LAST, grains);
         pan.set(ModPan.LOOK, result.look());
         pan.set(ModPan.CONTENT, sum.rest());
-        if (!keepBlock) {
+        if (breaksBlock) {
             level.destroyBlock(pos, false, player);
         }
         Grains items = sum.whole();
@@ -458,7 +470,9 @@ public class PanItem extends TieredItem {
             TrailEffects.start(player, level, result.source().guide(pos.getX() + 0.5, pos.getZ() + 0.5, reach,
                     TRAIL_SPACING));
         }
-        wear(level, player, pan);
+        if (!grains.isEmpty()) {
+            wear(level, player, pan);
+        }
     }
 
     /**
