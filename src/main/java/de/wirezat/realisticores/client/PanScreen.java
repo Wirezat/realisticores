@@ -1,6 +1,5 @@
 package de.wirezat.realisticores.client;
 
-import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.indicator.Grains;
 import de.wirezat.realisticores.indicator.IndicatorLook;
@@ -105,7 +104,7 @@ public final class PanScreen extends Screen {
     private ItemStack pan() {
         ItemStack stack = minecraft == null || minecraft.player == null ? ItemStack.EMPTY
                 : minecraft.player.getItemInHand(hand);
-        return stack.is(ModItems.IRON_PAN.get()) ? stack : ItemStack.EMPTY;
+        return stack.getItem() instanceof PanItem ? stack : ItemStack.EMPTY;
     }
 
     @Override

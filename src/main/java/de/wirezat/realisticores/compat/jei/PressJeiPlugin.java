@@ -34,6 +34,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 /** JEI plugin: recipes of the press, the smelters and forging, deposits, their trails and info pages. */
 @JeiPlugin
@@ -75,7 +76,8 @@ public class PressJeiPlugin implements IModPlugin {
                         Optional.ofNullable(maps.get(deposit.id())).stream().toList()))
                 .toList());
         registration.addRecipes(DepositCategory.TYPE, DepositCategory.Recipe.all(OreConfig.resolved()));
-        registration.addIngredientInfo(ModItems.IRON_PAN.get(), Component.translatable("jei.realisticores.pan"));
+        registration.addItemStackInfo(ModItems.PANS.stream().map(DeferredItem::toStack).toList(),
+                Component.translatable("jei.realisticores.pan"));
         registration.addIngredientInfo(ModItems.KIMBERLITE_MAP.get(),
                 Component.translatable("jei.realisticores.kimberlite_map"));
         registration.addIngredientInfo(ModItems.PORPHYRY_MAP.get(),
@@ -85,7 +87,7 @@ public class PressJeiPlugin implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.CRYSTAL_PRESS.get()), PressCategory.TYPE);
-        registration.addRecipeCatalyst(new ItemStack(ModItems.IRON_PAN.get()), ProspectingCategory.TYPE);
+        ModItems.PANS.forEach(pan -> registration.addRecipeCatalyst(pan, ProspectingCategory.TYPE));
         for (Station station : Station.values()) {
             registration.addRecipeCatalyst(new ItemStack(ModSmelter.block(station)), SmelterCategory.type(station));
         }

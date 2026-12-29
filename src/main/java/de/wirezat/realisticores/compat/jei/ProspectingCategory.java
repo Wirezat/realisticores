@@ -20,6 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 /** JEI category explaining, per deposit, which grains the pan finds on its trail and how far each travels. */
 public class ProspectingCategory implements IRecipeCategory<ProspectingCategory.Recipe> {
@@ -94,7 +95,7 @@ public class ProspectingCategory implements IRecipeCategory<ProspectingCategory.
                 .addItemStacks(List.of(new ItemStack(Items.SAND), new ItemStack(Items.GRAVEL),
                         new ItemStack(Items.DIRT)));
         builder.addSlot(RecipeIngredientRole.CATALYST, 21, SLOT_ROW).setStandardSlotBackground()
-                .addItemLike(ModItems.IRON_PAN.get());
+                .addItemStacks(ModItems.PANS.stream().map(DeferredItem::toStack).toList());
         List<Indicator> grains = recipe.farthestFirst();
         for (int i = 0; i < grains.size(); i++) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, FIRST_GRAIN_X + i * GRAIN_STEP, SLOT_ROW)

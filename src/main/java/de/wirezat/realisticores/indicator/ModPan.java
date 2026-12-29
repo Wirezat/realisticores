@@ -9,6 +9,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.IEventBus;
@@ -55,7 +56,7 @@ public final class ModPan {
     public static void register(IEventBus modBus) {
         COMPONENTS.register(modBus);
         modBus.addListener((RegisterCapabilitiesEvent event) -> event.registerItem(Capabilities.FluidHandler.ITEM,
-                (stack, context) -> new PanFluidHandler(stack), ModItems.IRON_PAN.get()));
+                (stack, context) -> new PanFluidHandler(stack), ModItems.PANS.toArray(ItemLike[]::new)));
     }
 
     /** Water tank of a pan that takes nothing but water. */

@@ -1,7 +1,7 @@
 package de.wirezat.realisticores.client;
 
-import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.indicator.PanItem;
 import de.wirezat.realisticores.indicator.PanTooltip;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
@@ -36,7 +36,7 @@ public final class PanTooltips {
      */
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent event) {
-        if (!event.getItemStack().is(ModItems.IRON_PAN.get())) {
+        if (!(event.getItemStack().getItem() instanceof PanItem)) {
             return;
         }
         event.getItemStack().getTagEnchantments().keySet().forEach(holder -> holder.unwrapKey()
@@ -52,7 +52,7 @@ public final class PanTooltips {
      */
     @SubscribeEvent
     public static void onGather(RenderTooltipEvent.GatherComponents event) {
-        if (!event.getItemStack().is(ModItems.IRON_PAN.get())) {
+        if (!(event.getItemStack().getItem() instanceof PanItem)) {
             return;
         }
         int widest = event.getTooltipElements().stream().flatMap(element -> element.left().stream())

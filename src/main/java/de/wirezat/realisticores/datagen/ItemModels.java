@@ -8,7 +8,7 @@ import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-/** Flat item models of the gems, raw materials, smelting products, ingots and nuggets. */
+/** Flat item models of the gems, raw materials, smelting products, ingots, nuggets and pans. */
 final class ItemModels extends ItemModelProvider {
     /**
      * Creates the provider.
@@ -32,5 +32,9 @@ final class ItemModels extends ItemModelProvider {
                 ModItems.ROASTED_CHALCOPYRITE, ModItems.ROASTED_LIMONITE, ModItems.ROASTED_SIDERITE,
                 ModItems.ROASTED_GALENA, ModItems.ROASTED_SPHALERITE, ModItems.ROASTED_PENTLANDITE,
                 ModItems.ROASTED_COBALTITE).forEach(item -> basicItem(item.get()));
+        ModItems.PANS.forEach(pan -> basicItem(pan.get()).override()
+                .predicate(modLoc("water"), 1.0F)
+                .model(basicItem(pan.getId().withSuffix("_water")))
+                .end());
     }
 }

@@ -74,8 +74,8 @@ public final class ModTabs {
      */
     static Map<String, List<ItemStack>> sections(HolderLookup.Provider holders) {
         Map<String, List<ItemStack>> sections = new LinkedHashMap<>();
-        List<ItemStack> prospecting = new ArrayList<>(stacks(ModItems.IRON_PAN, ModItems.KIMBERLITE_MAP,
-                ModItems.PORPHYRY_MAP, ModBlocks.CRYSTAL_PRESS));
+        List<ItemStack> prospecting = new ArrayList<>(stacks(ModItems.PANS.toArray(ItemLike[]::new)));
+        prospecting.addAll(stacks(ModItems.KIMBERLITE_MAP, ModItems.PORPHYRY_MAP, ModBlocks.CRYSTAL_PRESS));
         prospecting.addAll(trailSenseBooks(holders));
         sections.put("prospecting", prospecting);
         sections.put("smelting", stacks(ModBlocks.CRUCIBLE, ModBlocks.SHAFT_FURNACE, ModBlocks.BRONZE_ANVIL,

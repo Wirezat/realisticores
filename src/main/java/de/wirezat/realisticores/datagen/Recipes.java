@@ -3,6 +3,7 @@ package de.wirezat.realisticores.datagen;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.indicator.PanTiers;
 import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.ophiolite.RefiningCondition;
 import de.wirezat.realisticores.press.PressRecipe;
@@ -19,6 +20,7 @@ import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.recipes.SingleItemRecipeBuilder;
+import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -80,7 +82,18 @@ final class Recipes extends RecipeProvider {
                 .save(output, id("quartz_block_from_vein_quartz_stonecutting"));
         graphite(output, "c:storage_blocks/coal", 2, "graphite_from_coal_block");
         graphite(output, "c:storage_blocks/anthracite", 4, "graphite_from_anthracite_block");
+        pan(output, ModItems.WOODEN_PAN, ItemTags.PLANKS, "has_planks");
+        pan(output, ModItems.STONE_PAN, ItemTags.STONE_TOOL_MATERIALS, "has_stone_tool_material");
+        pan(output, ModItems.BRONZE_PAN, PanTiers.BRONZE_INGOTS, "has_bronze_ingot");
         pan(output, ModItems.IRON_PAN, Tags.Items.INGOTS_IRON, "has_iron_ingot");
+        pan(output, ModItems.STEEL_PAN, PanTiers.STEEL_INGOTS, "has_steel_ingot");
+        pan(output, ModItems.GOLDEN_PAN, Tags.Items.INGOTS_GOLD, "has_gold_ingot");
+        pan(output, ModItems.DIAMOND_PAN, Tags.Items.GEMS_DIAMOND, "has_diamond");
+        SmithingTransformRecipeBuilder.smithing(Ingredient.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
+                        Ingredient.of(ModItems.DIAMOND_PAN), Ingredient.of(Tags.Items.INGOTS_NETHERITE),
+                        RecipeCategory.TOOLS, ModItems.NETHERITE_PAN.get())
+                .unlocks("has_netherite_ingot", has(Tags.Items.INGOTS_NETHERITE))
+                .save(output, id("netherite_pan_smithing"));
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.CRYSTAL_PRESS)
                 .define('I', Items.IRON_BLOCK)
                 .define('A', Items.ANVIL)

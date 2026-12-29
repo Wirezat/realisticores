@@ -1,7 +1,7 @@
 <h1 align="center">RealisticOres</h1>
 
 <p align="center">
-  <img src=".github/assets/items.png" alt="Natural diamond, anthracite, lignite, chalcopyrite, malachite, raw limonite, raw hematite, raw magnetite and the iron pan" width="640">
+  <img src=".github/assets/items.png" alt="Natural diamond, anthracite, lignite, chalcopyrite, malachite, raw limonite, raw hematite, raw magnetite and a pan" width="640">
 </p>
 
 <p align="center">
@@ -114,7 +114,7 @@ Deposits shed **indicator minerals** that erosion carries downhill. Wash sedimen
 
 <img src=".github/assets/placers.png" alt="Gold-bearing gravel and sand, ilmenite gravel and sand, diamond-bearing gravel and sand, magnetite gravel and sand" width="568">
 
-- **Iron pan.** Fill it with water and use it on sand, gravel or dirt. It washes the sediment, weighs the indicator grains it finds and keeps them. Every wash wears it a little; repair it with its material like any tool. Efficiency washes faster, Fortune collects more grains, Silk Touch leaves the block in place for half the yield.
+- **Pans.** Eight tiers: wood, stone, bronze, iron, steel, gold, diamond and netherite. Tiers differ in durability and washing speed like vanilla tools, never in what they find. Fill a pan with water and use it on sand, gravel or dirt. It washes the sediment, weighs the indicator grains it finds and keeps them. Every wash wears it a little; repair it with its material like any tool. Efficiency washes faster, Fortune collects more grains, Silk Touch leaves the block in place for half the yield.
 - **Trail Sense.** An enchantment for the pan, found as a book in shipwreck and buried treasure. After a wash, a trail of ghostly flames leads from the panning spot toward the source of the grains.
 - **Kimberlite map and porphyry map.** Sold by cartographers, found in mineshafts and desert pyramids. Used, each turns into a map to a trail point of the nearest kimberlite field or porphyry copper deposit.
 

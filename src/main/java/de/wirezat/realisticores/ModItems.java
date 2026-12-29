@@ -2,11 +2,13 @@ package de.wirezat.realisticores;
 
 import de.wirezat.realisticores.impact.FloatingItem;
 import de.wirezat.realisticores.indicator.PanItem;
+import de.wirezat.realisticores.indicator.PanTiers;
 import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.survey.MapTargets;
 import de.wirezat.realisticores.survey.TrailMapItem;
 import java.util.Collection;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import net.minecraft.world.item.FlintAndSteelItem;
@@ -105,8 +107,24 @@ public final class ModItems {
     public static final DeferredItem<Item> PORPHYRY_MAP = ITEMS.register("porphyry_map",
             () -> new TrailMapItem(new Item.Properties().stacksTo(1), MapTargets::porphyry,
                     "item.realisticores.porphyry_map.filled"));
+    public static final DeferredItem<PanItem> WOODEN_PAN = ITEMS.register("wooden_pan",
+            () -> new PanItem(Tiers.WOOD, new Item.Properties()));
+    public static final DeferredItem<PanItem> STONE_PAN = ITEMS.register("stone_pan",
+            () -> new PanItem(Tiers.STONE, new Item.Properties()));
+    public static final DeferredItem<PanItem> BRONZE_PAN = ITEMS.register("bronze_pan",
+            () -> new PanItem(PanTiers.BRONZE, new Item.Properties()));
     public static final DeferredItem<PanItem> IRON_PAN = ITEMS.register("iron_pan",
             () -> new PanItem(Tiers.IRON, new Item.Properties()));
+    public static final DeferredItem<PanItem> STEEL_PAN = ITEMS.register("steel_pan",
+            () -> new PanItem(PanTiers.STEEL, new Item.Properties()));
+    public static final DeferredItem<PanItem> GOLDEN_PAN = ITEMS.register("golden_pan",
+            () -> new PanItem(Tiers.GOLD, new Item.Properties()));
+    public static final DeferredItem<PanItem> DIAMOND_PAN = ITEMS.register("diamond_pan",
+            () -> new PanItem(Tiers.DIAMOND, new Item.Properties()));
+    public static final DeferredItem<PanItem> NETHERITE_PAN = ITEMS.register("netherite_pan",
+            () -> new PanItem(Tiers.NETHERITE, new Item.Properties().fireResistant()));
+    public static final List<DeferredItem<PanItem>> PANS = List.of(WOODEN_PAN, STONE_PAN, BRONZE_PAN, IRON_PAN,
+            STEEL_PAN, GOLDEN_PAN, DIAMOND_PAN, NETHERITE_PAN);
     public static final DeferredItem<Item> SLAG = ITEMS.registerSimpleItem("slag");
     public static final DeferredItem<Item> IRON_BLOOM = ITEMS.registerSimpleItem("iron_bloom");
     public static final DeferredItem<Item> ROASTED_CHALCOCITE = ITEMS.registerSimpleItem("roasted_chalcocite");

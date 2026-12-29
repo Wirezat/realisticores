@@ -64,14 +64,14 @@ public final class ClientSetup {
     }
 
     /**
-     * Registers the item property that switches the pan's model while it holds water.
+     * Registers the item property that switches a pan's model while it holds water.
      *
      * @param event the client setup event
      */
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ItemProperties.register(ModItems.IRON_PAN.get(),
+        event.enqueueWork(() -> ModItems.PANS.forEach(pan -> ItemProperties.register(pan.get(),
                 ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "water"),
-                (stack, level, entity, seed) -> PanItem.water(stack) > 0 ? 1.0F : 0.0F));
+                (stack, level, entity, seed) -> PanItem.water(stack) > 0 ? 1.0F : 0.0F)));
     }
 }

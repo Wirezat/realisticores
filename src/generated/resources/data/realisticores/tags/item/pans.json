@@ -1,5 +1,12 @@
 {
   "values": [
-    "realisticores:iron_pan"
+    "realisticores:wooden_pan",
+    "realisticores:stone_pan",
+    "realisticores:bronze_pan",
+    "realisticores:iron_pan",
+    "realisticores:steel_pan",
+    "realisticores:golden_pan",
+    "realisticores:diamond_pan",
+    "realisticores:netherite_pan"
   ]
 }

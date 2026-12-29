@@ -78,7 +78,7 @@ final class ModItemTags extends ItemTagsProvider {
         tag(common("slag")).add(ModItems.SLAG.get());
         tag(common("salts")).add(ModItems.SALT.get());
         addOwnCookingOnly();
-        tag(PANS).add(ModItems.IRON_PAN.get());
+        ModItems.PANS.forEach(pan -> tag(PANS).add(pan.get()));
         tag(ItemTags.MINING_ENCHANTABLE).addTag(PANS);
         tag(ItemTags.MINING_LOOT_ENCHANTABLE).addTag(PANS);
         tag(ItemTags.VANISHING_ENCHANTABLE).addTag(PANS);
