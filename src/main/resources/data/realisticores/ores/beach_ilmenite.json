@@ -1,5 +1,6 @@
 {
   "block": "realisticores:heavy_mineral_sand",
+  "finds": ["realisticores:ilmenite"],
   "tags": ["c:ores/ilmenite", "c:ores/titanium"],
   "xp": [
     0,

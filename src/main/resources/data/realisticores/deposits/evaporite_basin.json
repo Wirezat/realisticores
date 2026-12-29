@@ -1,4 +1,7 @@
 {
+  "rocks": [
+    "realisticores:anhydrite", "realisticores:gypsum", "realisticores:black_shale", "minecraft:calcite"
+  ],
   "minerals": [
     {"ore": "sylvite", "zones": ["POTASH", "DOME_POTASH"], "fraction": 0.95, "replacement": "realisticores:rock_salt"},
     {"ore": "rock_salt", "zones": ["SALT", "DOME_SALT", "POTASH", "DOME_POTASH"], "fraction": 1.0,

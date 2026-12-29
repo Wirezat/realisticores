@@ -1,5 +1,6 @@
 {
   "block": "realisticores:lignite_seam",
+  "finds": ["realisticores:lignite", "realisticores:burning_lignite_seam"],
   "tags": ["c:ores/lignite_coal"],
   "xp": [0, 2]
 }

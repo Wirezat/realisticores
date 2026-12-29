@@ -1,4 +1,7 @@
 {
+  "rocks": [
+    "realisticores:ley_stone"
+  ],
   "minerals": [
     {"ore": "lunar", "zones": ["NODE_SURFACE"], "fraction": 0.05},
     {"ore": "runite", "zones": ["NODE"], "fraction": 0.03},

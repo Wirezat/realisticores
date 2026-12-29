@@ -1,4 +1,8 @@
 {
+  "rocks": [
+    "realisticores:pyrrhotite", "realisticores:peridotite", "realisticores:norite", "realisticores:gabbro",
+    "realisticores:gossan"
+  ],
   "minerals": [
     {"ore": "intrusion_chromite", "zones": ["CHROMITITE"], "fraction": 1.0},
     {"ore": "titanomagnetite", "zones": ["MAGNETITITE"], "fraction": 1.0},

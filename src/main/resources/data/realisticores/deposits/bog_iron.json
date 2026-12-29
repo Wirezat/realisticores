@@ -1,4 +1,7 @@
 {
+  "rocks": [
+    "realisticores:ochre_dirt", "realisticores:ochre_grass_block"
+  ],
   "minerals": [
     {"ore": "bog_iron", "zones": ["CRUST"], "fraction": 1.0},
     {"ore": "aquarium", "zones": ["LAKE_BED"], "fraction": 0.02},

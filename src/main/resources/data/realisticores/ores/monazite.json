@@ -1,5 +1,6 @@
 {
   "block": "realisticores:heavy_mineral_sand",
+  "finds": ["realisticores:monazite"],
   "tags": ["c:ores/monazite"],
   "xp": [
     0,

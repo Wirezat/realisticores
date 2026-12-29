@@ -1,5 +1,6 @@
 {
   "block": "realisticores:heavy_mineral_sand",
+  "finds": ["realisticores:zircon"],
   "tags": ["c:ores/zircon"],
   "xp": [
     0,

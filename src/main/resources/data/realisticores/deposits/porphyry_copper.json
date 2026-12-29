@@ -1,4 +1,9 @@
 {
+  "rocks": [
+    "realisticores:gossan", "realisticores:bleached_porphyry", "realisticores:phyllic_rock",
+    "realisticores:tourmaline_breccia", "realisticores:porphyry", "realisticores:potassic_porphyry",
+    "realisticores:propylite"
+  ],
   "minerals": [
     {"ore": "gossan_gold", "zones": ["GOSSAN"], "fraction": 0.001, "graded": true},
     {"ore": "chalcocite", "zones": ["CEMENTATION"], "fraction": 0.14, "graded": true},

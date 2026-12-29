@@ -1,4 +1,9 @@
 {
+  "rocks": [
+    "realisticores:kimberlite", "realisticores:kimberlite_breccia", "realisticores:volcaniclastic_kimberlite",
+    "realisticores:weathered_kimberlite", "realisticores:serpentinized_kimberlite",
+    "realisticores:peridotite", "realisticores:pyrope_dirt", "realisticores:pyrope_grass_block"
+  ],
   "minerals": [
     {"ore": "peridot", "zones": ["PERIDOTITE"], "fraction": 0.117},
     {"ore": "adamantite", "zones": ["ROOT"], "fraction": 0.0003},

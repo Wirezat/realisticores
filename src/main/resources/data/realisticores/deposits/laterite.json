@@ -1,4 +1,8 @@
 {
+  "rocks": [
+    "realisticores:laterite_dirt", "realisticores:laterite_grass_block", "realisticores:mottled_clay",
+    "realisticores:saprolite", "realisticores:serpentine_saprolite"
+  ],
   "minerals": [
     {"ore": "laterite_iron", "zones": ["CRUST"], "fraction": 0.05, "replacement": "minecraft:coarse_dirt"},
     {"ore": "bauxite", "zones": ["BAUXITE"], "fraction": 0.9, "replacement": "realisticores:mottled_clay"},

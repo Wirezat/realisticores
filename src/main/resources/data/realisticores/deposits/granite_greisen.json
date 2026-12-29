@@ -1,4 +1,8 @@
 {
+  "rocks": [
+    "minecraft:granite", "realisticores:greisen", "realisticores:vein_quartz", "realisticores:skarn",
+    "realisticores:marble"
+  ],
   "minerals": [
     {"ore": "cassiterite", "zones": ["GREISEN", "VEIN", "SKARN"], "fraction": 0.06, "graded": true,
      "blocks": {"VEIN": "realisticores:vein_quartz_cassiterite_ore", "SKARN": "realisticores:skarn_cassiterite_ore"}},

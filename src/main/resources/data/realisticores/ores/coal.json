@@ -1,5 +1,6 @@
 {
   "block": "realisticores:coal_seam",
+  "finds": ["minecraft:coal", "realisticores:burning_coal_seam"],
   "tags": ["c:ores/coal"],
   "xp": [0, 2]
 }

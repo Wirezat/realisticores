@@ -1,4 +1,7 @@
 {
+  "rocks": [
+    "realisticores:impact_breccia", "realisticores:impact_melt_glass"
+  ],
   "minerals": [
     {"ore": "unobtainium", "zones": ["METEORITE"], "fraction": 0.09},
     {"ore": "quadrillum", "zones": ["METEORITE"], "fraction": 0.05,

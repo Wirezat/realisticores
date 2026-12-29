@@ -27,8 +27,8 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
 
     /**
      * Loads the registry from the mod resources: the index {@code registry.json} names the ore files in
-     * {@code ores/} (block, replaced ore tags and blocks, experience range, mods one of which it needs) and the
-     * deposit files in {@code deposits/} (minerals and indicator minerals).
+     * {@code ores/} (block, replaced ore tags and blocks, experience range, mods one of which it needs, items
+     * found with it) and the deposit files in {@code deposits/} (minerals, indicator minerals and rocks).
      *
      * @return the registry
      * @throws IllegalStateException if a resource is missing or malformed
@@ -42,21 +42,22 @@ public record DepositRegistry(Map<String, OreDefinition> ores, Map<String, Depos
             ores.put(id.getAsString(), new OreDefinition(id.getAsString(), file.get("block").getAsString(),
                     file.getAsJsonArray("tags").asList().stream().map(JsonElement::getAsString).toList(),
                     xp.get(0).getAsInt(), xp.get(1).getAsInt(), strings(file, "requires"),
-                    strings(file, "suppresses")));
+                    strings(file, "suppresses"), strings(file, "finds")));
         }
         Map<String, Deposit> deposits = new LinkedHashMap<>();
         for (JsonElement id : index.getAsJsonArray("deposits")) {
             JsonObject file = read(ROOT + "deposits/" + id.getAsString() + ".json");
             deposits.put(id.getAsString(), new Deposit(id.getAsString(), minerals(file.getAsJsonArray("minerals")),
-                    file.has("indicators") ? indicators(file.getAsJsonArray("indicators")) : List.of()));
+                    file.has("indicators") ? indicators(file.getAsJsonArray("indicators")) : List.of(),
+                    strings(file, "rocks")));
         }
         return new DepositRegistry(Collections.unmodifiableMap(ores), Collections.unmodifiableMap(deposits));
     }
 
     /**
-     * Reads an optional list of strings of an ore file.
+     * Reads an optional list of strings of an ore or deposit file.
      *
-     * @param file the ore file
+     * @param file the ore or deposit file
      * @param key name of the array
      * @return the strings, empty if the file has no such array
      */

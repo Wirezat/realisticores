@@ -1,4 +1,10 @@
 {
+  "rocks": [
+    "realisticores:shale", "realisticores:black_shale", "realisticores:rust_stained_shale",
+    "realisticores:mudstone", "realisticores:fireclay", "realisticores:clinker", "minecraft:sandstone",
+    "minecraft:red_sandstone", "realisticores:coaly_dirt", "realisticores:coaly_grass_block",
+    "realisticores:lignitic_dirt", "realisticores:lignitic_grass_block"
+  ],
   "minerals": [
     {"ore": "coal", "zones": ["HARD_COAL"], "fraction": 1.0, "replacement": "realisticores:black_shale"},
     {"ore": "lignite", "zones": ["LIGNITE"], "fraction": 1.0, "replacement": "realisticores:mudstone"},

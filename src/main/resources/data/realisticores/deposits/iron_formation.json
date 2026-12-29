@@ -1,4 +1,8 @@
 {
+  "rocks": [
+    "realisticores:quartzite", "realisticores:jaspilite", "realisticores:taconite",
+    "realisticores:black_shale", "realisticores:red_earth", "realisticores:red_grass_block"
+  ],
   "minerals": [
     {"ore": "tigers_eye", "zones": ["CAP"], "fraction": 0.0007},
     {"ore": "hematite", "zones": ["CAP"], "fraction": 0.30},

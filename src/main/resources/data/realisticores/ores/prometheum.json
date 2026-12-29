@@ -1,5 +1,6 @@
 {
   "block": "realisticores:prometheum_root_soil",
+  "finds": ["realisticores:raw_prometheum"],
   "tags": [
     "c:ores/prometheum",
     "mythicmetals:ores/prometheum"

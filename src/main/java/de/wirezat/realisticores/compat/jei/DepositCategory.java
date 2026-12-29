@@ -4,13 +4,13 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.ore.ActiveMineral;
-import de.wirezat.realisticores.ore.BlockIds;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.Deposits;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
+import java.util.Objects;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -21,6 +21,7 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -43,34 +44,58 @@ public class DepositCategory implements IRecipeCategory<DepositCategory.Recipe> 
     private final Map<String, IDrawable> pictures;
 
     /**
-     * One deposit and the ores it holds.
+     * One deposit with everything mined from it.
      *
      * @param deposit deposit id
-     * @param ores for each ore the blocks it occurs as
+     * @param ores for each ore the blocks it occurs as and the items found with it
+     * @param rocks rocks and soils of the deposit and what they drop
      */
-    public record Recipe(String deposit, List<List<ItemStack>> ores) {
+    public record Recipe(String deposit, List<List<ItemStack>> ores, List<ItemStack> rocks) {
         /**
          * Lists the pages of all deposits that generate.
          *
          * @param resolved the config values resolved against the ore data
-         * @return one page per active deposit with its enabled ores
+         * @return one page per active deposit with its rocks and enabled ores
          */
         static List<Recipe> all(OreConfig.Resolved resolved) {
             return Deposits.ALL.stream().map(DepositType::id).filter(resolved::active)
                     .map(id -> new Recipe(id, resolved.minerals(id).stream().filter(ActiveMineral::enabled)
-                            .map(Recipe::blocks).filter(blocks -> !blocks.isEmpty()).toList()))
+                            .map(Recipe::finds).filter(finds -> !finds.isEmpty()).toList(),
+                            stacks(withDrops(OreConfig.registry().deposits().get(id).rocks()))))
                     .toList();
         }
 
         /**
-         * Lists the blocks an ore occurs as.
+         * Lists the blocks an ore occurs as and the items found with it.
          *
          * @param mineral an enabled ore of a deposit
-         * @return its blocks in all zones, each once, without blocks that have no item
+         * @return its blocks in all zones, then its finds, each once
          */
-        private static List<ItemStack> blocks(ActiveMineral mineral) {
-            return mineral.zones().stream().map(mineral::blockFor).distinct().map(BlockIds::block)
-                    .flatMap(Optional::stream).map(ItemStack::new).filter(stack -> !stack.isEmpty()).toList();
+        private static List<ItemStack> finds(ActiveMineral mineral) {
+            List<String> blocks = mineral.zones().stream().map(mineral::blockFor).toList();
+            List<String> finds = OreConfig.registry().ores().get(mineral.ore()).finds();
+            return stacks(finds.isEmpty() ? withDrops(blocks) : Stream.concat(blocks.stream(), finds.stream()));
+        }
+
+        /**
+         * Adds to blocks what they drop.
+         *
+         * @param blocks block ids
+         * @return the block ids, then the ids of the items they drop
+         */
+        private static Stream<String> withDrops(List<String> blocks) {
+            return Stream.concat(blocks.stream(), blocks.stream().flatMap(block -> BlockDrops.of(block).stream()));
+        }
+
+        /**
+         * Turns ids into stacks.
+         *
+         * @param ids block or item ids
+         * @return one stack per id, each once, without ids that have no item
+         */
+        private static List<ItemStack> stacks(Stream<String> ids) {
+            return ids.distinct().map(ResourceLocation::tryParse).filter(Objects::nonNull)
+                    .map(BuiltInRegistries.ITEM::get).map(ItemStack::new).filter(stack -> !stack.isEmpty()).toList();
         }
 
         /**
@@ -128,6 +153,7 @@ public class DepositCategory implements IRecipeCategory<DepositCategory.Recipe> 
                     SLOTS_Y + 1 + i / SLOTS_PER_ROW * SLOT_SIZE).setStandardSlotBackground()
                     .addItemStacks(recipe.ores().get(i));
         }
+        builder.addInvisibleIngredients(RecipeIngredientRole.OUTPUT).addItemStacks(recipe.rocks());
     }
 
     @Override

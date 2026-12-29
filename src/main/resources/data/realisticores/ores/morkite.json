@@ -1,5 +1,6 @@
 {
   "block": "realisticores:morkite_budding_coal",
+  "finds": ["realisticores:morkite_crystal", "realisticores:small_morkite_bud", "realisticores:medium_morkite_bud", "realisticores:large_morkite_bud", "realisticores:morkite_cluster"],
   "tags": [
     "c:ores/morkite",
     "mythicmetals:ores/morkite"
