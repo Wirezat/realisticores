@@ -102,7 +102,7 @@ public final class MapTargets {
             long seed = level.getSeed();
             BlockPos origin = player.blockPosition();
             RandomSource random = RandomSource.create(level.getRandom().nextLong());
-            return CompletableFuture.supplyAsync(() -> search.find(seed, probe, origin, random), Surveys.executor())
+            return CompletableFuture.supplyAsync(() -> search.find(seed, probe, origin, random), Surveys.mapExecutor())
                     .thenCompose(spot -> spot);
         };
     }

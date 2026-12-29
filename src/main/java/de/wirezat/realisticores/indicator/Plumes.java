@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.indicator;
 
 import de.wirezat.realisticores.worldgen.Memo;
+import de.wirezat.realisticores.worldgen.Surveys;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -85,11 +86,11 @@ public final class Plumes<S extends TrailSource> {
     }
 
     /**
-     * Picks a trail point for a map on the trail pool: where the strongest trail comes from a wanted deposit and no
+     * Picks a trail point for a map in the background: where the strongest trail comes from a wanted deposit and no
      * deposit is near, else closer to a deposit, else on any trail.
      *
      * @param seed world seed
-     * @param probe terrain and climate source, read from the pool's threads
+     * @param probe terrain and climate source, read from background threads
      * @param seaLevel Y of the sea surface
      * @param sources deposits to try, in this order
      * @param pick random number that selects one of the suitable points
@@ -118,15 +119,15 @@ public final class Plumes<S extends TrailSource> {
                 }
             }
             return any;
-        }, TRACERS);
+        }, Surveys.mapExecutor());
     }
 
     /**
-     * Picks a trail point for a map on the trail pool, from the nearest deposit whose trail has one on
+     * Picks a trail point for a map in the background, from the nearest deposit whose trail has one on
      * land, else from the nearest deposit.
      *
      * @param seed world seed
-     * @param probe terrain and climate source, read from the pool's threads
+     * @param probe terrain and climate source, read from background threads
      * @param seaLevel Y of the sea surface
      * @param x world X the search starts from
      * @param z world Z the search starts from
@@ -141,11 +142,11 @@ public final class Plumes<S extends TrailSource> {
     }
 
     /**
-     * Picks a trail point for a map on the trail pool, from the first deposit whose trail has one on land,
+     * Picks a trail point for a map in the background, from the first deposit whose trail has one on land,
      * else from the first deposit.
      *
      * @param seed world seed
-     * @param probe terrain and climate source, read from the pool's threads
+     * @param probe terrain and climate source, read from background threads
      * @param seaLevel Y of the sea surface
      * @param sources deposits in the order to try them, read one by one on the pool
      * @param pick random number that selects one of the suitable points
@@ -158,7 +159,7 @@ public final class Plumes<S extends TrailSource> {
             return sources.limit(MAX_TRIES).peek(tried::add)
                     .flatMap(source -> spot(seed, source, probe, seaLevel, pick).stream()).findFirst()
                     .or(() -> tried.stream().findFirst().map(source -> spotAtSea(seed, source, probe, seaLevel, pick)));
-        }, TRACERS);
+        }, Surveys.mapExecutor());
     }
 
     /**
