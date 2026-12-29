@@ -4,6 +4,7 @@ import de.dafuqs.fractal.api.CreativeSubTab;
 import de.dafuqs.fractal.interfaces.ICreativeTabParent;
 import de.wirezat.realisticores.indicator.PanEnchantments;
 import de.wirezat.realisticores.metal.Metal;
+import de.wirezat.realisticores.survey.SurveyMaps;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -75,7 +76,8 @@ public final class ModTabs {
     static Map<String, List<ItemStack>> sections(HolderLookup.Provider holders) {
         Map<String, List<ItemStack>> sections = new LinkedHashMap<>();
         List<ItemStack> prospecting = new ArrayList<>(stacks(ModItems.PANS.toArray(ItemLike[]::new)));
-        prospecting.addAll(stacks(ModItems.KIMBERLITE_MAP, ModItems.PORPHYRY_MAP, ModBlocks.CRYSTAL_PRESS));
+        SurveyMaps.ALL.forEach(map -> prospecting.add(map.item().toStack()));
+        prospecting.addAll(stacks(ModBlocks.CRYSTAL_PRESS));
         prospecting.addAll(trailSenseBooks(holders));
         sections.put("prospecting", prospecting);
         sections.put("smelting", stacks(ModBlocks.CRUCIBLE, ModBlocks.SHAFT_FURNACE, ModBlocks.BRONZE_ANVIL,

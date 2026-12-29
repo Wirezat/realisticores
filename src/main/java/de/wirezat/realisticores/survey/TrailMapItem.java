@@ -8,12 +8,14 @@ import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import net.minecraft.ChatFormatting;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -25,6 +27,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.saveddata.maps.MapId;
@@ -39,7 +43,6 @@ public class TrailMapItem extends Item {
     private final Target target;
     private final boolean ring;
     private final byte scale;
-    private final String filledName;
 
     /** Finds the point a map marks: the cross or the centre of the ring. */
     @FunctionalInterface
@@ -61,14 +64,37 @@ public class TrailMapItem extends Item {
      * @param properties item properties
      * @param target finds the marked point
      * @param ring true to draw a ring around the point, false to draw a cross on it
-     * @param filledName translation key of the filled map's name
      */
-    public TrailMapItem(Properties properties, Target target, boolean ring, String filledName) {
+    public TrailMapItem(Properties properties, Target target, boolean ring) {
         super(properties);
         this.target = target;
         this.ring = ring;
         this.scale = ring ? RING_SCALE : CROSS_SCALE;
-        this.filledName = filledName;
+    }
+
+    /**
+     * Tells how the map marks its point.
+     *
+     * @return true for a ring around the point, false for a cross on it
+     */
+    public boolean ring() {
+        return ring;
+    }
+
+    /**
+     * Tells the player what to do at the mark.
+     *
+     * @return the sentence shown on the empty and the filled map
+     */
+    private MutableComponent hint() {
+        return (ring ? Component.translatable("tooltip.realisticores.map.ring",
+                Component.translatable(getDescriptionId() + ".sign"))
+                : Component.translatable("tooltip.realisticores.map.cross")).withStyle(ChatFormatting.GRAY);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(hint());
     }
 
     @Override
@@ -209,7 +235,8 @@ public class TrailMapItem extends Item {
             MapItemSavedData.addTargetDecoration(map, new BlockPos(survey.x(), 0, survey.z()), "+",
                     MapDecorationTypes.RED_X);
         }
-        map.set(DataComponents.ITEM_NAME, Component.translatable(filledName));
+        map.set(DataComponents.ITEM_NAME, Component.translatable(getDescriptionId() + ".filled"));
+        map.set(DataComponents.LORE, new ItemLore(List.of(hint().withStyle(style -> style.withItalic(false)))));
         return map;
     }
 }

@@ -11,6 +11,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tiers;
@@ -101,12 +102,30 @@ public final class ModItems {
     public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");
     public static final DeferredItem<Item> PYRITE_STRIKER = ITEMS.register("pyrite_striker",
             () -> new FlintAndSteelItem(new Item.Properties().durability(16)));
-    public static final DeferredItem<Item> KIMBERLITE_MAP = ITEMS.register("kimberlite_map",
-            () -> new TrailMapItem(new Item.Properties().stacksTo(1), MapTargets.KIMBERLITE, false,
-                    "item.realisticores.kimberlite_map.filled"));
-    public static final DeferredItem<Item> PORPHYRY_MAP = ITEMS.register("porphyry_map",
-            () -> new TrailMapItem(new Item.Properties().stacksTo(1), MapTargets.PORPHYRY, false,
-                    "item.realisticores.porphyry_map.filled"));
+    public static final DeferredItem<TrailMapItem> KIMBERLITE_MAP = map("kimberlite_map",
+            () -> MapTargets.KIMBERLITE, false);
+    public static final DeferredItem<TrailMapItem> PORPHYRY_MAP = map("porphyry_map", () -> MapTargets.PORPHYRY, false);
+    public static final DeferredItem<TrailMapItem> IRON_FORMATION_MAP = map("iron_formation_map",
+            () -> MapTargets.IRON_FORMATION, false);
+    public static final DeferredItem<TrailMapItem> GRANITE_GREISEN_MAP = map("granite_greisen_map",
+            () -> MapTargets.GREISEN, false);
+    public static final DeferredItem<TrailMapItem> OPHIOLITE_MAP = map("ophiolite_map",
+            () -> MapTargets.OPHIOLITE, false);
+    public static final DeferredItem<TrailMapItem> MAFIC_INTRUSION_MAP = map("mafic_intrusion_map",
+            () -> MapTargets.MAFIC_INTRUSION, false);
+    public static final DeferredItem<TrailMapItem> IMPACT_CRATER_MAP = map("impact_crater_map",
+            () -> MapTargets.IMPACT_CRATER, false);
+    public static final DeferredItem<TrailMapItem> ORE_VEINS_MAP = map("ore_veins_map",
+            () -> MapTargets.ORE_VEINS, false);
+    public static final DeferredItem<TrailMapItem> BEACH_PLACER_MAP = map("beach_placer_map",
+            () -> MapTargets.BEACH_PLACER, true);
+    public static final DeferredItem<TrailMapItem> COAL_BASIN_MAP = map("coal_basin_map",
+            () -> MapTargets.COAL_BASIN, true);
+    public static final DeferredItem<TrailMapItem> EVAPORITE_BASIN_MAP = map("evaporite_basin_map",
+            () -> MapTargets.EVAPORITE_BASIN, true);
+    public static final DeferredItem<TrailMapItem> LATERITE_MAP = map("laterite_map", () -> MapTargets.LATERITE, true);
+    public static final DeferredItem<TrailMapItem> LEY_LINE_MAP = map("ley_line_map", () -> MapTargets.LEY_LINE, true);
+    public static final DeferredItem<TrailMapItem> SALT_PAN_MAP = map("salt_pan_map", () -> MapTargets.SALT_PAN, true);
     public static final DeferredItem<PanItem> WOODEN_PAN = ITEMS.register("wooden_pan",
             () -> new PanItem(Tiers.WOOD, new Item.Properties()));
     public static final DeferredItem<PanItem> STONE_PAN = ITEMS.register("stone_pan",
@@ -140,6 +159,18 @@ public final class ModItems {
     public static final Map<Metal, DeferredItem<Item>> METAL_NUGGETS = metalItems(Metal::nuggetId);
 
     private ModItems() {
+    }
+
+    /**
+     * Registers an empty survey map.
+     *
+     * @param id item id
+     * @param target gives the finder of the marked point
+     * @param ring true to draw a ring around the point, false to draw a cross on it
+     * @return the item
+     */
+    private static DeferredItem<TrailMapItem> map(String id, Supplier<TrailMapItem.Target> target, boolean ring) {
+        return ITEMS.register(id, () -> new TrailMapItem(new Item.Properties().stacksTo(1), target.get(), ring));
     }
 
     /**
