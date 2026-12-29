@@ -4,7 +4,7 @@ No metal ore of this mod turns into an ingot in the furnace. A metal starts as n
 
 ## The way up
 
-1. **Copper.** Malachite and azurite give two nuggets each in a plain furnace, enough for a start. Build a crucible from bricks and a furnace and four of them give 16. Roast chalcocite and chalcopyrite on a campfire first.
+1. **Copper.** Malachite and azurite give two nuggets each in a plain furnace, enough for a start. Build a crucible from bricks and a furnace and four of them give 16. Roast chalcocite and chalcopyrite on a campfire or in a smoker first.
 2. **Tin.** Cassiterite from the granite domes needs no roasting: three nuggets in the furnace, six per ore in the crucible.
 3. **Bronze.** Three copper ingots and one tin ingot in the crucible make four bronze ingots. Seven of them make a bronze anvil.
 4. **Iron.** The shaft furnace, built from copper, bricks and leather, turns iron ore and sand into iron bloom. Forge the bloom into iron ingots on an anvil.
@@ -22,7 +22,7 @@ Both burn any furnace fuel and have two inputs, a fuel slot and two outputs. A r
 
 ## Roasting
 
-A campfire roasts chalcocite, chalcopyrite, raw limonite, raw siderite, galena, sphalerite, pentlandite and cobaltite one to one in 30 seconds.
+A campfire roasts chalcocite, chalcopyrite, raw limonite, raw siderite, galena, sphalerite, pentlandite and cobaltite one to one in 30 seconds. A smoker roasts the same ores in 10 seconds and works with hoppers.
 
 ## Forging
 

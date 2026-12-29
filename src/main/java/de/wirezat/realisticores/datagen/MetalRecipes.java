@@ -25,7 +25,8 @@ final class MetalRecipes {
     private static final int ORES_PER_RUN = 4;
     private static final int RUN_TIME = 800;
     private static final int MAGNETITE_TIME = 1600;
-    private static final int ROASTING_TIME = 600;
+    private static final int CAMPFIRE_TIME = 600;
+    private static final int SMOKER_TIME = 200;
 
     private MetalRecipes() {
     }
@@ -44,7 +45,7 @@ final class MetalRecipes {
     }
 
     /**
-     * Adds the campfire recipes that roast ores.
+     * Adds the campfire and smoker recipes that roast ores.
      *
      * @param output recipe output
      */
@@ -166,17 +167,20 @@ final class MetalRecipes {
     }
 
     /**
-     * Adds roasting of an ore on the campfire.
+     * Adds roasting of an ore on the campfire and in the smoker.
      *
      * @param output recipe output
      * @param ore the raw ore
      * @param roasted the roasted ore
      */
     private static void roast(RecipeOutput output, ItemLike ore, ItemLike roasted) {
-        SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ore), RecipeCategory.MISC, roasted, 0.0F,
-                        ROASTING_TIME)
+        Ingredient ingredient = Ingredient.of(ore);
+        SimpleCookingRecipeBuilder.campfireCooking(ingredient, RecipeCategory.MISC, roasted, 0.0F, CAMPFIRE_TIME)
                 .unlockedBy("has_" + path(ore), InventoryChangeTrigger.TriggerInstance.hasItems(ore))
                 .save(output, Recipes.id("campfire/" + path(roasted)));
+        SimpleCookingRecipeBuilder.smoking(ingredient, RecipeCategory.MISC, roasted, 0.0F, SMOKER_TIME)
+                .unlockedBy("has_" + path(ore), InventoryChangeTrigger.TriggerInstance.hasItems(ore))
+                .save(output, Recipes.id("smoker/" + path(roasted)));
     }
 
     /**

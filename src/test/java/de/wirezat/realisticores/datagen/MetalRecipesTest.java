@@ -125,12 +125,15 @@ class MetalRecipesTest {
     @CsvSource({"chalcocite, chalcocite", "chalcopyrite, chalcopyrite", "raw_limonite, limonite",
             "raw_siderite, siderite", "galena, galena", "sphalerite, sphalerite", "pentlandite, pentlandite",
             "cobaltite, cobaltite"})
-    void campfireRoasts(String raw, String mineral) throws IOException, URISyntaxException {
-        JsonObject recipe = recipe("campfire/roasted_" + mineral);
-        assertEquals("minecraft:campfire_cooking", type(recipe));
-        assertEquals("1 " + raw, stack(recipe, "ingredient"));
-        assertEquals("1 roasted_" + mineral, stack(recipe, "result"));
-        assertEquals(600, recipe.get("cookingtime").getAsInt());
+    void campfireAndSmokerRoast(String raw, String mineral) throws IOException, URISyntaxException {
+        for (Map.Entry<String, Integer> device : Map.of("campfire", 600, "smoker", 200).entrySet()) {
+            JsonObject recipe = recipe(device.getKey() + "/roasted_" + mineral);
+            assertEquals(device.getKey().equals("smoker") ? "minecraft:smoking" : "minecraft:campfire_cooking",
+                    type(recipe));
+            assertEquals("1 " + raw, stack(recipe, "ingredient"));
+            assertEquals("1 roasted_" + mineral, stack(recipe, "result"));
+            assertEquals(device.getValue(), recipe.get("cookingtime").getAsInt());
+        }
     }
 
     @ParameterizedTest
