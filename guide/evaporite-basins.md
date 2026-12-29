@@ -29,7 +29,7 @@ A basin at the foot of mountains, with a point on its rim at least 30 blocks abo
 
 Rock salt is a building stone that drops 1 to 4 salt (Fortune), with Silk Touch itself. Sylvite and native sulfur ore need any pickaxe and drop sylvite and 1 to 2 sulfur. Salt counts as `c:dusts/salt`, sulfur as `c:dusts/sulfur`, sylvite as `c:raw_materials/sylvite`.
 
-`/locate realisticores evaporite_basin` finds a basin, `salt_dome` its nearest dome, `emerald` a vein in a folded basin.
+`/locate realisticores evaporite_basin` finds a basin, `salt_dome` its nearest dome, `emerald` a vein in a folded basin. The evaporite map, a [survey map](../README.md#prospecting), draws a ring that holds a dome.
 
 ## Salt pans
 
@@ -41,7 +41,7 @@ A pan lies level: its floor is the lowest pan lowland within 32 blocks, never be
 
 Within 48 blocks of an ocean or beach the pan is a coastal sabkha with plain salt crust. Inland pans carry lithium salt crust and nitratine crust in small patches, 3 % each. All crusts are dug with a shovel: salt crust drops 1 to 2 salt, lithium crust lithium salt, nitratine crust nitratine. Lithium salt counts as `c:raw_materials/lithium`, nitratine as `c:dusts/saltpeter`.
 
-`/locate realisticores salt_pan` finds the nearest crust.
+`/locate realisticores salt_pan` finds the nearest crust. The salt pan map, a [survey map](../README.md#prospecting), draws a ring that holds one.
 
 In `main.toml`, `abundance` sets how many evaporite basins form per area, `size` the basin radius and outline and the number of emerald faults; salt domes grow in number with the area, layer thicknesses stay. For salt pans, `abundance` sets the share of the flat dry lowland in pans, `size` the size of the pan patches; the share grows with the area.
 

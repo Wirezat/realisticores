@@ -24,6 +24,8 @@ Malachite, azurite, pyrite and tourmaline are armor trim materials.
 
 ## Indicators
 
+The porphyry map, a [survey map](../README.md#prospecting), marks a spot on the trail of a nearby deposit with a cross.
+
 Porphyry copper deposits sit on high ground, and streams wash their grains down into the valleys:
 
 | Indicator | Travels about | Means |

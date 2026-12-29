@@ -20,7 +20,7 @@ The ground shows it: red laterite soil over the whole profile, bare crust, and l
 
 All laterite ores are mined with any pickaxe; mottled clay, saprolite and the soils with a shovel. Laterite iron ore drops raw limonite, which becomes iron like bog iron. Raw nickel limonite gives a little nickel, garnierite three times as much, see [Metals](metals.md). Bauxite counts as aluminium (`c:raw_materials/aluminum`), nickel limonite and garnierite as nickel, asbolane as cobalt for other mods; their own recipes are listed under Metals too.
 
-`/locate realisticores laterite` finds a bauxite lens, `nickel_laterite` a massif with at least 50 plateau columns above it.
+`/locate realisticores laterite` finds a bauxite lens, `nickel_laterite` a massif with at least 50 plateau columns above it. The laterite map, a [survey map](../README.md#prospecting), draws a ring that holds a bauxite lens.
 
 ## Ophiolite massifs
 
@@ -30,7 +30,7 @@ Ophiolites are slivers of old ocean crust and mantle pushed onto the continents.
 
 Massifs lie on a grid of 1500 blocks: a cell that reaches into a savanna or jungle holds one with a chance of a half, any other cell with a chance of an eighth. Nickel and cobalt form only where a massif lies under a laterite plateau. Half the soil over a massif is barren coarse dirt, and where the soil is only one block thick, serpentinite crops out. `/locate realisticores ophiolite` finds the nearest massif.
 
-Three massifs in ten carry chromite: 1 to 4 lenses of chromitite in the peridotite core, 4 to 10 blocks long and 2 to 4 blocks thick, ore from end to end. Chromitite needs a stone pickaxe and drops chromite. Only these massifs shed grains:
+Three massifs in ten carry chromite: 1 to 4 lenses of chromitite in the peridotite core, 4 to 10 blocks long and 2 to 4 blocks thick, ore from end to end. Chromitite needs a stone pickaxe and drops chromite. The ophiolite map, a [survey map](../README.md#prospecting), marks a spot on the trail of one with a cross. Only these massifs shed grains:
 
 | Indicator | Travels about | Means |
 | --- | --- | --- |

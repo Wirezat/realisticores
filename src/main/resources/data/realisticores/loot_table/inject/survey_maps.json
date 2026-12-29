@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [{"condition": "minecraft:random_chance", "chance": 0.36}],
+      "entries": [
+        {"type": "minecraft:item", "name": "realisticores:kimberlite_map"},
+        {"type": "minecraft:item", "name": "realisticores:porphyry_map"},
+        {"type": "minecraft:item", "name": "realisticores:iron_formation_map"},
+        {"type": "minecraft:item", "name": "realisticores:granite_greisen_map"},
+        {"type": "minecraft:item", "name": "realisticores:ophiolite_map"},
+        {"type": "minecraft:item", "name": "realisticores:mafic_intrusion_map"},
+        {"type": "minecraft:item", "name": "realisticores:impact_crater_map"},
+        {"type": "minecraft:item", "name": "realisticores:ore_veins_map"},
+        {"type": "minecraft:item", "name": "realisticores:beach_placer_map"},
+        {"type": "minecraft:item", "name": "realisticores:coal_basin_map"},
+        {"type": "minecraft:item", "name": "realisticores:evaporite_basin_map"},
+        {"type": "minecraft:item", "name": "realisticores:laterite_map"},
+        {"type": "minecraft:item", "name": "realisticores:ley_line_map"},
+        {"type": "minecraft:item", "name": "realisticores:salt_pan_map"}
+      ]
+    }
+  ]
+}

@@ -16,6 +16,8 @@ Red earth and red grass stain the soil over the rich cap. Raw hematite from the 
 
 ## Indicators
 
+The iron formation map, a [survey map](../README.md#prospecting), marks a spot on the trail of a nearby formation with a cross.
+
 Iron formations shed grains from every few hundred blocks of their belt:
 
 | Indicator | Travels about | Means |

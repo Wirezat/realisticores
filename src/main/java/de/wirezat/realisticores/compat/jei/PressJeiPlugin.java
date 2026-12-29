@@ -6,16 +6,16 @@ import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.client.SmelterScreen;
 import de.wirezat.realisticores.forge.Forging;
-import de.wirezat.realisticores.kimberlite.KimberlitePipe;
-import de.wirezat.realisticores.porphyry.PorphyryCopper;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.Station;
+import de.wirezat.realisticores.survey.SurveyMaps;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
@@ -68,8 +68,8 @@ public class PressJeiPlugin implements IModPlugin {
                         List.of(), List.of(new ItemStack(entry.getValue())), BuiltInRegistries.ITEM
                                 .getKey(entry.getKey()).withPrefix("forging/")))
                 .toList());
-        Map<String, Item> maps = Map.of(KimberlitePipe.ID, ModItems.KIMBERLITE_MAP.get(),
-                PorphyryCopper.ID, ModItems.PORPHYRY_MAP.get());
+        Map<String, Item> maps = SurveyMaps.ALL.stream()
+                .collect(Collectors.toMap(SurveyMaps.Entry::depositId, map -> map.item().get()));
         registration.addRecipes(ProspectingCategory.TYPE, OreConfig.registry().deposits().values().stream()
                 .filter(deposit -> !deposit.indicators().isEmpty())
                 .map(deposit -> new ProspectingCategory.Recipe(deposit,
@@ -78,10 +78,8 @@ public class PressJeiPlugin implements IModPlugin {
         registration.addRecipes(DepositCategory.TYPE, DepositCategory.Recipe.all(OreConfig.resolved()));
         registration.addItemStackInfo(ModItems.PANS.stream().map(DeferredItem::toStack).toList(),
                 Component.translatable("jei.realisticores.pan"));
-        registration.addIngredientInfo(ModItems.KIMBERLITE_MAP.get(),
-                Component.translatable("jei.realisticores.kimberlite_map"));
-        registration.addIngredientInfo(ModItems.PORPHYRY_MAP.get(),
-                Component.translatable("jei.realisticores.porphyry_map"));
+        SurveyMaps.ALL.forEach(map -> registration.addIngredientInfo(map.item().get(),
+                Component.translatable("jei.realisticores." + map.item().getId().getPath())));
     }
 
     @Override

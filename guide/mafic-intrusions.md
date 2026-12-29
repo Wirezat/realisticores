@@ -41,6 +41,8 @@ The rim shows in the ground:
 
 ## Indicators
 
+The mafic intrusion map, a [survey map](../README.md#prospecting), marks a spot on the trail of a nearby intrusion with a cross.
+
 | Indicator | Travels about | Means |
 | --- | --- | --- |
 | Chromite | 600 blocks | an intrusion is somewhere upstream |

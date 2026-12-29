@@ -17,6 +17,8 @@ Cassiterite, fluorite, topaz and sphalerite are armor trim materials. Pyrite and
 
 ## Indicators
 
+The greisen map, a [survey map](../README.md#prospecting), marks a spot on the trail of a nearby dome with a cross.
+
 | Indicator | Travels about | Means |
 | --- | --- | --- |
 | Cassiterite | 500 blocks | a dome is somewhere upstream |

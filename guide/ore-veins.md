@@ -19,6 +19,8 @@ Cinnabar ore drops redstone and glows when touched, like redstone ore. Silver co
 
 ## Indicators
 
+The ore vein map, a [survey map](../README.md#prospecting), marks a spot on the trail of a nearby district with a cross.
+
 | Indicator | Travels about | Means |
 | --- | --- | --- |
 | Gold nugget | 300 blocks | a district is somewhere upstream |

@@ -116,7 +116,7 @@ Deposits shed **indicator minerals** that erosion carries downhill. Wash sedimen
 
 - **Pans.** Eight tiers: wood, stone, bronze, iron, steel, gold, diamond and netherite. Tiers differ in durability and washing speed like vanilla tools, never in what they find. Fill a pan with water and use it on sand, gravel or dirt. It washes the sediment, weighs the indicator grains it finds and keeps them. A wash with grains uses up the block and wears the pan a little; a wash without grains costs only the water. Repair a pan with its material like any tool. Efficiency washes faster, Fortune collects more grains, Silk Touch leaves the block in place for half the yield.
 - **Trail Sense.** An enchantment for the pan, found as a book in shipwreck and buried treasure. After a wash, a trail of ghostly flames leads from the panning spot toward the source of the grains.
-- **Kimberlite map and porphyry map.** Sold by cartographers, found in mineshafts and desert pyramids. Used, each turns into a map to a trail point of the nearest kimberlite field or porphyry copper deposit.
+- **Survey maps.** One for every deposit except bog iron. Sold by cartographers, found in mineshafts and desert pyramids. Used, a map shows the first sign of a deposit nearby, never the deposit itself. A cross marks a spot to wash: iron formations, granite greisen, kimberlite, mafic intrusions, ophiolite, ore veins, porphyry copper and impact craters. A ring holds a sign you can see somewhere inside: beach placers, coal basins, evaporite basins, laterite, ley lines and salt pans. The map of a deposit that is switched off finds nothing: cartographers do not sell it, but chests may still hold it, such as the ley line map without a fantasy ore mod.
 
 ## Metals
 

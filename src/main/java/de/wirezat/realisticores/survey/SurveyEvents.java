@@ -1,14 +1,15 @@
 package de.wirezat.realisticores.survey;
 
-import de.wirezat.realisticores.ModItems;
+import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.RealisticOres;
 import java.util.List;
 import java.util.Set;
+import net.minecraft.Util;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.npc.VillagerProfession;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -34,8 +35,7 @@ public final class SurveyEvents {
             ResourceLocation.withDefaultNamespace("chests/shipwreck_treasure"),
             ResourceLocation.withDefaultNamespace("chests/buried_treasure"));
 
-    private static final List<ResourceKey<LootTable>> MAP_INJECTIONS =
-            List.of(injection("kimberlite_map"), injection("porphyry_map"));
+    private static final ResourceKey<LootTable> MAP_INJECTION = injection("survey_maps");
     private static final ResourceKey<LootTable> BOOK_INJECTION = injection("trail_sense_book");
 
     private SurveyEvents() {
@@ -53,18 +53,28 @@ public final class SurveyEvents {
     }
 
     /**
-     * Offers the survey maps at the cartographer.
+     * Offers a map with a cross and a map with a ring at the cartographer.
      *
      * @param event the villager trades event
      */
     public static void onTrades(VillagerTradesEvent event) {
         if (event.getType() == VillagerProfession.CARTOGRAPHER) {
-            for (Item map : List.of(ModItems.KIMBERLITE_MAP.get(), ModItems.PORPHYRY_MAP.get())) {
-                event.getTrades().get(TRADE_LEVEL).add(new BasicItemListing(
-                        new ItemStack(Items.EMERALD, TRADE_EMERALDS), new ItemStack(map), TRADE_MAX_USES, TRADE_XP,
-                        TRADE_PRICE_MULTIPLIER));
-            }
+            event.getTrades().get(TRADE_LEVEL).addAll(List.of(mapOffer(false), mapOffer(true)));
         }
+    }
+
+    /**
+     * Creates an offer that draws one of the maps whose deposit is switched on.
+     *
+     * @param ring true to draw from the maps with a ring, false from those with a cross
+     * @return the offer, which gives nothing if all those deposits are switched off
+     */
+    static VillagerTrades.ItemListing mapOffer(boolean ring) {
+        return (trader, random) -> Util.getRandomSafe(SurveyMaps.ALL.stream()
+                        .filter(map -> map.item().get().ring() == ring && OreConfig.resolved().active(map.depositId()))
+                        .toList(), random)
+                .map(map -> new BasicItemListing(new ItemStack(Items.EMERALD, TRADE_EMERALDS), map.item().toStack(),
+                        TRADE_MAX_USES, TRADE_XP, TRADE_PRICE_MULTIPLIER).getOffer(trader, random)).orElse(null);
     }
 
     /**
@@ -74,7 +84,7 @@ public final class SurveyEvents {
      */
     public static void onLoot(LootTableLoadEvent event) {
         if (MAP_CHESTS.contains(event.getName())) {
-            MAP_INJECTIONS.forEach(map -> event.getTable().addPool(pool(map)));
+            event.getTable().addPool(pool(MAP_INJECTION));
         } else if (BOOK_CHESTS.contains(event.getName())) {
             event.getTable().addPool(pool(BOOK_INJECTION));
         }

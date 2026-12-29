@@ -19,6 +19,8 @@ Natural diamond, peridot and pyrope are armor trim materials.
 
 ## Indicators
 
+The kimberlite map, a [survey map](../README.md#prospecting), marks a spot on the trail of a nearby field with a cross.
+
 Kimberlite pipes shed **indicator minerals** that rivers and erosion carry away from the pipe. Each travels a different distance, so what you find tells you how close you are:
 
 | Indicator | Travels about | Means |

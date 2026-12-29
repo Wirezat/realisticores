@@ -2,7 +2,7 @@
 
 <img src="../.github/assets/coal.png" alt="Coal basins">
 
-Basins come in three ranks: hard coal, lignite and anthracite. Seams fill whole layers between shale, mudstone and fireclay. Coaly soil and loose coal pieces mark where a seam comes up under the surface.
+Basins come in three ranks: hard coal, lignite and anthracite. Seams fill whole layers between shale, mudstone and fireclay. Coaly soil and loose coal pieces mark where a seam comes up under the surface. The coal basin map, a [survey map](../README.md#prospecting), draws a ring that holds part of a rim, where the seams come up.
 
 | Ore | Zones | Share |
 | --- | --- | --- |
