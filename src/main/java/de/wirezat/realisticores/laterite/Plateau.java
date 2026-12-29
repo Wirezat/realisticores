@@ -153,7 +153,7 @@ public final class Plateau {
      * @return true when tropical, at least {@code minRise} above sea level and at most {@code maxDrop} from the
      *         four columns at {@code reach}
      */
-    private boolean flat(long seed, TerrainProbe probe, int x, int z) {
+    boolean flat(long seed, TerrainProbe probe, int x, int z) {
         return flat.get(new Point(seed, x, z), point -> {
             if (!nearTropics(seed, probe, x, z) || !tropical(probe, x, z)) {
                 return false;
@@ -204,7 +204,7 @@ public final class Plateau {
      * @param z world Z
      * @return true for savannas and jungles
      */
-    private static boolean tropical(TerrainProbe probe, int x, int z) {
+    static boolean tropical(TerrainProbe probe, int x, int z) {
         return probe.biome(x, probe.seaLevel() + SKY, z).filter(MassifGenerator::tropical).isPresent();
     }
 

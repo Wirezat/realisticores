@@ -5,6 +5,7 @@ import de.wirezat.realisticores.config.Scaled;
 import de.wirezat.realisticores.evaporite.EvaporiteGenerator;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
+import de.wirezat.realisticores.worldgen.CellSearch;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.List;
 import java.util.Optional;
@@ -51,6 +52,41 @@ public final class SaltPan implements DepositType {
         return List.of(new LocateTarget(ID, (seed, probe, origin, limit) ->
                 nearest(seed, probe, origin.getX(), origin.getZ(),
                         Math.min(Scaled.reach(SEARCH_LIMIT, OreConfig.abundance(ID)), limit))));
+    }
+
+    /**
+     * Finds a crust column near a position for a map, not always the nearest one: looks at one area of 128 blocks
+     * after the other and only closer where its middle is dry.
+     *
+     * @param seed world seed
+     * @param probe reader for the original terrain and biomes
+     * @param origin position the search starts from
+     * @param limit search limit in blocks
+     * @return the column, Y has no meaning; empty if none was found
+     */
+    public static Optional<BlockPos> nearby(long seed, TerrainProbe probe, BlockPos origin, int limit) {
+        SaltPanCarver carver = SaltPans.carver();
+        return CellSearch.nearest(origin.getX(), origin.getZ(),
+                Math.min(Scaled.reach(SEARCH_LIMIT, OreConfig.abundance(ID)), limit),
+                (minX, minZ) -> EvaporiteGenerator.dryAt(probe, minX + CellSearch.CELL, minZ + CellSearch.CELL),
+                (minX, minZ) -> carver.area().pan(seed, probe, minX + CellSearch.CELL / 2, minZ + CellSearch.CELL / 2)
+                        ? CellSearch.scan(minX, minZ, CELL_STEP, (x, z) -> crusted(carver, seed, probe, x, z))
+                        : Optional.empty());
+    }
+
+    /**
+     * Tells whether a column carries a crust, asking the noise before the terrain.
+     *
+     * @param carver the salt pan carver with its field and area rules
+     * @param seed world seed
+     * @param probe reader for the original terrain and biomes
+     * @param x world X
+     * @param z world Z
+     * @return true if the carver writes a crust into this column
+     */
+    private static boolean crusted(SaltPanCarver carver, long seed, TerrainProbe probe, int x, int z) {
+        PanColumn column = carver.column(seed, probe, x, z, probe.seaLevel() + 1, false);
+        return carver.field().crust(seed, x, z, column).isPresent() && crustAt(carver, seed, probe, x, z);
     }
 
     /**
@@ -110,9 +146,7 @@ public final class SaltPan implements DepositType {
                 }
                 for (int sx = cx; sx < cx + g; sx += CELL_STEP) {
                     for (int sz = cz; sz < cz + g; sz += CELL_STEP) {
-                        PanColumn column = carver.column(seed, probe, sx, sz, probe.seaLevel() + 1, false);
-                        if (carver.field().crust(seed, sx, sz, column).isPresent()
-                                && crustAt(carver, seed, probe, sx, sz)) {
+                        if (crusted(carver, seed, probe, sx, sz)) {
                             return Optional.of(new BlockPos(sx, 0, sz));
                         }
                     }

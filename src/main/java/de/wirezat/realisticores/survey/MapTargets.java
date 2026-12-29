@@ -56,19 +56,17 @@ public final class MapTargets {
     public static final TrailMapItem.Target MAFIC_INTRUSION = cross(MaficIntrusion.ID, trail(MaficIntrusions::plumes));
     public static final TrailMapItem.Target IMPACT_CRATER = cross(ImpactCrater.ID, trail(Impacts::plumes));
     public static final TrailMapItem.Target ORE_VEINS = cross(OreVeins.ID, trail(Veins::plumes));
-    public static final TrailMapItem.Target BEACH_PLACER = ring(BeachPlacer.INSTANCE,
-            search(BeachPlacer.INSTANCE, "beach_placer"));
+    public static final TrailMapItem.Target BEACH_PLACER = ring(BeachPlacer.INSTANCE, BeachPlacer::nearby);
     public static final TrailMapItem.Target COAL_BASIN = ring(CoalBasin.INSTANCE, (seed, probe, origin, limit) ->
             Coal.nearestRim(seed, probe, origin.getX(), origin.getZ(), limit,
                     RandomSource.create(origin.asLong())));
     public static final TrailMapItem.Target EVAPORITE_BASIN = ring(EvaporiteBasin.INSTANCE,
             search(EvaporiteBasin.INSTANCE, "salt_dome"));
-    public static final TrailMapItem.Target LATERITE = ring(Laterite.INSTANCE,
-            search(Laterite.INSTANCE, "laterite"));
+    public static final TrailMapItem.Target LATERITE = ring(Laterite.INSTANCE, Laterite::nearby);
     public static final TrailMapItem.Target LEY_LINE = ring(LeyLineDeposit.INSTANCE, (seed, probe, origin, limit) ->
             LeyLineDeposit.craters() ? Leys.carver().nearestLinePoint(seed, probe, origin.getX(), origin.getZ(),
                     limit) : Optional.empty());
-    public static final TrailMapItem.Target SALT_PAN = ring(SaltPan.INSTANCE, search(SaltPan.INSTANCE, "salt_pan"));
+    public static final TrailMapItem.Target SALT_PAN = ring(SaltPan.INSTANCE, SaltPan::nearby);
 
     private MapTargets() {
     }

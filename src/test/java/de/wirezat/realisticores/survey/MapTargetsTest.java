@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.survey;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -13,9 +14,13 @@ import de.wirezat.realisticores.saltpan.SaltPan;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import de.wirezat.realisticores.worldgen.TestBiomes;
 import java.util.Comparator;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.BiFunction;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import org.junit.jupiter.api.Test;
 
@@ -55,10 +60,27 @@ class MapTargetsTest {
     }
 
     @Test
-    void everySearchNameExists() {
-        assertNotNull(MapTargets.search(BeachPlacer.INSTANCE, "beach_placer"));
+    void saltDomeSearchExists() {
         assertNotNull(MapTargets.search(EvaporiteBasin.INSTANCE, "salt_dome"));
-        assertNotNull(MapTargets.search(Laterite.INSTANCE, "laterite"));
-        assertNotNull(MapTargets.search(SaltPan.INSTANCE, "salt_pan"));
+    }
+
+    @Test
+    void coarseSearchesHitARealFindWithFewLookups() {
+        AtomicInteger lookups = new AtomicInteger();
+        BiFunction<Integer, Integer, ResourceKey<Biome>> biomes = (x, z) -> {
+            lookups.incrementAndGet();
+            return z < 3000 ? Biomes.PLAINS : z < 3032 ? Biomes.BEACH : z < 4000 ? Biomes.OCEAN
+                    : z < 6000 ? Biomes.SAVANNA : Biomes.DESERT;
+        };
+        TerrainProbe probe = TestBiomes.probe(63, (x, z) -> z >= 4000 && z < 6000 ? 90 : 65, biomes);
+        BlockPos beach = BeachPlacer.nearby(SEED, probe, BlockPos.ZERO, RADIUS).orElseThrow();
+        BlockPos laterite = Laterite.nearby(SEED, probe, BlockPos.ZERO, RADIUS).orElseThrow();
+        BlockPos pan = SaltPan.nearby(SEED, probe, BlockPos.ZERO, RADIUS).orElseThrow();
+        assertTrue(lookups.get() < 30000, "lookups " + lookups.get());
+        assertEquals(beach, MapTargets.search(BeachPlacer.INSTANCE, "beach_placer").nearest(SEED, probe, beach, 0)
+                .orElseThrow());
+        assertEquals(laterite, MapTargets.search(Laterite.INSTANCE, "laterite").nearest(SEED, probe, laterite, 0)
+                .orElseThrow());
+        assertTrue(MapTargets.search(SaltPan.INSTANCE, "salt_pan").nearest(SEED, probe, pan, 0).isPresent());
     }
 }

@@ -2,6 +2,7 @@ package de.wirezat.realisticores.laterite;
 
 import de.wirezat.realisticores.ophiolite.Massif;
 import de.wirezat.realisticores.ophiolite.MassifGenerator;
+import de.wirezat.realisticores.worldgen.CellSearch;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -41,16 +42,53 @@ public final class LateriteLocate {
                 int dz = edge == 0 ? -ring : edge == 1 ? along : edge == 2 ? ring : -along;
                 int cx = x + dx;
                 int cz = z + dz;
-                if (!carver.field().lensPossible(seed, cx, cz)) {
-                    continue;
-                }
-                Column column = carver.column(seed, probe, cx, cz, 0, false);
-                if (carver.field().profile(seed, cx, cz, column).filter(Profile::lens).isPresent()) {
+                if (lens(carver, seed, probe, cx, cz)) {
                     return Optional.of(new BlockPos(cx, 0, cz));
                 }
             }
         }
         return Optional.empty();
+    }
+
+    /**
+     * Finds a bauxite lens near a position, not always the nearest one: looks at one area of 128 blocks after the
+     * other and only closer where its middle is tropical.
+     *
+     * @param carver the laterite carver with its field and plateau rules
+     * @param seed world seed
+     * @param probe reader for the original terrain and biomes
+     * @param x world X of the centre
+     * @param z world Z of the centre
+     * @param radius search limit in blocks
+     * @return a lens column, Y has no meaning; empty if none was found or the bauxite ore is switched off
+     */
+    static Optional<BlockPos> bauxiteNearby(LateriteCarver carver, long seed, TerrainProbe probe, int x, int z,
+            int radius) {
+        if (!carver.oreOn("bauxite")) {
+            return Optional.empty();
+        }
+        int middle = CellSearch.CELL / 2;
+        return CellSearch.nearest(x, z, radius,
+                (minX, minZ) -> carver.field().present(seed, minX + CellSearch.CELL, minZ + CellSearch.CELL)
+                        && Plateau.tropical(probe, minX + CellSearch.CELL, minZ + CellSearch.CELL),
+                (minX, minZ) -> carver.plateauAt(seed, probe, minX + middle, minZ + middle)
+                        ? CellSearch.scan(minX, minZ, STEP, (cx, cz) -> lens(carver, seed, probe, cx, cz))
+                        : Optional.empty());
+    }
+
+    /**
+     * Tells whether a column lies in a bauxite lens.
+     *
+     * @param carver the laterite carver with its field and plateau rules
+     * @param seed world seed
+     * @param probe reader for the original terrain and biomes
+     * @param x world X
+     * @param z world Z
+     * @return true if the profile of the column holds a lens
+     */
+    private static boolean lens(LateriteCarver carver, long seed, TerrainProbe probe, int x, int z) {
+        return carver.field().lensPossible(seed, x, z) && carver.field().profile(seed, x, z,
+                carver.column(seed, probe, x, z, 0, false)).filter(Profile::lens).isPresent();
     }
 
     /**

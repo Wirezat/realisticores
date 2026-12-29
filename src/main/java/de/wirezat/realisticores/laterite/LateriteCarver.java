@@ -83,6 +83,19 @@ public final class LateriteCarver {
     }
 
     /**
+     * Tells whether a column is flat high tropical ground.
+     *
+     * @param seed world seed
+     * @param probe reader for the original terrain and biomes
+     * @param x world X
+     * @param z world Z
+     * @return true if the column counts as plateau
+     */
+    boolean plateauAt(long seed, TerrainProbe probe, int x, int z) {
+        return Plateau.tropical(probe, x, z) && plateau.flat(seed, probe, x, z);
+    }
+
+    /**
      * Builds the field rule's view of a column from the original terrain.
      *
      * @param seed world seed
