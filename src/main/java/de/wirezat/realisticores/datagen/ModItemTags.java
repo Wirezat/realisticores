@@ -82,6 +82,7 @@ final class ModItemTags extends ItemTagsProvider {
         tag(ItemTags.MINING_ENCHANTABLE).addTag(PANS);
         tag(ItemTags.MINING_LOOT_ENCHANTABLE).addTag(PANS);
         tag(ItemTags.VANISHING_ENCHANTABLE).addTag(PANS);
+        tag(ItemTags.DURABILITY_ENCHANTABLE).addTag(PANS);
     }
 
     /** Lists every ore and raw material of the mod that a foreign cooking recipe could take over a common tag. */

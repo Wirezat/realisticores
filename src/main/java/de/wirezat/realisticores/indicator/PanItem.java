@@ -35,6 +35,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -54,14 +56,13 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 
 /** The pan: washes sediment, measures its indicator grains and collects them. */
-public class PanItem extends Item {
+public class PanItem extends TieredItem {
     public static final int CAPACITY = 1000;
     static final int WASH_COST = 100;
 
-    private static final int USE_TICKS = 60;
-    private static final int EFFICIENCY_TICKS = 10;
-    private static final int MIN_USE_TICKS = 10;
-    private static final int ENCHANTABILITY = 14;
+    private static final double WASH_WORK = 360.0;
+    private static final double EFFICIENCY_SHARE = 1.0 / 6.0;
+    private static final int MIN_WASH_TICKS = 10;
     private static final double TRAIL_SPACING = 2.5;
     private static final int SPLASH_INTERVAL = 6;
     private static final int CHIME_DELAY_MILLIS = 400;
@@ -69,12 +70,25 @@ public class PanItem extends Item {
     private static final float CHIME_VOLUME = 5.0F;
 
     /**
-     * Creates the pan.
+     * Creates a pan.
      *
+     * @param tier tool tier that sets durability, washing speed, enchantability and repair material
      * @param properties item properties
      */
-    public PanItem(Properties properties) {
-        super(properties);
+    public PanItem(Tier tier, Properties properties) {
+        super(tier, properties);
+    }
+
+    /**
+     * Gives how long one wash takes.
+     *
+     * @param tier tool tier of the pan
+     * @param efficiency efficiency level, 0 without it
+     * @return duration in ticks, at least half a second
+     */
+    static int washTicks(Tier tier, int efficiency) {
+        double ticks = WASH_WORK / tier.getSpeed() * (1.0 - EFFICIENCY_SHARE * efficiency);
+        return Math.max(MIN_WASH_TICKS, (int) Math.round(ticks));
     }
 
     /**
@@ -147,6 +161,7 @@ public class PanItem extends Item {
 
     /**
      * Pours water from a container into a pan. A container that only gives its whole content loses the surplus.
+     * Another pan gives nothing.
      *
      * @param pan the pan to fill
      * @param source a single fluid container, for example a water bucket
@@ -155,7 +170,7 @@ public class PanItem extends Item {
     static ItemStack pour(ItemStack pan, ItemStack source) {
         IFluidHandlerItem handler = source.getCapability(Capabilities.FluidHandler.ITEM);
         int missing = CAPACITY - water(pan);
-        if (handler == null || source.getCount() != 1 || missing == 0) {
+        if (handler == null || source.getItem() instanceof PanItem || source.getCount() != 1 || missing == 0) {
             return ItemStack.EMPTY;
         }
         FluidStack poured = handler.drain(new FluidStack(Fluids.WATER, missing), FluidAction.EXECUTE);
@@ -182,7 +197,7 @@ public class PanItem extends Item {
      */
     private static boolean pour(ItemStack pan, ItemStack source, Slot slot, ClickAction action, Player player,
             Predicate<ItemStack> replaceSource) {
-        if (action != ClickAction.SECONDARY || source.is(pan.getItem()) || !slot.allowModification(player)) {
+        if (action != ClickAction.SECONDARY || !slot.allowModification(player)) {
             return false;
         }
         ItemStack container = pour(pan, source.copy());
@@ -259,18 +274,7 @@ public class PanItem extends Item {
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity entity) {
-        int efficiency = PanEnchantments.level(entity.level(), Enchantments.EFFICIENCY, stack);
-        return Math.max(MIN_USE_TICKS, USE_TICKS - EFFICIENCY_TICKS * efficiency);
-    }
-
-    @Override
-    public boolean isEnchantable(ItemStack stack) {
-        return true;
-    }
-
-    @Override
-    public int getEnchantmentValue(ItemStack stack) {
-        return ENCHANTABILITY;
+        return washTicks(getTier(), PanEnchantments.level(entity.level(), Enchantments.EFFICIENCY, stack));
     }
 
     @Override
@@ -325,12 +329,12 @@ public class PanItem extends Item {
         stack.remove(ModPan.LOOK);
         setWater(stack, water(stack) - WASH_COST);
         if (washed.is(ModBlocks.HEAVY_MINERAL_SAND.get())) {
-            washHeavyMineralSand(server, player, pos, washed);
+            washHeavyMineralSand(server, player, pos, washed, stack);
             return stack;
         }
         Optional<Indicator> placer = PlacerYield.of(washed);
         if (placer.isPresent()) {
-            washPlacer(server, player, pos, washed, placer.get());
+            washPlacer(server, player, pos, washed, placer.get(), stack);
             return stack;
         }
         PanYield.measure(server, pos)
@@ -364,9 +368,10 @@ public class PanItem extends Item {
      * @param pos the placer block
      * @param state the placer block state
      * @param mineral indicator of the heavy mineral with its placer data
+     * @param pan the used pan
      */
     private static void washPlacer(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state,
-            Indicator mineral) {
+            Indicator mineral, ItemStack pan) {
         if (CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos, state)
                 .isCanceled()) {
             return;
@@ -376,6 +381,7 @@ public class PanItem extends Item {
         give(player, Indicators.item(mineral), count);
         give(player, Placers.host(state.getBlock()).orElseThrow().asItem(), 1);
         playChime(player, mineral.pitch());
+        wear(level, player, pan);
     }
 
     /**
@@ -385,8 +391,10 @@ public class PanItem extends Item {
      * @param player the washing player
      * @param pos the heavy mineral sand
      * @param state its block state
+     * @param pan the used pan
      */
-    private static void washHeavyMineralSand(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state) {
+    private static void washHeavyMineralSand(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state,
+            ItemStack pan) {
         if (CommonHooks.fireBlockBreak(level, player.gameMode.getGameModeForPlayer(), player, pos, state)
                 .isCanceled()) {
             return;
@@ -399,11 +407,12 @@ public class PanItem extends Item {
         if (!found.isEmpty()) {
             playChime(player, 1.0F);
         }
+        wear(level, player, pan);
     }
 
     /**
      * Finishes a wash on the server thread: breaks the block, adds the grains to the pan, hands out full items and
-     * plays the feedback.
+     * plays the feedback. The pan wears last.
      *
      * @param level the world
      * @param player the player
@@ -449,6 +458,19 @@ public class PanItem extends Item {
             TrailEffects.start(player, level, result.source().guide(pos.getX() + 0.5, pos.getZ() + 0.5, reach,
                     TRAIL_SPACING));
         }
+        wear(level, player, pan);
+    }
+
+    /**
+     * Takes one point of durability from a pan and plays the break sound if that was the last one.
+     *
+     * @param level the world
+     * @param player the washing player
+     * @param pan the used pan
+     */
+    private static void wear(ServerLevel level, ServerPlayer player, ItemStack pan) {
+        pan.hurtAndBreak(1, level, player, broken -> level.playSound(null, player.blockPosition(),
+                SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.8F, 1.0F));
     }
 
     /**

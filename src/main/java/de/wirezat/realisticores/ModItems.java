@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.function.Function;
 import net.minecraft.world.item.FlintAndSteelItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Tiers;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -104,8 +105,8 @@ public final class ModItems {
     public static final DeferredItem<Item> PORPHYRY_MAP = ITEMS.register("porphyry_map",
             () -> new TrailMapItem(new Item.Properties().stacksTo(1), MapTargets::porphyry,
                     "item.realisticores.porphyry_map.filled"));
-    public static final DeferredItem<Item> IRON_PAN = ITEMS.register("iron_pan",
-            () -> new PanItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<PanItem> IRON_PAN = ITEMS.register("iron_pan",
+            () -> new PanItem(Tiers.IRON, new Item.Properties()));
     public static final DeferredItem<Item> SLAG = ITEMS.registerSimpleItem("slag");
     public static final DeferredItem<Item> IRON_BLOOM = ITEMS.registerSimpleItem("iron_bloom");
     public static final DeferredItem<Item> ROASTED_CHALCOCITE = ITEMS.registerSimpleItem("roasted_chalcocite");
