@@ -142,6 +142,15 @@ public final class Kimberlite {
     }
 
     /**
+     * Gives the trails of the pipes.
+     *
+     * @return the trail cache
+     */
+    public static Plumes<Pipe> plumes() {
+        return state().plumes();
+    }
+
+    /**
      * Picks a trail point for a map on the trail pool: where the strongest trail has diamonds and no pipe is near,
      * else closer to a pipe, else on any trail.
      *

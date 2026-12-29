@@ -2,12 +2,17 @@ package de.wirezat.realisticores.indicator;
 
 import de.wirezat.realisticores.worldgen.Memo;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ForkJoinPool;
 import java.util.function.Predicate;
+import java.util.function.ToDoubleFunction;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 /**
  * The traced indicator trails of one deposit kind, traced on demand on a thread pool shared by all kinds.
@@ -19,6 +24,7 @@ public final class Plumes<S extends TrailSource> {
             new ForkJoinPool(Math.max(1, Runtime.getRuntime().availableProcessors() / 2));
     private static final int SPOT_SEARCH_MARGIN = 300;
     private static final int CACHE_LIMIT = 4096;
+    private static final int MAX_TRIES = 32;
     private static final double[] SPOT_DISTANCES = {250.0, 150.0};
 
     private final PlumeParams params;
@@ -113,6 +119,108 @@ public final class Plumes<S extends TrailSource> {
             }
             return any;
         }, TRACERS);
+    }
+
+    /**
+     * Picks a trail point for a map on the trail pool, from the nearest deposit whose trail has one on
+     * land, else from the nearest deposit.
+     *
+     * @param seed world seed
+     * @param probe terrain and climate source, read from the pool's threads
+     * @param seaLevel Y of the sea surface
+     * @param x world X the search starts from
+     * @param z world Z the search starts from
+     * @param limit search radius in blocks
+     * @param pick random number that selects one of the suitable points
+     * @return future of the point, empty if no deposit lies within the radius
+     */
+    public CompletableFuture<Optional<Plume.Spot>> mapSpotNear(long seed, TerrainProbe probe, int seaLevel, int x,
+            int z, int limit, int pick) {
+        return firstMapSpot(seed, probe, seaLevel, nearestFirst(finder, source -> Math.hypot(source.x() - x,
+                source.z() - z), areaSize, seed, probe, x, z, limit), pick);
+    }
+
+    /**
+     * Picks a trail point for a map on the trail pool, from the first deposit whose trail has one on land,
+     * else from the first deposit.
+     *
+     * @param seed world seed
+     * @param probe terrain and climate source, read from the pool's threads
+     * @param seaLevel Y of the sea surface
+     * @param sources deposits in the order to try them, read one by one on the pool
+     * @param pick random number that selects one of the suitable points
+     * @return future of the point, empty without deposits
+     */
+    public CompletableFuture<Optional<Plume.Spot>> firstMapSpot(long seed, TerrainProbe probe, int seaLevel,
+            Stream<S> sources, int pick) {
+        return CompletableFuture.supplyAsync(() -> {
+            List<S> tried = new ArrayList<>();
+            return sources.limit(MAX_TRIES).peek(tried::add)
+                    .flatMap(source -> spot(seed, source, probe, seaLevel, pick).stream()).findFirst()
+                    .or(() -> tried.stream().findFirst().map(source -> spotAtSea(seed, source, probe, seaLevel, pick)));
+        }, TRACERS);
+    }
+
+    /**
+     * Lists what lies around a position from near to far, looking further only when more is asked for.
+     *
+     * @param finder lists what lies in an area
+     * @param distance distance to the position in blocks
+     * @param step radius looked through first, doubled each time
+     * @param seed world seed
+     * @param probe terrain and climate source
+     * @param x world X of the position
+     * @param z world Z of the position
+     * @param limit search radius in blocks
+     * @param <T> what is listed
+     * @return each one within the radius once
+     */
+    public static <T> Stream<T> nearestFirst(Finder<T> finder, ToDoubleFunction<T> distance, int step, long seed,
+            TerrainProbe probe, int x, int z, int limit) {
+        return IntStream.iterate(step, radius -> radius < 2 * limit, radius -> 2 * radius)
+                .map(radius -> Math.min(radius, limit)).boxed()
+                .flatMap(r -> finder.near(seed, probe, x - r, z - r, x + r, z + r).stream()
+                        .filter(found -> distance.applyAsDouble(found) <= r)
+                        .sorted(Comparator.comparingDouble(distance)))
+                .distinct();
+    }
+
+    /**
+     * Picks a trail point of one deposit on the calling thread, away from every deposit if possible.
+     *
+     * @param seed world seed
+     * @param source the deposit
+     * @param probe terrain and climate source
+     * @param seaLevel Y of the sea surface
+     * @param pick random number that selects one of the suitable points
+     * @return the point, empty if its trail has none
+     */
+    private Optional<Plume.Spot> spot(long seed, S source, TerrainProbe probe, int seaLevel, int pick) {
+        PlumePath<S> path = path(seed, source, probe, seaLevel);
+        List<S> around = sourcesAround(seed, probe, path);
+        return Arrays.stream(SPOT_DISTANCES)
+                .mapToObj(distance -> Plume.mapSpots(path, around, distance, probe, seaLevel, params))
+                .filter(spots -> !spots.isEmpty()).findFirst()
+                .map(spots -> spots.get(Math.floorMod(pick, spots.size())));
+    }
+
+    /**
+     * Picks a trail point of one deposit even if it lies under water.
+     *
+     * @param seed world seed
+     * @param source the deposit
+     * @param probe terrain and climate source
+     * @param seaLevel Y of the sea surface
+     * @param pick random number that selects one of the suitable points
+     * @return a point rich in grains, or the end of the trail if there is none
+     */
+    private Plume.Spot spotAtSea(long seed, S source, TerrainProbe probe, int seaLevel, int pick) {
+        PlumePath<S> path = path(seed, source, probe, seaLevel);
+        List<Plume.Spot> spots = Plume.mapSpots(path, List.of(source), SPOT_DISTANCES[SPOT_DISTANCES.length - 1],
+                probe, Integer.MIN_VALUE + 1, params);
+        int end = path.xs().length - 1;
+        return spots.isEmpty() ? new Plume.Spot(path.xs()[end], path.zs()[end])
+                : spots.get(Math.floorMod(pick, spots.size()));
     }
 
     /**

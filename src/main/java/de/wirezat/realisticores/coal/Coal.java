@@ -7,11 +7,16 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.RandomSource;
 
 /** Shared generator objects of coal basin generation, rebuilt whenever the config changes. */
 public final class Coal {
     private static final int MAX_CANDIDATES = 300;
     private static final int CACHE_LIMIT = 4096;
+    private static final double RIM = 0.95;
+    private static final int RIM_STEP = 8;
+    private static final int RIM_DIRECTIONS = 16;
 
     private static volatile State state;
 
@@ -121,12 +126,70 @@ public final class Coal {
     public static Optional<ResolvedBasin> nearest(long seed, TerrainProbe probe, BasinType type, int x, int z,
             int radius) {
         State current = state();
-        Stream<Basin> candidates = current.generator()
-                .basinsNear(seed, x - radius, z - radius, x + radius, z + radius).stream()
+        Stream<Basin> candidates = byDistance(current, seed, x, z, radius)
                 .filter(basin -> type == BasinType.FOLDED || basin.rolledType() == type)
-                .sorted(Comparator.comparingDouble(basin -> Math.hypot(basin.x() - x, basin.z() - z)))
                 .limit(MAX_CANDIDATES);
         return resolved(current, probe, candidates).filter(basin -> basin.type() == type).findFirst();
+    }
+
+    /**
+     * Finds a point on the rim of the nearest basin of any type, on land if one of the tried directions has land.
+     *
+     * @param seed world seed
+     * @param probe terrain source
+     * @param x world X
+     * @param z world Z
+     * @param radius search limit in blocks
+     * @param random source of the directions
+     * @return the rim point, Y has no meaning; empty if no basin is among the nearest candidates
+     */
+    public static Optional<BlockPos> nearestRim(long seed, TerrainProbe probe, int x, int z, int radius,
+            RandomSource random) {
+        State current = state();
+        return resolved(current, probe, byDistance(current, seed, x, z, radius).limit(MAX_CANDIDATES)).findFirst()
+                .map(found -> rim(found.basin(), current.params().basin(), probe, random));
+    }
+
+    /**
+     * Walks outwards from the centre of a basin to its rim, in up to 16 random directions until the rim is on land.
+     *
+     * @param basin the basin
+     * @param params outline settings
+     * @param probe terrain source
+     * @param random source of the directions
+     * @return the first rim point on land, or the last one tried
+     */
+    private static BlockPos rim(Basin basin, CoalParams.BasinParams params, TerrainProbe probe,
+            RandomSource random) {
+        BlockPos rim = BlockPos.ZERO;
+        for (int i = 0; i < RIM_DIRECTIONS; i++) {
+            double angle = random.nextDouble() * 2.0 * Math.PI;
+            int distance = 0;
+            do {
+                distance += RIM_STEP;
+                rim = BlockPos.containing(basin.x() + Math.cos(angle) * distance, 0,
+                        basin.z() + Math.sin(angle) * distance);
+            } while (basin.edgeDistance(rim.getX(), rim.getZ(), params) < RIM);
+            if (probe.land(rim.getX(), rim.getZ())) {
+                break;
+            }
+        }
+        return rim;
+    }
+
+    /**
+     * Lists the basins around a position from near to far.
+     *
+     * @param current current state
+     * @param seed world seed
+     * @param x world X
+     * @param z world Z
+     * @param radius search limit in blocks
+     * @return the basins, not yet measured
+     */
+    private static Stream<Basin> byDistance(State current, long seed, int x, int z, int radius) {
+        return current.generator().basinsNear(seed, x - radius, z - radius, x + radius, z + radius).stream()
+                .sorted(Comparator.comparingDouble(basin -> Math.hypot(basin.x() - x, basin.z() - z)));
     }
 
     /**

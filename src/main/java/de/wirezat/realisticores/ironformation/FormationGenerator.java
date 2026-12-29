@@ -197,7 +197,18 @@ public final class FormationGenerator {
      */
     public List<TrailPoint> trailPointsNear(long seed, TerrainProbe probe, int minX, int minZ, int maxX, int maxZ) {
         return formationsNear(seed, probe, minX, minZ, maxX, maxZ).stream()
-                .flatMap(formation -> points.get(formation, key -> trailPoints(key, probe)).stream()).toList();
+                .flatMap(formation -> knownTrailPoints(formation, probe).stream()).toList();
+    }
+
+    /**
+     * Gives the pan trail sources of a formation, measuring them on first use.
+     *
+     * @param formation the formation
+     * @param probe reader for the original terrain
+     * @return its trail sources
+     */
+    public List<TrailPoint> knownTrailPoints(Formation formation, TerrainProbe probe) {
+        return points.get(formation, key -> trailPoints(key, probe));
     }
 
     /**

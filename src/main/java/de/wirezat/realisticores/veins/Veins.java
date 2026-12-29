@@ -69,6 +69,15 @@ public final class Veins {
     }
 
     /**
+     * Gives the trails of the districts.
+     *
+     * @return the trail cache
+     */
+    public static Plumes<District> plumes() {
+        return state().plumes();
+    }
+
+    /**
      * Collects the indicator trails of the districts that can reach an area, tracing missing ones in the background.
      *
      * @param seed world seed

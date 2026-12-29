@@ -59,7 +59,7 @@ public final class LeyLineDeposit implements DepositType {
      *
      * @return true if the impact crater deposit is active
      */
-    private static boolean craters() {
+    public static boolean craters() {
         return OreConfig.resolved().active(ImpactCrater.ID);
     }
 }

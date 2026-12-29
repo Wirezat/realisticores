@@ -1,13 +1,16 @@
 package de.wirezat.realisticores.indicator;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.worldgen.Climate;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
+import de.wirezat.realisticores.worldgen.TestBiomes;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
+import net.minecraft.world.level.biome.Biomes;
 import org.junit.jupiter.api.Test;
 
 class PlumesTest {
@@ -65,5 +68,18 @@ class PlumesTest {
         first.join();
         second.join();
         assertEquals(once, heights.get());
+    }
+
+    @Test
+    void mapLeadsToTheNearestDepositWithATrailOnLandElseToTheNearest() {
+        TerrainProbe coast = TestBiomes.probe(63, (x, z) -> x < 2000 ? 40 : 100 + x / 100, (x, z) -> Biomes.PLAINS);
+        List<Source> sources = List.of(new Source(9000, 0, 10.0), new Source(5000, 0, 10.0), SOURCE);
+        Plumes<Source> plumes = new Plumes<>(PARAMS, 1000, (seed, probe, minX, minZ, maxX, maxZ) -> sources.stream()
+                .filter(s -> s.x() >= minX && s.x() <= maxX && s.z() >= minZ && s.z() <= maxZ).toList());
+        Plume.Spot spot = plumes.mapSpotNear(1L, coast, 63, 0, 0, 20000, 7).join().orElseThrow();
+        assertTrue(Math.hypot(spot.x() - 5000, spot.z()) < 1000);
+        Plume.Spot atSea = plumes.mapSpotNear(1L, coast, 63, 0, 0, 3000, 7).join().orElseThrow();
+        assertTrue(Math.hypot(atSea.x(), atSea.z()) < 1000);
+        assertTrue(plumes.mapSpotNear(1L, coast, 63, 0, 50000, 3000, 7).join().isEmpty());
     }
 }

@@ -64,4 +64,15 @@ public interface TerrainProbe {
     default Optional<Holder<Biome>> biome(int x, int y, int z) {
         return Optional.empty();
     }
+
+    /**
+     * Tells whether a column lies above the water or right at its edge.
+     *
+     * @param x world X
+     * @param z world Z
+     * @return true if the terrain reaches the block below sea level or higher
+     */
+    default boolean land(int x, int z) {
+        return terrainHeight(x, z) >= seaLevel() - 1;
+    }
 }

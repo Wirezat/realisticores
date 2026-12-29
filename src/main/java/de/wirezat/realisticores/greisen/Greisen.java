@@ -66,6 +66,15 @@ public final class Greisen {
     }
 
     /**
+     * Gives the trails of the domes.
+     *
+     * @return the trail cache
+     */
+    public static Plumes<Dome> plumes() {
+        return state().plumes();
+    }
+
+    /**
      * Collects the indicator trails of the domes that can reach an area, tracing missing ones in the background.
      *
      * @param seed world seed

@@ -1,12 +1,10 @@
 package de.wirezat.realisticores.porphyry;
 
-import de.wirezat.realisticores.indicator.Plume;
 import de.wirezat.realisticores.indicator.PlumePath;
 import de.wirezat.realisticores.indicator.Plumes;
 import de.wirezat.realisticores.worldgen.Memo;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 /** Shared generator objects of porphyry copper generation, rebuilt whenever the config changes. */
@@ -93,18 +91,12 @@ public final class Porphyry {
     }
 
     /**
-     * Picks a trail point for a map on the trail pool, away from every deposit if possible.
+     * Gives the trails of the deposits.
      *
-     * @param seed world seed
-     * @param probe terrain and climate source, read from the pool's threads
-     * @param seaLevel Y of the sea surface
-     * @param bodies deposits to try, in this order
-     * @param pick random number that selects one of the suitable points
-     * @return future of the point, empty if no trail has one
+     * @return the trail cache
      */
-    public static CompletableFuture<Optional<Plume.Spot>> mapSpot(long seed, TerrainProbe probe, int seaLevel,
-            List<Body> bodies, int pick) {
-        return state().plumes().mapSpot(seed, probe, seaLevel, bodies, pick, body -> true);
+    public static Plumes<Body> plumes() {
+        return state().plumes();
     }
 
     /**

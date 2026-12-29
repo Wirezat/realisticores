@@ -422,4 +422,23 @@ class LeyCarverTest {
         }
         assertTrue(band > 0);
     }
+
+    @Test
+    void linePointLiesOnALineOnLandAndAwayFromTheCrater() {
+        LeyCarver carver = carver(mod -> true);
+        int x = CRATER.x() + 50;
+        int z = CRATER.z();
+        BlockPos nearest = carver.nearestLinePoint(SEED, LAND, x, z, 40000).orElseThrow();
+        TerrainProbe lake = TestBiomes.probe(63, (px, pz) ->
+                Math.hypot(px - nearest.getX(), pz - nearest.getZ()) < 1000 ? 50 : GROUND, (px, pz) -> Biomes.PLAINS);
+        TerrainProbe flooded = TestBiomes.probe(63, (px, pz) -> 50, (px, pz) -> Biomes.PLAINS);
+        BlockPos ashore = carver.nearestLinePoint(SEED, lake, x, z, 40000).orElseThrow();
+        assertTrue(lake.land(ashore.getX(), ashore.getZ()));
+        assertEquals(nearest, carver.nearestLinePoint(SEED, flooded, x, z, 40000).orElseThrow());
+        List<LeyLine> lines = LAYOUT.near(SEED, x, z, 40000, impact -> true);
+        for (BlockPos pos : List.of(nearest, ashore)) {
+            assertTrue(Math.hypot(pos.getX() - CRATER.x(), pos.getZ() - CRATER.z()) >= 499.0);
+            assertTrue(lines.stream().anyMatch(line -> LeyShape.distance(line, pos.getX(), pos.getZ()) < 1.0));
+        }
+    }
 }

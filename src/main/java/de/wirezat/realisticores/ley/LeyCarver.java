@@ -17,6 +17,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.ChunkPos;
@@ -31,6 +33,8 @@ public final class LeyCarver {
     private static final int CHUNK_REACH = 12;
     private static final double ENRICH_RADIUS = 16.0;
     private static final int CACHE = 4096;
+    private static final double CRATER_DISTANCE = 500.0;
+    private static final int LAND_STEP = 64;
     private static final double RUNIC_NODE_FACTOR = 3.0;
     private static final String RUNIC = "runic_stone";
     private static final Set<Block> ICE = Set.of(Blocks.PACKED_ICE, Blocks.BLUE_ICE, Blocks.SNOW_BLOCK);
@@ -135,6 +139,87 @@ public final class LeyCarver {
         return layout.nodes(seed, x, z, limit, exists(probe)).stream()
                 .filter(node -> Math.abs(node.x() - x) <= limit && Math.abs(node.z() - z) <= limit)
                 .min(Comparator.comparingDouble(node -> Math.hypot(node.x() - x, node.z() - z)));
+    }
+
+    /**
+     * Finds the nearest point on a ley line away from its crater, moved along the line, then to the next line, until
+     * it lies on land.
+     *
+     * @param seed world seed
+     * @param probe reader for the biomes and the terrain
+     * @param x world X
+     * @param z world Z
+     * @param limit search radius in blocks
+     * @return the point, Y has no meaning; the nearest one if none lies on land; empty if no line comes within the
+     *     radius or none of the deposit's ores is switched on
+     */
+    public Optional<BlockPos> nearestLinePoint(long seed, TerrainProbe probe, int x, int z, int limit) {
+        if (!active) {
+            return Optional.empty();
+        }
+        List<LinePoint> points = layout.near(seed, x, z, limit, exists(probe)).stream()
+                .map(line -> LinePoint.nearest(line, x, z))
+                .filter(point -> point.distanceTo(x, z) <= limit)
+                .sorted(Comparator.comparingDouble(point -> point.distanceTo(x, z))).toList();
+        return points.stream().flatMap(LinePoint::outwards).map(LinePoint::pos)
+                .filter(pos -> probe.land(pos.getX(), pos.getZ())).findFirst()
+                .or(() -> points.stream().findFirst().map(LinePoint::pos));
+    }
+
+    /**
+     * A point on a ley line.
+     *
+     * @param line the line
+     * @param along distance from the crater centre in blocks
+     */
+    private record LinePoint(LeyLine line, double along) {
+        /**
+         * Gives the point of a line nearest to a position, at least 500 blocks from the crater centre.
+         *
+         * @param line the line
+         * @param x world X
+         * @param z world Z
+         * @return the point
+         */
+        private static LinePoint nearest(LeyLine line, int x, int z) {
+            double length = length(line);
+            double along = ((x - line.x0()) * (line.x1() - line.x0()) + (z - line.z0()) * (line.z1() - line.z0()))
+                    / length;
+            return new LinePoint(line, Math.max(CRATER_DISTANCE, Math.min(along, length)));
+        }
+
+        private static double length(LeyLine line) {
+            return Math.hypot(line.x1() - line.x0(), line.z1() - line.z0());
+        }
+
+        private double x() {
+            return line.x0() + (line.x1() - line.x0()) * along / length(line);
+        }
+
+        private double z() {
+            return line.z0() + (line.z1() - line.z0()) * along / length(line);
+        }
+
+        private double distanceTo(int px, int pz) {
+            return Math.hypot(x() - px, z() - pz);
+        }
+
+        private BlockPos pos() {
+            return BlockPos.containing(x(), 0, z());
+        }
+
+        /**
+         * Lists this point and points on both sides of it, from near to far.
+         *
+         * @return points on the line that keep the distance from the crater centre
+         */
+        private Stream<LinePoint> outwards() {
+            double length = length(line);
+            return IntStream.rangeClosed(0, (int) (length / LAND_STEP))
+                    .mapToObj(i -> Stream.of(along + i * LAND_STEP, along - i * LAND_STEP)).flatMap(sides -> sides)
+                    .filter(at -> at >= CRATER_DISTANCE && at <= length)
+                    .map(at -> new LinePoint(line, at));
+        }
     }
 
     /**
