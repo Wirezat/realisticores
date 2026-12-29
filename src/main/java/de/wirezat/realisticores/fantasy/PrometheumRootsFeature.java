@@ -8,6 +8,7 @@ import de.wirezat.realisticores.ore.MineralRoll;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.QuartPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -85,7 +86,7 @@ public class PrometheumRootsFeature extends Feature<NoneFeatureConfiguration> {
      * @param prometheum the prometheum mineral
      * @return true if any block changed
      */
-    private static boolean scan(WorldGenLevel level, ChunkAccess chunk, ActiveMineral prometheum) {
+    static boolean scan(WorldGenLevel level, ChunkAccess chunk, ActiveMineral prometheum) {
         long seed = level.getSeed();
         ChunkPos chunkPos = chunk.getPos();
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -102,7 +103,9 @@ public class PrometheumRootsFeature extends Feature<NoneFeatureConfiguration> {
                         pos.set(chunkPos.getBlockX(lx), baseY + ly, chunkPos.getBlockZ(lz));
                         Optional<BlockState> next = replace(prometheum, seed, section.getBlockState(lx, ly, lz),
                                 pos.getX(), pos.getY(), pos.getZ());
-                        if (next.isPresent() && level.getBiome(pos).is(Biomes.LUSH_CAVES)) {
+                        if (next.isPresent() && chunk.getNoiseBiome(QuartPos.fromBlock(pos.getX()),
+                                QuartPos.fromBlock(pos.getY()), QuartPos.fromBlock(pos.getZ()))
+                                .is(Biomes.LUSH_CAVES)) {
                             placed |= level.setBlock(pos, next.get(), Block.UPDATE_CLIENTS);
                         }
                     }
