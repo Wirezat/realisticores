@@ -21,7 +21,7 @@ public final class DataGenerators {
     }
 
     /**
-     * Adds the generators for loot, recipes, tags, trim materials and models.
+     * Adds the generators for loot, recipes, tags, trim materials, models and sprites.
      *
      * @param event the data gathering event
      */
@@ -44,5 +44,7 @@ public final class DataGenerators {
                 Set.of(RealisticOres.MOD_ID)));
         generator.addProvider(event.includeClient(), new BlockModels(output, event.getExistingFileHelper()));
         generator.addProvider(event.includeClient(), new ItemModels(output, event.getExistingFileHelper()));
+        generator.addProvider(event.includeClient(),
+                new PanSprites(output, event.getLookupProvider(), event.getExistingFileHelper()));
     }
 }

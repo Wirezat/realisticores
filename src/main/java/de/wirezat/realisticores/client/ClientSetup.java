@@ -2,21 +2,19 @@ package de.wirezat.realisticores.client;
 
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
-import de.wirezat.realisticores.indicator.PanItem;
 import de.wirezat.realisticores.indicator.PanTooltip;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
-import net.minecraft.client.renderer.item.ItemProperties;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
-/** Client-only registration of screens, tooltips and item properties. */
+/** Client-only registration of screens, tooltips, colours and pan models. */
 @EventBusSubscriber(modid = RealisticOres.MOD_ID, value = Dist.CLIENT)
 public final class ClientSetup {
     private ClientSetup() {
@@ -64,14 +62,13 @@ public final class ClientSetup {
     }
 
     /**
-     * Registers the item property that switches a pan's model while it holds water.
+     * Replaces the models of the pans with models that show their content.
      *
-     * @param event the client setup event
+     * @param event the model baking event
      */
     @SubscribeEvent
-    public static void onClientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> ModItems.PANS.forEach(pan -> ItemProperties.register(pan.get(),
-                ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "water"),
-                (stack, level, entity, seed) -> PanItem.water(stack) > 0 ? 1.0F : 0.0F)));
+    public static void wrapPanModels(ModelEvent.ModifyBakingResult event) {
+        ModItems.PANS.forEach(pan -> event.getModels().computeIfPresent(ModelResourceLocation.inventory(pan.getId()),
+                (id, model) -> new PanModel(model, event.getTextureGetter())));
     }
 }

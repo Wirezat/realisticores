@@ -32,9 +32,6 @@ final class ItemModels extends ItemModelProvider {
                 ModItems.ROASTED_CHALCOPYRITE, ModItems.ROASTED_LIMONITE, ModItems.ROASTED_SIDERITE,
                 ModItems.ROASTED_GALENA, ModItems.ROASTED_SPHALERITE, ModItems.ROASTED_PENTLANDITE,
                 ModItems.ROASTED_COBALTITE).forEach(item -> basicItem(item.get()));
-        ModItems.PANS.forEach(pan -> basicItem(pan.get()).override()
-                .predicate(modLoc("water"), 1.0F)
-                .model(basicItem(pan.getId().withSuffix("_water")))
-                .end());
+        ModItems.PANS.forEach(pan -> basicItem(pan.get()));
     }
 }
