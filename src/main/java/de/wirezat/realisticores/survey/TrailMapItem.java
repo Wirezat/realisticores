@@ -1,9 +1,11 @@
 package de.wirezat.realisticores.survey;
 
+import de.wirezat.realisticores.ModMapDecorations;
 import de.wirezat.realisticores.indicator.Plume;
 import de.wirezat.realisticores.worldgen.LevelTerrainProbe;
 import de.wirezat.realisticores.worldgen.Surveys;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.Util;
@@ -28,24 +30,27 @@ import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 
-/** An empty survey map: when used it turns into a map to a point on the indicator trail of a nearby deposit. */
+/** An empty survey map: when used it turns into a map that marks the first sign of a nearby deposit. */
 public class TrailMapItem extends Item {
     private static final int MAX_WAIT_TICKS = 1200;
-    private static final byte MAP_SCALE = 4;
+    private static final byte CROSS_SCALE = 4;
+    private static final byte RING_SCALE = 3;
 
     private final Target target;
+    private final boolean ring;
+    private final byte scale;
     private final String filledName;
 
-    /** Finds the trail point a map marks. */
+    /** Finds the point a map marks: the cross or the centre of the ring. */
     @FunctionalInterface
     public interface Target {
         /**
-         * Looks for a trail point near a player, called on the server thread.
+         * Looks for the point near a player, called on the server thread.
          *
          * @param level the overworld
          * @param probe reader for the original terrain
          * @param player the player who uses the map
-         * @return future of the point, empty if no deposit or trail was found
+         * @return future of the point, empty if no deposit was found
          */
         CompletableFuture<Optional<Plume.Spot>> find(ServerLevel level, TerrainProbe probe, Player player);
     }
@@ -54,12 +59,15 @@ public class TrailMapItem extends Item {
      * Creates the map item.
      *
      * @param properties item properties
-     * @param target finds the trail point
+     * @param target finds the marked point
+     * @param ring true to draw a ring around the point, false to draw a cross on it
      * @param filledName translation key of the filled map's name
      */
-    public TrailMapItem(Properties properties, Target target, String filledName) {
+    public TrailMapItem(Properties properties, Target target, boolean ring, String filledName) {
         super(properties);
         this.target = target;
+        this.ring = ring;
+        this.scale = ring ? RING_SCALE : CROSS_SCALE;
         this.filledName = filledName;
     }
 
@@ -94,29 +102,30 @@ public class TrailMapItem extends Item {
     }
 
     /**
-     * Prepares the map of a trail point in the background.
+     * Prepares the map of a point in the background.
      *
      * @param level the world
-     * @param spot the trail point
+     * @param spot the marked point
      * @return the rounded point and the water outlines around it
      */
-    private static Survey survey(ServerLevel level, Plume.Spot spot) {
+    private Survey survey(ServerLevel level, Plume.Spot spot) {
         int x = (int) Math.round(spot.x());
         int z = (int) Math.round(spot.z());
-        int blocksPerPixel = 1 << MAP_SCALE;
+        int blocksPerPixel = 1 << scale;
         int halfSize = BiomePreview.SIZE / 2 * blocksPerPixel;
         return new Survey(x, z,
-                BiomePreview.colors(level, snap(x) - halfSize, snap(z) - halfSize, blocksPerPixel));
+                BiomePreview.colors(level, snap(x, scale) - halfSize, snap(z, scale) - halfSize, blocksPerPixel));
     }
 
     /**
      * Rounds a coordinate down to a whole map pixel.
      *
      * @param block world coordinate
+     * @param scale map scale, the power of two of the blocks per pixel
      * @return the coordinate of the pixel corner
      */
-    private static int snap(int block) {
-        int blocksPerPixel = 1 << MAP_SCALE;
+    private static int snap(int block, byte scale) {
+        int blocksPerPixel = 1 << scale;
         return Math.floorDiv(block, blocksPerPixel) * blocksPerPixel;
     }
 
@@ -159,27 +168,28 @@ public class TrailMapItem extends Item {
      *
      * @param x world X of the centre
      * @param z world Z of the centre
+     * @param scale map scale, the power of two of the blocks per pixel
      * @param registries registries used to read and write the map data
      * @return unlocked map data that tracks the player at any distance
      */
-    static MapItemSavedData mapData(int x, int z, HolderLookup.Provider registries) {
-        CompoundTag tag = MapItemSavedData.createFresh(x, z, MAP_SCALE, true, true, Level.OVERWORLD)
+    static MapItemSavedData mapData(int x, int z, byte scale, HolderLookup.Provider registries) {
+        CompoundTag tag = MapItemSavedData.createFresh(x, z, scale, true, true, Level.OVERWORLD)
                 .save(new CompoundTag(), registries);
-        tag.putInt("xCenter", snap(x));
-        tag.putInt("zCenter", snap(z));
+        tag.putInt("xCenter", snap(x, scale));
+        tag.putInt("zCenter", snap(z, scale));
         return MapItemSavedData.load(tag, registries);
     }
 
     /**
-     * Builds a map whose cross marks a point on an indicator trail. The map follows the player at any distance, so
-     * the player marker on the map edge shows the direction to the cross.
+     * Builds a map with a cross on a point or a ring around it. The map follows the player at any distance, so the
+     * player marker on the map edge shows the direction to the point.
      *
      * @param level the world
      * @param survey the marked point and the water outlines around it
      * @return a filled map that fills in as the player explores it
      */
     private ItemStack surveyMap(ServerLevel level, Survey survey) {
-        MapItemSavedData data = mapData(survey.x(), survey.z(), level.registryAccess());
+        MapItemSavedData data = mapData(survey.x(), survey.z(), scale, level.registryAccess());
         for (int i = 0; i < survey.outlines().length; i++) {
             if (survey.outlines()[i] != 0) {
                 data.setColor(i % BiomePreview.SIZE, i / BiomePreview.SIZE, survey.outlines()[i]);
@@ -189,8 +199,16 @@ public class TrailMapItem extends Item {
         level.setMapData(mapId, data);
         ItemStack map = new ItemStack(Items.FILLED_MAP);
         map.set(DataComponents.MAP_ID, mapId);
-        MapItemSavedData.addTargetDecoration(map, new BlockPos(survey.x(), 0, survey.z()), "+",
-                MapDecorationTypes.RED_X);
+        if (ring) {
+            List<Plume.Spot> dots = SearchRing.dots(new Plume.Spot(survey.x(), survey.z()));
+            for (int i = 0; i < dots.size(); i++) {
+                MapItemSavedData.addTargetDecoration(map, BlockPos.containing(dots.get(i).x(), 0, dots.get(i).z()),
+                        "ring" + i, ModMapDecorations.SEARCH_RING);
+            }
+        } else {
+            MapItemSavedData.addTargetDecoration(map, new BlockPos(survey.x(), 0, survey.z()), "+",
+                    MapDecorationTypes.RED_X);
+        }
         map.set(DataComponents.ITEM_NAME, Component.translatable(filledName));
         return map;
     }

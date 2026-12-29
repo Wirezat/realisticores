@@ -102,10 +102,10 @@ public final class ModItems {
     public static final DeferredItem<Item> PYRITE_STRIKER = ITEMS.register("pyrite_striker",
             () -> new FlintAndSteelItem(new Item.Properties().durability(16)));
     public static final DeferredItem<Item> KIMBERLITE_MAP = ITEMS.register("kimberlite_map",
-            () -> new TrailMapItem(new Item.Properties().stacksTo(1), MapTargets::kimberlite,
+            () -> new TrailMapItem(new Item.Properties().stacksTo(1), MapTargets::kimberlite, false,
                     "item.realisticores.kimberlite_map.filled"));
     public static final DeferredItem<Item> PORPHYRY_MAP = ITEMS.register("porphyry_map",
-            () -> new TrailMapItem(new Item.Properties().stacksTo(1), MapTargets::porphyry,
+            () -> new TrailMapItem(new Item.Properties().stacksTo(1), MapTargets::porphyry, false,
                     "item.realisticores.porphyry_map.filled"));
     public static final DeferredItem<PanItem> WOODEN_PAN = ITEMS.register("wooden_pan",
             () -> new PanItem(Tiers.WOOD, new Item.Properties()));
