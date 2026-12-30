@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "body": "realisticores:block/bronze_anvil",
+    "particle": "realisticores:block/bronze_anvil",
+    "top": "realisticores:block/damaged_bronze_anvil_top"
+  }
+}

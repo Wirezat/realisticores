@@ -34,6 +34,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.registries.DeferredItem;
 
 /** JEI plugin: recipes of the press, the smelters and forging, deposits, their trails and info pages. */
@@ -89,7 +90,10 @@ public class PressJeiPlugin implements IModPlugin {
         for (Station station : Station.values()) {
             registration.addRecipeCatalyst(new ItemStack(ModSmelter.block(station)), SmelterCategory.type(station));
         }
-        registration.addRecipeCatalyst(new ItemStack(ModBlocks.BRONZE_ANVIL.get()), RecipeTypes.ANVIL);
+        for (ItemLike anvil : List.of(ModBlocks.BRONZE_ANVIL, ModBlocks.CHIPPED_BRONZE_ANVIL,
+                ModBlocks.DAMAGED_BRONZE_ANVIL)) {
+            registration.addRecipeCatalyst(new ItemStack(anvil), RecipeTypes.ANVIL);
+        }
     }
 
     @Override

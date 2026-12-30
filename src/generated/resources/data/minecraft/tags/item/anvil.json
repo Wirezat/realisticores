@@ -1,5 +1,7 @@
 {
   "values": [
-    "realisticores:bronze_anvil"
+    "realisticores:bronze_anvil",
+    "realisticores:chipped_bronze_anvil",
+    "realisticores:damaged_bronze_anvil"
   ]
 }

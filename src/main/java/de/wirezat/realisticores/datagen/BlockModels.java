@@ -55,10 +55,13 @@ final class BlockModels extends BlockStateProvider {
         });
         smelter(ModBlocks.CRUCIBLE);
         smelter(ModBlocks.SHAFT_FURNACE);
-        horizontalBlock(ModBlocks.BRONZE_ANVIL.get(), models()
-                .withExistingParent("bronze_anvil", mcLoc("block/template_anvil"))
-                .texture("particle", modLoc("block/bronze_anvil")).texture("body", modLoc("block/bronze_anvil"))
-                .texture("top", modLoc("block/bronze_anvil_top")), 0);
+        List.of(ModBlocks.BRONZE_ANVIL, ModBlocks.CHIPPED_BRONZE_ANVIL,
+                ModBlocks.DAMAGED_BRONZE_ANVIL).forEach(anvil -> {
+            String name = anvil.getId().getPath();
+            horizontalBlock(anvil.get(), models().withExistingParent(name, mcLoc("block/template_anvil"))
+                    .texture("particle", modLoc("block/bronze_anvil")).texture("body", modLoc("block/bronze_anvil"))
+                    .texture("top", modLoc("block/" + name + "_top")), 0);
+        });
         ModelFile[] tuber = new ModelFile[PrometheumTuberBlock.MAX_AGE + 1];
         for (int age = 0; age < tuber.length; age++) {
             tuber[age] = models().withExistingParent("prometheum_tuber_stage" + age, mcLoc("block/cross"))

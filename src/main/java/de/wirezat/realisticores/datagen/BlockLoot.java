@@ -56,6 +56,8 @@ final class BlockLoot extends BlockLootSubProvider {
         dropSelf(ModBlocks.CRUCIBLE.get());
         dropSelf(ModBlocks.SHAFT_FURNACE.get());
         dropSelf(ModBlocks.BRONZE_ANVIL.get());
+        dropSelf(ModBlocks.CHIPPED_BRONZE_ANVIL.get());
+        dropSelf(ModBlocks.DAMAGED_BRONZE_ANVIL.get());
         Resources.ROCKS.stream().map(rock -> rock.block().get())
                 .filter(block -> block != ModBlocks.COALY_GRASS_BLOCK.get()
                         && block != ModBlocks.LIGNITIC_GRASS_BLOCK.get() && block != ModBlocks.OCHRE_DIRT.get()

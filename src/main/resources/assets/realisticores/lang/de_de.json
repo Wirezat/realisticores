@@ -581,6 +581,8 @@
   "block.realisticores.crucible": "Tiegel",
   "block.realisticores.shaft_furnace": "Schachtofen",
   "block.realisticores.bronze_anvil": "Bronzeamboss",
+  "block.realisticores.chipped_bronze_anvil": "Angeschlagener Bronzeamboss",
+  "block.realisticores.damaged_bronze_anvil": "Beschädigter Bronzeamboss",
   "gui.realisticores.smelter.time": "%s s",
   "emi.category.realisticores.crucible": "Tiegel",
   "emi.category.realisticores.shaft_furnace": "Schachtofen",

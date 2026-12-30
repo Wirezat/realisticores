@@ -222,6 +222,8 @@
     "realisticores:morkite_cluster",
     "realisticores:crucible",
     "realisticores:shaft_furnace",
-    "realisticores:bronze_anvil"
+    "realisticores:bronze_anvil",
+    "realisticores:chipped_bronze_anvil",
+    "realisticores:damaged_bronze_anvil"
   ]
 }

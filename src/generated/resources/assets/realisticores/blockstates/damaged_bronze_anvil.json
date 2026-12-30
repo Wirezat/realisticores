@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "realisticores:block/damaged_bronze_anvil",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "realisticores:block/damaged_bronze_anvil",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "realisticores:block/damaged_bronze_anvil"
+    },
+    "facing=west": {
+      "model": "realisticores:block/damaged_bronze_anvil",
+      "y": 90
+    }
+  }
+}

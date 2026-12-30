@@ -635,8 +635,9 @@ public final class ModBlocks {
                     .lightLevel(state -> state.getValue(CrystalPressBlock.LIT) ? 13 : 0));
     public static final DeferredBlock<SmelterBlock> CRUCIBLE = smelter("crucible", Station.CRUCIBLE);
     public static final DeferredBlock<SmelterBlock> SHAFT_FURNACE = smelter("shaft_furnace", Station.SHAFT_FURNACE);
-    public static final DeferredBlock<AnvilBlock> BRONZE_ANVIL = withItem("bronze_anvil", AnvilBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.ANVIL).mapColor(MapColor.COLOR_BROWN));
+    public static final DeferredBlock<AnvilBlock> BRONZE_ANVIL = bronzeAnvil("bronze_anvil");
+    public static final DeferredBlock<AnvilBlock> CHIPPED_BRONZE_ANVIL = bronzeAnvil("chipped_bronze_anvil");
+    public static final DeferredBlock<AnvilBlock> DAMAGED_BRONZE_ANVIL = bronzeAnvil("damaged_bronze_anvil");
 
     public static final DeferredBlock<ColoredFallingBlock> GOLD_PLACER_GRAVEL =
             placer("gold_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
@@ -696,6 +697,17 @@ public final class ModBlocks {
         DeferredBlock<B> block = BLOCKS.registerBlock(name, factory, properties);
         BLOCK_ITEMS.add(ITEMS.registerSimpleBlockItem(name, block));
         return block;
+    }
+
+    /**
+     * Registers one wear stage of the bronze anvil with its item.
+     *
+     * @param name registry name
+     * @return the block
+     */
+    private static DeferredBlock<AnvilBlock> bronzeAnvil(String name) {
+        return withItem(name, AnvilBlock::new,
+                BlockBehaviour.Properties.ofFullCopy(Blocks.ANVIL).mapColor(MapColor.COLOR_BROWN));
     }
 
     /**

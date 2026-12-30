@@ -125,7 +125,7 @@ No metal ore of this mod turns into an ingot in the furnace. Ores give nuggets, 
 - **Campfire and smoker.** Roast sulfide ores, limonite and siderite.
 - **Crucible.** Smelts copper, tin, silver, gold and more, and alloys bronze and steel.
 - **Shaft furnace.** Smelts iron ore to iron bloom, and lead, nickel and chalcopyrite.
-- **Bronze anvil.** Forges iron bloom and meteoric iron into iron ingots without experience, as every anvil does, but breaks at the first damage.
+- **Bronze anvil.** Forges iron bloom and meteoric iron into iron ingots without experience, as every anvil does, and wears down in the same stages as a vanilla anvil.
 
 Copper comes first, then tin, bronze and iron. All recipes are in the [guide](guide/metals.md).
 

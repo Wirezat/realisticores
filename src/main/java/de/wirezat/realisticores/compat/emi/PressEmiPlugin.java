@@ -14,9 +14,11 @@ import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.stack.EmiStack;
+import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.ItemLike;
 
 /** EMI plugin of the crystal press, the smelters and forging. */
 @EmiEntrypoint
@@ -37,8 +39,10 @@ public class PressEmiPlugin implements EmiPlugin {
         for (Station station : Station.values()) {
             registerSmelter(registry, station);
         }
-        registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING,
-                EmiStack.of(ModBlocks.BRONZE_ANVIL.get()));
+        for (ItemLike anvil : List.of(ModBlocks.BRONZE_ANVIL, ModBlocks.CHIPPED_BRONZE_ANVIL,
+                ModBlocks.DAMAGED_BRONZE_ANVIL)) {
+            registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiStack.of(anvil));
+        }
         Forging.all().forEach((input, result) -> registry.addRecipe(new ForgingEmiRecipe(
                 BuiltInRegistries.ITEM.getKey(input).withPrefix("/forging/"), input, result)));
     }
