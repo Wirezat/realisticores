@@ -2,6 +2,7 @@ package de.wirezat.realisticores.advancement;
 
 import de.wirezat.realisticores.RealisticOres;
 import net.minecraft.advancements.CriterionTrigger;
+import net.minecraft.advancements.critereon.PlayerTrigger;
 import net.minecraft.core.registries.Registries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -14,6 +15,14 @@ public final class ModTriggers {
 
     public static final DeferredHolder<CriterionTrigger<?>, MinedBlockTrigger> BLOCK_MINED =
             TRIGGERS.register("block_mined", MinedBlockTrigger::new);
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> WASHED_GRAINS =
+            TRIGGERS.register("washed_grains", PlayerTrigger::new);
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> USED_SURVEY_MAP =
+            TRIGGERS.register("used_survey_map", PlayerTrigger::new);
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> FORGED_IRON =
+            TRIGGERS.register("forged_iron", PlayerTrigger::new);
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> PRESSED_DIAMOND =
+            TRIGGERS.register("pressed_diamond", PlayerTrigger::new);
 
     private ModTriggers() {
     }

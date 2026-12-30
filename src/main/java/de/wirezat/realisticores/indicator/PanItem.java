@@ -2,6 +2,7 @@ package de.wirezat.realisticores.indicator;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.advancement.ModTriggers;
 import de.wirezat.realisticores.beachplacer.BeachPlacer;
 import de.wirezat.realisticores.beachplacer.BeachPlacerConfig;
 import de.wirezat.realisticores.beachplacer.BeachYield;
@@ -397,6 +398,9 @@ public class PanItem extends TieredItem {
         give(player, Indicators.item(mineral), count);
         give(player, Placers.host(state.getBlock()).orElseThrow().asItem(), 1);
         playChime(player, mineral.pitch());
+        if (count > 0) {
+            ModTriggers.WASHED_GRAINS.get().trigger(player);
+        }
         wear(level, player, pan);
     }
 
@@ -422,6 +426,7 @@ public class PanItem extends TieredItem {
         give(player, Blocks.SAND.asItem(), 1);
         if (!found.isEmpty()) {
             playChime(player, 1.0F);
+            ModTriggers.WASHED_GRAINS.get().trigger(player);
         }
         wear(level, player, pan);
     }
@@ -470,6 +475,7 @@ public class PanItem extends TieredItem {
             level.playSound(null, player.blockPosition(), SoundEvents.MUD_PLACE, SoundSource.PLAYERS, 1.6F, 0.7F);
         } else {
             chime(player, grains);
+            ModTriggers.WASHED_GRAINS.get().trigger(player);
         }
         if (reach > 0.0 && result.source() != null) {
             TrailEffects.start(player, level, result.source().guide(pos.getX() + 0.5, pos.getZ() + 0.5, reach,

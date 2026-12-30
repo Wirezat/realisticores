@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.survey;
 
 import de.wirezat.realisticores.ModMapDecorations;
+import de.wirezat.realisticores.advancement.ModTriggers;
 import de.wirezat.realisticores.indicator.Plume;
 import de.wirezat.realisticores.worldgen.LevelTerrainProbe;
 import de.wirezat.realisticores.worldgen.Surveys;
@@ -184,6 +185,7 @@ public class TrailMapItem extends Item {
                 } else if (!inventory.add(map)) {
                     player.drop(map, false);
                 }
+                ModTriggers.USED_SURVEY_MAP.get().trigger(player);
                 return;
             }
         }

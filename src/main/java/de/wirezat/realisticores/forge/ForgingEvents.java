@@ -1,5 +1,8 @@
 package de.wirezat.realisticores.forge;
 
+import de.wirezat.realisticores.ModItems;
+import de.wirezat.realisticores.advancement.ModTriggers;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AnvilMenu;
 import net.minecraft.world.item.ItemStack;
@@ -53,6 +56,9 @@ public final class ForgingEvents {
         Player player = event.getEntity();
         if (!player.level().isClientSide && player.containerMenu instanceof AnvilMenu menu) {
             player.drop(menu.getSlot(menu.getResultSlot()).getItem().copy(), false);
+        }
+        if (player instanceof ServerPlayer smith && event.getLeft().is(ModItems.IRON_BLOOM.get())) {
+            ModTriggers.FORGED_IRON.get().trigger(smith);
         }
     }
 }

@@ -2,8 +2,10 @@ package de.wirezat.realisticores.press;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.advancement.ModTriggers;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -13,6 +15,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
@@ -62,7 +65,13 @@ public class CrystalPressMenu extends AbstractContainerMenu {
                 .setBackground(InventoryMenu.BLOCK_ATLAS, CATALYST_ICON));
         addSlot(new SlotItemHandler(press.inventory(), CrystalPressBlockEntity.FUEL_SLOT, 43, 52)
                 .setBackground(InventoryMenu.BLOCK_ATLAS, FUEL_ICON));
-        addSlot(new SlotItemHandler(press.inventory(), CrystalPressBlockEntity.OUTPUT_SLOT, 144, 35));
+        addSlot(new SlotItemHandler(press.inventory(), CrystalPressBlockEntity.OUTPUT_SLOT, 144, 35) {
+            @Override
+            public void onTake(Player player, ItemStack stack) {
+                super.onTake(player, stack);
+                reportDiamond(player, stack);
+            }
+        });
         addSlot(new SlotItemHandler(press.inventory(), CrystalPressBlockEntity.SEED_SLOT, 17, 52)
                 .setBackground(InventoryMenu.BLOCK_ATLAS, SEED_ICON));
         for (int row = 0; row < 3; row++) {
@@ -127,6 +136,18 @@ public class CrystalPressMenu extends AbstractContainerMenu {
         return uses == 0 ? 0 : Math.ceilDiv(data.get(4) * height, uses);
     }
 
+    /**
+     * Reports a diamond a player took from the output slot.
+     *
+     * @param player the player
+     * @param stack the taken stack
+     */
+    private static void reportDiamond(Player player, ItemStack stack) {
+        if (player instanceof ServerPlayer presser && stack.is(Items.DIAMOND)) {
+            ModTriggers.PRESSED_DIAMOND.get().trigger(presser);
+        }
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         Slot slot = slots.get(index);
@@ -138,6 +159,9 @@ public class CrystalPressMenu extends AbstractContainerMenu {
         if (index < CrystalPressBlockEntity.SLOTS) {
             if (!moveItemStackTo(stack, CrystalPressBlockEntity.SLOTS, slots.size(), true)) {
                 return ItemStack.EMPTY;
+            }
+            if (index == CrystalPressBlockEntity.OUTPUT_SLOT) {
+                reportDiamond(player, original);
             }
         } else if (stack.getBurnTime(RecipeType.SMELTING) > 0
                 && moveItemStackTo(stack, CrystalPressBlockEntity.FUEL_SLOT, CrystalPressBlockEntity.FUEL_SLOT + 1,
