@@ -23,6 +23,7 @@ import net.minecraft.world.level.block.Block;
 /** Tells which mined blocks prove that a player found a deposit. */
 public final class DepositFinds {
     private static final Map<Block, Optional<String>> OWNERS = new ConcurrentHashMap<>();
+    private static final Map<Block, Set<String>> ORES = new ConcurrentHashMap<>();
 
     private DepositFinds() {
     }
@@ -65,9 +66,10 @@ public final class DepositFinds {
      * @return ids of the ores with this block in any zone of any deposit or found as this block
      */
     public static Set<String> ores(Block block) {
-        return OreConfig.registry().deposits().values().stream().flatMap(deposit -> deposit.minerals().stream())
-                .filter(mineral -> oreBlocks(mineral).anyMatch(block::equals)).map(Mineral::ore)
-                .collect(Collectors.toSet());
+        return ORES.computeIfAbsent(block, key -> OreConfig.registry().deposits().values().stream()
+                .flatMap(deposit -> deposit.minerals().stream())
+                .filter(mineral -> oreBlocks(mineral).anyMatch(key::equals)).map(Mineral::ore)
+                .collect(Collectors.toUnmodifiableSet()));
     }
 
     /**

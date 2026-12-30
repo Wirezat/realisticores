@@ -33,6 +33,7 @@ public final class ModBook {
         ATTACHMENTS.register(modBus);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BookEvents::onBreak);
         NeoForge.EVENT_BUS.addListener(BookEvents::onLogin);
+        NeoForge.EVENT_BUS.addListener(BookEvents::onLogout);
         NeoForge.EVENT_BUS.addListener(BookEvents::onTick);
         modBus.addListener(ModBook::registerPayloads);
     }

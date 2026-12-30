@@ -67,7 +67,8 @@ public record BookView(List<PageView> pages, List<BlockPos> blanks, Set<String> 
                 page.map())).toList();
         Set<String> found = deposits(notes, knowledge::found);
         return new BookView(pages, notes.blanks(), notes.ores(), notes.grains(), found,
-                deposits(notes, knowledge::hinted), withFinds(visibility, found, notes.ores()));
+                deposits(notes, knowledge::hinted), withFinds(visibility,
+                pages.stream().map(PageView::deposit).filter(id -> !id.isEmpty()).toList(), notes.ores()));
     }
 
     /**
@@ -83,16 +84,16 @@ public record BookView(List<PageView> pages, List<BlockPos> blanks, Set<String> 
     }
 
     /**
-     * Adds what the player already found to what can be found.
+     * Adds what the player already has notes about to what can be found.
      *
      * @param visibility what can be found in this world
-     * @param found ids of the found deposits
+     * @param known ids of the deposits the player has pages about
      * @param mined ids of the mined ores
      * @return the visibility with all of them, an ore no deposit places any more under its shipped deposit
      */
-    private static Visibility withFinds(Visibility visibility, Set<String> found, Set<String> mined) {
+    private static Visibility withFinds(Visibility visibility, List<String> known, Set<String> mined) {
         Set<String> deposits = new HashSet<>(visibility.deposits());
-        deposits.addAll(found);
+        deposits.addAll(known);
         Map<String, Set<String>> ores = new HashMap<>(visibility.ores());
         mined.stream().filter(ore -> !visibility.ore(ore)).forEach(ore -> shippedIn(ore).ifPresent(deposit -> {
             Set<String> placed = new HashSet<>(ores.getOrDefault(deposit, Set.of()));

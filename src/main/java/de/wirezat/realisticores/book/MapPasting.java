@@ -13,7 +13,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -38,6 +41,7 @@ public final class MapPasting {
     private static final int SIGHT = 128;
     private static final String CROSS = "+";
     private static final String RING = "ring";
+    private static final Set<UUID> PASTING = ConcurrentHashMap.newKeySet();
 
     /** What happens to a map that is glued into the book. */
     public enum Verdict {
@@ -173,7 +177,8 @@ public final class MapPasting {
     }
 
     /**
-     * Glues a survey map onto the page of the occurrence it marks once that is known, if the map is still there.
+     * Glues a survey map onto the page of the occurrence it marks once that is known, if the map is still there. Does
+     * nothing while another survey map of the player is being glued.
      *
      * @param player the player
      * @param slot inventory slot of the map
@@ -181,8 +186,12 @@ public final class MapPasting {
      * @param map the map with its mark
      */
     private static void pasteSurvey(ServerPlayer player, int slot, String deposit, PastedMap map) {
+        if (!PASTING.add(player.getUUID())) {
+            return;
+        }
         PastedMap.Mark mark = map.mark().orElseThrow();
-        markedSite(player.serverLevel(), deposit, mark).thenAcceptAsync(site -> {
+        markedSite(player.serverLevel(), deposit, mark).whenComplete(
+                (site, failure) -> PASTING.remove(player.getUUID())).thenAcceptAsync(site -> {
             ItemStack stack = player.getInventory().getItem(slot);
             if (site.isEmpty() || !player.server.isSameThread() || player.isRemoved()
                     || !stack.is(Items.FILLED_MAP) || !map.id().equals(stack.get(DataComponents.MAP_ID))) {

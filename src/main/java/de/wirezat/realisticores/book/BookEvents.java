@@ -6,6 +6,9 @@ import de.wirezat.realisticores.advancement.DepositFinds;
 import de.wirezat.realisticores.indicator.Measurement;
 import de.wirezat.realisticores.indicator.PlumePath;
 import de.wirezat.realisticores.worldgen.Surveys;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -26,9 +29,10 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 public final class BookEvents {
     private static final double SAME_FIND = 32.0;
     private static final Set<Search> SEARCHES = ConcurrentHashMap.newKeySet();
+    private static final Map<Search, List<BlockPos>> SEARCHED = new ConcurrentHashMap<>();
 
     /**
-     * A running search for the occurrence of a find.
+     * What a search for the occurrence of a find is about.
      *
      * @param player id of the player
      * @param deposit id of the deposit
@@ -110,6 +114,15 @@ public final class BookEvents {
     }
 
     /**
+     * Forgets the searched places of a player who leaves.
+     *
+     * @param event the logout event
+     */
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        SEARCHED.keySet().removeIf(search -> search.player().equals(event.getEntity().getUUID()));
+    }
+
+    /**
      * Uncovers the glued maps while a player holds the book in the overworld.
      *
      * @param event the player tick
@@ -122,7 +135,8 @@ public final class BookEvents {
     }
 
     /**
-     * Notes a find once its occurrence is known, unless one of the same deposit lies close by or is being searched.
+     * Notes a find once its occurrence is known, unless one of the same deposit close by is noted or was searched, or
+     * a search is running.
      *
      * @param player the player
      * @param deposit id of the deposit
@@ -130,14 +144,21 @@ public final class BookEvents {
      */
     private static void found(ServerPlayer player, String deposit, BlockPos pos) {
         boolean known = player.getData(ModBook.NOTES).pages().stream().filter(page -> page.deposit().equals(deposit))
-                .flatMap(page -> page.finds().stream()).anyMatch(find -> Math.hypot(find.pos().getX() - pos.getX(),
-                        find.pos().getZ() - pos.getZ()) < SAME_FIND);
+                .flatMap(page -> page.finds().stream()).anyMatch(find -> close(find.pos(), pos));
         Search search = new Search(player.getUUID(), deposit);
-        if (!known && SEARCHES.add(search)) {
+        if (!known && SEARCHED.getOrDefault(search, List.of()).stream().noneMatch(done -> close(done, pos))
+                && SEARCHES.add(search)) {
             note(player, Sites.at(player.serverLevel(), deposit, pos.getX(), pos.getZ())
                             .whenComplete((site, failure) -> SEARCHES.remove(search)),
-                    (notes, site) -> notes.found(deposit, site, pos));
+                    (notes, site) -> {
+                        SEARCHED.computeIfAbsent(search, key -> new ArrayList<>()).add(pos);
+                        return notes.found(deposit, site, pos);
+                    });
         }
+    }
+
+    private static boolean close(BlockPos first, BlockPos second) {
+        return Math.hypot(first.getX() - second.getX(), first.getZ() - second.getZ()) < SAME_FIND;
     }
 
     /**

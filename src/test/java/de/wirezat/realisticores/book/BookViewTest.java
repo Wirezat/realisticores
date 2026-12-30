@@ -10,6 +10,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentPatch;
+import net.minecraft.world.level.saveddata.maps.MapId;
 import org.junit.jupiter.api.Test;
 
 class BookViewTest {
@@ -33,6 +35,15 @@ class BookViewTest {
                 FieldNotes.EMPTY.found("salt_pan", A, BlockPos.ZERO).mined(Set.of("salt_crust")), WORLD);
         assertTrue(view.visibility().deposits().contains("salt_pan"));
         assertTrue(view.visibility().ore("salt_crust"));
+    }
+
+    @Test
+    void aSurveyedPageStaysReachableWhenItsDepositIsSwitchedOff() {
+        PastedMap map = new PastedMap(new MapId(1), 0, 0, 0, Optional.of(new PastedMap.Mark(true, 0, 0)),
+                DataComponentPatch.EMPTY);
+        BookView view = BookView.of(FieldNotes.EMPTY.withPage("salt_pan", A).pasted(1, map), WORLD);
+        assertEquals("salt_pan", view.pages().getFirst().deposit());
+        assertTrue(view.visibility().deposits().contains("salt_pan"));
     }
 
     @Test
