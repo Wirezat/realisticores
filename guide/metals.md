@@ -18,6 +18,8 @@ No metal ore of this mod turns into an ingot in the furnace. Ores give nuggets, 
 
 To forge, put iron bloom or raw meteoric iron alone into the left slot of any anvil.
 
+The shaft furnace leaves slag. Right-click a water cauldron with it to quench it into sand, one for one; the water stays.
+
 ## Crystal press
 
 Presses graphite into synthetic diamonds. It burns furnace fuel.

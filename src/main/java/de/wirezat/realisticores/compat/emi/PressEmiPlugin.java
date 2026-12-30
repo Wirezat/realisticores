@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.compat.emi;
 
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.forge.Forging;
 import de.wirezat.realisticores.press.ModPress;
@@ -12,13 +13,16 @@ import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
+import dev.emi.emi.api.recipe.EmiWorldInteractionRecipe;
 import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 import dev.emi.emi.api.stack.EmiStack;
 import java.util.List;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.material.Fluids;
 
 /** EMI plugin of the crystal press, the smelters and forging. */
 @EmiEntrypoint
@@ -45,6 +49,12 @@ public class PressEmiPlugin implements EmiPlugin {
         }
         Forging.all().forEach((input, result) -> registry.addRecipe(new ForgingEmiRecipe(
                 BuiltInRegistries.ITEM.getKey(input).withPrefix("/forging/"), input, result)));
+        registry.addRecipe(EmiWorldInteractionRecipe.builder()
+                .id(ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "/slag_quenching"))
+                .leftInput(EmiStack.of(ModItems.SLAG))
+                .rightInput(EmiStack.of(Items.CAULDRON), true)
+                .rightInput(EmiStack.of(Fluids.WATER), true)
+                .output(EmiStack.of(Items.SAND)).build());
     }
 
     /**

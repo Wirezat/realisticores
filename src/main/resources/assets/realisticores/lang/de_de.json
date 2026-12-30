@@ -90,6 +90,7 @@
   "screen.realisticores.pan.content": "Inhalt",
   "screen.realisticores.pan.none": "–",
   "jei.realisticores.pan": "Am Wasser füllen und Sand, Kies oder Erde waschen. Ein Rechtsklick in die Luft öffnet die Übersicht: die Spalte „Letzte Wäsche“ zeigt die Indikatorminerale der letzten Wäsche, die Spalte „Inhalt“, was sich in der Pfanne gesammelt hat. Flussaufwärts gehen, solange die Werte steigen. Welche Körner von welcher Lagerstätte kommen und wie weit sie reichen, steht unter Prospektieren.",
+  "jei.realisticores.slag": "Rechtsklick mit Schlacke auf einen Wasserkessel schreckt sie zu Sand ab. Eine Schlacke gibt einen Sand, das Wasser bleibt.",
   "jei.realisticores.kimberlite_map": "Das Kreuz liegt auf einer Spur aus Indikatormineralen, die aus einem Kimberlit ausgewaschen wurden. Von dort führt die Pfanne weiter.",
   "jei.realisticores.iron_formation_map": "Das Kreuz liegt auf einer Spur aus Indikatormineralen, die von einem Bändererz herabgewaschen wurden. Von dort führt die Pfanne weiter.",
   "jei.realisticores.granite_greisen_map": "Das Kreuz liegt auf einer Spur aus Indikatormineralen, die von einem Granit-Greisen herabgewaschen wurden. Von dort führt die Pfanne weiter.",

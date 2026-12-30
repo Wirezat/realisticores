@@ -33,6 +33,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -79,6 +80,8 @@ public class PressJeiPlugin implements IModPlugin {
         registration.addRecipes(DepositCategory.TYPE, DepositCategory.Recipe.all(OreConfig.resolved()));
         registration.addItemStackInfo(ModItems.PANS.stream().map(DeferredItem::toStack).toList(),
                 Component.translatable("jei.realisticores.pan"));
+        registration.addItemStackInfo(List.of(ModItems.SLAG.toStack(), new ItemStack(Items.SAND)),
+                Component.translatable("jei.realisticores.slag"));
         SurveyMaps.ALL.forEach(map -> registration.addIngredientInfo(map.item().get(),
                 Component.translatable("jei.realisticores." + map.item().getId().getPath())));
     }

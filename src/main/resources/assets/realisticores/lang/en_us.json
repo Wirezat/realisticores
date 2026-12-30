@@ -90,6 +90,7 @@
   "screen.realisticores.pan.content": "Content",
   "screen.realisticores.pan.none": "–",
   "jei.realisticores.pan": "Fill it at water and wash sand, gravel or dirt. Right click into air opens the overview: the \"Last wash\" column shows the indicator minerals of the last wash, the \"Content\" column what has collected in the pan. Walk upstream while the values grow. Which grains come from which deposit and how far they travel is shown under Prospecting.",
+  "jei.realisticores.slag": "Right click a water cauldron with slag to quench it into sand. One slag gives one sand, the water stays.",
   "jei.realisticores.kimberlite_map": "The cross lies on a trail of indicator minerals washed out of a kimberlite. The pan leads on from there.",
   "jei.realisticores.iron_formation_map": "The cross lies on a trail of indicator minerals washed down from an iron formation. The pan leads on from there.",
   "jei.realisticores.granite_greisen_map": "The cross lies on a trail of indicator minerals washed down from a granite greisen. The pan leads on from there.",

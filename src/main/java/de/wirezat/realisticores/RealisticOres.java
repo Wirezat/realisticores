@@ -12,6 +12,7 @@ import de.wirezat.realisticores.ore.Deposits;
 import de.wirezat.realisticores.placer.PlacerTrails;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
+import de.wirezat.realisticores.smelter.SlagQuenching;
 import de.wirezat.realisticores.survey.SurveyEvents;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
@@ -44,6 +45,7 @@ public class RealisticOres {
         ModItems.register(modBus);
         ModTabs.register(modBus);
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ModTabs::registerSubTabs));
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(SlagQuenching::register));
         ModFeatures.register(modBus);
         ModParticles.register(modBus);
         ModMapDecorations.register(modBus);
