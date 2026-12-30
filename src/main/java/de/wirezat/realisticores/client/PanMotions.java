@@ -8,9 +8,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.util.FastColor;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -18,10 +21,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.jetbrains.annotations.Nullable;
 
-/** Follows the players who carry a pan and moves the water in it. */
+/** Follows the players who carry a pan, moves the water in it and tells what they wash. */
 @EventBusSubscriber(modid = RealisticOres.MOD_ID, value = Dist.CLIENT)
 public final class PanMotions {
     private static final Predicate<ItemStack> PAN = stack -> stack.getItem() instanceof PanItem;
+
+    private static final Map<BlockState, Integer> COLORS = new HashMap<>();
 
     private static Map<Player, Motion> motions = Map.of();
 
@@ -51,6 +56,69 @@ public final class PanMotions {
         return entity instanceof Player player && motions.containsKey(player)
                 && player.getInventory().contains((ItemStack stack) -> stack == pan)
                 ? Optional.of(motions.get(player).slosh()) : Optional.empty();
+    }
+
+    /**
+     * Gives what is being washed in a pan.
+     *
+     * @param entity who the pan is drawn for, null without a carrier
+     * @param pan the drawn pan
+     * @return the wash, empty if the pan is not in use, the player looks away or the animation is off
+     */
+    static Optional<PanWash> wash(@Nullable LivingEntity entity, ItemStack pan) {
+        if (!(entity instanceof Player player) || !player.isUsingItem() || player.getUseItem() != pan
+                || !ClientConfig.PAN_ANIMATION.get()) {
+            return Optional.empty();
+        }
+        return PanItem.washed(player.level(), player).map(pos -> {
+            BlockState state = player.level().getBlockState(pos);
+            return new PanWash(PanWash.grain(state), COLORS.computeIfAbsent(PanWash.sediment(state),
+                    PanMotions::color), PanWash.mineral(state), player.getTicksUsingItem(),
+                    pan.getUseDuration(player));
+        });
+    }
+
+    /**
+     * Gives how far a washing player has circled the pan.
+     *
+     * @param entity the washing player
+     * @param partialTick progress into the next tick, 0 to 1
+     * @return angle in radians, 0 while the animation is off
+     */
+    static double angle(LivingEntity entity, float partialTick) {
+        return ClientConfig.PAN_ANIMATION.get() ? PanWash.angle(entity.getTicksUsingItem(), partialTick) : 0;
+    }
+
+    /** Drops the colours of the blocks, which come from the loaded textures. */
+    static void forgetColors() {
+        COLORS.clear();
+    }
+
+    /**
+     * Gives the sediment colour of a block.
+     *
+     * @param state the block
+     * @return ARGB colour from the average of the visible pixels of its particle texture
+     */
+    private static int color(BlockState state) {
+        TextureAtlasSprite sprite = Minecraft.getInstance().getBlockRenderer().getBlockModelShaper()
+                .getParticleIcon(state);
+        int red = 0;
+        int green = 0;
+        int blue = 0;
+        int count = 0;
+        for (int x = 0; x < sprite.contents().width(); x++) {
+            for (int y = 0; y < sprite.contents().height(); y++) {
+                int pixel = sprite.getPixelRGBA(0, x, y);
+                if (FastColor.ABGR32.alpha(pixel) > 0) {
+                    red += FastColor.ABGR32.red(pixel);
+                    green += FastColor.ABGR32.green(pixel);
+                    blue += FastColor.ABGR32.blue(pixel);
+                    count++;
+                }
+            }
+        }
+        return count == 0 ? 0xFFFFFFFF : PanWash.tint(red / count, green / count, blue / count);
     }
 
     /**

@@ -11953,6 +11953,1142 @@
     },
     {
       "type": "minecraft:unstitch",
+      "divisor_x": 8.0,
+      "divisor_y": 15.0,
+      "regions": [
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_0_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_0_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_0_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_0_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_0_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_0_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_0_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_0_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_1_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_1_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_1_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_1_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_1_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_1_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_1_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_1_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_2_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_2_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_2_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_2_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_2_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_2_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_2_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_2_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_3_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_3_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_3_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_3_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_3_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_3_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_3_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_3_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_4_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_4_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_4_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_4_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_4_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_4_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_4_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/fine_4_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_0_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_0_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_0_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_0_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_0_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_0_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_0_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_0_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_1_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_1_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_1_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_1_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_1_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_1_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_1_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_1_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_2_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_2_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_2_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_2_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_2_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_2_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_2_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_2_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_3_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_3_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_3_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_3_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_3_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_3_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_3_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_3_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_4_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_4_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_4_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_4_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_4_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_4_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_4_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/coarse_4_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_0_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 10.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_0_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 10.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_0_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 10.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_0_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 10.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_0_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 10.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_0_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 10.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_0_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 10.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_0_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 10.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_1_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 11.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_1_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 11.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_1_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 11.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_1_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 11.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_1_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 11.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_1_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 11.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_1_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 11.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_1_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 11.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_2_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 12.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_2_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 12.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_2_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 12.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_2_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 12.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_2_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 12.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_2_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 12.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_2_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 12.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_2_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 12.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_3_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 13.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_3_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 13.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_3_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 13.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_3_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 13.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_3_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 13.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_3_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 13.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_3_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 13.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_3_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 13.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_4_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 14.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_4_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 14.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_4_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 14.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_4_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 14.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_4_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 14.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_4_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 14.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_4_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 14.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/sediment/clump_4_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 14.0
+        }
+      ],
+      "resource": "realisticores:pan/sediment"
+    },
+    {
+      "type": "minecraft:unstitch",
+      "divisor_x": 8.0,
+      "divisor_y": 5.0,
+      "regions": [
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/0_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/0_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/0_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/0_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/0_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/0_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/0_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/0_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/1_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/1_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/1_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/1_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/1_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/1_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/1_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/1_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/2_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/2_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/2_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/2_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/2_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/2_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/2_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/2_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/3_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/3_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/3_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/3_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/3_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/3_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/3_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/3_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/4_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/4_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/4_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/4_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/4_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/4_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/4_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/specks/4_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 4.0
+        }
+      ],
+      "resource": "realisticores:pan/specks"
+    },
+    {
+      "type": "minecraft:unstitch",
       "divisor_x": 7.0,
       "divisor_y": 2.0,
       "regions": [

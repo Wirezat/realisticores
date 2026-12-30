@@ -35,7 +35,8 @@ final class PanModel extends BakedModelWrapper<BakedModel> {
         public BakedModel resolve(BakedModel model, ItemStack stack, @Nullable ClientLevel level,
                 @Nullable LivingEntity entity, int seed) {
             int water = PanItem.water(stack);
-            return filled(PanMotions.of(entity, stack).map(slosh -> slosh.frame(water))
+            return filled(PanMotions.wash(entity, stack).map(wash -> wash.frame(water))
+                    .or(() -> PanMotions.of(entity, stack).map(slosh -> slosh.frame(water)))
                     .orElseGet(() -> PanFrame.still(water)));
         }
     };

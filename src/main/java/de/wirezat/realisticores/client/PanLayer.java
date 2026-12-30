@@ -19,4 +19,14 @@ record PanLayer(ResourceLocation sprite, int color) {
     static PanLayer of(String path) {
         return new PanLayer(ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, path), 0xFFFFFFFF);
     }
+
+    /**
+     * Gives the layer in another colour.
+     *
+     * @param tint ARGB colour
+     * @return the coloured layer
+     */
+    PanLayer tinted(int tint) {
+        return new PanLayer(sprite, tint);
+    }
 }

@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "REALISTICORES_PAN_WASH",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "de/wirezat/realisticores/client/PanArmPose",
+        "field": "WASH"
+      }
+    }
+  ]
+}

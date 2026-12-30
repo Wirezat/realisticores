@@ -6,10 +6,12 @@ import de.wirezat.realisticores.indicator.PanTooltip;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
 import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
@@ -71,6 +73,16 @@ public final class ClientSetup {
     public static void registerExtensions(RegisterClientExtensionsEvent event) {
         PanItemExtensions extensions = new PanItemExtensions();
         ModItems.PANS.forEach(pan -> event.registerItem(extensions, pan.get()));
+    }
+
+    /**
+     * Drops the sediment colours whenever the textures are loaded again.
+     *
+     * @param event the reload listener registration event
+     */
+    @SubscribeEvent
+    public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) manager -> PanMotions.forgetColors());
     }
 
     /**

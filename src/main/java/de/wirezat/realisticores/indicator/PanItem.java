@@ -37,7 +37,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TieredItem;
-import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ClipContext;
@@ -223,14 +222,27 @@ public class PanItem extends TieredItem {
     }
 
     /**
-     * Finds the block a player pans.
+     * Finds where a player looks at a block that can be panned.
      *
      * @param level the world
      * @param player the player
-     * @return the block the player looks at, ignoring fluids
+     * @return the hit, ignoring fluids, empty for any other block or none
      */
-    private BlockHitResult target(Level level, Player player) {
-        return getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
+    private static Optional<BlockHitResult> target(Level level, Player player) {
+        BlockHitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.NONE);
+        return hit.getType() == HitResult.Type.BLOCK && canPan(level, hit.getBlockPos()) ? Optional.of(hit)
+                : Optional.empty();
+    }
+
+    /**
+     * Finds the block a player washes.
+     *
+     * @param level the world
+     * @param player the player
+     * @return the block the player looks at, empty if it cannot be panned
+     */
+    public static Optional<BlockPos> washed(Level level, Player player) {
+        return target(level, player).map(BlockHitResult::getBlockPos);
     }
 
     @Override
@@ -278,20 +290,16 @@ public class PanItem extends TieredItem {
     }
 
     @Override
-    public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.BRUSH;
-    }
-
-    @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingTicks) {
         if (!(entity instanceof Player player) || remainingTicks % SPLASH_INTERVAL != 0) {
             return;
         }
-        BlockHitResult hit = target(level, player);
-        if (hit.getType() != HitResult.Type.BLOCK || !canPan(level, hit.getBlockPos())) {
+        Optional<BlockHitResult> target = target(level, player);
+        if (target.isEmpty()) {
             player.stopUsingItem();
             return;
         }
+        BlockHitResult hit = target.get();
         if (level instanceof ServerLevel server) {
             server.sendParticles(ParticleTypes.SPLASH, hit.getLocation().x, hit.getBlockPos().getY() + 1.0,
                     hit.getLocation().z, 6, 0.2, 0.05, 0.2, 0.05);
@@ -308,21 +316,18 @@ public class PanItem extends TieredItem {
         if (!(level instanceof ServerLevel server) || !(entity instanceof ServerPlayer player)) {
             return stack;
         }
-        BlockHitResult hit = target(level, player);
-        if (hit.getType() != HitResult.Type.BLOCK || !canPan(level, hit.getBlockPos())) {
+        Optional<BlockPos> target = washed(level, player);
+        if (target.isEmpty() || !hasWater(stack)) {
             return stack;
         }
-        if (!hasWater(stack)) {
-            return stack;
-        }
-        BlockState washed = level.getBlockState(hit.getBlockPos());
+        BlockPos pos = target.get();
+        BlockState washed = level.getBlockState(pos);
         boolean keepBlock = keepsBlock(washed, PanEnchantments.level(level, Enchantments.SILK_TOUCH, stack) > 0);
-        if (!keepBlock && !level.mayInteract(player, hit.getBlockPos())) {
+        if (!keepBlock && !level.mayInteract(player, pos)) {
             return stack;
         }
         int fortune = PanEnchantments.level(level, Enchantments.FORTUNE, stack);
         double reach = PanEnchantments.trailReach(PanEnchantments.level(level, PanEnchantments.TRAIL_SENSE, stack));
-        BlockPos pos = hit.getBlockPos();
         UUID id = stack.getOrDefault(ModPan.ID, UUID.randomUUID());
         stack.set(ModPan.ID, id);
         stack.remove(ModPan.LAST);
