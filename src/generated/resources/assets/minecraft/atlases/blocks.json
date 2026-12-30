@@ -11382,6 +11382,680 @@
         }
       ],
       "resource": "realisticores:pan/water"
+    },
+    {
+      "type": "minecraft:unstitch",
+      "divisor_x": 8.0,
+      "divisor_y": 10.0,
+      "regions": [
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/1_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/1_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/1_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/1_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/1_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/1_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/1_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/1_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/2_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/2_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/2_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/2_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/2_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/2_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/2_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/2_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/3_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/3_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/3_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/3_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/3_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/3_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/3_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/3_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 2.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/4_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/4_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/4_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/4_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/4_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/4_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/4_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/4_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 3.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/5_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/5_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/5_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/5_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/5_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/5_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/5_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl/5_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 4.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/1_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/1_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/1_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/1_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/1_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/1_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/1_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/1_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 5.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/2_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/2_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/2_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/2_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/2_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/2_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/2_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/2_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 6.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/3_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/3_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/3_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/3_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/3_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/3_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/3_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/3_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 7.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/4_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/4_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/4_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/4_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/4_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/4_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/4_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/4_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 8.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/5_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/5_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/5_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/5_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/5_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/5_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/5_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 9.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/swirl_calm/5_7",
+          "width": 1.0,
+          "x": 7.0,
+          "y": 9.0
+        }
+      ],
+      "resource": "realisticores:pan/swirl"
+    },
+    {
+      "type": "minecraft:unstitch",
+      "divisor_x": 7.0,
+      "divisor_y": 2.0,
+      "regions": [
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/1_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/1_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/1_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/1_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/1_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/1_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/1_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 0.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/2_0",
+          "width": 1.0,
+          "x": 0.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/2_1",
+          "width": 1.0,
+          "x": 1.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/2_2",
+          "width": 1.0,
+          "x": 2.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/2_3",
+          "width": 1.0,
+          "x": 3.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/2_4",
+          "width": 1.0,
+          "x": 4.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/2_5",
+          "width": 1.0,
+          "x": 5.0,
+          "y": 1.0
+        },
+        {
+          "height": 1.0,
+          "sprite": "realisticores:pan/drops/2_6",
+          "width": 1.0,
+          "x": 6.0,
+          "y": 1.0
+        }
+      ],
+      "resource": "realisticores:pan/drops"
     }
   ]
 }

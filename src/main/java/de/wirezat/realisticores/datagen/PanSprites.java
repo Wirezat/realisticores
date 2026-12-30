@@ -15,6 +15,7 @@ import net.neoforged.neoforge.common.data.SpriteSourceProvider;
 /** Cuts the sheets of the pan animation into sprites of the block atlas. */
 final class PanSprites extends SpriteSourceProvider {
     private static final int HEAVES = 5;
+    private static final int LEVELS = 5;
 
     /**
      * Creates the provider.
@@ -30,6 +31,8 @@ final class PanSprites extends SpriteSourceProvider {
     @Override
     protected void gather() {
         sheet("water", 65, 25, row -> "water/" + (row / HEAVES + 1) + "_" + row % HEAVES);
+        sheet("swirl", 8, 10, row -> (row < LEVELS ? "swirl/" : "swirl_calm/") + (row % LEVELS + 1));
+        sheet("drops", 7, 2, row -> "drops/" + (row + 1));
     }
 
     /**

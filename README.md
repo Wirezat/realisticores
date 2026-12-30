@@ -114,7 +114,7 @@ Deposits shed **indicator minerals** that erosion carries downhill. Wash sedimen
 
 <img src=".github/assets/placers.png" alt="Gold-bearing gravel and sand, ilmenite gravel and sand, diamond-bearing gravel and sand, magnetite gravel and sand" width="568">
 
-- **Pans.** Eight tiers: wood, stone, bronze, iron, steel, gold, diamond and netherite. Tiers differ in durability and washing speed like vanilla tools, never in what they find. Fill a pan with water and use it on sand, gravel or dirt. Its icon shows how much water is left. It washes the sediment, weighs the indicator grains it finds and keeps them. A wash with grains uses up the block and wears the pan a little; a wash without grains costs only the water. Repair a pan with its material like any tool. Efficiency washes faster, Fortune collects more grains, Silk Touch leaves the block in place for half the yield.
+- **Pans.** Eight tiers: wood, stone, bronze, iron, steel, gold, diamond and netherite. Tiers differ in durability and washing speed like vanilla tools, never in what they find. Fill a pan with water and use it on sand, gravel or dirt. Its icon shows how much water is left, and the water sloshes with every step, turn and jump. It washes the sediment, weighs the indicator grains it finds and keeps them. A wash with grains uses up the block and wears the pan a little; a wash without grains costs only the water. Repair a pan with its material like any tool. Efficiency washes faster, Fortune collects more grains, Silk Touch leaves the block in place for half the yield.
 - **Trail Sense.** An enchantment for the pan, found as a book in shipwreck and buried treasure. After a wash, a trail of ghostly flames leads from the panning spot toward the source of the grains.
 - **Survey maps.** One for every deposit except bog iron. Sold by cartographers, found in mineshafts and desert pyramids. Used, a map shows the first sign of a deposit nearby, never the deposit itself. A cross marks a spot to wash: iron formations, granite greisen, kimberlite, mafic intrusions, ophiolite, ore veins, porphyry copper and impact craters. A ring holds a sign you can see somewhere inside: beach placers, coal basins, evaporite basins, laterite, ley lines and salt pans. The map of a deposit that is switched off finds nothing: cartographers do not sell it, but chests may still hold it, such as the ley line map without a fantasy ore mod.
 
@@ -146,7 +146,9 @@ A **seed crystal** speeds the press up: bort (8 uses, double speed) or a natural
 
 Configs live in `config/realisticores/` and reload while the game runs; changes apply to newly generated chunks. Every value is documented in the files themselves.
 
-Everything is in **`main.toml`**; depth, thicknesses and inner structure of the deposits are fixed.
+**`client.toml`** holds what only you see: `panAnimation` switches the moving water in the pan.
+
+Everything else is in **`main.toml`**; depth, thicknesses and inner structure of the deposits are fixed.
 
 - **`[deposits]`** has a section per deposit: `enabled` switches the deposit, and one switch per ore decides which ores it carries (all on by default). A deposit that is on always forms with its rocks and soils; a switched-off ore is replaced by plain rock or its replacement block, so the deposit stays whole: with diamonds off, kimberlite pipes still form, just without diamonds. Ores shared by several deposits, like pyrite or siderite, are switched per deposit.
 - **`abundance`** in each deposit section sets how often the deposit forms, as a factor on its realistic frequency (0.01 to 10). Laterite only gets rarer: every fitting tropical plateau already carries a profile.

@@ -35,6 +35,7 @@ public class RealisticOres {
     public RealisticOres(IEventBus modBus, ModContainer container) {
         Deposits.validate(OreConfig.registry(), Deposits.ALL);
         container.registerConfig(ModConfig.Type.COMMON, OreConfig.SPEC, "realisticores/main.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC, "realisticores/client.toml");
         modBus.addListener((ModConfigEvent.Loading event) -> invalidateConfig());
         modBus.addListener((ModConfigEvent.Reloading event) -> invalidateConfig());
         ModBlocks.register(modBus);

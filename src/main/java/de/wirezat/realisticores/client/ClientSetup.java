@@ -13,8 +13,9 @@ import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-/** Client-only registration of screens, tooltips, colours and pan models. */
+/** Client-only registration of screens, tooltips, colours and the look of the pans. */
 @EventBusSubscriber(modid = RealisticOres.MOD_ID, value = Dist.CLIENT)
 public final class ClientSetup {
     private ClientSetup() {
@@ -59,6 +60,17 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         SoilTint.items(event);
+    }
+
+    /**
+     * Registers how the pans are held.
+     *
+     * @param event the client extension registration event
+     */
+    @SubscribeEvent
+    public static void registerExtensions(RegisterClientExtensionsEvent event) {
+        PanItemExtensions extensions = new PanItemExtensions();
+        ModItems.PANS.forEach(pan -> event.registerItem(extensions, pan.get()));
     }
 
     /**
