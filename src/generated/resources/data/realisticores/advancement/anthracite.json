@@ -1,0 +1,29 @@
+{
+  "parent": "realisticores:coal_basin",
+  "criteria": {
+    "anthracite": {
+      "conditions": {
+        "blocks": "realisticores:anthracite_seam"
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.anthracite.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:anthracite_seam"
+    },
+    "title": {
+      "translate": "advancements.realisticores.anthracite.title"
+    }
+  },
+  "requirements": [
+    [
+      "anthracite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

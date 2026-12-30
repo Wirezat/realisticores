@@ -1,0 +1,29 @@
+{
+  "parent": "realisticores:laterite",
+  "criteria": {
+    "ophiolite": {
+      "conditions": {
+        "blocks": "realisticores:serpentinite"
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.ophiolite.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:serpentinite"
+    },
+    "title": {
+      "translate": "advancements.realisticores.ophiolite.title"
+    }
+  },
+  "requirements": [
+    [
+      "ophiolite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

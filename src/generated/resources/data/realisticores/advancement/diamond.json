@@ -1,0 +1,30 @@
+{
+  "parent": "realisticores:kimberlite",
+  "criteria": {
+    "diamond": {
+      "conditions": {
+        "blocks": "realisticores:kimberlite_diamond_ore"
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.diamond.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "realisticores:natural_diamond"
+    },
+    "title": {
+      "translate": "advancements.realisticores.diamond.title"
+    }
+  },
+  "requirements": [
+    [
+      "diamond"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

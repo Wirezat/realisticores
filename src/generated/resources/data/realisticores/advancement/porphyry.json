@@ -1,0 +1,40 @@
+{
+  "parent": "realisticores:root",
+  "criteria": {
+    "porphyry": {
+      "conditions": {
+        "blocks": [
+          "realisticores:gossan_gold_ore",
+          "realisticores:chalcocite_ore",
+          "realisticores:leached_chalcopyrite_ore",
+          "realisticores:potassic_chalcopyrite_ore",
+          "realisticores:phyllic_chalcopyrite_ore",
+          "realisticores:breccia_chalcopyrite_ore",
+          "realisticores:azurite_ore",
+          "realisticores:malachite_ore",
+          "realisticores:molybdenite_ore",
+          "realisticores:phyllic_pyrite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.porphyry.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:malachite_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.porphyry.title"
+    }
+  },
+  "requirements": [
+    [
+      "porphyry"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

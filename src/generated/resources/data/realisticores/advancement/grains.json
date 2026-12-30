@@ -1,0 +1,26 @@
+{
+  "parent": "realisticores:pan",
+  "criteria": {
+    "grains": {
+      "trigger": "realisticores:washed_grains"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.grains.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:chromite"
+    },
+    "title": {
+      "translate": "advancements.realisticores.grains.title"
+    }
+  },
+  "requirements": [
+    [
+      "grains"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

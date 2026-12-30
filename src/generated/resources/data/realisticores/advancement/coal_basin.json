@@ -1,0 +1,47 @@
+{
+  "parent": "realisticores:root",
+  "criteria": {
+    "coal_basin": {
+      "conditions": {
+        "blocks": [
+          "realisticores:coal_seam",
+          "realisticores:burning_coal_seam",
+          "realisticores:lignite_seam",
+          "realisticores:burning_lignite_seam",
+          "realisticores:anthracite_seam",
+          "realisticores:morkite_budding_coal",
+          "realisticores:morkite_budding_anthracite",
+          "realisticores:small_morkite_bud",
+          "realisticores:medium_morkite_bud",
+          "realisticores:large_morkite_bud",
+          "realisticores:morkite_cluster",
+          "realisticores:sandstone_uranium_ore",
+          "realisticores:clinker_banglum_ore",
+          "realisticores:sal_ammoniac_crust",
+          "realisticores:shale_ironstone_ore",
+          "realisticores:mudstone_ironstone_ore",
+          "realisticores:blackband_ironstone"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.coal_basin.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:coal_seam"
+    },
+    "title": {
+      "translate": "advancements.realisticores.coal_basin.title"
+    }
+  },
+  "requirements": [
+    [
+      "coal_basin"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

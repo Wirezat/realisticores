@@ -1,0 +1,37 @@
+{
+  "parent": "realisticores:impact",
+  "criteria": {
+    "ley_line": {
+      "conditions": {
+        "blocks": [
+          "realisticores:lunar_ore",
+          "realisticores:ley_runite_ore",
+          "realisticores:ley_runic_stone_ore",
+          "realisticores:ley_arcane_crystal_ore",
+          "realisticores:verglas_crust",
+          "realisticores:ley_stone"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.ley_line.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "realisticores:ley_stone"
+    },
+    "title": {
+      "translate": "advancements.realisticores.ley_line.title"
+    }
+  },
+  "requirements": [
+    [
+      "ley_line"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

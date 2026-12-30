@@ -1,0 +1,29 @@
+{
+  "parent": "realisticores:grains",
+  "criteria": {
+    "beach_placer": {
+      "conditions": {
+        "blocks": "realisticores:heavy_mineral_sand"
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.beach_placer.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:heavy_mineral_sand"
+    },
+    "title": {
+      "translate": "advancements.realisticores.beach_placer.title"
+    }
+  },
+  "requirements": [
+    [
+      "beach_placer"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

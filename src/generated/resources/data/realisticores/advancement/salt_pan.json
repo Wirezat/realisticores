@@ -1,0 +1,34 @@
+{
+  "parent": "realisticores:root",
+  "criteria": {
+    "salt_pan": {
+      "conditions": {
+        "blocks": [
+          "realisticores:lithium_crust",
+          "realisticores:nitratine_crust",
+          "realisticores:salt_crust",
+          "realisticores:gypsum_carmot_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.salt_pan.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:salt_crust"
+    },
+    "title": {
+      "translate": "advancements.realisticores.salt_pan.title"
+    }
+  },
+  "requirements": [
+    [
+      "salt_pan"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

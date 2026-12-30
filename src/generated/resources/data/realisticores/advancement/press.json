@@ -1,0 +1,27 @@
+{
+  "parent": "realisticores:diamond",
+  "criteria": {
+    "press": {
+      "trigger": "realisticores:pressed_diamond"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.press.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "realisticores:crystal_press"
+    },
+    "title": {
+      "translate": "advancements.realisticores.press.title"
+    }
+  },
+  "requirements": [
+    [
+      "press"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

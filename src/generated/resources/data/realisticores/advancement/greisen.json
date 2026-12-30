@@ -1,0 +1,50 @@
+{
+  "parent": "realisticores:crucible",
+  "criteria": {
+    "greisen": {
+      "conditions": {
+        "blocks": [
+          "realisticores:greisen_cassiterite_ore",
+          "realisticores:vein_quartz_cassiterite_ore",
+          "realisticores:skarn_cassiterite_ore",
+          "realisticores:greisen_wolframite_ore",
+          "realisticores:vein_quartz_wolframite_ore",
+          "realisticores:greisen_arsenopyrite_ore",
+          "realisticores:vein_quartz_arsenopyrite_ore",
+          "realisticores:greisen_pyrite_ore",
+          "realisticores:greisen_fluorite_ore",
+          "realisticores:vein_quartz_fluorite_ore",
+          "realisticores:greisen_tourmaline_ore",
+          "realisticores:vein_quartz_tourmaline_ore",
+          "realisticores:greisen_molybdenite_ore",
+          "realisticores:greisen_topaz_ore",
+          "realisticores:greisen_zinnwaldite_ore",
+          "realisticores:skarn_scheelite_ore",
+          "realisticores:skarn_sphalerite_ore",
+          "realisticores:skarn_chalcopyrite_ore",
+          "realisticores:skarn_magnetite_ore",
+          "realisticores:marble_lapis_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.greisen.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:greisen_cassiterite_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.greisen.title"
+    }
+  },
+  "requirements": [
+    [
+      "greisen"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

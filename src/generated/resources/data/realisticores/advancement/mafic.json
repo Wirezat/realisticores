@@ -1,0 +1,36 @@
+{
+  "parent": "realisticores:ophiolite",
+  "criteria": {
+    "mafic": {
+      "conditions": {
+        "blocks": [
+          "realisticores:magnetitite",
+          "realisticores:platinum_reef_ore",
+          "realisticores:cobaltite_ore",
+          "realisticores:sulfide_chalcopyrite_ore",
+          "realisticores:pentlandite_ore",
+          "realisticores:norite_pentlandite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.mafic.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:pentlandite_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.mafic.title"
+    }
+  },
+  "requirements": [
+    [
+      "mafic"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

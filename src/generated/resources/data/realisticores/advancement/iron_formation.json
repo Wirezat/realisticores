@@ -1,0 +1,37 @@
+{
+  "parent": "realisticores:iron",
+  "criteria": {
+    "iron_formation": {
+      "conditions": {
+        "blocks": [
+          "realisticores:tigers_eye_ore",
+          "realisticores:hematite_ore",
+          "realisticores:taconite_siderite_ore",
+          "realisticores:banded_quadrillum_ore",
+          "realisticores:magnetite_ore",
+          "realisticores:pyrolusite_ore",
+          "realisticores:braunite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.iron_formation.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:hematite_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.iron_formation.title"
+    }
+  },
+  "requirements": [
+    [
+      "iron_formation"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

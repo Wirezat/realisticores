@@ -1,0 +1,39 @@
+{
+  "parent": "realisticores:greisen",
+  "criteria": {
+    "ore_veins": {
+      "conditions": {
+        "blocks": [
+          "realisticores:vein_quartz_cinnabar_ore",
+          "realisticores:sinter_cinnabar_ore",
+          "realisticores:bleached_andesite_cinnabar_ore",
+          "realisticores:vein_quartz_stibnite_ore",
+          "realisticores:vein_quartz_gold_ore",
+          "realisticores:vein_quartz_silver_ore",
+          "realisticores:vein_quartz_truesilver_ore",
+          "realisticores:vein_quartz_galena_ore",
+          "realisticores:vein_quartz_sphalerite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.ore_veins.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:vein_quartz_silver_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.ore_veins.title"
+    }
+  },
+  "requirements": [
+    [
+      "ore_veins"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

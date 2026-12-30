@@ -1,0 +1,33 @@
+{
+  "parent": "realisticores:greisen",
+  "criteria": {
+    "bronze_anvil": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:bronze_anvil"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.bronze_anvil.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:bronze_anvil"
+    },
+    "title": {
+      "translate": "advancements.realisticores.bronze_anvil.title"
+    }
+  },
+  "requirements": [
+    [
+      "bronze_anvil"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

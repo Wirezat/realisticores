@@ -1,0 +1,33 @@
+{
+  "parent": "realisticores:porphyry",
+  "criteria": {
+    "crucible": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:crucible"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.crucible.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:crucible"
+    },
+    "title": {
+      "translate": "advancements.realisticores.crucible.title"
+    }
+  },
+  "requirements": [
+    [
+      "crucible"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

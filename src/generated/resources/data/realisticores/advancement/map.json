@@ -1,0 +1,26 @@
+{
+  "parent": "realisticores:grains",
+  "criteria": {
+    "map": {
+      "trigger": "realisticores:used_survey_map"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.map.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:kimberlite_map"
+    },
+    "title": {
+      "translate": "advancements.realisticores.map.title"
+    }
+  },
+  "requirements": [
+    [
+      "map"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

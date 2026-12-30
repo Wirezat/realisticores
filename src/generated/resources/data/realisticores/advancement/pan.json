@@ -1,0 +1,42 @@
+{
+  "parent": "realisticores:root",
+  "criteria": {
+    "pan": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "realisticores:wooden_pan",
+              "realisticores:stone_pan",
+              "realisticores:bronze_pan",
+              "realisticores:iron_pan",
+              "realisticores:steel_pan",
+              "realisticores:golden_pan",
+              "realisticores:diamond_pan",
+              "realisticores:netherite_pan"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.pan.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:wooden_pan"
+    },
+    "title": {
+      "translate": "advancements.realisticores.pan.title"
+    }
+  },
+  "requirements": [
+    [
+      "pan"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

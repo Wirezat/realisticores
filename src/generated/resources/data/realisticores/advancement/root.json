@@ -1,0 +1,28 @@
+{
+  "criteria": {
+    "root": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "background": "realisticores:textures/block/taconite.png",
+    "description": {
+      "translate": "advancements.realisticores.root.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:malachite_ore"
+    },
+    "show_toast": false,
+    "title": {
+      "translate": "advancements.realisticores.root.title"
+    }
+  },
+  "requirements": [
+    [
+      "root"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,37 @@
+{
+  "parent": "realisticores:iron",
+  "criteria": {
+    "impact": {
+      "conditions": {
+        "blocks": [
+          "realisticores:meteorite_unobtainium_ore",
+          "realisticores:meteorite_quadrillum_ore",
+          "realisticores:meteorite",
+          "realisticores:melt_glass_starrite_ore",
+          "realisticores:strewn_starrite_ore",
+          "realisticores:stellarite_ore",
+          "realisticores:breccia_adamantite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.impact.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:meteorite"
+    },
+    "title": {
+      "translate": "advancements.realisticores.impact.title"
+    }
+  },
+  "requirements": [
+    [
+      "impact"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

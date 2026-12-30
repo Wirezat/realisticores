@@ -1,0 +1,34 @@
+{
+  "parent": "realisticores:ore_veins",
+  "criteria": {
+    "cinnabar": {
+      "conditions": {
+        "blocks": [
+          "realisticores:vein_quartz_cinnabar_ore",
+          "realisticores:sinter_cinnabar_ore",
+          "realisticores:bleached_andesite_cinnabar_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.cinnabar.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "realisticores:vein_quartz_cinnabar_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.cinnabar.title"
+    }
+  },
+  "requirements": [
+    [
+      "cinnabar"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

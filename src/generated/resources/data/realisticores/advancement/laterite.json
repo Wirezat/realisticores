@@ -1,0 +1,36 @@
+{
+  "parent": "realisticores:root",
+  "criteria": {
+    "laterite": {
+      "conditions": {
+        "blocks": [
+          "realisticores:laterite_iron_ore",
+          "realisticores:bauxite_ore",
+          "realisticores:asbolane_ore",
+          "realisticores:nickel_limonite_ore",
+          "realisticores:garnierite_ore",
+          "realisticores:prometheum_root_soil"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.laterite.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:bauxite_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.laterite.title"
+    }
+  },
+  "requirements": [
+    [
+      "laterite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

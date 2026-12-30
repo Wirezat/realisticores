@@ -1,0 +1,30 @@
+{
+  "parent": "realisticores:mafic",
+  "criteria": {
+    "platinum": {
+      "conditions": {
+        "blocks": "realisticores:platinum_reef_ore"
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.platinum.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "realisticores:platinum_reef_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.platinum.title"
+    }
+  },
+  "requirements": [
+    [
+      "platinum"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

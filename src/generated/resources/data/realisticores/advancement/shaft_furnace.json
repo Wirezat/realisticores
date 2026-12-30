@@ -1,0 +1,33 @@
+{
+  "parent": "realisticores:bronze_anvil",
+  "criteria": {
+    "shaft_furnace": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:shaft_furnace"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.shaft_furnace.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:shaft_furnace"
+    },
+    "title": {
+      "translate": "advancements.realisticores.shaft_furnace.title"
+    }
+  },
+  "requirements": [
+    [
+      "shaft_furnace"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

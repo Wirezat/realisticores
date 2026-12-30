@@ -1,0 +1,38 @@
+{
+  "parent": "realisticores:shaft_furnace",
+  "criteria": {
+    "bog_iron": {
+      "conditions": {
+        "blocks": [
+          "realisticores:bog_iron_ore",
+          "realisticores:grassy_bog_iron_ore",
+          "realisticores:lake_aquarium_ore",
+          "realisticores:wad_ore",
+          "realisticores:lake_iron_ore",
+          "realisticores:clay_ironstone_ore",
+          "realisticores:vivianite_ore",
+          "realisticores:mud_pyrite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.bog_iron.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:bog_iron_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.bog_iron.title"
+    }
+  },
+  "requirements": [
+    [
+      "bog_iron"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

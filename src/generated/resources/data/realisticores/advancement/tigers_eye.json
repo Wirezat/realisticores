@@ -1,0 +1,29 @@
+{
+  "parent": "realisticores:iron_formation",
+  "criteria": {
+    "tigers_eye": {
+      "conditions": {
+        "blocks": "realisticores:tigers_eye_ore"
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.tigers_eye.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:tigers_eye_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.tigers_eye.title"
+    }
+  },
+  "requirements": [
+    [
+      "tigers_eye"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

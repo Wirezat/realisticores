@@ -1,0 +1,261 @@
+{
+  "parent": "realisticores:map",
+  "criteria": {
+    "beach_placer": {
+      "conditions": {
+        "blocks": "realisticores:heavy_mineral_sand"
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "coal_basin": {
+      "conditions": {
+        "blocks": [
+          "realisticores:coal_seam",
+          "realisticores:burning_coal_seam",
+          "realisticores:lignite_seam",
+          "realisticores:burning_lignite_seam",
+          "realisticores:anthracite_seam",
+          "realisticores:morkite_budding_coal",
+          "realisticores:morkite_budding_anthracite",
+          "realisticores:small_morkite_bud",
+          "realisticores:medium_morkite_bud",
+          "realisticores:large_morkite_bud",
+          "realisticores:morkite_cluster",
+          "realisticores:sandstone_uranium_ore",
+          "realisticores:clinker_banglum_ore",
+          "realisticores:sal_ammoniac_crust",
+          "realisticores:shale_ironstone_ore",
+          "realisticores:mudstone_ironstone_ore",
+          "realisticores:blackband_ironstone"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "evaporite_basin": {
+      "conditions": {
+        "blocks": [
+          "realisticores:sylvite_ore",
+          "realisticores:rock_salt",
+          "realisticores:cap_carmot_ore",
+          "realisticores:native_sulfur_ore",
+          "realisticores:calcite_emerald_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "granite_greisen": {
+      "conditions": {
+        "blocks": [
+          "realisticores:greisen_cassiterite_ore",
+          "realisticores:vein_quartz_cassiterite_ore",
+          "realisticores:skarn_cassiterite_ore",
+          "realisticores:greisen_wolframite_ore",
+          "realisticores:vein_quartz_wolframite_ore",
+          "realisticores:greisen_arsenopyrite_ore",
+          "realisticores:vein_quartz_arsenopyrite_ore",
+          "realisticores:greisen_pyrite_ore",
+          "realisticores:greisen_fluorite_ore",
+          "realisticores:vein_quartz_fluorite_ore",
+          "realisticores:greisen_tourmaline_ore",
+          "realisticores:vein_quartz_tourmaline_ore",
+          "realisticores:greisen_molybdenite_ore",
+          "realisticores:greisen_topaz_ore",
+          "realisticores:greisen_zinnwaldite_ore",
+          "realisticores:skarn_scheelite_ore",
+          "realisticores:skarn_sphalerite_ore",
+          "realisticores:skarn_chalcopyrite_ore",
+          "realisticores:skarn_magnetite_ore",
+          "realisticores:marble_lapis_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "impact_crater": {
+      "conditions": {
+        "blocks": [
+          "realisticores:meteorite_unobtainium_ore",
+          "realisticores:meteorite_quadrillum_ore",
+          "realisticores:meteorite",
+          "realisticores:melt_glass_starrite_ore",
+          "realisticores:strewn_starrite_ore",
+          "realisticores:stellarite_ore",
+          "realisticores:breccia_adamantite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "iron_formation": {
+      "conditions": {
+        "blocks": [
+          "realisticores:tigers_eye_ore",
+          "realisticores:hematite_ore",
+          "realisticores:taconite_siderite_ore",
+          "realisticores:banded_quadrillum_ore",
+          "realisticores:magnetite_ore",
+          "realisticores:pyrolusite_ore",
+          "realisticores:braunite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "kimberlite_pipe": {
+      "conditions": {
+        "blocks": [
+          "realisticores:peridot_ore",
+          "realisticores:kimberlite_adamantite_ore",
+          "realisticores:kimberlite_diamond_ore",
+          "realisticores:kimberlite_bort_ore",
+          "realisticores:kimberlite_graphite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "laterite": {
+      "conditions": {
+        "blocks": [
+          "realisticores:laterite_iron_ore",
+          "realisticores:bauxite_ore",
+          "realisticores:asbolane_ore",
+          "realisticores:nickel_limonite_ore",
+          "realisticores:garnierite_ore",
+          "realisticores:prometheum_root_soil"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "ley_line": {
+      "conditions": {
+        "blocks": [
+          "realisticores:lunar_ore",
+          "realisticores:ley_runite_ore",
+          "realisticores:ley_runic_stone_ore",
+          "realisticores:ley_arcane_crystal_ore",
+          "realisticores:verglas_crust",
+          "realisticores:ley_stone"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "mafic_intrusion": {
+      "conditions": {
+        "blocks": [
+          "realisticores:magnetitite",
+          "realisticores:platinum_reef_ore",
+          "realisticores:cobaltite_ore",
+          "realisticores:sulfide_chalcopyrite_ore",
+          "realisticores:pentlandite_ore",
+          "realisticores:norite_pentlandite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "ophiolite": {
+      "conditions": {
+        "blocks": "realisticores:serpentinite"
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "ore_veins": {
+      "conditions": {
+        "blocks": [
+          "realisticores:vein_quartz_cinnabar_ore",
+          "realisticores:sinter_cinnabar_ore",
+          "realisticores:bleached_andesite_cinnabar_ore",
+          "realisticores:vein_quartz_stibnite_ore",
+          "realisticores:vein_quartz_gold_ore",
+          "realisticores:vein_quartz_silver_ore",
+          "realisticores:vein_quartz_truesilver_ore",
+          "realisticores:vein_quartz_galena_ore",
+          "realisticores:vein_quartz_sphalerite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "porphyry_copper": {
+      "conditions": {
+        "blocks": [
+          "realisticores:gossan_gold_ore",
+          "realisticores:chalcocite_ore",
+          "realisticores:leached_chalcopyrite_ore",
+          "realisticores:potassic_chalcopyrite_ore",
+          "realisticores:phyllic_chalcopyrite_ore",
+          "realisticores:breccia_chalcopyrite_ore",
+          "realisticores:azurite_ore",
+          "realisticores:malachite_ore",
+          "realisticores:molybdenite_ore",
+          "realisticores:phyllic_pyrite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    },
+    "salt_pan": {
+      "conditions": {
+        "blocks": [
+          "realisticores:lithium_crust",
+          "realisticores:nitratine_crust",
+          "realisticores:salt_crust",
+          "realisticores:gypsum_carmot_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.all.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "realisticores:porphyry_map"
+    },
+    "title": {
+      "translate": "advancements.realisticores.all.title"
+    }
+  },
+  "requirements": [
+    [
+      "kimberlite_pipe"
+    ],
+    [
+      "porphyry_copper"
+    ],
+    [
+      "iron_formation"
+    ],
+    [
+      "granite_greisen"
+    ],
+    [
+      "ophiolite"
+    ],
+    [
+      "mafic_intrusion"
+    ],
+    [
+      "impact_crater"
+    ],
+    [
+      "ore_veins"
+    ],
+    [
+      "beach_placer"
+    ],
+    [
+      "coal_basin"
+    ],
+    [
+      "evaporite_basin"
+    ],
+    [
+      "laterite"
+    ],
+    [
+      "ley_line"
+    ],
+    [
+      "salt_pan"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

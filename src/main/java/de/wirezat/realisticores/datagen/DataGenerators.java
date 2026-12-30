@@ -11,6 +11,7 @@ import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
@@ -21,7 +22,8 @@ public final class DataGenerators {
     }
 
     /**
-     * Adds the generators for loot, recipes, tags, trim materials, models and sprites.
+     * Adds the generators for loot, recipes, tags, trim materials, advancements, models and
+     * sprites.
      *
      * @param event the data gathering event
      */
@@ -42,6 +44,8 @@ public final class DataGenerators {
                 event.getLookupProvider(),
                 new RegistrySetBuilder().add(Registries.TRIM_MATERIAL, TrimMaterials::bootstrap),
                 Set.of(RealisticOres.MOD_ID)));
+        generator.addProvider(event.includeServer(), new AdvancementProvider(output, event.getLookupProvider(),
+                event.getExistingFileHelper(), List.of(new Advancements())));
         generator.addProvider(event.includeClient(), new BlockModels(output, event.getExistingFileHelper()));
         generator.addProvider(event.includeClient(), new ItemModels(output, event.getExistingFileHelper()));
         generator.addProvider(event.includeClient(),

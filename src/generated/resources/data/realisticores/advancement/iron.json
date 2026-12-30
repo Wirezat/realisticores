@@ -1,0 +1,27 @@
+{
+  "parent": "realisticores:bog_iron",
+  "criteria": {
+    "iron": {
+      "trigger": "realisticores:forged_iron"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.iron.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "minecraft:iron_ingot"
+    },
+    "title": {
+      "translate": "advancements.realisticores.iron.title"
+    }
+  },
+  "requirements": [
+    [
+      "iron"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

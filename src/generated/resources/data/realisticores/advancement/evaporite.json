@@ -1,0 +1,35 @@
+{
+  "parent": "realisticores:salt_pan",
+  "criteria": {
+    "evaporite": {
+      "conditions": {
+        "blocks": [
+          "realisticores:sylvite_ore",
+          "realisticores:rock_salt",
+          "realisticores:cap_carmot_ore",
+          "realisticores:native_sulfur_ore",
+          "realisticores:calcite_emerald_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.evaporite.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:rock_salt"
+    },
+    "title": {
+      "translate": "advancements.realisticores.evaporite.title"
+    }
+  },
+  "requirements": [
+    [
+      "evaporite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

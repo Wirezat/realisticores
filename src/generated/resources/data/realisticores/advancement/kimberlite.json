@@ -1,0 +1,35 @@
+{
+  "parent": "realisticores:iron",
+  "criteria": {
+    "kimberlite": {
+      "conditions": {
+        "blocks": [
+          "realisticores:peridot_ore",
+          "realisticores:kimberlite_adamantite_ore",
+          "realisticores:kimberlite_diamond_ore",
+          "realisticores:kimberlite_bort_ore",
+          "realisticores:kimberlite_graphite_ore"
+        ]
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.kimberlite.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:peridot_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.kimberlite.title"
+    }
+  },
+  "requirements": [
+    [
+      "kimberlite"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

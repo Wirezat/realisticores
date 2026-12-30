@@ -1,0 +1,30 @@
+{
+  "parent": "realisticores:evaporite",
+  "criteria": {
+    "emerald": {
+      "conditions": {
+        "blocks": "realisticores:calcite_emerald_ore"
+      },
+      "trigger": "realisticores:block_mined"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.emerald.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "realisticores:calcite_emerald_ore"
+    },
+    "title": {
+      "translate": "advancements.realisticores.emerald.title"
+    }
+  },
+  "requirements": [
+    [
+      "emerald"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
