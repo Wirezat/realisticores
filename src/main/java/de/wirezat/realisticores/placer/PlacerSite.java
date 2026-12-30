@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.placer;
 
 import de.wirezat.realisticores.worldgen.SplitMix64;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.tags.BlockTags;
@@ -80,7 +81,7 @@ public final class PlacerSite {
     }
 
     /**
-     * Picks the mineral of a placer in a column.
+     * Picks the mineral of a placer in a column. The likeliest mineral keeps its full chance, rarer ones add theirs.
      *
      * @param column the column
      * @param chances chance of each mineral whose trail reaches the column
@@ -95,15 +96,17 @@ public final class PlacerSite {
         if (!trap(column, params)) {
             return Optional.empty();
         }
-        Chance best = null;
-        for (Chance chance : chances) {
-            if (chance.value() > 0.0 && column.waterDepth() <= chance.maxSeaDepth()
-                    && (best == null || chance.value() > best.value())) {
-                best = chance;
+        List<Chance> ranked = chances.stream()
+                .filter(chance -> chance.value() > 0.0 && column.waterDepth() <= chance.maxSeaDepth())
+                .sorted(Comparator.comparingDouble(Chance::value).reversed().thenComparing(Chance::indicator)).toList();
+        double roll = SplitMix64.unit(SplitMix64.hash(seed, x, z));
+        for (Chance chance : ranked) {
+            roll -= chance.value();
+            if (roll < 0.0) {
+                return Optional.of(chance.indicator());
             }
         }
-        return best != null && SplitMix64.unit(SplitMix64.hash(seed, x, z)) < best.value()
-                ? Optional.of(best.indicator()) : Optional.empty();
+        return Optional.empty();
     }
 
     /**

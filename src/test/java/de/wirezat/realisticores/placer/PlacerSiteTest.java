@@ -99,6 +99,25 @@ class PlacerSiteTest {
     }
 
     @Test
+    void rareMineralFormsBesideTheStrongest() {
+        PlacerSite.Chance gold = PlacerSite.Chance.of("gold", 1.0, 0.25, true, 12, PARAMS);
+        PlacerSite.Chance truesilver = PlacerSite.Chance.of("truesilver", 1.0, 0.025, true, 12, PARAMS);
+        int golds = 0;
+        int truesilvers = 0;
+        for (int x = 0; x < 200; x++) {
+            for (int z = 0; z < 200; z++) {
+                Optional<String> alone = PlacerSite.pick(column(2, 0, 0), List.of(gold), PARAMS, 42L, x, z);
+                Optional<String> both = PlacerSite.pick(column(2, 0, 0), List.of(truesilver, gold), PARAMS, 42L, x, z);
+                assertEquals(alone.isPresent(), both.equals(Optional.of("gold")));
+                golds += both.equals(Optional.of("gold")) ? 1 : 0;
+                truesilvers += both.equals(Optional.of("truesilver")) ? 1 : 0;
+            }
+        }
+        assertEquals(0.25, golds / 40000.0, 0.02);
+        assertEquals(0.025, truesilvers / 40000.0, 0.005);
+    }
+
+    @Test
     void depthStaysWithinSetting() {
         for (int x = 0; x < 200; x++) {
             int depth = PlacerSite.depth(42L, x, 0, PARAMS);
