@@ -3,6 +3,7 @@ package de.wirezat.realisticores.client;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.ModParticles;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.client.book.BookContent;
 import de.wirezat.realisticores.indicator.PanTooltip;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
@@ -88,13 +89,14 @@ public final class ClientSetup {
     }
 
     /**
-     * Drops the sediment colours whenever the textures are loaded again.
+     * Drops the sediment colours and reads the field book whenever the resource packs are loaded again.
      *
      * @param event the reload listener registration event
      */
     @SubscribeEvent
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) manager -> PanMotions.forgetColors());
+        event.registerReloadListener((ResourceManagerReloadListener) BookContent::load);
     }
 
     /**

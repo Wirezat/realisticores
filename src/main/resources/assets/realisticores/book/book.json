@@ -1,0 +1,1074 @@
+{
+  "nodes": {
+    "intro": {
+      "x": 262,
+      "y": 154
+    },
+    "new": {
+      "x": 232,
+      "y": 184
+    },
+    "history": {
+      "x": 292,
+      "y": 184
+    }
+  },
+  "deposits": [
+    {
+      "id": "beach_placer",
+      "x": 158,
+      "y": 254
+    },
+    {
+      "id": "bog_iron",
+      "always": true,
+      "x": 72,
+      "y": 242
+    },
+    {
+      "id": "coal_basin",
+      "x": 62,
+      "y": 156
+    },
+    {
+      "id": "evaporite_basin",
+      "x": 366,
+      "y": 240
+    },
+    {
+      "id": "granite_greisen",
+      "x": 266,
+      "y": 66
+    },
+    {
+      "id": "impact_crater",
+      "x": 362,
+      "y": 54
+    },
+    {
+      "id": "iron_formation",
+      "x": 164,
+      "y": 162
+    },
+    {
+      "id": "kimberlite_pipe",
+      "x": 452,
+      "y": 70
+    },
+    {
+      "id": "laterite",
+      "x": 454,
+      "y": 250
+    },
+    {
+      "id": "mafic_intrusion",
+      "x": 364,
+      "y": 150
+    },
+    {
+      "id": "ophiolite",
+      "x": 450,
+      "y": 160
+    },
+    {
+      "id": "ore_veins",
+      "x": 162,
+      "y": 56
+    },
+    {
+      "id": "porphyry_copper",
+      "x": 70,
+      "y": 68
+    },
+    {
+      "id": "salt_pan",
+      "x": 262,
+      "y": 248
+    }
+  ],
+  "entries": [
+    {
+      "id": "ilmenite",
+      "ores": [
+        "beach_ilmenite"
+      ],
+      "deposit": "beach_placer",
+      "x": 169,
+      "y": 224,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:titanium_nugget_from_blasting_ilmenite",
+          "input": {
+            "item": "realisticores:ilmenite",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:titanium_nugget",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "zircon",
+      "ores": [
+        "zircon"
+      ],
+      "deposit": "beach_placer",
+      "x": 179,
+      "y": 279,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:zirconium_nugget_from_blasting_zircon",
+          "input": {
+            "item": "realisticores:zircon",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:zirconium_nugget",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "monazite",
+      "ores": [
+        "monazite"
+      ],
+      "deposit": "beach_placer",
+      "x": 125,
+      "y": 260,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/monazite",
+          "input": {
+            "item": "realisticores:monazite",
+            "count": 4
+          },
+          "extra": {
+            "item": "realisticores:sulfur",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:cerium_nugget",
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "limonite",
+      "ores": [
+        "bog_iron",
+        "lake_iron",
+        "laterite_iron"
+      ],
+      "deposit": "bog_iron",
+      "x": 83,
+      "y": 212,
+      "pictures": [
+        {
+          "station": "realisticores:shaft_furnace",
+          "recipe": "realisticores:shaft_furnace/roasted_limonite",
+          "input": {
+            "item": "realisticores:roasted_limonite",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:sand",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:iron_bloom",
+            "count": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "clay_iron",
+      "ores": [
+        "siderite"
+      ],
+      "deposit": "bog_iron",
+      "x": 103,
+      "y": 253,
+      "pictures": [
+        {
+          "station": "realisticores:shaft_furnace",
+          "recipe": "realisticores:shaft_furnace/roasted_siderite",
+          "input": {
+            "item": "realisticores:roasted_siderite",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:sand",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:iron_bloom",
+            "count": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "vivianite",
+      "ores": [
+        "vivianite"
+      ],
+      "deposit": "bog_iron",
+      "x": 61,
+      "y": 272
+    },
+    {
+      "id": "pyrite",
+      "ores": [
+        "pyrite"
+      ],
+      "deposit": "bog_iron",
+      "x": 41,
+      "y": 231,
+      "pictures": [
+        {
+          "station": "minecraft:crafting_table",
+          "recipe": "realisticores:pyrite_striker",
+          "input": {
+            "item": "realisticores:pyrite",
+            "count": 1
+          },
+          "extra": {
+            "item": "minecraft:flint",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:pyrite_striker",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "coal",
+      "ores": [
+        "lignite",
+        "coal",
+        "anthracite"
+      ],
+      "deposit": "coal_basin",
+      "x": 73,
+      "y": 126,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/iron_ingot",
+          "input": {
+            "item": "minecraft:iron_ingot",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:coal",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:steel_ingot",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "uranium",
+      "ores": [
+        "uranium"
+      ],
+      "deposit": "coal_basin",
+      "x": 83,
+      "y": 181,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:uranium_nugget_from_blasting_raw_uranium",
+          "input": {
+            "item": "realisticores:raw_uranium",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:uranium_nugget",
+            "count": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "sal_ammoniac",
+      "ores": [
+        "sal_ammoniac"
+      ],
+      "deposit": "coal_basin",
+      "x": 29,
+      "y": 162
+    },
+    {
+      "id": "salt",
+      "ores": [
+        "rock_salt",
+        "salt_crust"
+      ],
+      "deposit": "evaporite_basin",
+      "x": 377,
+      "y": 210,
+      "pictures": [
+        {
+          "station": "realisticores:shaft_furnace",
+          "recipe": "realisticores:shaft_furnace/titanomagnetite",
+          "input": {
+            "item": "realisticores:titanomagnetite",
+            "count": 4
+          },
+          "extra": {
+            "item": "realisticores:salt",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:vanadium_nugget",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "sylvite",
+      "ores": [
+        "sylvite"
+      ],
+      "deposit": "evaporite_basin",
+      "x": 397,
+      "y": 251
+    },
+    {
+      "id": "sulfur",
+      "ores": [
+        "native_sulfur"
+      ],
+      "deposit": "evaporite_basin",
+      "x": 355,
+      "y": 270,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/monazite",
+          "input": {
+            "item": "realisticores:monazite",
+            "count": 4
+          },
+          "extra": {
+            "item": "realisticores:sulfur",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:cerium_nugget",
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "emerald",
+      "ores": [
+        "emerald"
+      ],
+      "deposit": "evaporite_basin",
+      "x": 335,
+      "y": 229
+    },
+    {
+      "id": "cassiterite",
+      "ores": [
+        "cassiterite"
+      ],
+      "deposit": "granite_greisen",
+      "x": 277,
+      "y": 36,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/cassiterite",
+          "input": {
+            "item": "realisticores:cassiterite",
+            "count": 4
+          },
+          "output": {
+            "item": "realisticores:tin_nugget",
+            "count": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "tungsten",
+      "ores": [
+        "wolframite",
+        "scheelite"
+      ],
+      "deposit": "granite_greisen",
+      "x": 299,
+      "y": 60,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:tungsten_nugget_from_blasting_wolframite",
+          "input": {
+            "item": "realisticores:wolframite",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:tungsten_nugget",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "arsenopyrite",
+      "ores": [
+        "arsenopyrite"
+      ],
+      "deposit": "granite_greisen",
+      "x": 287,
+      "y": 91,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/arsenopyrite",
+          "input": {
+            "item": "realisticores:arsenopyrite",
+            "count": 4
+          },
+          "output": {
+            "item": "realisticores:arsenic_fragment",
+            "count": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "gems",
+      "ores": [
+        "fluorite",
+        "topaz",
+        "tourmaline"
+      ],
+      "deposit": "granite_greisen",
+      "x": 255,
+      "y": 96
+    },
+    {
+      "id": "lithium",
+      "ores": [
+        "zinnwaldite",
+        "lithium_crust"
+      ],
+      "deposit": "granite_greisen",
+      "x": 233,
+      "y": 72,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:lithium_nugget_from_blasting_lithium_salt",
+          "input": {
+            "item": "realisticores:lithium_salt",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:lithium_nugget",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "lapis",
+      "ores": [
+        "lapis"
+      ],
+      "deposit": "granite_greisen",
+      "x": 245,
+      "y": 41
+    },
+    {
+      "id": "meteoric_iron",
+      "ores": [
+        "meteoric_iron"
+      ],
+      "deposit": "impact_crater",
+      "x": 373,
+      "y": 24,
+      "pictures": [
+        {
+          "station": "realisticores:bronze_anvil",
+          "input": {
+            "item": "realisticores:raw_meteoric_iron",
+            "count": 1
+          },
+          "output": {
+            "item": "minecraft:iron_ingot",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hematite",
+      "ores": [
+        "hematite",
+        "magnetite",
+        "skarn_magnetite"
+      ],
+      "deposit": "iron_formation",
+      "x": 175,
+      "y": 132,
+      "pictures": [
+        {
+          "station": "realisticores:shaft_furnace",
+          "recipe": "realisticores:shaft_furnace/raw_hematite",
+          "input": {
+            "item": "realisticores:raw_hematite",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:sand",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:iron_bloom",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "manganese",
+      "ores": [
+        "pyrolusite",
+        "braunite",
+        "wad"
+      ],
+      "deposit": "iron_formation",
+      "x": 185,
+      "y": 187,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/pyrolusite",
+          "input": {
+            "item": "realisticores:pyrolusite",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:coal",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:manganese_chip",
+            "count": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "tigers_eye",
+      "ores": [
+        "tigers_eye"
+      ],
+      "deposit": "iron_formation",
+      "x": 131,
+      "y": 168
+    },
+    {
+      "id": "peridot",
+      "ores": [
+        "peridot"
+      ],
+      "deposit": "kimberlite_pipe",
+      "x": 463,
+      "y": 40
+    },
+    {
+      "id": "diamond",
+      "ores": [
+        "diamond",
+        "bort"
+      ],
+      "deposit": "kimberlite_pipe",
+      "x": 473,
+      "y": 95
+    },
+    {
+      "id": "graphite",
+      "ores": [
+        "graphite"
+      ],
+      "deposit": "kimberlite_pipe",
+      "x": 419,
+      "y": 76,
+      "pictures": [
+        {
+          "station": "realisticores:crystal_press",
+          "recipe": "realisticores:crystal_press_graphite",
+          "input": {
+            "item": "realisticores:graphite",
+            "count": 9
+          },
+          "extra": {
+            "item": "minecraft:iron_ingot",
+            "count": 1
+          },
+          "output": {
+            "item": "minecraft:diamond",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bauxite",
+      "ores": [
+        "bauxite"
+      ],
+      "deposit": "laterite",
+      "x": 465,
+      "y": 220,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:aluminum_nugget_from_blasting_bauxite",
+          "input": {
+            "item": "realisticores:bauxite",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:aluminum_nugget",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "nickel",
+      "ores": [
+        "garnierite",
+        "nickel_limonite",
+        "pentlandite"
+      ],
+      "deposit": "laterite",
+      "x": 443,
+      "y": 280,
+      "pictures": [
+        {
+          "station": "realisticores:shaft_furnace",
+          "recipe": "realisticores:shaft_furnace/garnierite",
+          "input": {
+            "item": "realisticores:garnierite",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:sand",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:nickel_nugget",
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "cobalt",
+      "ores": [
+        "cobaltite",
+        "asbolane"
+      ],
+      "deposit": "mafic_intrusion",
+      "x": 375,
+      "y": 120,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/roasted_cobaltite",
+          "input": {
+            "item": "realisticores:roasted_cobaltite",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:coal",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:cobalt_nugget",
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "titanomagnetite",
+      "ores": [
+        "titanomagnetite"
+      ],
+      "deposit": "mafic_intrusion",
+      "x": 385,
+      "y": 175,
+      "pictures": [
+        {
+          "station": "realisticores:shaft_furnace",
+          "recipe": "realisticores:shaft_furnace/titanomagnetite",
+          "input": {
+            "item": "realisticores:titanomagnetite",
+            "count": 4
+          },
+          "extra": {
+            "item": "realisticores:salt",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:vanadium_nugget",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "platinum",
+      "ores": [
+        "sperrylite"
+      ],
+      "deposit": "mafic_intrusion",
+      "x": 331,
+      "y": 156,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/sperrylite",
+          "input": {
+            "item": "realisticores:sperrylite",
+            "count": 4
+          },
+          "extra": {
+            "item": "realisticores:nitratine",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:platinum_nugget",
+            "count": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "chromite",
+      "ores": [
+        "podiform_chromite"
+      ],
+      "deposit": "ophiolite",
+      "x": 461,
+      "y": 130,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:chromium_fragment_from_blasting_chromite",
+          "input": {
+            "item": "realisticores:chromite",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:chromium_fragment",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "chalcopyrite",
+      "ores": [
+        "chalcopyrite",
+        "skarn_chalcopyrite",
+        "intrusion_chalcopyrite"
+      ],
+      "deposit": "porphyry_copper",
+      "x": 81,
+      "y": 38,
+      "pictures": [
+        {
+          "station": "realisticores:shaft_furnace",
+          "recipe": "realisticores:shaft_furnace/roasted_chalcopyrite",
+          "input": {
+            "item": "realisticores:roasted_chalcopyrite",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:sand",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:copper_nugget",
+            "count": 12
+          }
+        }
+      ]
+    },
+    {
+      "id": "malachite",
+      "ores": [
+        "malachite",
+        "azurite"
+      ],
+      "deposit": "porphyry_copper",
+      "x": 101,
+      "y": 79,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/malachite",
+          "input": {
+            "item": "realisticores:malachite",
+            "count": 4
+          },
+          "output": {
+            "item": "realisticores:copper_nugget",
+            "count": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "chalcocite",
+      "ores": [
+        "chalcocite"
+      ],
+      "deposit": "porphyry_copper",
+      "x": 59,
+      "y": 98,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/roasted_chalcocite",
+          "input": {
+            "item": "realisticores:roasted_chalcocite",
+            "count": 4
+          },
+          "output": {
+            "item": "realisticores:copper_nugget",
+            "count": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "molybdenite",
+      "ores": [
+        "molybdenite"
+      ],
+      "deposit": "porphyry_copper",
+      "x": 39,
+      "y": 57,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:molybdenum_nugget_from_blasting_molybdenite",
+          "input": {
+            "item": "realisticores:molybdenite",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:molybdenum_nugget",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "cinnabar",
+      "ores": [
+        "cinnabar"
+      ],
+      "deposit": "ore_veins",
+      "x": 173,
+      "y": 26
+    },
+    {
+      "id": "stibnite",
+      "ores": [
+        "stibnite"
+      ],
+      "deposit": "ore_veins",
+      "x": 195,
+      "y": 50,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/stibnite",
+          "input": {
+            "item": "realisticores:stibnite",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:iron_ingot",
+            "count": 2
+          },
+          "output": {
+            "item": "realisticores:antimony_nugget",
+            "count": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "gold",
+      "ores": [
+        "vein_gold",
+        "gossan_gold"
+      ],
+      "deposit": "ore_veins",
+      "x": 183,
+      "y": 81,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/raw_gold",
+          "input": {
+            "item": "minecraft:raw_gold",
+            "count": 4
+          },
+          "output": {
+            "item": "minecraft:gold_nugget",
+            "count": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "silver",
+      "ores": [
+        "silver"
+      ],
+      "deposit": "ore_veins",
+      "x": 151,
+      "y": 86,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/raw_silver",
+          "input": {
+            "item": "realisticores:raw_silver",
+            "count": 4
+          },
+          "output": {
+            "item": "realisticores:silver_nugget",
+            "count": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "galena",
+      "ores": [
+        "galena"
+      ],
+      "deposit": "ore_veins",
+      "x": 129,
+      "y": 62,
+      "pictures": [
+        {
+          "station": "realisticores:shaft_furnace",
+          "recipe": "realisticores:shaft_furnace/roasted_galena",
+          "input": {
+            "item": "realisticores:roasted_galena",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:sand",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:lead_nugget",
+            "count": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "sphalerite",
+      "ores": [
+        "sphalerite"
+      ],
+      "deposit": "ore_veins",
+      "x": 141,
+      "y": 31,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/roasted_sphalerite",
+          "input": {
+            "item": "realisticores:roasted_sphalerite",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:coal",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:zinc_nugget",
+            "count": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "nitratine",
+      "ores": [
+        "nitratine_crust"
+      ],
+      "deposit": "salt_pan",
+      "x": 273,
+      "y": 218,
+      "pictures": [
+        {
+          "station": "minecraft:crafting_table",
+          "recipe": "realisticores:raw_osmium",
+          "input": {
+            "item": "realisticores:osmiridium",
+            "count": 1
+          },
+          "extra": {
+            "item": "realisticores:nitratine",
+            "count": 1
+          },
+          "output": {
+            "item": "realisticores:raw_osmium",
+            "count": 1
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    "evaporite_basin",
+    "ophiolite",
+    "coal_basin",
+    "iron_formation",
+    "ore_veins",
+    "impact_crater"
+  ],
+  "guidePages": [
+    2,
+    2,
+    2,
+    2,
+    2
+  ]
+}
