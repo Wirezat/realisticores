@@ -54,6 +54,7 @@ public class RealisticOres {
         ModPan.register(modBus);
         NeoForge.EVENT_BUS.addListener(TrailEffects::tick);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, AdvancementEvents::onBreak);
+        NeoForge.EVENT_BUS.addListener(AdvancementEvents::onLogin);
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> invalidateConfig());
         NeoForge.EVENT_BUS.addListener(Leys::onLevelLoad);
         NeoForge.EVENT_BUS.addListener(Leys::onServerStopped);

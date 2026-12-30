@@ -6,11 +6,17 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.ore.DepositRegistry;
+import de.wirezat.realisticores.ore.DepositSwitch;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.Deposits;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import net.minecraft.world.level.block.Block;
 import org.junit.jupiter.api.Test;
 
@@ -34,5 +40,31 @@ class DepositFindsTest {
         assertTrue(DepositFinds.blocks("coal_basin").contains(ModBlocks.BURNING_COAL_SEAM.get()));
         assertEquals(Set.of(ModBlocks.SERPENTINITE.get()), DepositFinds.blocks("ophiolite"));
         assertTrue(DepositFinds.blocks("ley_line").contains(ModBlocks.LEY_STONE.get()));
+    }
+    @Test
+    void switchedOffDepositsAreCredited() {
+        assertEquals(Set.of(), DepositFinds.missing(id -> true));
+        assertEquals(Set.of("laterite"), DepositFinds.missing(id -> !id.equals("laterite")));
+        assertEquals(Set.of("impact_crater", "ley_line"), DepositFinds.missing(id -> !id.equals("impact_crater")));
+    }
+
+    @Test
+    void nothingIsCreditedWhenEveryDepositIsOff() {
+        assertEquals(Set.of(), DepositFinds.missing(id -> false));
+    }
+
+    @Test
+    void onlyLeyLinesAreMissingWithoutFantasyMods() {
+        assertEquals(Set.of("ley_line"), missing(mod -> false));
+        assertEquals(Set.of(), missing(mod -> true));
+    }
+
+    private static Set<String> missing(Predicate<String> modLoaded) {
+        DepositRegistry registry = OreConfig.registry();
+        Map<String, DepositSwitch> switches = registry.deposits().keySet().stream().collect(
+                Collectors.toMap(id -> id, id -> new DepositSwitch(true, registry.ores().keySet())));
+        OreConfig.Resolved resolved = OreConfig.resolve(registry, List.of(), List.of(), List.of(), switches,
+                List.of(), modLoaded);
+        return DepositFinds.missing(id -> DepositFinds.findable(resolved, id));
     }
 }

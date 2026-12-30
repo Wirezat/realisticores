@@ -2,16 +2,20 @@ package de.wirezat.realisticores.advancement;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.impact.ImpactCrater;
 import de.wirezat.realisticores.ley.LeyLineDeposit;
 import de.wirezat.realisticores.ophiolite.Ophiolite;
 import de.wirezat.realisticores.ore.BlockIds;
 import de.wirezat.realisticores.ore.Deposit;
 import de.wirezat.realisticores.ore.Mineral;
 import de.wirezat.realisticores.ore.OreDefinition;
+import de.wirezat.realisticores.survey.SurveyMaps;
 import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import net.minecraft.world.level.block.Block;
 
 /** Tells which mined blocks prove that a player found a deposit. */
@@ -37,6 +41,33 @@ public final class DepositFinds {
             blocks.add(ModBlocks.LEY_STONE.get());
         }
         return blocks;
+    }
+
+    /**
+     * Tells whether a deposit places blocks that prove it.
+     *
+     * @param resolved the resolved config
+     * @param depositId id of the deposit
+     * @return false while the deposit is off or none of its own ores is placed, as for ley lines without fantasy mods
+     */
+    static boolean findable(OreConfig.Resolved resolved, String depositId) {
+        Set<Block> proofs = blocks(depositId);
+        return resolved.active(depositId) && (depositId.equals(Ophiolite.ID) || resolved.minerals(depositId).stream()
+                .flatMap(mineral -> mineral.zones().stream().map(mineral::blockFor)).map(BlockIds::block)
+                .flatMap(Optional::stream).anyMatch(proofs::contains));
+    }
+
+    /**
+     * Lists the deposits of the collection that do not occur in this world.
+     *
+     * @param active tells whether a deposit can be found, by id
+     * @return ids of the missing deposits, with the ley lines if the impact craters are missing; empty if all are
+     */
+    static Set<String> missing(Predicate<String> active) {
+        Set<String> missing = SurveyMaps.ALL.stream().map(SurveyMaps.Entry::depositId)
+                .filter(id -> !active.test(id) || id.equals(LeyLineDeposit.ID) && !active.test(ImpactCrater.ID))
+                .collect(Collectors.toSet());
+        return missing.size() == SurveyMaps.ALL.size() ? Set.of() : missing;
     }
 
     /**
