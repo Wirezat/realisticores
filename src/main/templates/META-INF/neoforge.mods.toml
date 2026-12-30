@@ -6,6 +6,8 @@ license="${mod_license}"
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
+logoFile="realisticores.png"
+logoBlur=false
 enumExtensions="META-INF/enumextensions.json"
 description='''
 Ores and their processing, as realistic as the game allows.
