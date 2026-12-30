@@ -84,6 +84,11 @@
       "id": "salt_pan",
       "x": 262,
       "y": 248
+    },
+    {
+      "id": "ley_line",
+      "x": 546,
+      "y": 150
     }
   ],
   "entries": [
@@ -772,7 +777,8 @@
     {
       "id": "chromite",
       "ores": [
-        "podiform_chromite"
+        "podiform_chromite",
+        "intrusion_chromite"
       ],
       "deposit": "ophiolite",
       "x": 461,
@@ -1054,6 +1060,409 @@
           }
         }
       ]
+    },
+    {
+      "id": "adamantite",
+      "ores": [
+        "adamantite"
+      ],
+      "deposit": "kimberlite_pipe",
+      "x": 431,
+      "y": 46,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:adamantite_nugget_from_blasting_raw_adamantite",
+          "input": {
+            "item": "realisticores:raw_adamantite",
+            "count": 1
+          },
+          "output": {
+            "item": "mythicmetals:adamantite_nugget",
+            "count": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "aquarium",
+      "ores": [
+        "aquarium"
+      ],
+      "deposit": "bog_iron",
+      "x": 43,
+      "y": 255,
+      "pictures": [
+        {
+          "station": "realisticores:shaft_furnace",
+          "recipe": "realisticores:shaft_furnace/raw_aquarium",
+          "input": {
+            "item": "realisticores:raw_aquarium",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:sand",
+            "count": 1
+          },
+          "output": {
+            "item": "mythicmetals:aquarium_nugget",
+            "count": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "arcane_crystal",
+      "ores": [
+        "arcane_crystal"
+      ],
+      "deposit": "ley_line",
+      "x": 562,
+      "y": 178,
+      "pictures": [
+        {
+          "station": "minecraft:stonecutter",
+          "recipe": "realisticores:arcane_crystal_from_stonecutting_arcane_crystal_raw",
+          "input": {
+            "item": "realisticores:arcane_crystal_raw",
+            "count": 1
+          },
+          "output": {
+            "item": "forbidden_arcanus:arcane_crystal",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "banglum",
+      "ores": [
+        "banglum"
+      ],
+      "deposit": "coal_basin",
+      "x": 41,
+      "y": 132,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/raw_banglum",
+          "input": {
+            "item": "realisticores:raw_banglum",
+            "count": 4
+          },
+          "output": {
+            "item": "mythicmetals:banglum_nugget",
+            "count": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "carmot",
+      "ores": [
+        "carmot"
+      ],
+      "deposit": "evaporite_basin",
+      "x": 337,
+      "y": 253,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/raw_carmot",
+          "input": {
+            "item": "realisticores:raw_carmot",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:coal",
+            "count": 1
+          },
+          "output": {
+            "item": "mythicmetals:carmot_nugget",
+            "count": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "lunar",
+      "ores": [
+        "lunar"
+      ],
+      "deposit": "ley_line",
+      "x": 530,
+      "y": 178,
+      "pictures": [
+        {
+          "station": "minecraft:stonecutter",
+          "recipe": "realisticores:moonstone_from_stonecutting_lunar_shard",
+          "input": {
+            "item": "realisticores:lunar_shard",
+            "count": 1
+          },
+          "output": {
+            "item": "soulsweapons:moonstone",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "morkite",
+      "ores": [
+        "morkite"
+      ],
+      "deposit": "coal_basin",
+      "x": 93,
+      "y": 149,
+      "pictures": [
+        {
+          "station": "minecraft:stonecutter",
+          "recipe": "realisticores:morkite_from_stonecutting_morkite_crystal",
+          "input": {
+            "item": "realisticores:morkite_crystal",
+            "count": 1
+          },
+          "output": {
+            "item": "mythicmetals:morkite",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "orichalcum",
+      "ores": [
+        "orichalcum"
+      ],
+      "deposit": "ophiolite",
+      "x": 466,
+      "y": 188,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:orichalcum_nugget_from_blasting_raw_orichalcum",
+          "input": {
+            "item": "realisticores:raw_orichalcum",
+            "count": 1
+          },
+          "output": {
+            "item": "mythicmetals:orichalcum_nugget",
+            "count": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "prometheum",
+      "ores": [
+        "prometheum"
+      ],
+      "deposit": "laterite",
+      "x": 480,
+      "y": 269,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/raw_prometheum",
+          "input": {
+            "item": "realisticores:raw_prometheum",
+            "count": 4
+          },
+          "output": {
+            "item": "mythicmetals:prometheum_nugget",
+            "count": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "quadrillum",
+      "ores": [
+        "quadrillum"
+      ],
+      "deposit": "iron_formation",
+      "x": 143,
+      "y": 138,
+      "pictures": [
+        {
+          "station": "realisticores:shaft_furnace",
+          "recipe": "realisticores:shaft_furnace/raw_quadrillum",
+          "input": {
+            "item": "realisticores:raw_quadrillum",
+            "count": 4
+          },
+          "extra": {
+            "item": "minecraft:sand",
+            "count": 1
+          },
+          "output": {
+            "item": "mythicmetals:quadrillum_nugget",
+            "count": 16
+          }
+        }
+      ]
+    },
+    {
+      "id": "runic_stone",
+      "ores": [
+        "runic_stone"
+      ],
+      "deposit": "ley_line",
+      "x": 530,
+      "y": 122,
+      "pictures": [
+        {
+          "station": "minecraft:stonecutter",
+          "recipe": "realisticores:rune_from_stonecutting_runic_shard",
+          "input": {
+            "item": "realisticores:runic_shard",
+            "count": 1
+          },
+          "output": {
+            "item": "forbidden_arcanus:rune",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "runite",
+      "ores": [
+        "runite"
+      ],
+      "deposit": "ley_line",
+      "x": 562,
+      "y": 122,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:runite_nugget_from_blasting_raw_runite",
+          "input": {
+            "item": "realisticores:raw_runite",
+            "count": 1
+          },
+          "output": {
+            "item": "mythicmetals:runite_nugget",
+            "count": 6
+          }
+        }
+      ]
+    },
+    {
+      "id": "starrite",
+      "ores": [
+        "starrite"
+      ],
+      "deposit": "impact_crater",
+      "x": 378,
+      "y": 82,
+      "pictures": [
+        {
+          "station": "minecraft:stonecutter",
+          "recipe": "realisticores:starrite_from_stonecutting_starrite_crystal",
+          "input": {
+            "item": "realisticores:starrite_crystal",
+            "count": 1
+          },
+          "output": {
+            "item": "mythicmetals:starrite",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "stellarite",
+      "ores": [
+        "stellarite"
+      ],
+      "deposit": "impact_crater",
+      "x": 346,
+      "y": 82,
+      "pictures": [
+        {
+          "station": "minecraft:stonecutter",
+          "recipe": "realisticores:stellarite_piece_from_stonecutting_stellarite_piece_raw",
+          "input": {
+            "item": "realisticores:stellarite_piece_raw",
+            "count": 1
+          },
+          "output": {
+            "item": "forbidden_arcanus:stellarite_piece",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "truesilver",
+      "ores": [
+        "truesilver"
+      ],
+      "deposit": "ore_veins",
+      "x": 167,
+      "y": 104,
+      "pictures": [
+        {
+          "station": "realisticores:crucible",
+          "recipe": "realisticores:crucible/raw_truesilver",
+          "input": {
+            "item": "realisticores:raw_truesilver",
+            "count": 4
+          },
+          "output": {
+            "item": "mythicmetals:mythril_nugget",
+            "count": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "unobtainium",
+      "ores": [
+        "unobtainium"
+      ],
+      "deposit": "impact_crater",
+      "x": 336,
+      "y": 35,
+      "pictures": [
+        {
+          "station": "minecraft:blast_furnace",
+          "recipe": "realisticores:unobtainium_from_blasting_raw_unobtainium",
+          "input": {
+            "item": "realisticores:raw_unobtainium",
+            "count": 1
+          },
+          "output": {
+            "item": "mythicmetals:unobtainium",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "verglas",
+      "ores": [
+        "verglas"
+      ],
+      "deposit": "ley_line",
+      "x": 578,
+      "y": 150,
+      "pictures": [
+        {
+          "station": "minecraft:crafting_table",
+          "recipe": "realisticores:verglas_from_crafting_verglas_shard",
+          "input": {
+            "item": "realisticores:verglas_shard",
+            "count": 1
+          },
+          "output": {
+            "item": "soulsweapons:verglas",
+            "count": 1
+          }
+        }
+      ]
     }
   ],
   "questions": [
@@ -1062,7 +1471,8 @@
     "coal_basin",
     "iron_formation",
     "ore_veins",
-    "impact_crater"
+    "impact_crater",
+    "ley_line"
   ],
   "guidePages": [
     2,

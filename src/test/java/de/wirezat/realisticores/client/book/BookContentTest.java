@@ -3,7 +3,6 @@ package de.wirezat.realisticores.client.book;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.google.common.collect.Sets;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -28,10 +27,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 class BookContentTest {
-    private static final Set<String> WITHOUT_ENTRY = Set.of("adamantite", "aquarium", "arcane_crystal", "banglum",
-            "carmot", "intrusion_chromite", "lunar", "morkite", "orichalcum", "prometheum", "quadrillum",
-            "runic_stone", "runite", "starrite", "stellarite", "truesilver", "unobtainium", "verglas");
-
     private final BookContent content = BookContent.CODEC
             .parse(JsonOps.INSTANCE, json("/assets/realisticores/book/book.json")).getOrThrow();
     private final Map<String, String> lang = lang("de_de");
@@ -52,6 +47,11 @@ class BookContentTest {
         return texts;
     }
 
+    private static Set<String> bookKeys(String language) {
+        return lang(language).keySet().stream().filter(key -> key.startsWith("book.realisticores."))
+                .collect(Collectors.toSet());
+    }
+
     private static double longestReach(String grain) {
         return OreConfig.registry().deposits().values().stream().flatMap(deposit -> deposit.indicators().stream())
                 .filter(indicator -> indicator.id().equals(grain)).mapToDouble(Indicator::length).max().orElseThrow();
@@ -64,8 +64,7 @@ class BookContentTest {
         content.entries().forEach(entry -> Stream.of("name", "text", "use.title", "use")
                 .forEach(part -> keys.add("entry." + entry.id() + "." + part)));
         content.questions().forEach(deposit -> keys.add("question." + deposit));
-        Indicators.all().stream().map(Indicator::id).filter(grain -> !WITHOUT_ENTRY.contains(grain))
-                .forEach(grain -> keys.add("grain." + grain));
+        Indicators.all().forEach(grain -> keys.add("grain." + grain.id()));
         for (int chapter = 0; chapter < content.guidePages().size(); chapter++) {
             keys.add("guide." + chapter + ".title");
             for (int page = 0; page < content.guidePages().get(chapter); page++) {
@@ -132,12 +131,24 @@ class BookContentTest {
     void everyOreOfTheRegistryHasAnEntry() {
         Set<String> covered = content.entries().stream().flatMap(entry -> entry.ores().stream())
                 .collect(Collectors.toSet());
-        assertEquals(Sets.difference(OreConfig.registry().ores().keySet(), WITHOUT_ENTRY), covered);
+        assertEquals(OreConfig.registry().ores().keySet(), covered);
     }
 
     @Test
     void everyTextAndLinkExists() {
         assertEquals(List.of(), missing(lang));
+        assertEquals(List.of(), missing(lang("en_us")));
+    }
+
+    @Test
+    void bothLanguagesHaveTheSameBook() {
+        assertEquals(bookKeys("de_de"), bookKeys("en_us"));
+    }
+
+    @Test
+    void everyDepositHasANode() {
+        assertEquals(OreConfig.registry().deposits().keySet(),
+                content.deposits().stream().map(BookContent.DepositNode::id).collect(Collectors.toSet()));
     }
 
     @Test

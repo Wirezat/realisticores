@@ -14,6 +14,8 @@ import de.wirezat.realisticores.client.book.Place.Kind;
 import de.wirezat.realisticores.client.book.Side.Drawer;
 import de.wirezat.realisticores.forge.Forging;
 import de.wirezat.realisticores.indicator.Indicators;
+import de.wirezat.realisticores.kimberlite.KimberlitePipe;
+import de.wirezat.realisticores.ley.LeyLineDeposit;
 import de.wirezat.realisticores.ore.Indicator;
 import java.util.ArrayList;
 import java.util.List;
@@ -547,10 +549,11 @@ final class BookPages {
         if (finds == 0) {
             return text("place.not_found");
         }
-        if (!page.deposit().equals("kimberlite_pipe")) {
-            return text("place.found");
-        }
-        return text(finds == 1 ? "place.pipe" : "place.pipes", finds);
+        return switch (page.deposit()) {
+            case KimberlitePipe.ID -> text(finds == 1 ? "place.pipe" : "place.pipes", finds);
+            case LeyLineDeposit.ID -> text(finds == 1 ? "place.line" : "place.lines", finds);
+            default -> text("place.found");
+        };
     }
 
     private static int rows(Wash wash) {
