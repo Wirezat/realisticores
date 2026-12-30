@@ -44,6 +44,11 @@ public final class BogIronDeposit implements DepositType {
     }
 
     @Override
+    public Optional<de.wirezat.realisticores.book.Site> site(long seed, TerrainProbe probe, int x, int z) {
+        return Optional.of(new de.wirezat.realisticores.book.Site(x, z, x, z, true));
+    }
+
+    @Override
     public List<LocateTarget> locateTargets() {
         return List.of(new LocateTarget(ID, (seed, probe, origin, limit) ->
                 nearest(seed, probe, origin.getX(), origin.getZ(),

@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.kimberlite;
 
+import de.wirezat.realisticores.book.Site;
+import de.wirezat.realisticores.book.Sites;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -41,6 +43,13 @@ public final class KimberlitePipe implements DepositType {
     @Override
     public void carve(ChunkAccess chunk, long seed, TerrainProbe probe, int seaLevel) {
         KimberliteCarver.carve(chunk, seed, probe, seaLevel);
+    }
+
+    @Override
+    public Optional<Site> site(long seed, TerrainProbe probe, int x, int z) {
+        FieldGenerator generator = Kimberlite.generator();
+        return generator.nearestPipe(seed, x, z, Sites.REACH).flatMap(pipe -> generator.fieldOf(seed, pipe)
+                .map(field -> new Site(field.centerX(), field.centerZ(), pipe.x(), pipe.z(), false)));
     }
 
     @Override

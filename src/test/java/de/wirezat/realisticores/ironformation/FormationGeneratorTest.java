@@ -134,4 +134,16 @@ class FormationGeneratorTest {
             assertTrue(Math.abs(point.z() - expected) <= 8.0, point.toString());
         }
     }
+
+    @Test
+    void everyTrailPointLeadsBackToItsFormation() {
+        FormationGenerator generator = new FormationGenerator(IronFormationParams.defaults(), EVERYWHERE);
+        TerrainProbe flat = probe((x, z) -> 80);
+        for (Formation formation : present(generator, flat, 200)) {
+            for (TrailPoint point : generator.trailPoints(formation, flat)) {
+                assertEquals(Optional.of(formation),
+                        generator.formationAlong(SEED, flat, point.x(), point.z(), 3000));
+            }
+        }
+    }
 }

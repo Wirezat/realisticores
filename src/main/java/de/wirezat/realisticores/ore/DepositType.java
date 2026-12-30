@@ -1,10 +1,13 @@
 package de.wirezat.realisticores.ore;
 
+import de.wirezat.realisticores.book.Site;
+import de.wirezat.realisticores.book.Sites;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
 
 /** One kind of deposit with its own generation; everything the mod needs to wire it in. */
@@ -42,6 +45,20 @@ public interface DepositType {
      * @return search targets, one subcommand each
      */
     List<LocateTarget> locateTargets();
+
+    /**
+     * Finds the occurrence a position belongs to, by default the one with the nearest centre.
+     *
+     * @param seed world seed
+     * @param probe reader for the original terrain
+     * @param x world X
+     * @param z world Z
+     * @return the occurrence, empty if none lies within {@link Sites#REACH} blocks
+     */
+    default Optional<Site> site(long seed, TerrainProbe probe, int x, int z) {
+        return locateTargets().getFirst().search().nearest(seed, probe, new BlockPos(x, 0, z), Sites.REACH)
+                .map(found -> new Site(found.getX(), found.getZ(), found.getX(), found.getZ(), false));
+    }
 
     /**
      * Gives the indicator grains this deposit sheds for the pan.

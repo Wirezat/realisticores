@@ -8,6 +8,7 @@ import de.wirezat.realisticores.worldgen.SplitMix64;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import de.wirezat.realisticores.worldgen.VeinBody;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 
@@ -268,5 +269,41 @@ public final class FormationGenerator {
             }
         }
         return bestDistance <= limit ? Optional.ofNullable(best) : Optional.empty();
+    }
+
+    /**
+     * Finds the formation whose strike line passes nearest to a position.
+     *
+     * @param seed world seed
+     * @param probe reader for the original terrain
+     * @param x world X
+     * @param z world Z
+     * @param limit search limit in blocks
+     * @return the formation, empty if no strike line comes within the limit
+     */
+    public Optional<Formation> formationAlong(long seed, TerrainProbe probe, int x, int z, int limit) {
+        List<Formation> found = new ArrayList<>();
+        Cells.around(x, z, x, z, limit + params.length().max() / 2.0, params.cellSize(), (cellX, cellZ) ->
+                formationAt(seed, probe, cellX, cellZ).ifPresent(found::add));
+        return found.stream().filter(formation -> strikeDistance(formation, x, z) <= limit)
+                .min(Comparator.comparingDouble(formation -> strikeDistance(formation, x, z)));
+    }
+
+    /**
+     * Measures the distance of a position from the strike line of a formation.
+     *
+     * @param formation the formation
+     * @param x world X
+     * @param z world Z
+     * @return distance from the nearest point of the line in blocks
+     */
+    private static double strikeDistance(Formation formation, int x, int z) {
+        double cos = Math.cos(formation.strike());
+        double sin = Math.sin(formation.strike());
+        double dx = x - formation.x();
+        double dz = z - formation.z();
+        double half = formation.length() / 2.0;
+        double along = Math.clamp(dx * cos + dz * sin, -half, half);
+        return Math.hypot(dx - along * cos, dz - along * sin);
     }
 }

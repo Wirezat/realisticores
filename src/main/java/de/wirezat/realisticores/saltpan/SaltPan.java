@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.saltpan;
 
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.book.Site;
 import de.wirezat.realisticores.config.Scaled;
 import de.wirezat.realisticores.evaporite.EvaporiteGenerator;
 import de.wirezat.realisticores.ore.DepositType;
@@ -45,6 +46,11 @@ public final class SaltPan implements DepositType {
     @Override
     public void carve(ChunkAccess chunk, long seed, TerrainProbe probe, int seaLevel) {
         SaltPans.carver().carve(chunk, seed, probe, seaLevel);
+    }
+
+    @Override
+    public Optional<Site> site(long seed, TerrainProbe probe, int x, int z) {
+        return Optional.of(new Site(x, z, x, z, true));
     }
 
     @Override

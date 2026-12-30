@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.laterite;
 
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.book.Site;
 import de.wirezat.realisticores.config.Scaled;
 import de.wirezat.realisticores.ophiolite.Ophiolite;
 import de.wirezat.realisticores.ophiolite.Ophiolites;
@@ -43,6 +44,11 @@ public final class Laterite implements DepositType {
     @Override
     public void carve(ChunkAccess chunk, long seed, TerrainProbe probe, int seaLevel) {
         Laterites.carver().carve(chunk, seed, probe);
+    }
+
+    @Override
+    public Optional<Site> site(long seed, TerrainProbe probe, int x, int z) {
+        return Optional.of(new Site(x, z, x, z, true));
     }
 
     @Override

@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.ironformation;
 
+import de.wirezat.realisticores.book.Site;
+import de.wirezat.realisticores.book.Sites;
 import de.wirezat.realisticores.indicator.IndicatorSource;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -41,6 +43,12 @@ public final class IronFormationDeposit implements DepositType {
     @Override
     public void carve(ChunkAccess chunk, long seed, TerrainProbe probe, int seaLevel) {
         IronFormation.carver().carve(chunk, seed, probe);
+    }
+
+    @Override
+    public Optional<Site> site(long seed, TerrainProbe probe, int x, int z) {
+        return IronFormation.generator().formationAlong(seed, probe, x, z, Sites.REACH)
+                .map(found -> new Site(found.x(), found.z(), found.x(), found.z(), false));
     }
 
     @Override

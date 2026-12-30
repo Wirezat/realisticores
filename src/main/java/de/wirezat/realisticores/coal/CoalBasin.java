@@ -1,11 +1,15 @@
 package de.wirezat.realisticores.coal;
 
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.book.Site;
+import de.wirezat.realisticores.book.Sites;
 import de.wirezat.realisticores.config.Scaled;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -44,6 +48,15 @@ public final class CoalBasin implements DepositType {
     @Override
     public void carve(ChunkAccess chunk, long seed, TerrainProbe probe, int seaLevel) {
         CoalCarver.carve(chunk, seed, probe);
+    }
+
+    @Override
+    public Optional<Site> site(long seed, TerrainProbe probe, int x, int z) {
+        BlockPos origin = new BlockPos(x, 0, z);
+        return locateTargets().stream()
+                .flatMap(target -> target.search().nearest(seed, probe, origin, Sites.REACH).stream())
+                .min(Comparator.comparingDouble(origin::distSqr))
+                .map(basin -> new Site(basin.getX(), basin.getZ(), basin.getX(), basin.getZ(), false));
     }
 
     @Override

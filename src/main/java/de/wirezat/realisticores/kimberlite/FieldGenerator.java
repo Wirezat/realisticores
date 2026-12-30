@@ -84,6 +84,21 @@ public final class FieldGenerator {
     }
 
     /**
+     * Finds the field a pipe belongs to.
+     *
+     * @param seed world seed
+     * @param pipe the pipe
+     * @return its field, empty for a pipe of another seed
+     */
+    public Optional<Field> fieldOf(long seed, Pipe pipe) {
+        int cell = params.field().cellSize();
+        List<Field> fields = new ArrayList<>();
+        Cells.around(pipe.x(), pipe.z(), pipe.x(), pipe.z(), cell, cell, (cellX, cellZ) ->
+                fieldAt(seed, cellX, cellZ).filter(field -> field.pipes().contains(pipe)).ifPresent(fields::add));
+        return fields.stream().findFirst();
+    }
+
+    /**
      * Tries to place one pipe in a field, keeping the minimum spacing.
      *
      * @param seed world seed

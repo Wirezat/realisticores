@@ -89,4 +89,12 @@ class KimberliteGenerationTest {
         assertTrue(diatremeBottom > rootBottom);
         assertEquals(p.rootMinRadius(), rootBottom, 1e-9);
     }
+
+    @Test
+    void everyPipeKnowsItsField() {
+        FieldGenerator generator = new FieldGenerator(withCratonThreshold(-2.0));
+        List<Pipe> pipes = generator.pipesNear(SEED, -REGION, -REGION, REGION, REGION);
+        assertFalse(pipes.isEmpty());
+        pipes.forEach(pipe -> assertTrue(generator.fieldOf(SEED, pipe).orElseThrow().pipes().contains(pipe)));
+    }
 }
