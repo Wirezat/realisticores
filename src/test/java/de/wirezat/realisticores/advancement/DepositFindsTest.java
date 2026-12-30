@@ -14,10 +14,14 @@ import de.wirezat.realisticores.ore.Deposits;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import org.junit.jupiter.api.Test;
 
 class DepositFindsTest {
@@ -57,6 +61,14 @@ class DepositFindsTest {
     void onlyLeyLinesAreMissingWithoutFantasyMods() {
         assertEquals(Set.of("ley_line"), missing(mod -> false));
         assertEquals(Set.of(), missing(mod -> true));
+    }
+
+    @Test
+    void aBlockNamesItsOreAndDeposit() {
+        Block vein = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("realisticores:vein_quartz_cassiterite_ore"));
+        assertEquals(Set.of("cassiterite"), DepositFinds.ores(vein));
+        assertEquals(Optional.of("granite_greisen"), DepositFinds.depositOf(vein));
+        assertEquals(Optional.empty(), DepositFinds.depositOf(Blocks.STONE));
     }
 
     private static Set<String> missing(Predicate<String> modLoaded) {

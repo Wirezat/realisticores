@@ -28,4 +28,11 @@ class PanYieldTest {
         assertEquals(measured.look(), PanYield.without(measured, Set.of("diamond")).look());
         assertNull(PanYield.without(measured, Set.of("pyrope")).look());
     }
+
+    @Test
+    void aMeasurementKeepsItsDeposit() {
+        Measurement measured = new Measurement(new Grains(Map.of("pyrope", 40, "diamond", 3)), null, null)
+                .withDeposit("kimberlite_pipe");
+        assertEquals("kimberlite_pipe", PanYield.without(measured, Set.of("diamond")).deposit());
+    }
 }

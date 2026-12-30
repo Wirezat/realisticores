@@ -6,6 +6,7 @@ import de.wirezat.realisticores.advancement.ModTriggers;
 import de.wirezat.realisticores.beachplacer.BeachPlacer;
 import de.wirezat.realisticores.beachplacer.BeachPlacerConfig;
 import de.wirezat.realisticores.beachplacer.BeachYield;
+import de.wirezat.realisticores.book.BookEvents;
 import de.wirezat.realisticores.client.PanScreen;
 import de.wirezat.realisticores.ore.Indicator;
 import de.wirezat.realisticores.placer.PlacerYield;
@@ -13,10 +14,12 @@ import de.wirezat.realisticores.placer.Placers;
 import de.wirezat.realisticores.worldgen.Surveys;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -399,6 +402,7 @@ public class PanItem extends TieredItem {
         give(player, Placers.host(state.getBlock()).orElseThrow().asItem(), 1);
         playChime(player, mineral.pitch());
         if (count > 0) {
+            BookEvents.sawGrains(player, Set.of(mineral.id()));
             ModTriggers.WASHED_GRAINS.get().trigger(player);
         }
         wear(level, player, pan);
@@ -426,6 +430,9 @@ public class PanItem extends TieredItem {
         give(player, Blocks.SAND.asItem(), 1);
         if (!found.isEmpty()) {
             playChime(player, 1.0F);
+            BookEvents.sawGrains(player, Indicators.all().stream()
+                    .filter(indicator -> found.containsKey(indicator.item())).map(Indicator::id)
+                    .collect(Collectors.toSet()));
             ModTriggers.WASHED_GRAINS.get().trigger(player);
         }
         wear(level, player, pan);
@@ -460,6 +467,7 @@ public class PanItem extends TieredItem {
                 level.getBlockState(pos)).isCanceled()) {
             return;
         }
+        BookEvents.washed(player, pos, result);
         Grains sum = pan.getOrDefault(ModPan.CONTENT, Grains.NONE).plus(grains.gain(fortune, keepBlock));
         pan.set(ModPan.LAST, grains);
         pan.set(ModPan.LOOK, result.look());

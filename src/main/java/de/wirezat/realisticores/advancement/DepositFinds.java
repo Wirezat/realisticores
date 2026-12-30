@@ -14,12 +14,16 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import net.minecraft.world.level.block.Block;
 
 /** Tells which mined blocks prove that a player found a deposit. */
 public final class DepositFinds {
+    private static final Map<Block, Optional<String>> OWNERS = new ConcurrentHashMap<>();
+
     private DepositFinds() {
     }
 
@@ -41,6 +45,29 @@ public final class DepositFinds {
             blocks.add(ModBlocks.LEY_STONE.get());
         }
         return blocks;
+    }
+
+    /**
+     * Finds the deposit a block proves, whatever the config says.
+     *
+     * @param block the block
+     * @return deposit id, empty for a block that proves none
+     */
+    public static Optional<String> depositOf(Block block) {
+        return OWNERS.computeIfAbsent(block, key -> OreConfig.registry().deposits().keySet().stream()
+                .filter(id -> blocks(id).contains(key)).findFirst());
+    }
+
+    /**
+     * Lists the ores a block belongs to.
+     *
+     * @param block the block
+     * @return ids of the ores with this block in any zone of any deposit or found as this block
+     */
+    public static Set<String> ores(Block block) {
+        return OreConfig.registry().deposits().values().stream().flatMap(deposit -> deposit.minerals().stream())
+                .filter(mineral -> oreBlocks(mineral).anyMatch(block::equals)).map(Mineral::ore)
+                .collect(Collectors.toSet());
     }
 
     /**
@@ -77,13 +104,19 @@ public final class DepositFinds {
      * @return the block of every ore in every zone and the blocks found with the ore
      */
     private static Set<Block> oreBlocks(Deposit deposit) {
-        Set<Block> blocks = new LinkedHashSet<>();
-        for (Mineral mineral : deposit.minerals()) {
-            OreDefinition ore = OreConfig.registry().ores().get(mineral.ore());
-            mineral.zones().stream().map(zone -> mineral.zoneBlocks().getOrDefault(zone, ore.block()))
-                    .map(BlockIds::block).flatMap(Optional::stream).forEach(blocks::add);
-            ore.finds().stream().map(BlockIds::block).flatMap(Optional::stream).forEach(blocks::add);
-        }
-        return blocks;
+        return deposit.minerals().stream().flatMap(DepositFinds::oreBlocks)
+                .collect(Collectors.toCollection(LinkedHashSet::new));
+    }
+
+    /**
+     * Lists the blocks of one ore of a deposit.
+     *
+     * @param mineral the ore in its deposit
+     * @return its block in every zone and the blocks found with it
+     */
+    private static Stream<Block> oreBlocks(Mineral mineral) {
+        OreDefinition ore = OreConfig.registry().ores().get(mineral.ore());
+        return Stream.concat(mineral.zones().stream().map(zone -> mineral.zoneBlocks().getOrDefault(zone, ore.block())),
+                ore.finds().stream()).map(BlockIds::block).flatMap(Optional::stream);
     }
 }

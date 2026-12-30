@@ -36,7 +36,8 @@ public final class PanYield {
         List<CompletableFuture<Measurement>> measurements = Deposits.ALL.stream()
                 .filter(deposit -> config.active(deposit.id()) && deposit.indicators().isPresent())
                 .map(deposit -> deposit.indicators().orElseThrow().measure(level, probe.get(), pos)
-                        .thenApply(measured -> without(measured, config.indicatorsOff(deposit.id())))).toList();
+                        .thenApply(measured -> without(measured, config.indicatorsOff(deposit.id()))
+                                .withDeposit(deposit.id()))).toList();
         return CompletableFuture.allOf(measurements.toArray(CompletableFuture[]::new))
                 .thenApply(done -> strongest(measurements.stream().map(CompletableFuture::join).toList()));
     }
@@ -57,7 +58,7 @@ public final class PanYield {
         Grains grains = new Grains(kept);
         IndicatorLook look = measured.look() != null && off.contains(measured.look().indicator()) ? null
                 : measured.look();
-        return new Measurement(grains, grains.isEmpty() ? null : measured.source(), look);
+        return new Measurement(grains, grains.isEmpty() ? null : measured.source(), look, measured.deposit());
     }
 
     /**
