@@ -16,6 +16,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -38,7 +39,13 @@ public final class PanMotions {
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "pan_slosh");
     private static final Map<BlockState, Integer> COLORS = new HashMap<>();
 
+    private static final float RAISE_PER_TICK = 1.0F / 6.0F;
+
     private static Map<Player, Motion> motions = Map.of();
+    private static InteractionHand washingHand = InteractionHand.MAIN_HAND;
+    private static float raise;
+    private static float lastRaise;
+    private static double lastAngle;
 
     private PanMotions() {
     }
@@ -99,6 +106,43 @@ public final class PanMotions {
         return ClientConfig.PAN_ANIMATION.get() ? PanWash.angle(entity.getTicksUsingItem(), partialTick) : 0;
     }
 
+    /**
+     * Gives how far the own player has moved a pan from the usual hold to the washing pose.
+     *
+     * @param hand hand with the pan
+     * @param partialTick progress into the next tick, 0 to 1
+     * @return 0 for the usual hold, 1 for the washing pose
+     */
+    static float raise(InteractionHand hand, float partialTick) {
+        return hand == washingHand ? (float) Mth.smoothstep(Mth.lerp(partialTick, lastRaise, raise)) : 0;
+    }
+
+    /**
+     * Gives how far the own player has circled the pan, also while lowering it after a wash.
+     *
+     * @param player the own player
+     * @param partialTick progress into the next tick, 0 to 1
+     * @return angle in radians
+     */
+    static double raisedAngle(Player player, float partialTick) {
+        return PAN.test(player.getUseItem()) ? angle(player, partialTick) : lastAngle;
+    }
+
+    /**
+     * Raises or lowers the pan of the own player by one tick.
+     *
+     * @param player the own player, null outside a world
+     */
+    private static void moveHand(@Nullable Player player) {
+        boolean washing = player != null && PAN.test(player.getUseItem());
+        if (washing) {
+            washingHand = player.getUsedItemHand();
+            lastAngle = angle(player, 1.0F);
+        }
+        lastRaise = raise;
+        raise = Mth.approach(raise, washing ? 1.0F : 0.0F, RAISE_PER_TICK);
+    }
+
     /** Drops the colours of the blocks, which come from the loaded textures. */
     static void forgetColors() {
         COLORS.clear();
@@ -142,6 +186,7 @@ public final class PanMotions {
         if (minecraft.isPaused()) {
             return;
         }
+        moveHand(minecraft.player);
         Map<Player, Motion> next = new HashMap<>();
         if (minecraft.level != null && ClientConfig.PAN_ANIMATION.get()) {
             for (Player player : minecraft.level.players()) {
