@@ -37,9 +37,16 @@ Three massifs in ten carry chromite: 1 to 4 lenses of chromitite in the peridoti
 | Chromite | 400 blocks | a massif with lenses is somewhere upstream |
 | Osmiridium | 200 blocks | rare; the massif is near |
 
+Where the trail meets water or steep ground flattens, its heavy grains settle in gravel and sand.
+
+| Placer | Washing gives |
+| --- | --- |
+| Chromite Gravel, Chromite Sand | 1 to 3 chromite |
+| Osmiridium-bearing Gravel, Osmiridium-bearing Sand | 1 osmiridium, rare |
+
 Osmiridium is the only source of osmium and iridium. Smelted or blasted it gives raw iridium; one osmiridium and one nitratine on the crafting table give raw osmium. Both recipes have a switch, `osmium` and `iridium` under `[deposits.ophiolite]` in `main.toml`; a recipe that is off is missing after the next `/reload`.
 
-Switching the ophiolite off leaves the laterite as bauxite profile everywhere; switching the laterite off leaves the massifs with their barren soil. With `podiform_chromite` off the massifs form without lenses and shed no grains.
+Switching the ophiolite off leaves the laterite as bauxite profile everywhere; switching the laterite off leaves the massifs with their barren soil. With `podiform_chromite` off the massifs form without lenses, shed no grains and feed no placers.
 
 In `main.toml`, `abundance` below 1 leaves part of the plateaus without a profile; above 1 it has no effect, every fitting plateau already carries one. Laterite has no `size`: its extent is the plateau.
 

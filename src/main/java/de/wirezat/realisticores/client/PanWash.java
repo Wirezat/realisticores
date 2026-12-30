@@ -26,14 +26,24 @@ record PanWash(Grain grain, int color, OptionalInt mineral, int elapsed, int dur
     private static final int FIRST_TILTED_COLUMN = 17;
     private static final double DARKEST = 90.0;
     private static final int BRIGHT_GREY = 215;
-    private static final Map<String, Integer> MINERALS = Map.of(
-            "gold", 0xFFFFFD4B,
-            "topaz", 0xFFFF9717,
-            "diamond", 0xFFA8FFFF,
-            "cassiterite", 0xFF7D4928,
-            "magnetite", 0xFF2F313D,
-            "ilmenite", 0xFF45556D,
-            "heavy_mineral", 0xFF38283D);
+    private static final Map<String, Integer> MINERALS = Map.ofEntries(
+            Map.entry("gold", 0xFFFFFD4B),
+            Map.entry("topaz", 0xFFFF9717),
+            Map.entry("diamond", 0xFFA8FFFF),
+            Map.entry("cassiterite", 0xFF7D4928),
+            Map.entry("magnetite", 0xFF2F313D),
+            Map.entry("ilmenite", 0xFF45556D),
+            Map.entry("heavy_mineral", 0xFF38283D),
+            Map.entry("native_platinum", 0xFFC7C9CA),
+            Map.entry("osmiridium", 0xFF8FA6C8),
+            Map.entry("chromite", 0xFF2C2A31),
+            Map.entry("wolframite", 0xFF2A2733),
+            Map.entry("pyrope", 0xFFC42A40),
+            Map.entry("cinnabar", 0xFFC9241A),
+            Map.entry("adamantite", 0xFFBCC1CC),
+            Map.entry("truesilver", 0xFFA2AED0),
+            Map.entry("quadrillum", 0xFF4F6C96),
+            Map.entry("starrite", 0xFFD450C4));
 
     /** Size of the grains of a sediment, from sand over gravel to soil. */
     enum Grain { FINE, COARSE, CLUMP }

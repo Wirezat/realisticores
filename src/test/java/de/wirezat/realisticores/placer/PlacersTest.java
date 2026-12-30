@@ -6,6 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonParser;
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.ore.DepositRegistry;
+import de.wirezat.realisticores.ore.Indicator;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -36,6 +38,16 @@ class PlacersTest {
     void findsGreisenPlacers() {
         assertEquals(Optional.of(ModBlocks.CASSITERITE_PLACER_SAND.get()), Placers.of("cassiterite", Blocks.SAND));
         assertEquals(Optional.of(ModBlocks.TOPAZ_PLACER_GRAVEL.get()), Placers.of("topaz", Blocks.GRAVEL));
+    }
+
+    @Test
+    void everyPlacerMineralHasBlocksInBothHosts() {
+        DepositRegistry.load().deposits().values().stream().flatMap(deposit -> deposit.indicators().stream())
+                .filter(indicator -> indicator.placer().isPresent()).map(Indicator::id).distinct()
+                .forEach(id -> {
+                    assertTrue(Placers.of(id, Blocks.GRAVEL).isPresent(), id);
+                    assertTrue(Placers.of(id, Blocks.SAND).isPresent(), id);
+                });
     }
 
     @Test

@@ -100,7 +100,9 @@ public final class ModTabs {
                 ModBlocks.NATURAL_DIAMOND_BLOCK, ModBlocks.BORT_BLOCK, ModBlocks.GRAPHITE_BLOCK,
                 ModBlocks.PERIDOT_BLOCK, ModBlocks.PYROPE_BLOCK, ModBlocks.CHROMITE_BLOCK, ModBlocks.ILMENITE_BLOCK,
                 ModBlocks.DIAMOND_PLACER_GRAVEL, ModBlocks.DIAMOND_PLACER_SAND, ModBlocks.ILMENITE_PLACER_GRAVEL,
-                ModBlocks.ILMENITE_PLACER_SAND));
+                ModBlocks.ILMENITE_PLACER_SAND,
+                ModBlocks.PYROPE_PLACER_GRAVEL, ModBlocks.PYROPE_PLACER_SAND,
+                ModBlocks.CHROMITE_PLACER_GRAVEL, ModBlocks.CHROMITE_PLACER_SAND));
         sections.put("coal", stacks(ModBlocks.SHALE, ModBlocks.BLACK_SHALE, ModBlocks.MUDSTONE, ModBlocks.FIRECLAY,
                 ModBlocks.CLINKER, ModBlocks.RUST_STAINED_SHALE, ModBlocks.COALY_DIRT, ModBlocks.COALY_GRASS_BLOCK,
                 ModBlocks.LIGNITIC_DIRT, ModBlocks.LIGNITIC_GRASS_BLOCK, ModBlocks.COAL_SEAM, ModBlocks.LIGNITE_SEAM,
@@ -148,13 +150,15 @@ public final class ModTabs {
                 ModBlocks.CASSITERITE_BLOCK, ModBlocks.WOLFRAMITE_BLOCK, ModBlocks.ARSENOPYRITE_BLOCK,
                 ModBlocks.FLUORITE_BLOCK, ModBlocks.TOPAZ_BLOCK, ModBlocks.ZINNWALDITE_BLOCK, ModBlocks.SCHEELITE_BLOCK,
                 ModBlocks.SPHALERITE_BLOCK, ModBlocks.CASSITERITE_PLACER_GRAVEL, ModBlocks.CASSITERITE_PLACER_SAND,
-                ModBlocks.TOPAZ_PLACER_GRAVEL, ModBlocks.TOPAZ_PLACER_SAND));
+                ModBlocks.TOPAZ_PLACER_GRAVEL, ModBlocks.TOPAZ_PLACER_SAND,
+                ModBlocks.WOLFRAMITE_PLACER_GRAVEL, ModBlocks.WOLFRAMITE_PLACER_SAND));
         sections.put("ore_veins", stacks(ModBlocks.BLEACHED_ANDESITE, ModBlocks.SINTER,
                 ModBlocks.VEIN_QUARTZ_CINNABAR_ORE, ModBlocks.SINTER_CINNABAR_ORE,
                 ModBlocks.BLEACHED_ANDESITE_CINNABAR_ORE, ModBlocks.VEIN_QUARTZ_STIBNITE_ORE,
                 ModBlocks.VEIN_QUARTZ_GOLD_ORE, ModBlocks.VEIN_QUARTZ_SILVER_ORE, ModBlocks.VEIN_QUARTZ_GALENA_ORE,
                 ModBlocks.VEIN_QUARTZ_SPHALERITE_ORE, ModItems.RAW_SILVER, ModItems.STIBNITE, ModItems.GALENA,
-                ModBlocks.RAW_SILVER_BLOCK, ModBlocks.STIBNITE_BLOCK, ModBlocks.GALENA_BLOCK));
+                ModBlocks.RAW_SILVER_BLOCK, ModBlocks.STIBNITE_BLOCK, ModBlocks.GALENA_BLOCK,
+                ModBlocks.CINNABAR_PLACER_GRAVEL, ModBlocks.CINNABAR_PLACER_SAND));
         sections.put("laterite", stacks(ModBlocks.LATERITE_DIRT, ModBlocks.LATERITE_GRASS_BLOCK,
                 ModBlocks.MOTTLED_CLAY, ModBlocks.SAPROLITE, ModBlocks.SERPENTINE_SAPROLITE, ModBlocks.SERPENTINITE,
                 ModBlocks.LATERITE_IRON_ORE, ModBlocks.BAUXITE_ORE, ModBlocks.NICKEL_LIMONITE_ORE,
@@ -168,7 +172,9 @@ public final class ModTabs {
                 ModItems.TITANOMAGNETITE, ModItems.NATIVE_PLATINUM, ModItems.OSMIRIDIUM, ModBlocks.SPERRYLITE_BLOCK,
                 ModBlocks.PENTLANDITE_BLOCK, ModBlocks.COBALTITE_BLOCK, ModBlocks.TITANOMAGNETITE_BLOCK,
                 ModBlocks.NATIVE_PLATINUM_BLOCK, ModBlocks.OSMIRIDIUM_BLOCK, ModItems.RAW_OSMIUM,
-                ModItems.RAW_IRIDIUM, ModBlocks.RAW_OSMIUM_BLOCK, ModBlocks.RAW_IRIDIUM_BLOCK));
+                ModItems.RAW_IRIDIUM, ModBlocks.RAW_OSMIUM_BLOCK, ModBlocks.RAW_IRIDIUM_BLOCK,
+                ModBlocks.NATIVE_PLATINUM_PLACER_GRAVEL, ModBlocks.NATIVE_PLATINUM_PLACER_SAND,
+                ModBlocks.OSMIRIDIUM_PLACER_GRAVEL, ModBlocks.OSMIRIDIUM_PLACER_SAND));
         sections.put("evaporite", stacks(ModBlocks.ANHYDRITE, ModBlocks.GYPSUM, ModBlocks.ROCK_SALT,
                 ModBlocks.SYLVITE_ORE, ModBlocks.NATIVE_SULFUR_ORE, ModBlocks.CALCITE_EMERALD_ORE, ModBlocks.SALT_CRUST,
                 ModBlocks.LITHIUM_CRUST, ModBlocks.NITRATINE_CRUST, ModItems.SALT, ModItems.SYLVITE, ModItems.SULFUR,
@@ -192,11 +198,14 @@ public final class ModTabs {
         Map<String, List<ItemLike>> items = new LinkedHashMap<>();
         items.put("orichalcum", List.of(ModBlocks.PERIDOTITE_ORICHALCUM_ORE, ModItems.RAW_ORICHALCUM));
         items.put("adamantite", List.of(ModBlocks.KIMBERLITE_ADAMANTITE_ORE,
-                ModBlocks.BRECCIA_ADAMANTITE_ORE, ModItems.RAW_ADAMANTITE));
+                ModBlocks.BRECCIA_ADAMANTITE_ORE, ModItems.RAW_ADAMANTITE,
+                ModBlocks.ADAMANTITE_PLACER_GRAVEL, ModBlocks.ADAMANTITE_PLACER_SAND));
         items.put("carmot", List.of(ModBlocks.CAP_CARMOT_ORE, ModBlocks.GYPSUM_CARMOT_ORE, ModItems.RAW_CARMOT));
         items.put("quadrillum", List.of(ModBlocks.BANDED_QUADRILLUM_ORE,
-                ModBlocks.METEORITE_QUADRILLUM_ORE, ModItems.RAW_QUADRILLUM));
-        items.put("truesilver", List.of(ModBlocks.VEIN_QUARTZ_TRUESILVER_ORE, ModItems.RAW_TRUESILVER));
+                ModBlocks.METEORITE_QUADRILLUM_ORE, ModItems.RAW_QUADRILLUM,
+                ModBlocks.QUADRILLUM_PLACER_GRAVEL, ModBlocks.QUADRILLUM_PLACER_SAND));
+        items.put("truesilver", List.of(ModBlocks.VEIN_QUARTZ_TRUESILVER_ORE, ModItems.RAW_TRUESILVER,
+                ModBlocks.TRUESILVER_PLACER_GRAVEL, ModBlocks.TRUESILVER_PLACER_SAND));
         items.put("aquarium", List.of(ModBlocks.LAKE_AQUARIUM_ORE, ModItems.RAW_AQUARIUM));
         items.put("banglum", List.of(ModBlocks.CLINKER_BANGLUM_ORE, ModItems.RAW_BANGLUM));
         items.put("morkite", List.of(ModBlocks.MORKITE_BUDDING_COAL, ModBlocks.MORKITE_BUDDING_ANTHRACITE,
@@ -204,7 +213,8 @@ public final class ModTabs {
                 ModBlocks.MORKITE_CLUSTER, ModItems.MORKITE_CRYSTAL));
         items.put("prometheum", List.of(ModBlocks.PROMETHEUM_ROOT_SOIL, ModItems.RAW_PROMETHEUM));
         items.put("starrite", List.of(ModBlocks.MELT_GLASS_STARRITE_ORE, ModBlocks.STREWN_STARRITE_ORE,
-                ModItems.STARRITE_CRYSTAL));
+                ModItems.STARRITE_CRYSTAL,
+                ModBlocks.STARRITE_PLACER_GRAVEL, ModBlocks.STARRITE_PLACER_SAND));
         items.put("stellarite", List.of(ModBlocks.STELLARITE_ORE, ModItems.STELLARITE_PIECE_RAW));
         items.put("unobtainium", List.of(ModBlocks.METEORITE_UNOBTAINIUM_ORE, ModItems.RAW_UNOBTAINIUM));
         items.put("runic_stone", List.of(ModBlocks.LEY_RUNIC_STONE_ORE, ModItems.RUNIC_SHARD));

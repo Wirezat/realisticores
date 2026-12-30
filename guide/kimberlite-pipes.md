@@ -39,6 +39,8 @@ Where the trail meets water or steep ground flattens, its heavy grains settle in
 | Placer | Washing gives |
 | --- | --- |
 | Ilmenite Gravel, Ilmenite Sand | 1 to 3 ilmenite |
+| Pyrope Gravel, Pyrope Sand | 1 to 3 pyrope |
+| Chromite Gravel, Chromite Sand | 1 to 3 chromite |
 | Diamond-bearing Gravel, Diamond-bearing Sand | 1 natural diamond, rare |
 
 In `main.toml`, `abundance` sets how many fields form per area, `size` the field radius, the spacing and diameter of the pipes. The number of pipes per field and their depth stay.

@@ -664,6 +664,46 @@ public final class ModBlocks {
             placer("topaz_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
     public static final DeferredBlock<ColoredFallingBlock> TOPAZ_PLACER_SAND =
             placer("topaz_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> NATIVE_PLATINUM_PLACER_GRAVEL =
+            placer("native_platinum_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> NATIVE_PLATINUM_PLACER_SAND =
+            placer("native_platinum_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> OSMIRIDIUM_PLACER_GRAVEL =
+            placer("osmiridium_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> OSMIRIDIUM_PLACER_SAND =
+            placer("osmiridium_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> CHROMITE_PLACER_GRAVEL =
+            placer("chromite_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> CHROMITE_PLACER_SAND =
+            placer("chromite_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> WOLFRAMITE_PLACER_GRAVEL =
+            placer("wolframite_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> WOLFRAMITE_PLACER_SAND =
+            placer("wolframite_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> PYROPE_PLACER_GRAVEL =
+            placer("pyrope_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> PYROPE_PLACER_SAND =
+            placer("pyrope_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> CINNABAR_PLACER_GRAVEL =
+            placer("cinnabar_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> CINNABAR_PLACER_SAND =
+            placer("cinnabar_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> ADAMANTITE_PLACER_GRAVEL =
+            placer("adamantite_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> ADAMANTITE_PLACER_SAND =
+            placer("adamantite_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> TRUESILVER_PLACER_GRAVEL =
+            placer("truesilver_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> TRUESILVER_PLACER_SAND =
+            placer("truesilver_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> QUADRILLUM_PLACER_GRAVEL =
+            placer("quadrillum_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> QUADRILLUM_PLACER_SAND =
+            placer("quadrillum_placer_sand", Blocks.SAND, SAND_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> STARRITE_PLACER_GRAVEL =
+            placer("starrite_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST);
+    public static final DeferredBlock<ColoredFallingBlock> STARRITE_PLACER_SAND =
+            placer("starrite_placer_sand", Blocks.SAND, SAND_DUST);
 
     public static final Map<Metal, DeferredBlock<Block>> METAL_BLOCKS = metalBlocks();
 

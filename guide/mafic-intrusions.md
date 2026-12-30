@@ -48,7 +48,16 @@ The mafic intrusion map, a [survey map](../README.md#prospecting), marks a spot 
 | Chromite | 600 blocks | an intrusion is somewhere upstream |
 | Native platinum | 200 blocks | rare; the intrusion is near |
 
-Chromite alone also leads to a kimberlite pipe, where pyrope lies with it, or to an ophiolite massif with chromitite lenses. Native platinum gives platinum nuggets in the blast furnace, see [Metals](metals.md). Intrusions form no placers; their grains only show in the pan.
+Chromite alone also leads to a kimberlite pipe, where pyrope lies with it, or to an ophiolite massif with chromitite lenses. Native platinum gives platinum nuggets in the blast furnace, see [Metals](metals.md).
+
+## Placers
+
+Where the trail meets water or steep ground flattens, its heavy grains settle in gravel and sand.
+
+| Placer | Washing gives |
+| --- | --- |
+| Chromite Gravel, Chromite Sand | 1 to 3 chromite |
+| Platinum-bearing Gravel, Platinum-bearing Sand | 1 to 2 native platinum, rare |
 
 ## Switching off
 

@@ -46,7 +46,8 @@ class DepositRegistryTest {
         Placer gold = indicator(veins, "gold").placer().orElseThrow();
         assertEquals(0.25, gold.share());
         assertEquals(Optional.of("vein_gold"), gold.ore());
-        assertTrue(indicator(veins, "cinnabar").placer().isEmpty());
+        assertEquals(new Placer(0.05, 1, 3, Optional.of("cinnabar")),
+                indicator(veins, "cinnabar").placer().orElseThrow());
     }
 
     @Test
@@ -56,6 +57,16 @@ class DepositRegistryTest {
         Placer veins = indicator(registry.deposits().get("ore_veins"), "gold").placer().orElseThrow();
         assertEquals(porphyry.minYield(), veins.minYield());
         assertEquals(porphyry.maxYield(), veins.maxYield());
+    }
+
+    @Test
+    void chromitePlacersOfAllDepositsWashAlike() {
+        DepositRegistry registry = DepositRegistry.load();
+        for (String deposit : List.of("mafic_intrusion", "ophiolite", "kimberlite_pipe")) {
+            Placer chromite = indicator(registry.deposits().get(deposit), "chromite").placer().orElseThrow();
+            assertEquals(1, chromite.minYield(), deposit);
+            assertEquals(3, chromite.maxYield(), deposit);
+        }
     }
 
     @Test
@@ -74,7 +85,8 @@ class DepositRegistryTest {
         assertEquals(0.4, tin.share());
         assertEquals(Optional.of("cassiterite"), tin.ore());
         assertEquals(0.05, indicator(greisen, "topaz").placer().orElseThrow().share());
-        assertTrue(indicator(greisen, "wolframite").placer().isEmpty());
+        assertEquals(new Placer(0.2, 1, 2, Optional.of("wolframite")),
+                indicator(greisen, "wolframite").placer().orElseThrow());
     }
 
     @Test
