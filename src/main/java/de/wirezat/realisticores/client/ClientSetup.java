@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.client;
 
 import de.wirezat.realisticores.ModItems;
+import de.wirezat.realisticores.ModParticles;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.indicator.PanTooltip;
 import de.wirezat.realisticores.press.ModPress;
@@ -15,9 +16,10 @@ import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-/** Client-only registration of screens, tooltips, colours and the look of the pans. */
+/** Client-only registration of screens, tooltips, colours, particles and the look of the pans. */
 @EventBusSubscriber(modid = RealisticOres.MOD_ID, value = Dist.CLIENT)
 public final class ClientSetup {
     private ClientSetup() {
@@ -62,6 +64,16 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
         SoilTint.items(event);
+    }
+
+    /**
+     * Registers the sparks of the placers.
+     *
+     * @param event the particle provider registration event
+     */
+    @SubscribeEvent
+    public static void registerParticles(RegisterParticleProvidersEvent event) {
+        event.registerSpriteSet(ModParticles.GLITTER.get(), GlitterParticle.Provider::new);
     }
 
     /**

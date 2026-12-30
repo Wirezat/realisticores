@@ -45,6 +45,7 @@ public class RealisticOres {
         ModTabs.register(modBus);
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ModTabs::registerSubTabs));
         ModFeatures.register(modBus);
+        ModParticles.register(modBus);
         ModMapDecorations.register(modBus);
         ModConditions.register(modBus);
         ModTriggers.register(modBus);
