@@ -711,6 +711,7 @@
   "book.realisticores.map.replaces": "Ersetzt die Karte auf dieser Seite",
   "book.realisticores.map.finds_page": "Findet ihre Seite selbst",
   "book.realisticores.map.open_place": "Zuerst die Seite eines Vorkommens aufschlagen",
+  "book.realisticores.map.no_place": "Zu dieser Karte finde ich kein Vorkommen",
   "book.realisticores.map.has_survey": "Hier klebt schon eine Lagerstättenkarte",
   "book.realisticores.map.not_covered": "Vorkommen %s liegt nicht darauf",
   "book.realisticores.map.not_overworld": "Diese Karte zeigt nicht die Oberwelt",

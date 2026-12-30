@@ -711,6 +711,7 @@
   "book.realisticores.map.replaces": "Replaces the map on this page",
   "book.realisticores.map.finds_page": "Finds its own page",
   "book.realisticores.map.open_place": "Open the page of an occurrence first",
+  "book.realisticores.map.no_place": "I cannot find a deposit for this map",
   "book.realisticores.map.has_survey": "This page already has a survey map",
   "book.realisticores.map.not_covered": "Occurrence %s is not on it",
   "book.realisticores.map.not_overworld": "This map does not show the Overworld",

@@ -193,8 +193,12 @@ public final class MapPasting {
         markedSite(player.serverLevel(), deposit, mark).whenComplete(
                 (site, failure) -> PASTING.remove(player.getUUID())).thenAcceptAsync(site -> {
             ItemStack stack = player.getInventory().getItem(slot);
-            if (site.isEmpty() || !player.server.isSameThread() || player.isRemoved()
+            if (!player.server.isSameThread() || player.isRemoved()
                     || !stack.is(Items.FILLED_MAP) || !map.id().equals(stack.get(DataComponents.MAP_ID))) {
+                return;
+            }
+            if (site.isEmpty()) {
+                player.displayClientMessage(Component.translatable("book.realisticores.map.no_place"), false);
                 return;
             }
             FieldNotes notes = player.getData(ModBook.NOTES).withPage(deposit, site.get());
