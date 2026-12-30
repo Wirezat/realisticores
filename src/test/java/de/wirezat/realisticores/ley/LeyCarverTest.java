@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.TestOres;
+import de.wirezat.realisticores.book.Site;
 import de.wirezat.realisticores.impact.Impact;
 import de.wirezat.realisticores.impact.ImpactCarver;
 import de.wirezat.realisticores.impact.ImpactCrater;
@@ -17,6 +18,7 @@ import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Predicate;
@@ -439,6 +441,19 @@ class LeyCarverTest {
         for (BlockPos pos : List.of(nearest, ashore)) {
             assertTrue(Math.hypot(pos.getX() - CRATER.x(), pos.getZ() - CRATER.z()) >= 499.0);
             assertTrue(lines.stream().anyMatch(line -> LeyShape.distance(line, pos.getX(), pos.getZ()) < 1.0));
+        }
+    }
+
+    @Test
+    void aLineBelongsToItsCraterAlongItsWholeLength() {
+        LeyCarver carver = carver(mod -> true);
+        for (LeyLine line : LAYOUT.of(CRATER)) {
+            Site expected = new Site(CRATER.x(), CRATER.z(), (int) line.x1(), (int) line.z1(), false);
+            for (double share : new double[] {0.1, 0.5, 0.9}) {
+                int x = (int) (line.x0() + share * (line.x1() - line.x0()));
+                int z = (int) (line.z0() + share * (line.z1() - line.z0()));
+                assertEquals(Optional.of(expected), carver.site(SEED, LAND, x, z, 3000));
+            }
         }
     }
 }

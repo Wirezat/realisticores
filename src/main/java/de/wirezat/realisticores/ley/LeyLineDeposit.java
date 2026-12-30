@@ -1,6 +1,8 @@
 package de.wirezat.realisticores.ley;
 
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.book.Site;
+import de.wirezat.realisticores.book.Sites;
 import de.wirezat.realisticores.impact.ImpactCrater;
 import de.wirezat.realisticores.ore.DepositType;
 import de.wirezat.realisticores.ore.LocateTarget;
@@ -44,6 +46,11 @@ public final class LeyLineDeposit implements DepositType {
         if (craters()) {
             Leys.carver().carve(chunk, seed, probe);
         }
+    }
+
+    @Override
+    public Optional<Site> site(long seed, TerrainProbe probe, int x, int z) {
+        return craters() ? Leys.carver().site(seed, probe, x, z, Sites.REACH) : Optional.empty();
     }
 
     @Override

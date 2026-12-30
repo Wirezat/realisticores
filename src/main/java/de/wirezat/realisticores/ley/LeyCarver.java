@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.ley;
 
 import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.book.Site;
 import de.wirezat.realisticores.impact.Impact;
 import de.wirezat.realisticores.impact.ImpactCarver;
 import de.wirezat.realisticores.ore.ActiveMineral;
@@ -139,6 +140,27 @@ public final class LeyCarver {
         return layout.nodes(seed, x, z, limit, exists(probe)).stream()
                 .filter(node -> Math.abs(node.x() - x) <= limit && Math.abs(node.z() - z) <= limit)
                 .min(Comparator.comparingDouble(node -> Math.hypot(node.x() - x, node.z() - z)));
+    }
+
+    /**
+     * Finds the crater whose line passes nearest to a position.
+     *
+     * @param seed world seed
+     * @param probe reader for the biomes
+     * @param x world X
+     * @param z world Z
+     * @param limit search radius in blocks
+     * @return the crater with the far end of the line as flag, empty if no line comes within the radius or none of
+     *     the deposit's ores is switched on
+     */
+    public Optional<Site> site(long seed, TerrainProbe probe, int x, int z, int limit) {
+        if (!active) {
+            return Optional.empty();
+        }
+        return layout.near(seed, x, z, limit, exists(probe)).stream()
+                .filter(line -> LeyShape.distance(line, x, z) <= limit)
+                .min(Comparator.comparingDouble(line -> LeyShape.distance(line, x, z)))
+                .map(line -> new Site((int) line.x0(), (int) line.z0(), (int) line.x1(), (int) line.z1(), false));
     }
 
     /**
