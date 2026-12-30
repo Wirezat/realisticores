@@ -40,7 +40,7 @@ RealisticOres replaces scattered ore blobs with **deposits**: bodies of rock wit
 
 ## Guide
 
-- [Prospecting](guide/prospecting.md): pans, placers, survey maps
+- [Prospecting](guide/prospecting.md): pans, placers, survey maps, field book
 - [Metals and crystal press](guide/metals.md): from ore to ingot, synthetic diamonds
 - [Configuration and commands](guide/configuration.md)
 - [Compatibility](guide/compatibility.md): other mods, tags, modpacks

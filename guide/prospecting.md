@@ -20,4 +20,12 @@ Where a trail meets water or steep ground flattens, heavy grains settle in grave
 
 Cartographers sell them; mineshafts and desert pyramids hide them. There is one for every deposit except bog iron. A cross marks a spot to wash, a ring holds a sign you can see.
 
+## Field book
+
+Every player starts with a field book; a lost one is crafted from a book and gravel. It notes each wash and each find on a page per deposit, even while it lies in a chest, and fills in what you know about ores, grains and deposits. The notes belong to you, not to the book, so they survive its loss and your death.
+
+- Open **Paste a map** to glue a map onto a page. A survey map finds its page by itself. Glued maps keep uncovering while you hold the book.
+- A replaced map returns to your inventory. A survey map stays in the book.
+- Ores and deposits the server has switched off do not appear.
+
 [Back to the README](../README.md)
