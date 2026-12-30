@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.book;
 
+import de.wirezat.realisticores.ModItems;
+import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.advancement.DepositFinds;
 import de.wirezat.realisticores.indicator.Measurement;
 import de.wirezat.realisticores.indicator.PlumePath;
@@ -13,8 +15,10 @@ import java.util.function.BiFunction;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
 /** Writes what players wash and mine into their notes. */
@@ -86,6 +90,22 @@ public final class BookEvents {
             change(player, notes -> notes.mined(ores));
         }
         DepositFinds.depositOf(event.getState().getBlock()).ifPresent(deposit -> found(player, deposit, pos));
+    }
+
+    /**
+     * Gives a player the book on their first login, unless the config switches the gift off.
+     *
+     * @param event the login event
+     */
+    public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && OreConfig.BOOK_GIFT.get()
+                && !player.getData(ModBook.NOTES).gifted()) {
+            ItemStack book = ModItems.FIELD_BOOK.toStack();
+            if (!player.getInventory().add(book)) {
+                player.drop(book, false);
+            }
+            change(player, FieldNotes::withGift);
+        }
     }
 
     /**

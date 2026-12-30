@@ -75,7 +75,8 @@ public final class ModTabs {
      */
     static Map<String, List<ItemStack>> sections(HolderLookup.Provider holders) {
         Map<String, List<ItemStack>> sections = new LinkedHashMap<>();
-        List<ItemStack> prospecting = new ArrayList<>(stacks(ModItems.PANS.toArray(ItemLike[]::new)));
+        List<ItemStack> prospecting = new ArrayList<>(stacks(ModItems.FIELD_BOOK));
+        prospecting.addAll(stacks(ModItems.PANS.toArray(ItemLike[]::new)));
         SurveyMaps.ALL.forEach(map -> prospecting.add(map.item().toStack()));
         prospecting.addAll(stacks(ModBlocks.CRYSTAL_PRESS));
         prospecting.addAll(trailSenseBooks(holders));

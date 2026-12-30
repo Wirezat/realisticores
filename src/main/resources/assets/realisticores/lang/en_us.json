@@ -669,5 +669,7 @@
   "advancements.realisticores.impact.title": "I've Seen This Movie. It Hits Paris.",
   "advancements.realisticores.impact.description": "Actually, sir, it struck right here. The rock shattered and melted to glass, but the meteoric iron stayed.",
   "advancements.realisticores.ley_line.title": "Don't Cross the Streams",
-  "advancements.realisticores.ley_line.description": "Straight cracks run for miles from the crater. Something flows through them. Probably best not to cross."
+  "advancements.realisticores.ley_line.description": "Straight cracks run for miles from the crater. Something flows through them. Probably best not to cross.",
+  "item.realisticores.field_book": "Field Book",
+  "tooltip.realisticores.field_book": "My notes on rock and ore"
 }

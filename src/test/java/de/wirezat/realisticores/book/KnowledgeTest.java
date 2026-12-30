@@ -47,7 +47,7 @@ class KnowledgeTest {
     @Test
     void aSurveyMapNamesItsDeposit() {
         FieldNotes notes = FieldNotes.EMPTY.withPage("ophiolite", A)
-                .pasted(1, new PastedMap(new MapId(1), Optional.of(new PastedMap.Mark(false, 0, 0))));
+                .pasted(1, new PastedMap(new MapId(1), 0, 0, 3, Optional.of(new PastedMap.Mark(false, 0, 0))));
         assertEquals(Optional.of("ophiolite"), home(notes, 1));
         assertTrue(new Knowledge(notes, WORLD).hinted("ophiolite"));
     }

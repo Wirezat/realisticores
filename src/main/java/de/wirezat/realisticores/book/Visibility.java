@@ -6,10 +6,14 @@ import de.wirezat.realisticores.ley.LeyLineDeposit;
 import de.wirezat.realisticores.ore.ActiveMineral;
 import de.wirezat.realisticores.ore.BlockIds;
 import de.wirezat.realisticores.ore.Indicator;
+import io.netty.buffer.ByteBuf;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 
 /**
  * What can be found in this world.
@@ -19,6 +23,14 @@ import java.util.stream.Collectors;
  * @param grains ids of the indicators each deposit sheds, by deposit id
  */
 public record Visibility(Set<String> deposits, Map<String, Set<String>> ores, Map<String, Set<String>> grains) {
+    static final StreamCodec<ByteBuf, Set<String>> IDS =
+            ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()).map(Set::copyOf, List::copyOf);
+    private static final StreamCodec<ByteBuf, Map<String, Set<String>>> IDS_BY_DEPOSIT =
+            ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, IDS);
+    public static final StreamCodec<ByteBuf, Visibility> STREAM_CODEC = StreamCodec.composite(IDS,
+            Visibility::deposits, IDS_BY_DEPOSIT, Visibility::ores, IDS_BY_DEPOSIT, Visibility::grains,
+            Visibility::new);
+
     /**
      * Reads what the config leaves switched on.
      *

@@ -669,5 +669,7 @@
   "advancements.realisticores.impact.title": "Den Film kenne ich. Er trifft Paris.",
   "advancements.realisticores.impact.description": "Nicht ganz, Sir. Er ging genau hier nieder. Der Fels zersprang und schmolz zu Glas, das Eisen blieb.",
   "advancements.realisticores.ley_line.title": "Nicht die Strahlen kreuzen",
-  "advancements.realisticores.ley_line.description": "Vom Krater aus ziehen schnurgerade Risse durchs Land. Irgendetwas fließt darin. Besser nicht kreuzen."
+  "advancements.realisticores.ley_line.description": "Vom Krater aus ziehen schnurgerade Risse durchs Land. Irgendetwas fließt darin. Besser nicht kreuzen.",
+  "item.realisticores.field_book": "Feldbuch",
+  "tooltip.realisticores.field_book": "Meine Notizen über Gestein und Erz"
 }

@@ -1,5 +1,6 @@
 package de.wirezat.realisticores;
 
+import de.wirezat.realisticores.book.FieldBookItem;
 import de.wirezat.realisticores.impact.FloatingItem;
 import de.wirezat.realisticores.indicator.PanItem;
 import de.wirezat.realisticores.indicator.PanTiers;
@@ -102,6 +103,8 @@ public final class ModItems {
     public static final DeferredItem<Item> VIVIANITE = ITEMS.registerSimpleItem("vivianite");
     public static final DeferredItem<Item> PYRITE_STRIKER = ITEMS.register("pyrite_striker",
             () -> new FlintAndSteelItem(new Item.Properties().durability(16)));
+    public static final DeferredItem<FieldBookItem> FIELD_BOOK = ITEMS.registerItem("field_book", FieldBookItem::new,
+            new Item.Properties().stacksTo(1));
     public static final DeferredItem<TrailMapItem> KIMBERLITE_MAP = map("kimberlite_map",
             () -> MapTargets.KIMBERLITE, false);
     public static final DeferredItem<TrailMapItem> PORPHYRY_MAP = map("porphyry_map", () -> MapTargets.PORPHYRY, false);

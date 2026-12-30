@@ -32,6 +32,7 @@ final class ItemModels extends ItemModelProvider {
                 ModItems.ROASTED_CHALCOPYRITE, ModItems.ROASTED_LIMONITE, ModItems.ROASTED_SIDERITE,
                 ModItems.ROASTED_GALENA, ModItems.ROASTED_SPHALERITE, ModItems.ROASTED_PENTLANDITE,
                 ModItems.ROASTED_COBALTITE).forEach(item -> basicItem(item.get()));
+        basicItem(ModItems.FIELD_BOOK.get());
         ModItems.PANS.forEach(pan -> basicItem(pan.get()));
     }
 }

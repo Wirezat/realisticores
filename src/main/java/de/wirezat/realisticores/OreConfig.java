@@ -29,6 +29,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /** Common config: which deposits and ores this mod places, which block each uses, and which ores are suppressed. */
 public final class OreConfig {
     public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.BooleanValue BOOK_GIFT;
 
     private static final ModConfigSpec.ConfigValue<List<? extends String>> SUPPRESSED_ORES;
     private static final ModConfigSpec.ConfigValue<List<? extends String>> EXEMPT_MODS;
@@ -144,6 +145,9 @@ public final class OreConfig {
                 "or a slope break. Share and yield of each mineral are set in the deposit data.").push("placer");
         PLACERS = ConfigValues.flag(builder, "enabled", PlacerParams.defaults().enabled(),
                 "Whether placers generate.");
+        builder.pop();
+        builder.push("book");
+        BOOK_GIFT = builder.comment("Whether each player gets a field book on their first login.").define("gift", true);
         builder.pop();
         SPEC = builder.build();
     }

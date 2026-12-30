@@ -138,6 +138,11 @@ final class Recipes extends RecipeProvider {
                 32400);
         press(output, "crystal_press_graphite_block_ilmenite", ModBlocks.GRAPHITE_BLOCK, 4,
                 tag("c:raw_materials/ilmenite"), 9, 32400);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.FIELD_BOOK)
+                .requires(Items.BOOK)
+                .requires(Items.GRAVEL)
+                .unlockedBy("has_book", has(Items.BOOK))
+                .save(output);
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.PYRITE_STRIKER)
                 .requires(ModItems.PYRITE)
                 .requires(Items.FLINT)
