@@ -53,7 +53,6 @@ public final class PanScreen extends Screen {
     private static final String WIDEST_GRAMS = "000.0";
 
     private final InteractionHand hand;
-    private final NumberFormat format;
     private int nameWidth;
     private int numberWidth;
     private int panelWidth;
@@ -70,10 +69,20 @@ public final class PanScreen extends Screen {
     private PanScreen(Component title, InteractionHand hand) {
         super(title);
         this.hand = hand;
-        this.format = NumberFormat.getNumberInstance(Locale.forLanguageTag(
+    }
+
+    /**
+     * Writes grams in the language of the game.
+     *
+     * @param tenths tenths of a gram
+     * @return the amount with its unit
+     */
+    public static Component grams(int tenths) {
+        NumberFormat format = NumberFormat.getNumberInstance(Locale.forLanguageTag(
                 Minecraft.getInstance().getLanguageManager().getSelected().replace('_', '-')));
         format.setMinimumFractionDigits(1);
         format.setMaximumFractionDigits(1);
+        return Component.literal(I18n.get(GRAMS_KEY, format.format(tenths / 10.0)));
     }
 
     /**
@@ -92,7 +101,7 @@ public final class PanScreen extends Screen {
      * @param name sprite name
      * @return sprite id in the GUI atlas
      */
-    private static ResourceLocation sprite(String name) {
+    public static ResourceLocation sprite(String name) {
         return ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "pan/" + name);
     }
 
@@ -237,8 +246,7 @@ public final class PanScreen extends Screen {
      * @param y top edge in pixels
      */
     private void drawGrams(GuiGraphics graphics, int tenths, int right, int y) {
-        Component text = tenths < 0 ? NONE
-                : Component.literal(I18n.get(GRAMS_KEY, format.format(tenths / 10.0)));
+        Component text = tenths < 0 ? NONE : grams(tenths);
         graphics.drawString(font, text, right - font.width(text), y, tenths > 0 ? TEXT_COLOR : ZERO_COLOR, false);
     }
 }

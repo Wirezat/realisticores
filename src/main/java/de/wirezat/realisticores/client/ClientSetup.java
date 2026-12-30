@@ -3,6 +3,7 @@ package de.wirezat.realisticores.client;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.ModParticles;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.client.book.BookClient;
 import de.wirezat.realisticores.client.book.BookContent;
 import de.wirezat.realisticores.indicator.PanTooltip;
 import de.wirezat.realisticores.press.ModPress;
@@ -12,6 +13,7 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
@@ -97,6 +99,16 @@ public final class ClientSetup {
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) manager -> PanMotions.forgetColors());
         event.registerReloadListener((ResourceManagerReloadListener) BookContent::load);
+    }
+
+    /**
+     * Forgets the field book when the player leaves the world.
+     *
+     * @param event the logout event
+     */
+    @SubscribeEvent
+    public static void forgetBook(ClientPlayerNetworkEvent.LoggingOut event) {
+        BookClient.forget();
     }
 
     /**

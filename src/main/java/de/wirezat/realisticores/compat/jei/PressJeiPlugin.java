@@ -5,6 +5,7 @@ import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.client.SmelterScreen;
+import de.wirezat.realisticores.client.book.RecipeLookup;
 import de.wirezat.realisticores.forge.Forging;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
@@ -19,9 +20,11 @@ import java.util.stream.Collectors;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -102,6 +105,13 @@ public class PressJeiPlugin implements IModPlugin {
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
         JerOres.hide(runtime);
+        RecipeLookup.use(stack -> runtime.getGuiRuntime().getRecipesGui().show(runtime.getJeiHelpers()
+                .getFocusFactory().createFocus(RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK, stack)));
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        RecipeLookup.use(null);
     }
 
     @Override
