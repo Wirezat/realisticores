@@ -583,5 +583,6 @@
   "block.realisticores.bronze_anvil": "Bronzeamboss",
   "gui.realisticores.smelter.time": "%s s",
   "emi.category.realisticores.crucible": "Tiegel",
-  "emi.category.realisticores.shaft_furnace": "Schachtofen"
+  "emi.category.realisticores.shaft_furnace": "Schachtofen",
+  "subtitles.realisticores.pan_slosh": "Wasser schwappt"
 }

@@ -146,7 +146,7 @@ A **seed crystal** speeds the press up: bort (8 uses, double speed) or a natural
 
 Configs live in `config/realisticores/` and reload while the game runs; changes apply to newly generated chunks. Every value is documented in the files themselves.
 
-**`client.toml`** holds what only you see: `panAnimation` switches the moving water and sediment in the pan.
+**`client.toml`** holds what only you see: `panAnimation` switches the moving water and sediment in the pan and its sloshing sound.
 
 Everything else is in **`main.toml`**; depth, thicknesses and inner structure of the deposits are fixed.
 

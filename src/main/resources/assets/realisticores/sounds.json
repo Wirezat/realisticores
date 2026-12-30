@@ -1,0 +1,11 @@
+{
+  "pan_slosh": {
+    "subtitle": "subtitles.realisticores.pan_slosh",
+    "sounds": [
+      {
+        "name": "minecraft:entity.player.swim",
+        "type": "event"
+      }
+    ]
+  }
+}

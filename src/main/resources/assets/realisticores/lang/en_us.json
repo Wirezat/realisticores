@@ -583,5 +583,6 @@
   "block.realisticores.bronze_anvil": "Bronze Anvil",
   "gui.realisticores.smelter.time": "%s s",
   "emi.category.realisticores.crucible": "Crucible",
-  "emi.category.realisticores.shaft_furnace": "Shaft Furnace"
+  "emi.category.realisticores.shaft_furnace": "Shaft Furnace",
+  "subtitles.realisticores.pan_slosh": "Water sloshes"
 }

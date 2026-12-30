@@ -93,6 +93,42 @@ class PanSloshTest {
     }
 
     @Test
+    void walkingIsSilent() {
+        PanSlosh slosh = new PanSlosh();
+        for (int tick = 0; tick < 50; tick++) {
+            slosh.step(walk(0, WALK, 0));
+            assertEquals(0, slosh.sound(false));
+        }
+    }
+
+    @Test
+    void sprintingSloshesEveryTwelveTicks() {
+        PanSlosh slosh = new PanSlosh();
+        List<Float> sounds = new ArrayList<>();
+        for (int tick = 0; tick < 36; tick++) {
+            slosh.step(walk(0, 0.281, 0));
+            sounds.add(slosh.sound(true));
+        }
+        assertEquals(List.of(0.12F, 0.12F, 0.12F), sounds.stream().filter(volume -> volume > 0).toList());
+    }
+
+    @Test
+    void fastTurnIsHeard() {
+        PanSlosh slosh = new PanSlosh();
+        slosh.step(new Movement(0, 0, 0, Math.toRadians(-9), false, false, 0));
+        assertEquals(0.15F, slosh.sound(false));
+    }
+
+    @Test
+    void landingIsHeardAtOnce() {
+        PanSlosh slosh = new PanSlosh();
+        slosh.step(walk(0, 0.281, 0));
+        assertEquals(0.12F, slosh.sound(true));
+        slosh.step(new Movement(0, 0, 0, 0, false, false, 0.4));
+        assertEquals(0.25F, slosh.sound(true));
+    }
+
+    @Test
     void teleportIsNoMovement() {
         Movement movement = PanSlosh.movement(Vec3.ZERO, new Vec3(100, 0, 0), 0, 0, false, new Vec3(0, -1, 0), true);
         assertEquals(0, movement.vx());

@@ -11,7 +11,7 @@ public final class ClientConfig {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         PAN_ANIMATION = builder
                 .comment("Water in a carried pan moves with the player and circles with the sediment while washing.",
-                        "Off: the water lies still and the pan is held still while washing.")
+                        "Off: the water lies still without a sound and the pan is held still while washing.")
                 .define("panAnimation", true);
         SPEC = builder.build();
     }

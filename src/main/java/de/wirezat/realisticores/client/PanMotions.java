@@ -9,7 +9,13 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.client.resources.sounds.SoundInstance;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.FastColor;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -26,6 +32,10 @@ import org.jetbrains.annotations.Nullable;
 public final class PanMotions {
     private static final Predicate<ItemStack> PAN = stack -> stack.getItem() instanceof PanItem;
 
+    private static final Predicate<ItemStack> LOUD_PAN = PAN.and(stack ->
+            PanFrame.level(PanItem.water(stack)) >= 2);
+    private static final ResourceLocation SLOSH_SOUND =
+            ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "pan_slosh");
     private static final Map<BlockState, Integer> COLORS = new HashMap<>();
 
     private static Map<Player, Motion> motions = Map.of();
@@ -141,6 +151,25 @@ public final class PanMotions {
             }
         }
         motions = next;
+        if (motions.containsKey(minecraft.player) && minecraft.player.isHolding(LOUD_PAN)
+                && !minecraft.player.isUsingItem()) {
+            playSlosh(minecraft, motions.get(minecraft.player).slosh().sound(minecraft.player.isSprinting()));
+        }
+    }
+
+    /**
+     * Plays the sloshing water to the player who carries the pan.
+     *
+     * @param minecraft the client
+     * @param volume volume, nothing is played for 0
+     */
+    private static void playSlosh(Minecraft minecraft, float volume) {
+        if (volume > 0) {
+            RandomSource random = RandomSource.create();
+            minecraft.getSoundManager().play(new SimpleSoundInstance(SLOSH_SOUND, SoundSource.PLAYERS, volume,
+                    Mth.randomBetween(random, 1.3F, 1.6F), random, false, 0, SoundInstance.Attenuation.NONE,
+                    0, 0, 0, true));
+        }
     }
 
     /**

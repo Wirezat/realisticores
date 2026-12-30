@@ -28,6 +28,13 @@ final class PanSlosh {
     private static final int PHASES = 8;
     private static final int DROPS = 7;
 
+    private static final double FAST_TURN = Math.toRadians(8);
+    private static final int TURN_SOUND_TICKS = 10;
+    private static final int SPRINT_SOUND_TICKS = 12;
+    private static final float LANDING_VOLUME = 0.25F;
+    private static final float TURN_VOLUME = 0.15F;
+    private static final float SPRINT_VOLUME = 0.12F;
+
     private static final double TELEPORT = 3.0;
     private static final double MIN_IMPACT = 0.25;
     private static final double MIN_JUMP = 0.2;
@@ -48,6 +55,9 @@ final class PanSlosh {
     private double dipSpeed;
     private int spray = DROPS;
     private int spraySize;
+    private boolean landed;
+    private boolean turnedFast;
+    private int quietTicks = SPRINT_SOUND_TICKS;
 
     /**
      * What the carrier of a pan did in one tick.
@@ -135,6 +145,8 @@ final class PanSlosh {
         lastDip = dip;
         dip += dipSpeed;
         spray = Math.min(DROPS, spray + 1);
+        landed = movement.impact() > 0;
+        turnedFast = Math.abs(movement.turn()) >= FAST_TURN;
     }
 
     /**
@@ -208,6 +220,28 @@ final class PanSlosh {
      */
     double dip(float partialTick) {
         return Mth.lerp(partialTick, lastDip, dip);
+    }
+
+    /**
+     * Gives how loud the water sloshes in this tick. To be called once after each step.
+     *
+     * @param sprinting whether the carrier sprints
+     * @return volume, 0 for silence
+     */
+    float sound(boolean sprinting) {
+        quietTicks++;
+        float volume = 0;
+        if (landed) {
+            volume = LANDING_VOLUME;
+        } else if (turnedFast && quietTicks >= TURN_SOUND_TICKS) {
+            volume = TURN_VOLUME;
+        } else if (sprinting && quietTicks >= SPRINT_SOUND_TICKS) {
+            volume = SPRINT_VOLUME;
+        }
+        if (volume > 0) {
+            quietTicks = 0;
+        }
+        return volume;
     }
 
     /**
