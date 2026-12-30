@@ -3,13 +3,16 @@
   "category": "misc",
   "key": {
     "B": {
+      "tag": "c:storage_blocks/bronze"
+    },
+    "I": {
       "tag": "c:ingots/bronze"
     }
   },
   "pattern": [
     "BBB",
-    " B ",
-    "BBB"
+    " I ",
+    "III"
   ],
   "result": {
     "count": 1,

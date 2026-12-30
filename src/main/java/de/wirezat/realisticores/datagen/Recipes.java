@@ -122,10 +122,11 @@ final class Recipes extends RecipeProvider {
                 .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BRONZE_ANVIL)
-                .define('B', tag("c:ingots/bronze"))
+                .define('B', tag("c:storage_blocks/bronze"))
+                .define('I', tag("c:ingots/bronze"))
                 .pattern("BBB")
-                .pattern(" B ")
-                .pattern("BBB")
+                .pattern(" I ")
+                .pattern("III")
                 .unlockedBy("has_bronze_ingot", has(tag("c:ingots/bronze")))
                 .save(output);
         press(output, "crystal_press_graphite", ModItems.GRAPHITE, 9, Tags.Items.INGOTS_IRON, 1, 4800);
