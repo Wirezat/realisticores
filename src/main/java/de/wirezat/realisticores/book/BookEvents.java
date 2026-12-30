@@ -20,6 +20,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Writes what players wash and mine into their notes. */
 public final class BookEvents {
@@ -105,6 +106,18 @@ public final class BookEvents {
                 player.drop(book, false);
             }
             change(player, FieldNotes::withGift);
+        }
+    }
+
+    /**
+     * Uncovers the glued maps while a player holds the book in the overworld.
+     *
+     * @param event the player tick
+     */
+    public static void onTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && player.level().dimension() == Level.OVERWORLD
+                && player.isHolding(ModItems.FIELD_BOOK.get())) {
+            MapPasting.reveal(player);
         }
     }
 

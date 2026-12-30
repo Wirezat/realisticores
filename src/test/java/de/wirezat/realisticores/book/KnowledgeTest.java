@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import org.junit.jupiter.api.Test;
 
@@ -47,7 +48,8 @@ class KnowledgeTest {
     @Test
     void aSurveyMapNamesItsDeposit() {
         FieldNotes notes = FieldNotes.EMPTY.withPage("ophiolite", A)
-                .pasted(1, new PastedMap(new MapId(1), 0, 0, 3, Optional.of(new PastedMap.Mark(false, 0, 0))));
+                .pasted(1, new PastedMap(new MapId(1), 0, 0, 3, Optional.of(new PastedMap.Mark(false, 0, 0)),
+                        DataComponentPatch.EMPTY));
         assertEquals(Optional.of("ophiolite"), home(notes, 1));
         assertTrue(new Knowledge(notes, WORLD).hinted("ophiolite"));
     }

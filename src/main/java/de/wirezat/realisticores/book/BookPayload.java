@@ -28,13 +28,15 @@ public record BookPayload(BookView view, boolean open) implements CustomPacketPa
     }
 
     /**
-     * Sends a player their notes as the server config lets them see them.
+     * Sends a player their glued maps and their notes as the server config lets them see them.
      *
      * @param player the player
      * @param open true to open the book, false to refresh an open one
      */
     public static void send(ServerPlayer player, boolean open) {
-        BookView view = BookView.of(player.getData(ModBook.NOTES), Visibility.of(OreConfig.resolved()));
+        FieldNotes notes = player.getData(ModBook.NOTES);
+        MapPasting.send(player, notes);
+        BookView view = BookView.of(notes, Visibility.of(OreConfig.resolved()));
         PacketDistributor.sendToPlayer(player, new BookPayload(view, open));
     }
 }
