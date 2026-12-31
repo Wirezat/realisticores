@@ -12,7 +12,7 @@ No metal ore of this mod turns into an ingot in the furnace. Ores give nuggets, 
 | --- | --- | --- |
 | Campfire, smoker | vanilla | roasting sulfide ores, limonite and siderite |
 | Crucible | 7 bricks, 1 furnace | copper, tin, precious metals, alloys |
-| Shaft furnace | 5 copper ingots, 3 bricks, 1 leather | iron, lead, nickel |
+| Shaft furnace | 5 bronze ingots, 3 bricks, 1 leather | iron, lead, nickel |
 | Blast furnace | vanilla | tungsten, titanium, aluminium, platinum and more |
 | Bronze anvil | 3 bronze blocks, 4 bronze ingots | forging; wears down in stages like the vanilla anvil |
 

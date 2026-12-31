@@ -113,13 +113,13 @@ final class Recipes extends RecipeProvider {
                 .unlockedBy("has_brick", has(Items.BRICK))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.SHAFT_FURNACE)
-                .define('C', Tags.Items.INGOTS_COPPER)
+                .define('I', tag("c:ingots/bronze"))
                 .define('B', Items.BRICK)
                 .define('L', Items.LEATHER)
-                .pattern("CCC")
+                .pattern("III")
                 .pattern("BLB")
-                .pattern("CBC")
-                .unlockedBy("has_copper_ingot", has(Tags.Items.INGOTS_COPPER))
+                .pattern("IBI")
+                .unlockedBy("has_bronze_ingot", has(tag("c:ingots/bronze")))
                 .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BRONZE_ANVIL)
                 .define('B', tag("c:storage_blocks/bronze"))

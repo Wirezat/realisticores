@@ -5,17 +5,17 @@
     "B": {
       "item": "minecraft:brick"
     },
-    "C": {
-      "tag": "c:ingots/copper"
+    "I": {
+      "tag": "c:ingots/bronze"
     },
     "L": {
       "item": "minecraft:leather"
     }
   },
   "pattern": [
-    "CCC",
+    "III",
     "BLB",
-    "CBC"
+    "IBI"
   ],
   "result": {
     "count": 1,
