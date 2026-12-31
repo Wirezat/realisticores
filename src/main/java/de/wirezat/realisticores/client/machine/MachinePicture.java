@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.client.machine;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.machine.MeltColor;
@@ -24,12 +25,15 @@ public final class MachinePicture implements AutoCloseable {
     private static final int CLOCK_LOOP = 240;
     private static final int HEAP = 3;
     private static final float DIMMED = 0.6F;
+    private static final int INSIDE = 51;
+    private static final int MELT = 60;
 
     private final String machine;
     private final ResourceLocation place;
     private final int[] pixels = new int[MachineSheets.WIDTH * MachineSheets.HEIGHT];
     private DynamicTexture texture;
     private Shown shown;
+    private int surface;
 
     /**
      * Creates the picture.
@@ -88,6 +92,32 @@ public final class MachinePicture implements AutoCloseable {
         graphics.blit(place, x, y, 0, 0, MachineSheets.WIDTH, MachineSheets.HEIGHT, MachineSheets.WIDTH,
                 MachineSheets.HEIGHT);
         graphics.setColor(1, 1, 1, 1);
+    }
+
+    /**
+     * Draws a part of the picture once more, over what has been drawn on it since.
+     *
+     * @param graphics graphics to draw with, its colour sets the opacity
+     * @param x left edge of the whole picture
+     * @param y top edge of the whole picture
+     * @param column first column of the part
+     * @param row first row of the part, which reaches down to the lower edge
+     * @param width width of the part in pixels
+     */
+    void cover(GuiGraphics graphics, int x, int y, int column, int row, int width) {
+        RenderSystem.enableBlend();
+        graphics.blit(place, x + column, y + row, column, row, width, MachineSheets.HEIGHT - row, MachineSheets.WIDTH,
+                MachineSheets.HEIGHT);
+        RenderSystem.disableBlend();
+    }
+
+    /**
+     * Gives where the melt inside the machine starts.
+     *
+     * @return uppermost row with melt, the height of the picture without any
+     */
+    int surface() {
+        return surface;
     }
 
     /**
@@ -172,9 +202,28 @@ public final class MachinePicture implements AutoCloseable {
             return;
         }
         melt(look.sheet() + "_melt", look.frame(), color);
+        surface = surface(MachineSheets.pixels(sheet(look.sheet() + "_melt")), look.frame());
         if (run.byproduct() != Items.AIR) {
             melt(look.sheet() + "_byproduct_melt", look.frame(), MeltColor.of(run.byproduct()));
         }
+    }
+
+    /**
+     * Finds the uppermost row with melt inside the machine.
+     *
+     * @param sheet pixels of the sheet with the melt
+     * @param frame number of the picture
+     * @return the row, the height of the picture without any
+     */
+    private static int surface(int[] sheet, int frame) {
+        for (int y = 0; y < MachineSheets.HEIGHT; y++) {
+            for (int x = 0; x < INSIDE; x++) {
+                if ((sheet[MachineSheets.index(sheet, frame, x, y)] >> 16 & 255) > MELT) {
+                    return y;
+                }
+            }
+        }
+        return MachineSheets.HEIGHT;
     }
 
     /**
