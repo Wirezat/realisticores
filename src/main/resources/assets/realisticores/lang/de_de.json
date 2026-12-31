@@ -1090,7 +1090,7 @@
   "book.realisticores.entry.adamantite.name": "Adamantit",
   "book.realisticores.entry.adamantite.text": "Grau wie ein Regentag, und nichts hinterlässt einen Kratzer. Es sitzt in der Wurzel des Schlots, noch unter den [Diamanten](e:diamond).\n\nAuch unter [Kratern](d:impact_crater) lag es. *Offenbar braucht es sehr schlechte Behandlung.*",
   "book.realisticores.entry.adamantite.use.title": "Unbezwingbar",
-  "book.realisticores.entry.adamantite.use": "So heißt es in alten Sagen: Ketten, die kein Titan zerreißt, und eine Sichel, vor der sich der Himmel fürchtete.\n\nDie [Phlegethon-Esse](g:3) bezwingt es trotzdem, sobald ein Netherstern in ihr gefangen ist. *Den Sagen verrate ich das nicht.*",
+  "book.realisticores.entry.adamantite.use": "So heißt es in alten Sagen: Ketten, die kein Titan zerreißt, und eine Sichel, vor der sich der Himmel fürchtete.\n\nDie [Phlegethon-Esse](g:3) bezwingt es, mit einem Netherstern. *Den Sagen verrate ich das nicht.*",
   "book.realisticores.entry.aquarium.name": "Aquarizium",
   "book.realisticores.entry.aquarium.text": "Vom Boot aus sah ich Knollen im Seeerz, blauer als der See darüber. Als das Eisen zu Boden sank, muss es das Wasser gleich mit eingeatmet haben.\n\n*Ich halte eine ans Ohr. Sie plätschert.*",
   "book.realisticores.entry.aquarium.use.title": "Nah am Wasser gebaut",
