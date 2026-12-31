@@ -4,6 +4,7 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
+import de.wirezat.realisticores.smelter.StarRule;
 import de.wirezat.realisticores.smelter.Station;
 import java.util.Optional;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
@@ -267,7 +268,7 @@ final class MetalRecipes {
     private static void smelter(RecipeOutput output, Station station, String source, SizedIngredient primary,
             SizedIngredient secondary, ItemStack result, ItemStack byproduct) {
         output.accept(Recipes.id(station.getSerializedName() + "/" + source), new SmelterRecipe(station, primary,
-                Optional.ofNullable(secondary), result, byproduct, RUN_TIME), null);
+                Optional.ofNullable(secondary), result, byproduct, RUN_TIME, StarRule.NONE), null);
     }
 
     /**

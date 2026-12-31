@@ -17,6 +17,7 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 /**
  * Recipe of the crucible or the shaft furnace: one or two inputs are smelted into a result and a byproduct.
@@ -27,25 +28,29 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
  * @param result item produced by one run
  * @param byproduct second item produced by one run, or an empty stack
  * @param time duration of one run in ticks of burning fuel
+ * @param star what a nether star in the furnace changes
  */
 public record SmelterRecipe(Station station, SizedIngredient primary, Optional<SizedIngredient> secondary,
-        ItemStack result, ItemStack byproduct, int time) implements Recipe<SmelterInput> {
+        ItemStack result, ItemStack byproduct, int time, StarRule star) implements Recipe<SmelterInput> {
     public static final MapCodec<SmelterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Station.CODEC.fieldOf("station").forGetter(SmelterRecipe::station),
             SizedIngredient.FLAT_CODEC.fieldOf("primary").forGetter(SmelterRecipe::primary),
             SizedIngredient.FLAT_CODEC.optionalFieldOf("secondary").forGetter(SmelterRecipe::secondary),
             ItemStack.CODEC.fieldOf("result").forGetter(SmelterRecipe::result),
             ItemStack.CODEC.optionalFieldOf("byproduct", ItemStack.EMPTY).forGetter(SmelterRecipe::byproduct),
-            Codec.intRange(1, Short.MAX_VALUE).fieldOf("time").forGetter(SmelterRecipe::time))
+            Codec.intRange(1, Short.MAX_VALUE).fieldOf("time").forGetter(SmelterRecipe::time),
+            StarRule.CODEC.forGetter(SmelterRecipe::star))
             .apply(instance, SmelterRecipe::new));
 
-    public static final StreamCodec<RegistryFriendlyByteBuf, SmelterRecipe> STREAM_CODEC = StreamCodec.composite(
+    public static final StreamCodec<RegistryFriendlyByteBuf, SmelterRecipe> STREAM_CODEC =
+            NeoForgeStreamCodecs.composite(
             Station.STREAM_CODEC, SmelterRecipe::station,
             SizedIngredient.STREAM_CODEC, SmelterRecipe::primary,
             ByteBufCodecs.optional(SizedIngredient.STREAM_CODEC), SmelterRecipe::secondary,
             ItemStack.STREAM_CODEC, SmelterRecipe::result,
             ItemStack.OPTIONAL_STREAM_CODEC, SmelterRecipe::byproduct,
             ByteBufCodecs.VAR_INT, SmelterRecipe::time,
+            StarRule.STREAM_CODEC, SmelterRecipe::star,
             SmelterRecipe::new);
 
     /** Serializer of {@link SmelterRecipe}. */
@@ -61,15 +66,25 @@ public record SmelterRecipe(Station station, SizedIngredient primary, Optional<S
         }
     }
 
+    /**
+     * Gives what one run yields.
+     *
+     * @param netherStar whether a nether star is in the furnace
+     * @return a new stack of the result
+     */
+    public ItemStack result(boolean netherStar) {
+        return result.copyWithCount(netherStar ? star.count().orElse(result.getCount()) : result.getCount());
+    }
+
     @Override
     public boolean matches(SmelterInput input, Level level) {
-        return station == input.station() && primary.test(input.primary())
+        return station == input.station() && (input.netherStar() || !star.needed()) && primary.test(input.primary())
                 && secondary.map(ingredient -> ingredient.test(input.secondary())).orElse(true);
     }
 
     @Override
     public ItemStack assemble(SmelterInput input, HolderLookup.Provider registries) {
-        return result.copy();
+        return result(input.netherStar());
     }
 
     @Override

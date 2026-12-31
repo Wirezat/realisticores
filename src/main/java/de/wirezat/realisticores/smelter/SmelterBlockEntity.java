@@ -124,9 +124,9 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      */
     private Optional<SmelterRecipe> runnable(Level level) {
         SmelterInput input = new SmelterInput(station(), inventory.getStackInSlot(PRIMARY_SLOT),
-                inventory.getStackInSlot(SECONDARY_SLOT));
+                inventory.getStackInSlot(SECONDARY_SLOT), false);
         return recipeCheck.getRecipeFor(input, level).map(RecipeHolder::value)
-                .filter(recipe -> SmelterOutputs.fits(inventory.getStackInSlot(RESULT_SLOT), recipe.result())
+                .filter(recipe -> SmelterOutputs.fits(inventory.getStackInSlot(RESULT_SLOT), recipe.result(false))
                         && SmelterOutputs.fits(inventory.getStackInSlot(BYPRODUCT_SLOT), recipe.byproduct()));
     }
 
@@ -177,7 +177,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
             return MachineRun.IDLE;
         }
         SmelterRecipe current = recipe.orElseThrow();
-        return new MachineRun(state, cycle.progress(), cycle.total(), current.result().getItem(),
+        return new MachineRun(state, cycle.progress(), cycle.total(), current.result(false).getItem(),
                 current.byproduct().getItem(), Items.AIR, 0);
     }
 
@@ -189,7 +189,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     private void craft(SmelterRecipe recipe) {
         inventory.getStackInSlot(PRIMARY_SLOT).shrink(recipe.primary().count());
         recipe.secondary().ifPresent(second -> inventory.getStackInSlot(SECONDARY_SLOT).shrink(second.count()));
-        addOutput(RESULT_SLOT, recipe.result());
+        addOutput(RESULT_SLOT, recipe.result(false));
         addOutput(BYPRODUCT_SLOT, recipe.byproduct());
     }
 

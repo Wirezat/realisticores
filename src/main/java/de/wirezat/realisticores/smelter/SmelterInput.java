@@ -9,8 +9,10 @@ import net.minecraft.world.item.crafting.RecipeInput;
  * @param station furnace holding the items
  * @param primary stack in the first input slot
  * @param secondary stack in the second input slot
+ * @param netherStar whether a nether star is in the furnace
  */
-public record SmelterInput(Station station, ItemStack primary, ItemStack secondary) implements RecipeInput {
+public record SmelterInput(Station station, ItemStack primary, ItemStack secondary, boolean netherStar)
+        implements RecipeInput {
     @Override
     public ItemStack getItem(int index) {
         return index == 0 ? primary : secondary;
