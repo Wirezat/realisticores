@@ -1014,7 +1014,7 @@
   "book.realisticores.entry.galena.name": "Galena",
   "book.realisticores.entry.galena.text": "Gray cubes, grown so neatly that I went looking for the workshop. And heavy! One bagful, and I walked home crooked.\n\nIt lies deep, because it settles while the water is still hot.",
   "book.realisticores.entry.galena.use.title": "Lead",
-  "book.realisticores.entry.galena.use": "Roast it, add some sand, then into the shaft furnace. The metal is soft and can be cut with a knife.\n\n*You can be heavy without being hard.*",
+  "book.realisticores.entry.galena.use": "Roast it, add some sand, then into the shaft furnace. The metal is soft and can be cut with a knife. A trace of silver is left over.\n\n*You can be heavy without being hard.*",
   "book.realisticores.entry.sphalerite.name": "Sphalerite",
   "book.realisticores.entry.sphalerite.text": "Sometimes brown, sometimes black, sometimes yellow as honey. It was in this book under three names before I noticed.\n\nIt keeps close to [galena](e:galena), at the very bottom of the veins. *I have torn out the first two pages.*",
   "book.realisticores.entry.sphalerite.use.title": "Zinc",

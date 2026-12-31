@@ -168,7 +168,8 @@ final class MetalRecipes {
         shaft(output, ModItems.RAW_MAGNETITE, sand, ModItems.IRON_BLOOM, 3);
         shaft(output, ModItems.ROASTED_LIMONITE, sand, ModItems.IRON_BLOOM, 2);
         shaft(output, ModItems.ROASTED_SIDERITE, sand, ModItems.IRON_BLOOM, 2);
-        shaft(output, ModItems.ROASTED_GALENA, sand, Metal.LEAD.nugget(), 24);
+        smelter(output, Station.SHAFT_FURNACE, path(ModItems.ROASTED_GALENA), ores(ModItems.ROASTED_GALENA), sand,
+                new ItemStack(Metal.LEAD.nugget().get(), 24), new ItemStack(Metal.SILVER.nugget().get(), 2));
         shaft(output, ModItems.GARNIERITE, sand, Metal.NICKEL.nugget(), 12);
         shaft(output, ModItems.RAW_NICKEL_LIMONITE, sand, Metal.NICKEL.nugget(), 4);
         shaft(output, ModItems.ROASTED_PENTLANDITE, sand, Metal.NICKEL.nugget(), 12);

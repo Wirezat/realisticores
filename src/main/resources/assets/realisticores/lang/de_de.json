@@ -1014,7 +1014,7 @@
   "book.realisticores.entry.galena.name": "Bleiglanz",
   "book.realisticores.entry.galena.text": "Graue Würfel, so sauber gewachsen, dass ich nach der Werkstatt gesucht habe. Und schwer! Eine Tasche voll, und ich ging schief nach Hause.\n\nEr liegt tief, denn er fällt schon aus, wenn das Wasser noch heiß ist.",
   "book.realisticores.entry.galena.use.title": "Blei",
-  "book.realisticores.entry.galena.use": "Rösten, etwas Sand, dann in den Schachtofen. Das Metall ist weich und lässt sich mit dem Messer schneiden.\n\n*Wer schwer ist, muss nicht hart sein.*",
+  "book.realisticores.entry.galena.use": "Rösten, etwas Sand, dann in den Schachtofen. Das Metall ist weich und lässt sich mit dem Messer schneiden. Ein Rest Silber bleibt übrig.\n\n*Wer schwer ist, muss nicht hart sein.*",
   "book.realisticores.entry.sphalerite.name": "Sphalerit",
   "book.realisticores.entry.sphalerite.text": "Mal braun, mal schwarz, mal gelb wie Honig. Er stand unter drei Namen in diesem Buch, bis ich es merkte.\n\nEr hält sich an [Bleiglanz](e:galena), ganz unten in den Gängen. *Die ersten beiden Seiten habe ich herausgerissen.*",
   "book.realisticores.entry.sphalerite.use.title": "Zink",

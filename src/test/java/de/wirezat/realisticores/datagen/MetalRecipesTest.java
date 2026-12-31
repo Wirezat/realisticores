@@ -107,7 +107,7 @@ class MetalRecipesTest {
             "shaft_furnace/raw_magnetite, 4 raw_magnetite, 1 #sand, 3 iron_bloom, 1 slag, 200",
             "shaft_furnace/roasted_limonite, 4 roasted_limonite, 1 #sand, 2 iron_bloom, 1 slag, 200",
             "shaft_furnace/roasted_siderite, 4 roasted_siderite, 1 #sand, 2 iron_bloom, 1 slag, 200",
-            "shaft_furnace/roasted_galena, 4 roasted_galena, 1 #sand, 24 lead_nugget, 1 slag, 200",
+            "shaft_furnace/roasted_galena, 4 roasted_galena, 1 #sand, 24 lead_nugget, 2 silver_nugget, 200",
             "shaft_furnace/garnierite, 4 garnierite, 1 #sand, 12 nickel_nugget, 1 slag, 200",
             "shaft_furnace/raw_nickel_limonite, 4 raw_nickel_limonite, 1 #sand, 4 nickel_nugget, 1 slag, 200",
             "shaft_furnace/roasted_pentlandite, 4 roasted_pentlandite, 1 #sand, 12 nickel_nugget, 1 slag, 200",

@@ -1,8 +1,8 @@
 {
   "type": "realisticores:smelter",
   "byproduct": {
-    "count": 1,
-    "id": "realisticores:slag"
+    "count": 2,
+    "id": "realisticores:silver_nugget"
   },
   "primary": {
     "count": 4,
