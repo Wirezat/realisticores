@@ -1,7 +1,9 @@
 package de.wirezat.realisticores.compat.emi;
 
+import de.wirezat.realisticores.smelter.SmelterBlockEntity;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.StarRule;
+import de.wirezat.realisticores.smelter.Station;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.render.EmiTexture;
@@ -18,6 +20,7 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 public class SmelterEmiRecipe extends BasicEmiRecipe {
     private final int time;
     private final StarRule star;
+    private final EmiIngredient fuel;
 
     /**
      * Creates the view.
@@ -30,6 +33,8 @@ public class SmelterEmiRecipe extends BasicEmiRecipe {
         super(category, id, 104, 40);
         this.time = recipe.time();
         this.star = recipe.star();
+        this.fuel = recipe.station() == Station.PHLEGETHON_FORGE
+                ? EmiIngredient.of(SmelterBlockEntity.PHLEGETHON_FUEL) : EmiStack.EMPTY;
         inputs.add(ingredient(recipe.primary()));
         recipe.secondary().ifPresent(secondary -> inputs.add(ingredient(secondary)));
         if (star.needed()) {
@@ -57,13 +62,17 @@ public class SmelterEmiRecipe extends BasicEmiRecipe {
             widgets.addSlot(inputs.get(index), index * 20, 0);
         }
         for (EmiIngredient catalyst : catalysts) {
-            widgets.addSlot(catalyst, 28, 20).catalyst(true);
+            widgets.addSlot(catalyst, 32, 20).catalyst(true);
         }
-        widgets.addTexture(EmiTexture.EMPTY_FLAME, 12, 22);
-        widgets.addAnimatedTexture(EmiTexture.FULL_FLAME, 12, 22, 4000, false, true, true);
+        if (!fuel.isEmpty()) {
+            widgets.addSlot(fuel, 0, 20);
+        }
+        int flame = fuel.isEmpty() ? 12 : 18;
+        widgets.addTexture(EmiTexture.EMPTY_FLAME, flame, 22);
+        widgets.addAnimatedTexture(EmiTexture.FULL_FLAME, flame, 22, 4000, false, true, true);
         widgets.addFillingArrow(48, 1, time * 50);
-        widgets.addText(Component.translatable("gui.realisticores.smelter.time", time / 20), 50, 24, 0xFF404040,
-                false);
+        widgets.addText(Component.translatable("gui.realisticores.smelter.time", time / 20),
+                fuel.isEmpty() ? 50 : 52, 24, 0xFF404040, false);
         for (int index = 0; index < outputs.size(); index++) {
             SlotWidget slot = widgets.addSlot(outputs.get(index), 84, index * 20).recipeContext(this);
             if (index == 0) {

@@ -3,6 +3,7 @@ package de.wirezat.realisticores.compat.jei;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.smelter.ModSmelter;
+import de.wirezat.realisticores.smelter.SmelterBlockEntity;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.Station;
 import java.util.Arrays;
@@ -23,6 +24,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 
 /** JEI category showing the recipes of one smelter. */
 public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
@@ -88,6 +90,10 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
         recipe.secondary().ifPresent(secondary -> builder
                 .addSlot(RecipeIngredientRole.INPUT, 36 - MachineCard.ORIGIN_X, 20 - MachineCard.ORIGIN_Y)
                 .addItemStacks(List.of(secondary.getItems())));
+        if (station == Station.PHLEGETHON_FORGE) {
+            builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 36 - MachineCard.ORIGIN_X, 58 - MachineCard.ORIGIN_Y)
+                    .addIngredients(Ingredient.of(SmelterBlockEntity.PHLEGETHON_FUEL));
+        }
         if (recipe.star().needed()) {
             builder.addSlot(RecipeIngredientRole.CATALYST, 71 - MachineCard.ORIGIN_X, 55 - MachineCard.ORIGIN_Y)
                     .addItemStack(new ItemStack(Items.NETHER_STAR));
