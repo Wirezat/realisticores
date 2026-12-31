@@ -62,7 +62,7 @@ class MachineSyncTest {
     @Test
     void runSurvivesTheTag() {
         MachineRun run = new MachineRun(MachineRun.State.PAUSED, 40, 4800, Items.IRON_INGOT, Items.GOLD_NUGGET,
-                Items.DIAMOND, 18);
+                Items.DIAMOND, 18).withInputs(Items.RAW_IRON, Items.SAND).withStar(true).withPowered(true);
         assertEquals(run, MachineRun.load(run.save()));
     }
 }

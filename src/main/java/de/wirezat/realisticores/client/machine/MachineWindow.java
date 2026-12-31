@@ -142,9 +142,7 @@ public abstract class MachineWindow<T extends AbstractContainerMenu & MachineMen
      * @return the run
      */
     protected MachineRun run() {
-        MachineRun run = menu.machine().clock().run();
-        return new MachineRun(run.state(), menu.progress(), menu.total(), run.tint(), run.byproduct(), run.seed(),
-                run.crystals());
+        return menu.machine().clock().run().at(menu.progress(), menu.total());
     }
 
     @Override

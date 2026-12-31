@@ -16,13 +16,79 @@ import net.minecraft.world.item.Items;
  * @param byproduct second result of a smelter, air without one
  * @param seed seed crystal at work in the press, air without one
  * @param crystals number of crystals the run yields, 0 in a smelter
+ * @param primary item in the first input slot of a running smelter, air otherwise
+ * @param secondary item the recipe takes from the second input slot, air without one
+ * @param star whether a nether star is in the machine
+ * @param powered whether the block has a redstone signal
  */
-public record MachineRun(State state, int progress, int total, Item tint, Item byproduct, Item seed, int crystals) {
+public record MachineRun(State state, int progress, int total, Item tint, Item byproduct, Item seed, int crystals,
+        Item primary, Item secondary, boolean star, boolean powered) {
     public static final MachineRun IDLE = new MachineRun(State.IDLE, 0, 0, Items.AIR, Items.AIR, Items.AIR, 0);
 
     /** Whether a machine works, waits for fuel in the middle of a run or has nothing to do. */
     public enum State {
         IDLE, RUNNING, PAUSED
+    }
+
+    /**
+     * Describes a run without inputs, star and redstone signal.
+     *
+     * @param state whether the machine works
+     * @param progress ticks the run has taken so far
+     * @param total ticks the run needs
+     * @param tint item whose colour the glow has
+     * @param byproduct second result of a smelter, air without one
+     * @param seed seed crystal at work in the press, air without one
+     * @param crystals number of crystals the run yields, 0 in a smelter
+     */
+    public MachineRun(State state, int progress, int total, Item tint, Item byproduct, Item seed, int crystals) {
+        this(state, progress, total, tint, byproduct, seed, crystals, Items.AIR, Items.AIR, false, false);
+    }
+
+    /**
+     * Changes the inputs.
+     *
+     * @param primary item in the first input slot
+     * @param secondary item the recipe takes from the second input slot, air without one
+     * @return the changed run
+     */
+    public MachineRun withInputs(Item primary, Item secondary) {
+        return new MachineRun(state, progress, total, tint, byproduct, seed, crystals, primary, secondary, star,
+                powered);
+    }
+
+    /**
+     * Changes whether there is a star.
+     *
+     * @param star whether a nether star is in the machine
+     * @return the changed run
+     */
+    public MachineRun withStar(boolean star) {
+        return new MachineRun(state, progress, total, tint, byproduct, seed, crystals, primary, secondary, star,
+                powered);
+    }
+
+    /**
+     * Changes the redstone signal.
+     *
+     * @param powered whether the block has a redstone signal
+     * @return the changed run
+     */
+    public MachineRun withPowered(boolean powered) {
+        return new MachineRun(state, progress, total, tint, byproduct, seed, crystals, primary, secondary, star,
+                powered);
+    }
+
+    /**
+     * Changes the time.
+     *
+     * @param progress ticks the run has taken so far
+     * @param total ticks the run needs
+     * @return the changed run
+     */
+    public MachineRun at(int progress, int total) {
+        return new MachineRun(state, progress, total, tint, byproduct, seed, crystals, primary, secondary, star,
+                powered);
     }
 
     /**
@@ -57,6 +123,10 @@ public record MachineRun(State state, int progress, int total, Item tint, Item b
         putItem(tag, "Byproduct", byproduct);
         putItem(tag, "Seed", seed);
         tag.putInt("Crystals", crystals);
+        putItem(tag, "Primary", primary);
+        putItem(tag, "Secondary", secondary);
+        tag.putBoolean("Star", star);
+        tag.putBoolean("Powered", powered);
         return tag;
     }
 
@@ -68,7 +138,8 @@ public record MachineRun(State state, int progress, int total, Item tint, Item b
      */
     public static MachineRun load(CompoundTag tag) {
         return new MachineRun(State.values()[tag.getByte("State")], tag.getInt("Progress"), tag.getInt("Total"),
-                item(tag, "Tint"), item(tag, "Byproduct"), item(tag, "Seed"), tag.getInt("Crystals"));
+                item(tag, "Tint"), item(tag, "Byproduct"), item(tag, "Seed"), tag.getInt("Crystals"),
+                item(tag, "Primary"), item(tag, "Secondary"), tag.getBoolean("Star"), tag.getBoolean("Powered"));
     }
 
     /**

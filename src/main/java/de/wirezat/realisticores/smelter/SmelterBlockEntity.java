@@ -178,7 +178,9 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         }
         SmelterRecipe current = recipe.orElseThrow();
         return new MachineRun(state, cycle.progress(), cycle.total(), current.result(false).getItem(),
-                current.byproduct().getItem(), Items.AIR, 0);
+                current.byproduct().getItem(), Items.AIR, 0)
+                .withInputs(inventory.getStackInSlot(PRIMARY_SLOT).getItem(), current.secondary().isPresent()
+                        ? inventory.getStackInSlot(SECONDARY_SLOT).getItem() : Items.AIR);
     }
 
     /**

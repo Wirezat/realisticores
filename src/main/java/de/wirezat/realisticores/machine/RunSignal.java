@@ -13,8 +13,6 @@ public final class RunSignal {
     public boolean changed(MachineRun now) {
         MachineRun before = last;
         last = now;
-        return now.state() != before.state() || now.progress() < before.progress() || now.total() != before.total()
-                || now.tint() != before.tint() || now.byproduct() != before.byproduct() || now.seed() != before.seed()
-                || now.crystals() != before.crystals();
+        return now.progress() < before.progress() || !now.at(0, now.total()).equals(before.at(0, before.total()));
     }
 }

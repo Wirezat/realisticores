@@ -36,4 +36,16 @@ class RunSignalTest {
         assertTrue(signal.changed(IDLE));
         assertFalse(signal.changed(IDLE));
     }
+
+    @Test
+    void clientsHearAboutStarRedstoneAndOtherOres() {
+        RunSignal signal = new RunSignal();
+        assertTrue(signal.changed(IDLE.withStar(true)));
+        assertFalse(signal.changed(IDLE.withStar(true)));
+        assertTrue(signal.changed(IDLE.withStar(true).withPowered(true)));
+        assertTrue(signal.changed(IDLE.withStar(true)));
+        MachineRun run = run(RUNNING, 10, Items.IRON_INGOT).withStar(true);
+        signal.changed(run.withInputs(Items.RAW_IRON, Items.AIR));
+        assertTrue(signal.changed(run.withInputs(Items.RAW_GOLD, Items.AIR)));
+    }
 }

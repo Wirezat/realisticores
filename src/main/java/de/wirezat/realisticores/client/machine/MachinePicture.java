@@ -103,7 +103,7 @@ public final class MachinePicture implements AutoCloseable {
             return new Shown(machine + "_idle", lit && !press ? 1 + clock() % IDLE_FRAMES : 0, MachineRun.IDLE, 0);
         }
         String sheet = machine.equals("crucible") && run.byproduct() != Items.AIR ? "crucible_byproduct" : machine;
-        MachineRun still = new MachineRun(run.state(), 0, 0, run.tint(), run.byproduct(), run.seed(), run.crystals());
+        MachineRun still = run.at(0, 0);
         return new Shown(sheet, Mth.clamp((int) (progress * FRAMES), 0, FRAMES - 1), still,
                 press && run.state() == MachineRun.State.RUNNING ? clock() : 0);
     }
