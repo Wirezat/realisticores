@@ -21,6 +21,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class MetalRecipesTest {
     private static Path data(String path) throws URISyntaxException {
@@ -105,12 +106,12 @@ class MetalRecipesTest {
             "shaft_furnace/raw_nickel_limonite, 4 raw_nickel_limonite, 1 #sand, 4 nickel_nugget, 1 slag, 200",
             "shaft_furnace/roasted_pentlandite, 4 roasted_pentlandite, 1 #sand, 12 nickel_nugget, 1 slag, 200",
             "shaft_furnace/titanomagnetite, 4 titanomagnetite, 1 salt, 4 vanadium_nugget, 1 slag, 200",
-            "crucible/raw_truesilver, 4 raw_truesilver, -, 24 mythicmetals:mythril_nugget, -, 200",
-            "crucible/raw_banglum, 4 raw_banglum, -, 16 mythicmetals:banglum_nugget, -, 200",
-            "crucible/raw_prometheum, 4 raw_prometheum, -, 16 mythicmetals:prometheum_nugget, -, 200",
-            "crucible/raw_carmot, 4 raw_carmot, 1 #coals, 16 mythicmetals:carmot_nugget, -, 200",
-            "shaft_furnace/raw_aquarium, 4 raw_aquarium, 1 #sand, 16 mythicmetals:aquarium_nugget, 1 slag, 200",
-            "shaft_furnace/raw_quadrillum, 4 raw_quadrillum, 1 #sand, 16 mythicmetals:quadrillum_nugget, 1 slag, 200"
+            "crucible/raw_truesilver, 4 raw_truesilver, -, 24 truesilver_nugget, -, 200",
+            "crucible/raw_banglum, 4 raw_banglum, -, 16 banglum_nugget, -, 200",
+            "crucible/raw_prometheum, 4 raw_prometheum, -, 16 prometheum_nugget, -, 200",
+            "crucible/raw_carmot, 4 raw_carmot, 1 #coals, 16 carmot_nugget, -, 200",
+            "shaft_furnace/raw_aquarium, 4 raw_aquarium, 1 #sand, 16 aquarium_nugget, 1 slag, 200",
+            "shaft_furnace/raw_quadrillum, 4 raw_quadrillum, 1 #sand, 16 quadrillum_nugget, 1 slag, 200"
     })
     void smelterRunsTheRecipeTable(String name, String primary, String secondary, String result, String byproduct,
             int ticks) throws IOException, URISyntaxException {
@@ -163,8 +164,8 @@ class MetalRecipesTest {
             "ilmenite, 3 titanium_nugget", "raw_osmium, 6 osmium_nugget",
             "raw_iridium, 6 iridium_nugget", "zircon, 4 zirconium_nugget",
             "titanomagnetite, 5 minecraft:iron_nugget", "magnetitite, 5 minecraft:iron_nugget",
-            "raw_orichalcum, 4 mythicmetals:orichalcum_nugget", "raw_adamantite, 6 mythicmetals:adamantite_nugget",
-            "raw_runite, 6 mythicmetals:runite_nugget", "raw_unobtainium, 1 mythicmetals:unobtainium"})
+            "raw_orichalcum, 4 orichalcum_nugget", "raw_adamantite, 6 adamantite_nugget",
+            "raw_runite, 6 runite_nugget", "raw_unobtainium, 1 unobtainium"})
     void onlyTheBlastFurnaceSmelts(String source, String result) throws IOException, URISyntaxException {
         String name = result.substring(result.indexOf(result.contains(":") ? ':' : ' ') + 1);
         JsonObject recipe = recipe(name + "_from_blasting_" + source);
@@ -174,6 +175,15 @@ class MetalRecipesTest {
         assertEquals(100, recipe.get("cookingtime").getAsInt());
         assertModCondition(recipe);
         assertFalse(recipes().containsKey(name + "_from_smelting_" + source));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"runite_nugget_from_blasting_raw_runite", "adamantite_nugget_from_blasting_raw_adamantite",
+            "orichalcum_nugget_from_blasting_raw_orichalcum", "unobtainium_from_blasting_raw_unobtainium",
+            "crucible/raw_truesilver", "crucible/raw_banglum", "crucible/raw_prometheum", "crucible/raw_carmot",
+            "shaft_furnace/raw_aquarium", "shaft_furnace/raw_quadrillum"})
+    void fantasyMetalsNeedNoOtherMod(String name) throws IOException, URISyntaxException {
+        assertFalse(recipe(name).has("neoforge:conditions"));
     }
 
     @ParameterizedTest

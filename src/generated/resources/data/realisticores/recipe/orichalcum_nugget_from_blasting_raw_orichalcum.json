@@ -1,19 +1,14 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "mythicmetals"
-    }
-  ],
   "type": "minecraft:blasting",
   "category": "misc",
   "cookingtime": 100,
   "experience": 0.4,
+  "group": "orichalcum_nugget",
   "ingredient": {
     "item": "realisticores:raw_orichalcum"
   },
   "result": {
     "count": 4,
-    "id": "mythicmetals:orichalcum_nugget"
+    "id": "realisticores:orichalcum_nugget"
   }
 }

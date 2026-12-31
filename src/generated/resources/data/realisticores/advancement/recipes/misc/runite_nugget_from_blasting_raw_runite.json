@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_runite": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:raw_runite"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:runite_nugget_from_blasting_raw_runite"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_raw_runite"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:runite_nugget_from_blasting_raw_runite"
+    ]
+  }
+}

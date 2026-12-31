@@ -107,6 +107,10 @@ final class MetalRecipes {
         blast(output, ModItems.ZIRCON, Metal.ZIRCONIUM.nugget(), 4);
         blast(output, ModItems.TITANOMAGNETITE, Items.IRON_NUGGET, 5);
         blast(output, ModBlocks.MAGNETITITE, Items.IRON_NUGGET, 5);
+        blast(output, ModItems.RAW_RUNITE, Metal.RUNITE.nugget(), 6);
+        blast(output, ModItems.RAW_ADAMANTITE, Metal.ADAMANTITE.nugget(), 6);
+        blast(output, ModItems.RAW_ORICHALCUM, Metal.ORICHALCUM.nugget(), 4);
+        blast(output, ModItems.RAW_UNOBTAINIUM, ModItems.UNOBTAINIUM, 1);
     }
 
     /**
@@ -122,7 +126,11 @@ final class MetalRecipes {
         crucible(output, Items.RAW_GOLD, null, Items.GOLD_NUGGET, 24);
         crucible(output, ModItems.RAW_SILVER, null, Metal.SILVER.nugget(), 24);
         crucible(output, ModItems.ARSENOPYRITE, null, Metal.ARSENIC.nugget(), 16);
+        crucible(output, ModItems.RAW_TRUESILVER, null, Metal.TRUESILVER.nugget(), 24);
+        crucible(output, ModItems.RAW_BANGLUM, null, Metal.BANGLUM.nugget(), 16);
+        crucible(output, ModItems.RAW_PROMETHEUM, null, Metal.PROMETHEUM.nugget(), 16);
         SizedIngredient coal = SizedIngredient.of(ItemTags.COALS, 1);
+        crucible(output, ModItems.RAW_CARMOT, coal, Metal.CARMOT.nugget(), 16);
         crucible(output, ModItems.ROASTED_SPHALERITE, coal, Metal.ZINC.nugget(), 16);
         crucible(output, ModItems.ROASTED_COBALTITE, coal, Metal.COBALT.nugget(), 12);
         crucible(output, ModItems.ASBOLANE, coal, Metal.COBALT.nugget(), 12);
@@ -165,6 +173,8 @@ final class MetalRecipes {
         shaft(output, ModItems.GARNIERITE, sand, Metal.NICKEL.nugget(), 12);
         shaft(output, ModItems.RAW_NICKEL_LIMONITE, sand, Metal.NICKEL.nugget(), 4);
         shaft(output, ModItems.ROASTED_PENTLANDITE, sand, Metal.NICKEL.nugget(), 12);
+        shaft(output, ModItems.RAW_AQUARIUM, sand, Metal.AQUARIUM.nugget(), 16);
+        shaft(output, ModItems.RAW_QUADRILLUM, sand, Metal.QUADRILLUM.nugget(), 16);
         shaft(output, ModItems.TITANOMAGNETITE, SizedIngredient.of(ModItems.SALT, 1), Metal.VANADIUM.nugget(), 4);
     }
 

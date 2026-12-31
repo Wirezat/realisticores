@@ -156,6 +156,15 @@ class BookContentTest {
         assertEquals(List.of(), wrongPictures(content));
     }
 
+    @Test
+    void picturesShowNoItemOfAnotherMod() {
+        assertEquals(List.of(), content.entries().stream().flatMap(entry -> entry.pictures().stream())
+                .flatMap(picture -> Stream.concat(Stream.of(picture.input(), picture.output()),
+                        picture.extra().stream()))
+                .map(amount -> amount.item().toString()).filter(id -> !id.matches("(minecraft|realisticores):.*"))
+                .toList());
+    }
+
     @ParameterizedTest
     @CsvSource({"guide.1.0,magnetite,800", "guide.1.0,galena,60", "deposit.iron_formation.hint2,magnetite,800"})
     void reachesNamedInTheBookAreTrue(String text, String grain, int blocks) {

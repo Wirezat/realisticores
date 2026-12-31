@@ -25,6 +25,12 @@
     "realisticores:slag": {"melt": "#b8501c", "glow": "#ff9a3c"},
     "realisticores:bort": {"melt": "#8a7466", "glow": "#a89080"},
     "realisticores:natural_diamond": {"melt": "#e6fbff", "glow": "#ffffff"},
+    "realisticores:aquarium_nugget": {"melt": "#3f8fe8", "glow": "#7fe8ff"},
+    "realisticores:quadrillum_nugget": {"melt": "#1f8088", "glow": "#4ff0d8"},
+    "realisticores:banglum_nugget": {"melt": "#b8682a", "glow": "#ff8a3c"},
+    "realisticores:carmot_nugget": {"melt": "#d83a62", "glow": "#ff7ac0"},
+    "realisticores:prometheum_nugget": {"melt": "#5cae4c", "glow": "#ffab1b"},
+    "realisticores:truesilver_nugget": {"melt": "#cfd8e6", "glow": "#eef4ff"},
     "mythicmetals:aquarium_nugget": {
       "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mythicmetals"}],
       "value": {"melt": "#3f8fe8", "glow": "#7fe8ff"}

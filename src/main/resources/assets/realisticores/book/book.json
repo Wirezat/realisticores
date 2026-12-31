@@ -1078,7 +1078,7 @@
             "count": 1
           },
           "output": {
-            "item": "mythicmetals:adamantite_nugget",
+            "item": "realisticores:adamantite_nugget",
             "count": 6
           }
         }
@@ -1105,7 +1105,7 @@
             "count": 1
           },
           "output": {
-            "item": "mythicmetals:aquarium_nugget",
+            "item": "realisticores:aquarium_nugget",
             "count": 16
           }
         }
@@ -1137,7 +1137,7 @@
             "count": 4
           },
           "output": {
-            "item": "mythicmetals:banglum_nugget",
+            "item": "realisticores:banglum_nugget",
             "count": 16
           }
         }
@@ -1164,7 +1164,7 @@
             "count": 1
           },
           "output": {
-            "item": "mythicmetals:carmot_nugget",
+            "item": "realisticores:carmot_nugget",
             "count": 16
           }
         }
@@ -1205,7 +1205,7 @@
             "count": 1
           },
           "output": {
-            "item": "mythicmetals:orichalcum_nugget",
+            "item": "realisticores:orichalcum_nugget",
             "count": 4
           }
         }
@@ -1228,7 +1228,7 @@
             "count": 4
           },
           "output": {
-            "item": "mythicmetals:prometheum_nugget",
+            "item": "realisticores:prometheum_nugget",
             "count": 16
           }
         }
@@ -1255,7 +1255,7 @@
             "count": 1
           },
           "output": {
-            "item": "mythicmetals:quadrillum_nugget",
+            "item": "realisticores:quadrillum_nugget",
             "count": 16
           }
         }
@@ -1287,7 +1287,7 @@
             "count": 1
           },
           "output": {
-            "item": "mythicmetals:runite_nugget",
+            "item": "realisticores:runite_nugget",
             "count": 6
           }
         }
@@ -1328,7 +1328,7 @@
             "count": 4
           },
           "output": {
-            "item": "mythicmetals:mythril_nugget",
+            "item": "realisticores:truesilver_nugget",
             "count": 24
           }
         }
@@ -1351,7 +1351,7 @@
             "count": 1
           },
           "output": {
-            "item": "mythicmetals:unobtainium",
+            "item": "realisticores:unobtainium",
             "count": 1
           }
         }

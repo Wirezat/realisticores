@@ -19,7 +19,6 @@ class FantasyRecipesTest {
     private static final String ARCANUS = "forbidden_arcanus";
     private static final String SOULS = "soulsweapons";
     private static final String IRONS = "irons_spellbooks";
-    private static final List<String> BLAST = List.of("blasting");
     private static final List<String> CUT = List.of("stonecutting");
 
     /**
@@ -33,10 +32,6 @@ class FantasyRecipesTest {
     }
 
     private static final List<Way> WAYS = List.of(
-            new Way("raw_orichalcum", MYTHIC + ":orichalcum_nugget", BLAST),
-            new Way("raw_adamantite", MYTHIC + ":adamantite_nugget", BLAST),
-            new Way("raw_runite", MYTHIC + ":runite_nugget", BLAST),
-            new Way("raw_unobtainium", MYTHIC + ":unobtainium", BLAST),
             new Way("morkite_crystal", MYTHIC + ":morkite", CUT),
             new Way("starrite_crystal", MYTHIC + ":starrite", CUT),
             new Way("arcane_crystal_raw", ARCANUS + ":arcane_crystal", CUT),
@@ -92,7 +87,7 @@ class FantasyRecipesTest {
     }
 
     @Test
-    void everyFantasyRawItemHasAWay() throws IOException {
+    void everyForeignWayExists() throws IOException {
         for (Way way : WAYS) {
             for (String device : way.devices()) {
                 String json = recipe(id(way, device)).toString();
@@ -114,8 +109,7 @@ class FantasyRecipesTest {
     }
 
     @Test
-    void truesilverSplitsByDevice() throws IOException {
-        assertEquals(List.of(MYTHIC), mods(recipe("crucible/raw_truesilver")));
+    void mithrilScrapNeedsIronsSpells() throws IOException {
         assertEquals(List.of(IRONS), mods(recipe("mithril_scrap_from_blasting_raw_truesilver")));
         assertEquals(List.of(IRONS, "!" + MYTHIC), mods(recipe("mithril_scrap_from_smelting_raw_truesilver")));
     }

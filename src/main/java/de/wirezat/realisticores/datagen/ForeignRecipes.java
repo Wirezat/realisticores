@@ -3,7 +3,6 @@ package de.wirezat.realisticores.datagen;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import de.wirezat.realisticores.RealisticOres;
-import de.wirezat.realisticores.smelter.Station;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -11,21 +10,14 @@ import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.tags.ItemTags;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.Item;
-import org.jetbrains.annotations.Nullable;
 
-/** Writes the recipes that turn own fantasy raw items into items of other mods, each loading only with its mod. */
+/** Writes the recipes that turn own fantasy items into items of other mods, each loading only with its mod. */
 final class ForeignRecipes implements DataProvider {
     private static final String MYTHIC = "mythicmetals";
     private static final String ARCANUS = "forbidden_arcanus";
     private static final String SOULS = "soulsweapons";
     private static final String IRONS = "irons_spellbooks";
-    private static final int BLASTING_TIME = 100;
     private static final int MITHRIL_BLASTING_TIME = 200;
-    private static final int SMELTER_TIME = 200;
-    private static final float EXPERIENCE_PER_NUGGET = 0.1F;
     private static final float MITHRIL_EXPERIENCE = 40.0F;
 
     private final PackOutput.PathProvider recipes;
@@ -45,22 +37,12 @@ final class ForeignRecipes implements DataProvider {
     public CompletableFuture<?> run(CachedOutput output) {
         cache = output;
         writes.clear();
-        nuggets("raw_orichalcum", "orichalcum_nugget", 4);
-        nuggets("raw_adamantite", "adamantite_nugget", 6);
-        nuggets("raw_runite", "runite_nugget", 6);
-        blasting("raw_unobtainium", MYTHIC, "unobtainium", 1, 0.7F, BLASTING_TIME, loaded(MYTHIC));
         cut("morkite_crystal", MYTHIC, "morkite");
         cut("starrite_crystal", MYTHIC, "starrite");
         cut("arcane_crystal_raw", ARCANUS, "arcane_crystal");
         cut("runic_shard", ARCANUS, "rune");
         cut("stellarite_piece_raw", ARCANUS, "stellarite_piece");
         cut("lunar_shard", SOULS, "moonstone");
-        smelter(Station.CRUCIBLE, "raw_truesilver", null, "mythril_nugget", 24);
-        smelter(Station.CRUCIBLE, "raw_banglum", null, "banglum_nugget", 16);
-        smelter(Station.CRUCIBLE, "raw_prometheum", null, "prometheum_nugget", 16);
-        smelter(Station.CRUCIBLE, "raw_carmot", ItemTags.COALS, "carmot_nugget", 16);
-        smelter(Station.SHAFT_FURNACE, "raw_aquarium", ItemTags.SAND, "aquarium_nugget", 16);
-        smelter(Station.SHAFT_FURNACE, "raw_quadrillum", ItemTags.SAND, "quadrillum_nugget", 16);
         blasting("raw_truesilver", IRONS, "mithril_scrap", 1, MITHRIL_EXPERIENCE, MITHRIL_BLASTING_TIME, loaded(IRONS));
         cook("smelting", "raw_truesilver", IRONS, "mithril_scrap", 1, MITHRIL_EXPERIENCE, 2 * MITHRIL_BLASTING_TIME,
                 loaded(IRONS), not(MYTHIC));
@@ -78,17 +60,6 @@ final class ForeignRecipes implements DataProvider {
     @Override
     public String getName() {
         return "Foreign recipes";
-    }
-
-    /**
-     * Adds blasting of an own raw item into Mythic Metals nuggets.
-     *
-     * @param input own item id path
-     * @param nugget item id path of the nugget
-     * @param count nuggets per raw item
-     */
-    private void nuggets(String input, String nugget, int count) {
-        blasting(input, MYTHIC, nugget, count, EXPERIENCE_PER_NUGGET * count, BLASTING_TIME, loaded(MYTHIC));
     }
 
     /**
@@ -144,37 +115,6 @@ final class ForeignRecipes implements DataProvider {
         recipe.add("ingredient", item(input));
         recipe.add("result", stack(mod, result, 1));
         save(recipe, result + "_from_stonecutting_" + input, loaded(mod));
-    }
-
-    /**
-     * Adds a crucible or shaft furnace recipe of an own raw item into Mythic Metals nuggets, with slag from the shaft
-     * furnace.
-     *
-     * @param station furnace the recipe runs in
-     * @param input own item id path, four per run
-     * @param secondary tag of the second input, or null if the recipe needs none
-     * @param nugget item id path of the nugget
-     * @param count nuggets per run
-     */
-    private void smelter(Station station, String input, @Nullable TagKey<Item> secondary, String nugget, int count) {
-        JsonObject recipe = new JsonObject();
-        recipe.addProperty("type", RealisticOres.MOD_ID + ":smelter");
-        recipe.addProperty("station", station.getSerializedName());
-        JsonObject primary = item(input);
-        primary.addProperty("count", 4);
-        recipe.add("primary", primary);
-        if (secondary != null) {
-            JsonObject tag = new JsonObject();
-            tag.addProperty("tag", secondary.location().toString());
-            tag.addProperty("count", 1);
-            recipe.add("secondary", tag);
-        }
-        recipe.add("result", stack(MYTHIC, nugget, count));
-        if (station == Station.SHAFT_FURNACE) {
-            recipe.add("byproduct", stack(RealisticOres.MOD_ID, "slag", 1));
-        }
-        recipe.addProperty("time", SMELTER_TIME);
-        save(recipe, station.getSerializedName() + "/" + input, loaded(MYTHIC));
     }
 
     /**

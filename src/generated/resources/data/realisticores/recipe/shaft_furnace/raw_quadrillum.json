@@ -1,10 +1,4 @@
 {
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "mythicmetals"
-    }
-  ],
   "type": "realisticores:smelter",
   "byproduct": {
     "count": 1,
@@ -16,7 +10,7 @@
   },
   "result": {
     "count": 16,
-    "id": "mythicmetals:quadrillum_nugget"
+    "id": "realisticores:quadrillum_nugget"
   },
   "secondary": {
     "count": 1,
