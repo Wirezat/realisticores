@@ -57,8 +57,10 @@ public class PressJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new PressCategory(helper), new ProspectingCategory(helper),
-                new DepositCategory(helper), new SmelterCategory(helper, Station.CRUCIBLE),
-                new SmelterCategory(helper, Station.SHAFT_FURNACE));
+                new DepositCategory(helper));
+        for (Station station : Station.values()) {
+            registration.addRecipeCategories(new SmelterCategory(helper, station));
+        }
     }
 
     @Override

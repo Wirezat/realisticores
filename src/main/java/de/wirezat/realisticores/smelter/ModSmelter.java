@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
-/** Registries of the crucible and the shaft furnace. */
+/** Registries of the crucible, the shaft furnace and the phlegethon forge. */
 public final class ModSmelter {
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, RealisticOres.MOD_ID);
@@ -32,7 +32,8 @@ public final class ModSmelter {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SmelterBlockEntity>> SMELTER_BLOCK_ENTITY =
             BLOCK_ENTITIES.register("smelter", () -> BlockEntityType.Builder.of(SmelterBlockEntity::new,
-                    ModBlocks.CRUCIBLE.get(), ModBlocks.SHAFT_FURNACE.get()).build(null));
+                    ModBlocks.CRUCIBLE.get(), ModBlocks.SHAFT_FURNACE.get(), ModBlocks.PHLEGETHON_FORGE.get())
+                    .build(null));
     public static final DeferredHolder<MenuType<?>, MenuType<SmelterMenu>> SMELTER_MENU =
             MENUS.register("smelter", () -> IMenuTypeExtension.create(SmelterMenu::new));
     public static final DeferredHolder<RecipeType<?>, RecipeType<SmelterRecipe>> SMELTER_TYPE =
@@ -55,7 +56,11 @@ public final class ModSmelter {
      * @return its block
      */
     public static SmelterBlock block(Station station) {
-        return (station == Station.CRUCIBLE ? ModBlocks.CRUCIBLE : ModBlocks.SHAFT_FURNACE).get();
+        return (switch (station) {
+            case CRUCIBLE -> ModBlocks.CRUCIBLE;
+            case SHAFT_FURNACE -> ModBlocks.SHAFT_FURNACE;
+            case PHLEGETHON_FORGE -> ModBlocks.PHLEGETHON_FORGE;
+        }).get();
     }
 
     /**

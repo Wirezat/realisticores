@@ -71,8 +71,8 @@ final class ModBlockTags extends BlockTagsProvider {
         }
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.SMALL_MORKITE_BUD.get(), ModBlocks.MEDIUM_MORKITE_BUD.get(),
                 ModBlocks.LARGE_MORKITE_BUD.get(), ModBlocks.MORKITE_CLUSTER.get(), ModBlocks.CRUCIBLE.get(),
-                ModBlocks.SHAFT_FURNACE.get(), ModBlocks.BRONZE_ANVIL.get(), ModBlocks.CHIPPED_BRONZE_ANVIL.get(),
-                ModBlocks.DAMAGED_BRONZE_ANVIL.get());
+                ModBlocks.SHAFT_FURNACE.get(), ModBlocks.PHLEGETHON_FORGE.get(), ModBlocks.BRONZE_ANVIL.get(),
+                ModBlocks.CHIPPED_BRONZE_ANVIL.get(), ModBlocks.DAMAGED_BRONZE_ANVIL.get());
         tag(BlockTags.ANVIL).add(ModBlocks.BRONZE_ANVIL.get(), ModBlocks.CHIPPED_BRONZE_ANVIL.get(),
                 ModBlocks.DAMAGED_BRONZE_ANVIL.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.NATURAL_DIAMOND_BLOCK.get());

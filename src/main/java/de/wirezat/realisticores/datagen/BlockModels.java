@@ -27,7 +27,7 @@ final class BlockModels extends BlockStateProvider {
     private static final List<DeferredBlock<? extends Block>> BUDS = List.of(ModBlocks.SMALL_MORKITE_BUD,
             ModBlocks.MEDIUM_MORKITE_BUD, ModBlocks.LARGE_MORKITE_BUD, ModBlocks.MORKITE_CLUSTER);
     private static final List<DeferredBlock<? extends Block>> MACHINES =
-            List.of(ModBlocks.CRUCIBLE, ModBlocks.SHAFT_FURNACE, ModBlocks.CRYSTAL_PRESS);
+            List.of(ModBlocks.CRUCIBLE, ModBlocks.SHAFT_FURNACE, ModBlocks.PHLEGETHON_FORGE, ModBlocks.CRYSTAL_PRESS);
 
     /**
      * Creates the provider.

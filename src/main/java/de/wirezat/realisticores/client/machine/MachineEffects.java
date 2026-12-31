@@ -6,7 +6,6 @@ import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.machine.MeltColor;
 import de.wirezat.realisticores.machine.PressPhase;
 import de.wirezat.realisticores.smelter.SmelterBlockEntity;
-import de.wirezat.realisticores.smelter.Station;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.client.Minecraft;
@@ -52,10 +51,12 @@ public final class MachineEffects {
         }
         if (!(machine instanceof SmelterBlockEntity smelter)) {
             hum(machine);
-        } else if (smelter.station() == Station.CRUCIBLE) {
-            crucible(machine);
-        } else {
-            shaftFurnace(machine);
+            return;
+        }
+        switch (smelter.station()) {
+            case CRUCIBLE -> crucible(machine);
+            case SHAFT_FURNACE -> shaftFurnace(machine);
+            case PHLEGETHON_FORGE -> { }
         }
     }
 

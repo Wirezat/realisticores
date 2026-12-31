@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
 
-/** A fuel-powered smelter for ores: the crucible or the shaft furnace. */
+/** A fuel-powered smelter for ores: the crucible, the shaft furnace or the phlegethon forge. */
 public class SmelterBlock extends BaseEntityBlock {
     public static final MapCodec<SmelterBlock> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Station.CODEC.fieldOf("station").forGetter(SmelterBlock::station), propertiesCodec())

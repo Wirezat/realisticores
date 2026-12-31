@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "L": {
+      "item": "minecraft:lava_bucket"
+    },
+    "N": {
+      "item": "minecraft:nether_bricks"
+    },
+    "P": {
+      "item": "minecraft:blaze_powder"
+    },
+    "R": {
+      "item": "minecraft:red_nether_bricks"
+    },
+    "S": {
+      "item": "realisticores:shaft_furnace"
+    }
+  },
+  "pattern": [
+    "NPR",
+    "PSP",
+    "RLN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "realisticores:phlegethon_forge"
+  }
+}

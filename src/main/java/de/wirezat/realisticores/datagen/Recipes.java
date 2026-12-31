@@ -121,6 +121,17 @@ final class Recipes extends RecipeProvider {
                 .pattern("IBI")
                 .unlockedBy("has_bronze_ingot", has(tag("c:ingots/bronze")))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.PHLEGETHON_FORGE)
+                .define('N', Items.NETHER_BRICKS)
+                .define('R', Items.RED_NETHER_BRICKS)
+                .define('P', Items.BLAZE_POWDER)
+                .define('S', ModBlocks.SHAFT_FURNACE)
+                .define('L', Items.LAVA_BUCKET)
+                .pattern("NPR")
+                .pattern("PSP")
+                .pattern("RLN")
+                .unlockedBy("has_shaft_furnace", has(ModBlocks.SHAFT_FURNACE))
+                .save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BRONZE_ANVIL)
                 .define('B', tag("c:storage_blocks/bronze"))
                 .define('I', tag("c:ingots/bronze"))

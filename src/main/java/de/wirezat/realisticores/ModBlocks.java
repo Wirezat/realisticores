@@ -634,8 +634,12 @@ public final class ModBlocks {
     public static final DeferredBlock<CrystalPressBlock> CRYSTAL_PRESS = withItem("crystal_press",
             CrystalPressBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE).noOcclusion()
                     .lightLevel(state -> state.getValue(CrystalPressBlock.LIT) ? 13 : 0));
-    public static final DeferredBlock<SmelterBlock> CRUCIBLE = smelter("crucible", Station.CRUCIBLE);
-    public static final DeferredBlock<SmelterBlock> SHAFT_FURNACE = smelter("shaft_furnace", Station.SHAFT_FURNACE);
+    public static final DeferredBlock<SmelterBlock> CRUCIBLE = smelter("crucible", Station.CRUCIBLE,
+            MapColor.COLOR_RED, SoundType.STONE);
+    public static final DeferredBlock<SmelterBlock> SHAFT_FURNACE = smelter("shaft_furnace", Station.SHAFT_FURNACE,
+            MapColor.COLOR_RED, SoundType.STONE);
+    public static final DeferredBlock<SmelterBlock> PHLEGETHON_FORGE = smelter("phlegethon_forge",
+            Station.PHLEGETHON_FORGE, MapColor.NETHER, SoundType.NETHER_BRICKS);
     public static final DeferredBlock<AnvilBlock> BRONZE_ANVIL = bronzeAnvil("bronze_anvil");
     public static final DeferredBlock<AnvilBlock> CHIPPED_BRONZE_ANVIL = bronzeAnvil("chipped_bronze_anvil");
     public static final DeferredBlock<AnvilBlock> DAMAGED_BRONZE_ANVIL = bronzeAnvil("damaged_bronze_anvil");
@@ -756,11 +760,14 @@ public final class ModBlocks {
      *
      * @param name block id
      * @param station station whose recipes it runs
+     * @param color colour on maps
+     * @param sound sounds of the walls
      * @return the registered block
      */
-    private static DeferredBlock<SmelterBlock> smelter(String name, Station station) {
+    private static DeferredBlock<SmelterBlock> smelter(String name, Station station, MapColor color,
+            SoundType sound) {
         return withItem(name, properties -> new SmelterBlock(station, properties),
-                BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE).mapColor(MapColor.COLOR_RED).noOcclusion()
+                BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE).mapColor(color).sound(sound).noOcclusion()
                         .lightLevel(state -> state.getValue(SmelterBlock.LIT) ? 13 : 0));
     }
 

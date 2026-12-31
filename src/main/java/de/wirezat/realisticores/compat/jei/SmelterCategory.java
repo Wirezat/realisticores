@@ -4,7 +4,11 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.smelter.ModSmelter;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.Station;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -16,12 +20,11 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 
-/** JEI category showing the recipes of the crucible or the shaft furnace. */
+/** JEI category showing the recipes of one smelter. */
 public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
-    private static final RecipeType<SmelterRecipe> CRUCIBLE =
-            RecipeType.create(RealisticOres.MOD_ID, "crucible", SmelterRecipe.class);
-    private static final RecipeType<SmelterRecipe> SHAFT_FURNACE =
-            RecipeType.create(RealisticOres.MOD_ID, "shaft_furnace", SmelterRecipe.class);
+    private static final Map<Station, RecipeType<SmelterRecipe>> TYPES = Arrays.stream(Station.values())
+            .collect(Collectors.toMap(Function.identity(), station -> RecipeType.create(RealisticOres.MOD_ID,
+                    station.getSerializedName(), SmelterRecipe.class)));
 
     private final Station station;
     private final MachineCard card;
@@ -46,7 +49,7 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
      * @return its recipe type
      */
     public static RecipeType<SmelterRecipe> type(Station station) {
-        return station == Station.CRUCIBLE ? CRUCIBLE : SHAFT_FURNACE;
+        return TYPES.get(station);
     }
 
     @Override

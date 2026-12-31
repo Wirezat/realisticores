@@ -20,7 +20,8 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
 
 /**
- * Recipe of the crucible or the shaft furnace: one or two inputs are smelted into a result and a byproduct.
+ * Recipe of the crucible, the shaft furnace or the phlegethon forge: one or two inputs are smelted into a result and
+ * a byproduct.
  *
  * @param station furnace the recipe runs in
  * @param primary ingredient and count one run consumes from the first input slot

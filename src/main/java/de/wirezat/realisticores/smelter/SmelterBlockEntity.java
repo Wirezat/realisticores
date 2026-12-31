@@ -1,19 +1,24 @@
 package de.wirezat.realisticores.smelter;
 
+import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.press.PressCycle;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -23,7 +28,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
-/** Block entity of the crucible and the shaft furnace: two inputs, fuel, two outputs and the burn cycle. */
+/** Block entity of the smelters: two inputs, fuel, two outputs, a place for a nether star and the burn cycle. */
 public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvider {
     public static final int PRIMARY_SLOT = 0;
     public static final int SECONDARY_SLOT = 1;
@@ -33,14 +38,40 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     public static final int SLOTS = 5;
     public static final int DATA_VALUES = 4;
 
+    public static final TagKey<Item> PHLEGETHON_FUEL = TagKey.create(Registries.ITEM,
+            ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "fuel/phlegethon_forge"));
+    private static final String NETHER_STAR = "NetherStar";
+
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
             return switch (slot) {
                 case PRIMARY_SLOT, SECONDARY_SLOT -> isIngredient(slot, stack);
-                case FUEL_SLOT -> stack.getBurnTime(RecipeType.SMELTING) > 0;
+                case FUEL_SLOT -> burnTicks(stack) > 0;
                 default -> false;
             };
+        }
+
+        @Override
+        protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+    };
+
+    private final ItemStackHandler star = new ItemStackHandler(1) {
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return station().holdsStar() && stack.is(Items.NETHER_STAR);
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return 1;
+        }
+
+        @Override
+        public ItemStack extractItem(int slot, int amount, boolean simulate) {
+            return ItemStack.EMPTY;
         }
 
         @Override
@@ -94,6 +125,35 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     }
 
     /**
+     * Gives the place of the nether star, which lets nothing out.
+     *
+     * @return the item handler with one slot
+     */
+    public ItemStackHandler star() {
+        return star;
+    }
+
+    /**
+     * Tells whether a nether star is in the smelter.
+     *
+     * @return true with a star
+     */
+    public boolean hasStar() {
+        return !star.getStackInSlot(0).isEmpty();
+    }
+
+    /**
+     * Gives how long an item burns in this station.
+     *
+     * @param stack the fuel, may be empty
+     * @return burn time in ticks, 0 if the station does not take it
+     */
+    private int burnTicks(ItemStack stack) {
+        boolean refused = station() == Station.PHLEGETHON_FORGE && !stack.is(PHLEGETHON_FUEL);
+        return stack.isEmpty() || refused ? 0 : stack.getBurnTime(RecipeType.SMELTING);
+    }
+
+    /**
      * Gives the station of the block.
      *
      * @return the station whose recipes run here
@@ -124,9 +184,9 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      */
     private Optional<SmelterRecipe> runnable(Level level) {
         SmelterInput input = new SmelterInput(station(), inventory.getStackInSlot(PRIMARY_SLOT),
-                inventory.getStackInSlot(SECONDARY_SLOT), false);
+                inventory.getStackInSlot(SECONDARY_SLOT), hasStar());
         return recipeCheck.getRecipeFor(input, level).map(RecipeHolder::value)
-                .filter(recipe -> SmelterOutputs.fits(inventory.getStackInSlot(RESULT_SLOT), recipe.result(false))
+                .filter(recipe -> SmelterOutputs.fits(inventory.getStackInSlot(RESULT_SLOT), recipe.result(hasStar()))
                         && SmelterOutputs.fits(inventory.getStackInSlot(BYPRODUCT_SLOT), recipe.byproduct()));
     }
 
@@ -142,8 +202,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         Optional<SmelterRecipe> recipe = smelter.runnable(level);
         ItemStack fuel = smelter.inventory.getStackInSlot(FUEL_SLOT);
         boolean wasLit = smelter.cycle.isLit();
-        PressCycle.Result result = smelter.cycle.tick(recipe.isPresent(),
-                fuel.isEmpty() ? 0 : fuel.getBurnTime(RecipeType.SMELTING),
+        PressCycle.Result result = smelter.cycle.tick(recipe.isPresent(), smelter.burnTicks(fuel),
                 recipe.map(SmelterRecipe::time).orElse(1));
         if (result.burnFuel()) {
             ItemStack remainder = fuel.getCraftingRemainingItem();
@@ -162,7 +221,8 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         if (result.burnFuel() || result.craft() || wasLit != lit) {
             smelter.setChanged();
         }
-        smelter.report(smelter.run(recipe));
+        smelter.report(smelter.run(recipe).withStar(smelter.hasStar())
+                .withPowered(smelter.station().holdsStar() && level.hasNeighborSignal(pos)));
     }
 
     /**
@@ -177,7 +237,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
             return MachineRun.IDLE;
         }
         SmelterRecipe current = recipe.orElseThrow();
-        return new MachineRun(state, cycle.progress(), cycle.total(), current.result(false).getItem(),
+        return new MachineRun(state, cycle.progress(), cycle.total(), current.result(hasStar()).getItem(),
                 current.byproduct().getItem(), Items.AIR, 0)
                 .withInputs(inventory.getStackInSlot(PRIMARY_SLOT).getItem(), current.secondary().isPresent()
                         ? inventory.getStackInSlot(SECONDARY_SLOT).getItem() : Items.AIR);
@@ -191,7 +251,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     private void craft(SmelterRecipe recipe) {
         inventory.getStackInSlot(PRIMARY_SLOT).shrink(recipe.primary().count());
         recipe.secondary().ifPresent(second -> inventory.getStackInSlot(SECONDARY_SLOT).shrink(second.count()));
-        addOutput(RESULT_SLOT, recipe.result(false));
+        addOutput(RESULT_SLOT, recipe.result(hasStar()));
         addOutput(BYPRODUCT_SLOT, recipe.byproduct());
     }
 
@@ -210,18 +270,23 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         }
     }
 
-    /** Drops the contents of all slots at the block position. */
+    /** Drops the contents of all slots and the nether star at the block position. */
     public void dropContents() {
         for (int slot = 0; slot < SLOTS; slot++) {
             Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
                     inventory.getStackInSlot(slot));
         }
+        Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
+                star.getStackInSlot(0));
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.put("Inventory", inventory.serializeNBT(registries));
+        if (hasStar()) {
+            tag.put(NETHER_STAR, star.getStackInSlot(0).save(registries));
+        }
         tag.putInt("LitTime", cycle.litTime());
         tag.putInt("LitDuration", cycle.litDuration());
         tag.putInt("Progress", cycle.progress());
@@ -232,6 +297,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
+        star.setStackInSlot(0, ItemStack.parseOptional(registries, tag.getCompound(NETHER_STAR)));
         cycle.restore(tag.getInt("LitTime"), tag.getInt("LitDuration"), tag.getInt("Progress"), tag.getInt("Total"));
     }
 

@@ -2,7 +2,6 @@ package de.wirezat.realisticores.client.machine;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import de.wirezat.realisticores.smelter.SmelterBlockEntity;
-import de.wirezat.realisticores.smelter.Station;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.world.phys.AABB;
@@ -15,8 +14,11 @@ public class SmelterRenderer implements BlockEntityRenderer<SmelterBlockEntity> 
     @Override
     public void render(SmelterBlockEntity smelter, float partialTick, PoseStack pose, MultiBufferSource buffers,
             int light, int overlay) {
-        (smelter.station() == Station.CRUCIBLE ? crucible : shaftFurnace)
-                .render(smelter, partialTick, pose, buffers, light, overlay);
+        switch (smelter.station()) {
+            case CRUCIBLE -> crucible.render(smelter, partialTick, pose, buffers, light, overlay);
+            case SHAFT_FURNACE -> shaftFurnace.render(smelter, partialTick, pose, buffers, light, overlay);
+            case PHLEGETHON_FORGE -> { }
+        }
     }
 
     @Override
