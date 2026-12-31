@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.press;
 
+import de.wirezat.realisticores.machine.MachineBlockEntity;
+import de.wirezat.realisticores.machine.MachineRun;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -13,17 +15,18 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Block entity of the crystal press: five slots, fuel burning, the press cycle and the seed crystal at work. */
-public class CrystalPressBlockEntity extends BlockEntity implements MenuProvider {
+public class CrystalPressBlockEntity extends MachineBlockEntity implements MenuProvider {
     public static final int MATERIAL_SLOT = 0;
     public static final int CATALYST_SLOT = 1;
     public static final int FUEL_SLOT = 2;
@@ -52,6 +55,7 @@ public class CrystalPressBlockEntity extends BlockEntity implements MenuProvider
 
     private final PressCycle cycle = new PressCycle();
     private final SeedState seeds = new SeedState();
+    private Item seedItem = Items.AIR;
     private final RecipeManager.CachedCheck<PressInput, PressRecipe> recipeCheck =
             RecipeManager.createCheck(ModPress.PRESS_TYPE.get());
 
@@ -159,6 +163,7 @@ public class CrystalPressBlockEntity extends BlockEntity implements MenuProvider
             return;
         }
         Optional<RecipeHolder<PressRecipe>> recipe = press.currentRecipe(level);
+        Item catalyst = press.inventory.getStackInSlot(CATALYST_SLOT).getItem();
         ItemStack fuel = press.inventory.getStackInSlot(FUEL_SLOT);
         int burnTime = fuel.isEmpty() ? 0 : fuel.getBurnTime(RecipeType.SMELTING);
         if (recipe.isPresent() && press.outputFits(recipe.get().value()) && (press.cycle.isLit() || burnTime > 0)) {
@@ -184,6 +189,24 @@ public class CrystalPressBlockEntity extends BlockEntity implements MenuProvider
         if (result.burnFuel() || result.craft() || wasLit != press.cycle.isLit()) {
             press.setChanged();
         }
+        press.report(press.run(canWork ? recipe : Optional.empty(), catalyst));
+    }
+
+    /**
+     * Describes the current run for clients.
+     *
+     * @param recipe the recipe the press can run, empty if it has to wait
+     * @param catalyst catalyst of the run
+     * @return the run
+     */
+    private MachineRun run(Optional<RecipeHolder<PressRecipe>> recipe, Item catalyst) {
+        MachineRun.State state = MachineRun.state(recipe.isPresent(), cycle.isLit(), cycle.progress());
+        if (state == MachineRun.State.IDLE) {
+            return MachineRun.IDLE;
+        }
+        return new MachineRun(state, cycle.progress(), cycle.total(), catalyst, Items.AIR,
+                seeds.left() > 0 ? seedItem : Items.AIR,
+                seeds.crystals(recipe.orElseThrow().value().result().getCount()));
     }
 
     /**
@@ -192,7 +215,7 @@ public class CrystalPressBlockEntity extends BlockEntity implements MenuProvider
     private void loadSeed() {
         PressSeed seed = PressSeed.of(inventory.getStackInSlot(SEED_SLOT));
         if (seed != null && seeds.wantsSeed(cycle.progress())) {
-            inventory.extractItem(SEED_SLOT, 1, false);
+            seedItem = inventory.extractItem(SEED_SLOT, 1, false).getItem();
             seeds.load(seed);
         }
     }
@@ -236,6 +259,7 @@ public class CrystalPressBlockEntity extends BlockEntity implements MenuProvider
         tag.putInt("Total", cycle.total());
         tag.putInt("SeedLeft", seeds.left());
         tag.putDouble("SeedRemainder", seeds.remainder());
+        MachineRun.putItem(tag, "SeedItem", seedItem);
         PressSeed.CODEC.encodeStart(NbtOps.INSTANCE, seeds.seed()).ifSuccess(seed -> tag.put("Seed", seed));
     }
 
@@ -247,6 +271,7 @@ public class CrystalPressBlockEntity extends BlockEntity implements MenuProvider
         inventory.deserializeNBT(registries, items);
         PressSeed.CODEC.parse(NbtOps.INSTANCE, tag.getCompound("Seed"))
                 .ifSuccess(seed -> seeds.restore(seed, tag.getInt("SeedLeft"), tag.getDouble("SeedRemainder")));
+        seedItem = MachineRun.item(tag, "SeedItem");
         cycle.restore(tag.getInt("LitTime"), tag.getInt("LitDuration"), tag.getInt("Progress"), tag.getInt("Total"));
     }
 

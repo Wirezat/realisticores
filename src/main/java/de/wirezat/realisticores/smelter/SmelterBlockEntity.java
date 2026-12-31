@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.smelter;
 
+import de.wirezat.realisticores.machine.MachineBlockEntity;
+import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.press.PressCycle;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -13,16 +15,16 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
 /** Block entity of the crucible and the shaft furnace: two inputs, fuel, two outputs and the burn cycle. */
-public class SmelterBlockEntity extends BlockEntity implements MenuProvider {
+public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvider {
     public static final int PRIMARY_SLOT = 0;
     public static final int SECONDARY_SLOT = 1;
     public static final int FUEL_SLOT = 2;
@@ -163,6 +165,23 @@ public class SmelterBlockEntity extends BlockEntity implements MenuProvider {
         if (result.burnFuel() || result.craft() || wasLit != lit) {
             smelter.setChanged();
         }
+        smelter.report(smelter.run(recipe));
+    }
+
+    /**
+     * Describes the current run for clients.
+     *
+     * @param recipe the recipe the smelter can run, empty if it has to wait
+     * @return the run
+     */
+    private MachineRun run(Optional<SmelterRecipe> recipe) {
+        MachineRun.State state = MachineRun.state(recipe.isPresent(), cycle.isLit(), cycle.progress());
+        if (state == MachineRun.State.IDLE) {
+            return MachineRun.IDLE;
+        }
+        SmelterRecipe current = recipe.orElseThrow();
+        return new MachineRun(state, cycle.progress(), cycle.total(), current.result().getItem(),
+                current.byproduct().getItem(), Items.AIR, 0);
     }
 
     /**

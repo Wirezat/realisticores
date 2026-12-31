@@ -1,0 +1,39 @@
+package de.wirezat.realisticores.machine;
+
+import static de.wirezat.realisticores.machine.MachineRun.IDLE;
+import static de.wirezat.realisticores.machine.MachineRun.State.PAUSED;
+import static de.wirezat.realisticores.machine.MachineRun.State.RUNNING;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import org.junit.jupiter.api.Test;
+
+class RunSignalTest {
+    private static MachineRun run(MachineRun.State state, int progress, Item tint) {
+        return new MachineRun(state, progress, 200, tint, Items.AIR, Items.AIR, 0);
+    }
+
+    @Test
+    void residualHeatIsNotWork() {
+        assertEquals(MachineRun.State.IDLE, MachineRun.state(false, true, 40));
+        assertEquals(MachineRun.State.IDLE, MachineRun.state(true, false, 0));
+        assertEquals(RUNNING, MachineRun.state(true, true, 1));
+        assertEquals(PAUSED, MachineRun.state(true, false, 40));
+    }
+
+    @Test
+    void onlyTurningPointsAreSent() {
+        RunSignal signal = new RunSignal();
+        assertTrue(signal.changed(run(RUNNING, 1, Items.IRON_INGOT)));
+        assertFalse(signal.changed(run(RUNNING, 2, Items.IRON_INGOT)));
+        assertTrue(signal.changed(run(PAUSED, 2, Items.IRON_INGOT)));
+        assertTrue(signal.changed(run(RUNNING, 3, Items.IRON_INGOT)));
+        assertTrue(signal.changed(run(RUNNING, 0, Items.IRON_INGOT)));
+        assertTrue(signal.changed(run(RUNNING, 1, Items.GOLD_INGOT)));
+        assertTrue(signal.changed(IDLE));
+        assertFalse(signal.changed(IDLE));
+    }
+}
