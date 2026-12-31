@@ -1,6 +1,8 @@
 package de.wirezat.realisticores.machine;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import net.minecraft.world.item.Items;
 import org.junit.jupiter.api.Test;
@@ -18,5 +20,20 @@ class RunClockTest {
         assertEquals(200F, clock.progress(5000, 0F));
         clock.set(run(MachineRun.State.PAUSED, 40), 1000);
         assertEquals(40F, clock.progress(1015, 0.5F));
+    }
+
+    @Test
+    void pointInTheRunIsPassedOnceAndNotWhenItWasAlreadyOver() {
+        RunClock clock = new RunClock();
+        clock.set(run(MachineRun.State.RUNNING, 98), 1000);
+        clock.tick(1001);
+        assertFalse(clock.passed(0.5F));
+        clock.tick(1002);
+        assertTrue(clock.passed(0.5F));
+        clock.tick(1003);
+        assertFalse(clock.passed(0.5F));
+        clock.set(run(MachineRun.State.RUNNING, 150), 1000);
+        clock.tick(1001);
+        assertFalse(clock.passed(0.5F));
     }
 }

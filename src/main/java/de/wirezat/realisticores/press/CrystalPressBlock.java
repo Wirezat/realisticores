@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.press;
 
 import com.mojang.serialization.MapCodec;
+import de.wirezat.realisticores.client.machine.MachineEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerPlayer;
@@ -69,7 +70,8 @@ public class CrystalPressBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
             BlockEntityType<T> type) {
-        return createTickerHelper(type, ModPress.PRESS_BLOCK_ENTITY.get(), CrystalPressBlockEntity::tick);
+        return createTickerHelper(type, ModPress.PRESS_BLOCK_ENTITY.get(), level.isClientSide
+                ? (world, pos, block, press) -> MachineEffects.tick(press) : CrystalPressBlockEntity::tick);
     }
 
     @Override

@@ -16,19 +16,31 @@ public final class ModParticles {
             DeferredRegister.create(Registries.PARTICLE_TYPE, RealisticOres.MOD_ID);
 
     public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> GLITTER =
-            PARTICLES.register("glitter", () -> new ParticleType<>(false) {
-                @Override
-                public MapCodec<ColorParticleOption> codec() {
-                    return ColorParticleOption.codec(this);
-                }
-
-                @Override
-                public StreamCodec<? super RegistryFriendlyByteBuf, ColorParticleOption> streamCodec() {
-                    return ColorParticleOption.streamCodec(this);
-                }
-            });
+            colored("glitter");
+    public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> SPARK = colored("spark");
+    public static final DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> VAPOR = colored("vapor");
 
     private ModParticles() {
+    }
+
+    /**
+     * Registers a particle with a colour that keeps to the particle settings of the player.
+     *
+     * @param name id of the particle
+     * @return the registered particle
+     */
+    private static DeferredHolder<ParticleType<?>, ParticleType<ColorParticleOption>> colored(String name) {
+        return PARTICLES.register(name, () -> new ParticleType<>(false) {
+            @Override
+            public MapCodec<ColorParticleOption> codec() {
+                return ColorParticleOption.codec(this);
+            }
+
+            @Override
+            public StreamCodec<? super RegistryFriendlyByteBuf, ColorParticleOption> streamCodec() {
+                return ColorParticleOption.streamCodec(this);
+            }
+        });
     }
 
     /**

@@ -2,6 +2,7 @@ package de.wirezat.realisticores.smelter;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import de.wirezat.realisticores.client.machine.MachineEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
@@ -82,8 +83,8 @@ public class SmelterBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
             BlockEntityType<T> type) {
-        return level.isClientSide ? null
-                : createTickerHelper(type, ModSmelter.SMELTER_BLOCK_ENTITY.get(), SmelterBlockEntity::tick);
+        return createTickerHelper(type, ModSmelter.SMELTER_BLOCK_ENTITY.get(), level.isClientSide
+                ? (world, pos, block, smelter) -> MachineEffects.tick(smelter) : SmelterBlockEntity::tick);
     }
 
     @Override

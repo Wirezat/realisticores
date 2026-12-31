@@ -100,13 +100,15 @@ public final class ClientSetup {
     }
 
     /**
-     * Registers the sparks of the placers.
+     * Registers the sparks of the placers and the sparks and flames of the machines.
      *
      * @param event the particle provider registration event
      */
     @SubscribeEvent
     public static void registerParticles(RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(ModParticles.GLITTER.get(), GlitterParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.SPARK.get(), SparkParticle.Provider::new);
+        event.registerSpriteSet(ModParticles.VAPOR.get(), VaporParticle.Provider::new);
     }
 
     /**

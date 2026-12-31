@@ -159,9 +159,6 @@ public class CrystalPressBlockEntity extends MachineBlockEntity implements MenuP
      * @param press the block entity
      */
     public static void tick(Level level, BlockPos pos, BlockState state, CrystalPressBlockEntity press) {
-        if (level.isClientSide) {
-            return;
-        }
         Optional<RecipeHolder<PressRecipe>> recipe = press.currentRecipe(level);
         Item catalyst = press.inventory.getStackInSlot(CATALYST_SLOT).getItem();
         ItemStack fuel = press.inventory.getStackInSlot(FUEL_SLOT);
