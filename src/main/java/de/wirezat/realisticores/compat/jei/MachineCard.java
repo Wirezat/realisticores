@@ -9,8 +9,6 @@ import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 
 /** The part of a machine window that JEI shows, always in the middle of a run of 10 seconds. */
 final class MachineCard {
@@ -42,16 +40,13 @@ final class MachineCard {
      * Draws the machine at work.
      *
      * @param graphics graphics to draw with
-     * @param tint item whose colour the glow has
-     * @param byproduct second result, air without one
-     * @param crystals number of crystals the run yields, 0 in a smelter
+     * @param run what the machine makes and of what
      * @param time how long the run really takes
      */
-    void draw(GuiGraphics graphics, Item tint, Item byproduct, int crystals, Component time) {
+    void draw(GuiGraphics graphics, MachineRun run, Component time) {
         int progress = (int) Math.floorMod(Util.getMillis() / TICK_MILLIS, (long) RUN_TICKS);
         background.draw(graphics);
-        MachineWindow.draw(graphics, -ORIGIN_X, -ORIGIN_Y, picture, new MachineRun(MachineRun.State.RUNNING, progress,
-                RUN_TICKS, tint, byproduct, Items.AIR, crystals), FLAME);
+        MachineWindow.draw(graphics, -ORIGIN_X, -ORIGIN_Y, picture, run.at(progress, RUN_TICKS), FLAME);
         graphics.drawString(Minecraft.getInstance().font, time, MachineWindow.PICTURE_X - ORIGIN_X, WINDOW_HEIGHT + 1,
                 TEXT_COLOR, false);
     }

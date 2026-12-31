@@ -96,8 +96,17 @@ public abstract class MachineWindow<T extends AbstractContainerMenu & MachineMen
      */
     public static void draw(GuiGraphics graphics, int left, int top, MachinePicture picture, MachineRun run,
             int flame) {
-        picture.draw(graphics, left + PICTURE_X, top + PICTURE_Y, run, picture.share(run.progress(), run.total()),
-                flame > 0);
+        float time = picture.share(run.progress(), run.total());
+        picture.draw(graphics, left + PICTURE_X, top + PICTURE_Y, run, time, flame > 0);
+        if (picture.machine().equals(MachinePicture.FORGE)) {
+            StarCage.draw(graphics, left, top, run, time, flame > 0);
+            if (run.state() != MachineRun.State.IDLE) {
+                float brightness = MachinePicture.brightness(run);
+                graphics.setColor(brightness, brightness, brightness, 1);
+                ThrownItems.draw(graphics, left, top, run, time);
+                graphics.setColor(1, 1, 1, 1);
+            }
+        }
         if (flame > 0) {
             int row = MachinePicture.clock() % FLAMES * FLAME_SIZE + FLAME_SIZE - flame;
             graphics.blit(sheet(picture.machine()), left + 37, top + 40 + FLAME_SIZE - flame, SHEET_FLAME_X, row,

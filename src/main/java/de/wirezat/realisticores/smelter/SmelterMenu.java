@@ -117,7 +117,7 @@ public class SmelterMenu extends AbstractContainerMenu implements MachineMenu {
     }
 
     /** Slot that takes one nether star and never gives it back. */
-    private static final class StarSlot extends SlotItemHandler {
+    public static final class StarSlot extends SlotItemHandler {
         private final SmelterBlockEntity smelter;
 
         /**

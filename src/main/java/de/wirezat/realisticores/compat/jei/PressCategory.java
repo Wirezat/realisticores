@@ -2,6 +2,7 @@ package de.wirezat.realisticores.compat.jei;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.press.PressRecipe;
 import de.wirezat.realisticores.press.PressSeed;
 import java.util.Arrays;
@@ -82,7 +83,8 @@ public class PressCategory implements IRecipeCategory<PressRecipe> {
     @Override
     public void draw(PressRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
         Item catalyst = Arrays.stream(recipe.catalyst().getItems()).findFirst().orElse(ItemStack.EMPTY).getItem();
-        card.draw(graphics, catalyst, Items.AIR, recipe.result().getCount(),
+        card.draw(graphics, new MachineRun(MachineRun.State.RUNNING, 0, 0, catalyst, Items.AIR, Items.AIR,
+                recipe.result().getCount()),
                 Component.translatable("gui.realisticores.crystal_press.time", recipe.time() / 20));
     }
 }

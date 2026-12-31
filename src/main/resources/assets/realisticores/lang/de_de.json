@@ -634,6 +634,7 @@
   "block.realisticores.chipped_bronze_anvil": "Angeschlagener Bronzeamboss",
   "block.realisticores.damaged_bronze_anvil": "Beschädigter Bronzeamboss",
   "gui.realisticores.smelter.time": "%s s",
+  "gui.realisticores.smelter.nether_star_count": "Mit Netherstern: %s",
   "gui.realisticores.machine.time_left": "Noch %s",
   "emi.category.realisticores.crucible": "Tiegel",
   "emi.category.realisticores.shaft_furnace": "Schachtofen",

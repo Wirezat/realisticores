@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.compat.jei;
 
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.smelter.ModSmelter;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.Station;
@@ -19,6 +20,9 @@ import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /** JEI category showing the recipes of one smelter. */
 public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
@@ -84,8 +88,14 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
         recipe.secondary().ifPresent(secondary -> builder
                 .addSlot(RecipeIngredientRole.INPUT, 36 - MachineCard.ORIGIN_X, 20 - MachineCard.ORIGIN_Y)
                 .addItemStacks(List.of(secondary.getItems())));
+        if (recipe.star().needed()) {
+            builder.addSlot(RecipeIngredientRole.CATALYST, 71 - MachineCard.ORIGIN_X, 55 - MachineCard.ORIGIN_Y)
+                    .addItemStack(new ItemStack(Items.NETHER_STAR));
+        }
         builder.addSlot(RecipeIngredientRole.OUTPUT, 150 - MachineCard.ORIGIN_X, 32 - MachineCard.ORIGIN_Y)
-                .addItemStack(recipe.result());
+                .addItemStack(recipe.result()).addRichTooltipCallback((slot, tooltip) -> recipe.star().count()
+                        .ifPresent(count -> tooltip.add(Component.translatable(
+                                "gui.realisticores.smelter.nether_star_count", count))));
         if (!recipe.byproduct().isEmpty()) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, 150 - MachineCard.ORIGIN_X, 58 - MachineCard.ORIGIN_Y)
                     .addItemStack(recipe.byproduct());
@@ -95,7 +105,12 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
     @Override
     public void draw(SmelterRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX,
             double mouseY) {
-        card.draw(graphics, recipe.result().getItem(), recipe.byproduct().getItem(), 0,
+        List<Item> inputs = slots.getSlotViews(RecipeIngredientRole.INPUT).stream()
+                .map(slot -> slot.getDisplayedItemStack().orElse(ItemStack.EMPTY).getItem()).toList();
+        card.draw(graphics, new MachineRun(MachineRun.State.RUNNING, 0, 0, recipe.result().getItem(),
+                recipe.byproduct().getItem(), Items.AIR, 0)
+                .withInputs(inputs.getFirst(), inputs.size() > 1 ? inputs.get(1) : Items.AIR)
+                .withStar(recipe.star().needed()),
                 Component.translatable("gui.realisticores.smelter.time", recipe.time() / 20));
     }
 }

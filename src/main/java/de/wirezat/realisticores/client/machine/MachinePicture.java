@@ -17,7 +17,8 @@ import net.minecraft.world.item.Items;
 /** The moving picture in the window of a machine, coloured by what the machine works on. */
 public final class MachinePicture implements AutoCloseable {
     static final String PRESS = "crystal_press";
-    private static final int FRAMES = 150;
+    static final String FORGE = "phlegethon_forge";
+    static final int FRAMES = 150;
     private static final int IDLE_FRAMES = 30;
     private static final int PER_SECOND = 15;
     private static final int CLOCK_LOOP = 240;
@@ -82,11 +83,21 @@ public final class MachinePicture implements AutoCloseable {
             paint(now);
             shown = now;
         }
-        float brightness = run.state() == MachineRun.State.PAUSED ? DIMMED : 1;
+        float brightness = brightness(run);
         graphics.setColor(brightness, brightness, brightness, 1);
         graphics.blit(place, x, y, 0, 0, MachineSheets.WIDTH, MachineSheets.HEIGHT, MachineSheets.WIDTH,
                 MachineSheets.HEIGHT);
         graphics.setColor(1, 1, 1, 1);
+    }
+
+    /**
+     * Gives how bright a run is shown.
+     *
+     * @param run what the machine does
+     * @return brightness from 0 to 1, lower while the run waits for fuel
+     */
+    static float brightness(MachineRun run) {
+        return run.state() == MachineRun.State.PAUSED ? DIMMED : 1;
     }
 
     /**
@@ -99,13 +110,29 @@ public final class MachinePicture implements AutoCloseable {
      */
     private Shown look(MachineRun run, float progress, boolean lit) {
         boolean press = machine.equals(PRESS);
+        if (run.state() == MachineRun.State.IDLE && machine.equals(FORGE)) {
+            return new Shown(fire(machine, run) + (lit ? "_ready" : "_idle"), clock() % IDLE_FRAMES, MachineRun.IDLE,
+                    0);
+        }
         if (run.state() == MachineRun.State.IDLE) {
             return new Shown(machine + "_idle", lit && !press ? 1 + clock() % IDLE_FRAMES : 0, MachineRun.IDLE, 0);
         }
-        String sheet = machine.equals("crucible") && run.byproduct() != Items.AIR ? "crucible_byproduct" : machine;
+        boolean twice = (machine.equals("crucible") || machine.equals(FORGE)) && run.byproduct() != Items.AIR;
+        String sheet = twice ? machine + "_byproduct" : machine;
         MachineRun still = run.at(0, 0);
         return new Shown(sheet, Mth.clamp((int) (progress * FRAMES), 0, FRAMES - 1), still,
                 press && run.state() == MachineRun.State.RUNNING ? clock() : 0);
+    }
+
+    /**
+     * Chooses the sheet for the colour of the fire.
+     *
+     * @param sheet name of the sheet without a star
+     * @param run what the machine does
+     * @return name of the sheet
+     */
+    private static String fire(String sheet, MachineRun run) {
+        return run.star() ? sheet + "_star" : sheet;
     }
 
     /**
@@ -134,7 +161,7 @@ public final class MachinePicture implements AutoCloseable {
             copy(look.sheet(), look.frame());
             return;
         }
-        copy(look.sheet() + "_run", look.frame());
+        copy(fire(look.sheet(), run) + "_run", look.frame());
         MeltColor color = MeltColor.of(run.tint());
         if (machine.equals(PRESS)) {
             float pulse = 0.9F + 0.1F * Mth.sin(look.clock() * Mth.PI / 20);
