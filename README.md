@@ -22,21 +22,21 @@ RealisticOres replaces scattered ore blobs with **deposits**: bodies of rock wit
 
 | Deposit | Main finds |
 | --- | --- |
-| [Kimberlite pipes](guide/kimberlite-pipes.md) | diamond, peridot, graphite |
-| [Coal basins](guide/coal-basins.md) | coal, lignite, anthracite, uranium |
+| [Kimberlite pipes](guide/kimberlite-pipes.md) | diamond, peridot, graphite, adamantite |
+| [Coal basins](guide/coal-basins.md) | coal, lignite, anthracite, uranium, sal ammoniac, morkite, banglum |
 | [Porphyry copper](guide/porphyry-copper.md) | copper, gold, molybdenum |
-| [Bog iron](guide/bog-iron.md) | early iron |
-| [Iron formations](guide/iron-formations.md) | iron, manganese |
-| [Granite greisen](guide/granite-greisen.md) | tin, tungsten, lapis lazuli |
-| [Ore veins](guide/ore-veins.md) | redstone, gold, silver, lead, zinc |
-| [Laterite](guide/laterite.md) | aluminium, nickel, cobalt |
-| [Ophiolite massifs](guide/laterite.md#ophiolite-massifs) | chromium, osmium, iridium |
-| [Mafic intrusions](guide/mafic-intrusions.md) | platinum, chromium, vanadium, nickel |
-| [Evaporite basins](guide/evaporite-basins.md) | salt, sulfur, emerald |
-| [Salt pans](guide/evaporite-basins.md#salt-pans) | salt, lithium, saltpeter |
+| [Bog iron](guide/bog-iron.md) | early iron, manganese, vivianite, aquarium |
+| [Iron formations](guide/iron-formations.md) | iron, manganese, tiger's eye, quadrillum |
+| [Granite greisen](guide/granite-greisen.md) | tin, tungsten, molybdenum, arsenic, lithium, zinc, lapis lazuli, topaz, fluorite |
+| [Ore veins](guide/ore-veins.md) | redstone, antimony, gold, silver, lead, zinc, truesilver |
+| [Laterite](guide/laterite.md) | aluminium, nickel, cobalt, prometheum |
+| [Ophiolite massifs](guide/laterite.md#ophiolite-massifs) | chromium, osmium, iridium, orichalcum |
+| [Mafic intrusions](guide/mafic-intrusions.md) | platinum, chromium, vanadium, nickel, copper, cobalt, orichalcum |
+| [Evaporite basins](guide/evaporite-basins.md) | salt, potash, sulfur, emerald, carmot |
+| [Salt pans](guide/evaporite-basins.md#salt-pans) | salt, lithium, saltpeter, carmot |
 | [Beach placers](guide/beach-placers.md) | titanium, zirconium, cerium, thorium |
-| [Impact craters](guide/impact-craters.md) | meteoric iron |
-| [Ley lines](guide/ley-lines.md) | runite, lunar ore, arcane crystal |
+| [Impact craters](guide/impact-craters.md) | meteoric iron, starrite, stellarite, quadrillum, adamantite, unobtainium |
+| [Ley lines](guide/ley-lines.md) | runic stone, runite, lunar ore, arcane crystal, verglas |
 
 ## Guide
 
