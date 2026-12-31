@@ -18,11 +18,12 @@ public class CrucibleRenderer extends MachineRenderer<SmelterBlockEntity> {
     private static final ResourceLocation FLAMES = part("flames_low");
     private static final ResourceLocation MELT = part("melt");
     private static final ResourceLocation MELT_SHINE = part("melt_shine");
-    private static final int COLD_METAL = 0x60584F;
     private static final float PIVOT = 11.6F;
     private static final float FLOOR = 7;
     private static final float NOSE = 12.7F;
     private static final float RIM = 13.4F;
+    private static final float[][] CHARGE =
+            {{6.9F, 6.9F, 9.8F}, {9.1F, 7, 10.3F}, {7, 9.1F, 10.8F}, {8.9F, 8.8F, 11.4F}};
 
     private float sin;
     private float cos;
@@ -44,7 +45,8 @@ public class CrucibleRenderer extends MachineRenderer<SmelterBlockEntity> {
         model(lit ? HOT_POT : POT);
         pose.popPose();
         if (working) {
-            if (time < 0.93F) {
+            charge(MeltingItems.CRUCIBLE, run, time, 3.8F, 0, CHARGE);
+            if (time > 0.2F && time < 0.93F) {
                 melt(metal, time);
             }
             boolean skims = twice && time > 0.675F && time < 0.745F;
@@ -78,19 +80,16 @@ public class CrucibleRenderer extends MachineRenderer<SmelterBlockEntity> {
     }
 
     /**
-     * Draws the melt in the pot, level however far the pot is tipped, with the solid rest of the charge on it.
+     * Draws the melt in the pot, level however far the pot is tipped.
      *
      * @param color colours of the melt
      * @param time point in the run, 0 to 1
      */
     private void melt(MeltColor color, float time) {
-        level = Math.min(12.2F, PIVOT - 5 * sin + 1.1F * cos + 0.15F) - 2.6F * part(time, 0.85F, 0.93F);
+        float full = 7.1F + 5.1F * part(time, 0.2F, 0.6F);
+        level = Math.min(full, PIVOT - 5 * sin + 1.1F * cos + 0.15F) - 2.6F * part(time, 0.85F, 0.93F);
         melt(opaque(MELT), opaque(color.melt()));
         melt(clear(MELT_SHINE), opaque(color.hot()));
-        float melted = part(time, 0.08F, 0.55F);
-        if (melted < 1) {
-            charge(color.melt(), melted);
-        }
     }
 
     /**
@@ -130,38 +129,6 @@ public class CrucibleRenderer extends MachineRenderer<SmelterBlockEntity> {
         if (to > from) {
             surface(target, 8 + from, z0, 8 + to, z1, level, argb);
         }
-    }
-
-    /**
-     * Draws the pieces of the charge that have not melted yet.
-     *
-     * @param melt colour of the melt as 0xRRGGBB
-     * @param melted share of the charge that has melted, 0 to 1
-     */
-    private void charge(int melt, float melted) {
-        VertexConsumer target = opaque(BLANK);
-        for (int column = 2; column < 6; column++) {
-            for (int row = 2; row < 6; row++) {
-                boolean outside = (column == 2 || column == 5) && (row == 2 || row == 5);
-                if (!outside && noise(column, row) > melted) {
-                    int warm = mix(COLD_METAL, melt, noise(row, column) > 0.5 ? 0.75F : 0.25F);
-                    surface(target, Math.max(5, 2 * column), Math.max(5, 2 * row), Math.min(11, 2 * column + 2),
-                            Math.min(11, 2 * row + 2), level + 0.02F,
-                            opaque(mix(warm, mix(0, melt, 0.76F), melted)));
-                }
-            }
-        }
-    }
-
-    /**
-     * Gives a fixed pseudo random number of a cell.
-     *
-     * @param x column
-     * @param y row
-     * @return number from 0 to 1
-     */
-    private static double noise(int x, int y) {
-        return Mth.frac(Math.sin(x * 12.9 + y * 78.2) * 43758.5);
     }
 
     /**

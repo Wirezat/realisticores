@@ -20,8 +20,10 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
@@ -47,6 +49,8 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
     private static final int DAY = 24_000;
     private static final float GLOW_LIFT = 0.6F;
     private static final double MARGIN = 0.6;
+    private static final float DROP = 21;
+    private static final float SOLID = 1.24F;
 
     protected PoseStack pose;
     protected int light;
@@ -221,6 +225,41 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
         Minecraft minecraft = Minecraft.getInstance();
         minecraft.getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, brightness,
                 OverlayTexture.NO_OVERLAY, pose, buffers, minecraft.level, 0);
+    }
+
+    /**
+     * Draws the four real items of the charge, which fall in from above, glow and melt.
+     *
+     * @param items times of the machine
+     * @param run what the machine does
+     * @param time point in the run, 0 to 1
+     * @param size width of an item in pixels
+     * @param sinking pixels the items sink during a run
+     * @param places where the items rest: from the left, into the block and height
+     */
+    protected void charge(MeltingItems items, MachineRun run, float time, float size, float sinking,
+            float[][] places) {
+        int veil = items.veil(time, MeltColor.of(run.tint()));
+        for (int item = 0; item < places.length; item++) {
+            float fall = ThrownItems.flight(time, item);
+            float left = items.left(time, item);
+            if (fall <= 0 || left <= 0) {
+                continue;
+            }
+            float[] place = places[item];
+            boolean second = MeltingItems.input(item, run.secondary() != Items.AIR) == 1;
+            Item thrown = second ? run.secondary() : run.primary();
+            boolean solid = WarmItem.model(new ItemStack(thrown)).isGui3d();
+            float width = size * left * (solid ? SOLID : 1);
+            pose.pushPose();
+            pose.translate(16 - place[0], place[2] + (DROP - place[2]) * (1 - fall * fall)
+                    - sinking * Math.max(0, time - ThrownItems.landing(item)) + (solid ? width / 4 : 0), place[1]);
+            pose.mulPose(Axis.YP.rotation(1.3F * item + 0.4F));
+            pose.mulPose(Axis.XP.rotationDegrees(90));
+            pose.scale(width, width, width);
+            WarmItem.draw(thrown, ItemDisplayContext.FIXED, pose, buffers, light, veil);
+            pose.popPose();
+        }
     }
 
     /**

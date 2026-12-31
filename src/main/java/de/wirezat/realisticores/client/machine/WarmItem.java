@@ -74,6 +74,16 @@ final class WarmItem {
     }
 
     /**
+     * Gives the model of an item.
+     *
+     * @param stack the item
+     * @return the model
+     */
+    static BakedModel model(ItemStack stack) {
+        return Minecraft.getInstance().getItemRenderer().getModel(stack, null, null, 0);
+    }
+
+    /**
      * Draws an item around the origin, one unit wide.
      *
      * @param item the item
@@ -88,7 +98,7 @@ final class WarmItem {
         ItemStack stack = new ItemStack(item);
         stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
         ItemRenderer renderer = Minecraft.getInstance().getItemRenderer();
-        BakedModel model = renderer.getModel(stack, null, null, 0);
+        BakedModel model = model(stack);
         if (model.isCustomRenderer()) {
             renderer.render(stack, context, false, pose, buffers, light, OverlayTexture.NO_OVERLAY, model);
             return;
@@ -113,8 +123,7 @@ final class WarmItem {
      * @param veil colour laid over the item as 0xAARRGGBB
      */
     static void icon(GuiGraphics graphics, Item item, float x, float y, float z, float size, int veil) {
-        boolean flat = !Minecraft.getInstance().getItemRenderer().getModel(new ItemStack(item), null, null, 0)
-                .usesBlockLight();
+        boolean flat = !model(new ItemStack(item)).usesBlockLight();
         graphics.pose().pushPose();
         graphics.pose().translate(x, y, z);
         graphics.pose().scale(size, -size, ICON);

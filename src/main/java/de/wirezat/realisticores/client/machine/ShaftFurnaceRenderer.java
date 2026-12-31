@@ -25,6 +25,8 @@ public class ShaftFurnaceRenderer extends MachineRenderer<SmelterBlockEntity> {
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "block/shaft_furnace_bellows");
     private static final Direction[] OPEN = {Direction.UP, Direction.NORTH, Direction.WEST, Direction.EAST};
     private static final float GROUND = 1.6F;
+    private static final float[][] LYING =
+            {{5.6F, 5.8F, 13.8F}, {10.4F, 6.4F, 13.9F}, {6.4F, 10.4F, 14}, {9.8F, 10, 14.1F}};
 
     @Override
     protected void draw(MachineRun run, float time, boolean lit) {
@@ -35,6 +37,7 @@ public class ShaftFurnaceRenderer extends MachineRenderer<SmelterBlockEntity> {
         model(lit ? HOT_LUMPS : LUMPS);
         bellows(working ? time : 0);
         if (working) {
+            charge(MeltingItems.SHAFT_FURNACE, run, time, 5.2F, 3, LYING);
             float rise = 2 + 5 * part(time, 0.05F, 0.68F) - 4.6F * part(time, 0.72F, 0.85F);
             melt(GROUND, rise, metal);
             if (time > 0.73F && time < 0.88F) {
