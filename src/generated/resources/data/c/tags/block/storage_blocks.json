@@ -83,6 +83,15 @@
     "#c:storage_blocks/arsenic",
     "#c:storage_blocks/palladium",
     "#c:storage_blocks/cerium",
-    "#c:storage_blocks/thorium"
+    "#c:storage_blocks/thorium",
+    "#c:storage_blocks/adamantite",
+    "#c:storage_blocks/aquarium",
+    "#c:storage_blocks/banglum",
+    "#c:storage_blocks/carmot",
+    "#c:storage_blocks/orichalcum",
+    "#c:storage_blocks/prometheum",
+    "#c:storage_blocks/quadrillum",
+    "#c:storage_blocks/runite",
+    "#c:storage_blocks/mythril"
   ]
 }

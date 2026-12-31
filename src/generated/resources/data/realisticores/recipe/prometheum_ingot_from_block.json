@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "prometheum_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:prometheum_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:prometheum_ingot"
+  }
+}

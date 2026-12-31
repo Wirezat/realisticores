@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_aquarium_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:aquarium_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:aquarium_ingot_from_nuggets"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_aquarium_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:aquarium_ingot_from_nuggets"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "orichalcum_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:orichalcum_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:orichalcum_ingot"
+  }
+}

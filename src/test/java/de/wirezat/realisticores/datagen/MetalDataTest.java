@@ -39,12 +39,12 @@ class MetalDataTest {
     @EnumSource(Metal.class)
     void metalHasTagsLootAndModels(Metal metal) throws IOException {
         String name = "realisticores:" + metal.id();
-        assertTrue(resource("data/c/tags/item/ingots/" + metal.id()).contains("realisticores:" + metal.ingotId()));
-        assertTrue(resource("data/c/tags/item/nuggets/" + metal.id()).contains("realisticores:" + metal.nuggetId()));
-        assertTrue(resource("data/c/tags/item/storage_blocks/" + metal.id()).contains(name + "_block"));
-        assertTrue(resource("data/c/tags/block/storage_blocks/" + metal.id()).contains(name + "_block"));
-        assertTrue(resource("data/c/tags/item/ingots").contains("#c:ingots/" + metal.id()));
-        assertTrue(resource("data/c/tags/item/nuggets").contains("#c:nuggets/" + metal.id()));
+        assertTrue(resource("data/c/tags/item/ingots/" + metal.tag()).contains("realisticores:" + metal.ingotId()));
+        assertTrue(resource("data/c/tags/item/nuggets/" + metal.tag()).contains("realisticores:" + metal.nuggetId()));
+        assertTrue(resource("data/c/tags/item/storage_blocks/" + metal.tag()).contains(name + "_block"));
+        assertTrue(resource("data/c/tags/block/storage_blocks/" + metal.tag()).contains(name + "_block"));
+        assertTrue(resource("data/c/tags/item/ingots").contains("#c:ingots/" + metal.tag()));
+        assertTrue(resource("data/c/tags/item/nuggets").contains("#c:nuggets/" + metal.tag()));
         assertTrue(resource("data/minecraft/tags/block/mineable/pickaxe").contains(name + "_block"));
         assertTrue(resource("data/minecraft/tags/block/needs_stone_tool").contains(name + "_block"));
         assertTrue(resource("data/realisticores/loot_table/blocks/" + metal.id() + "_block").contains(name + "_block"));

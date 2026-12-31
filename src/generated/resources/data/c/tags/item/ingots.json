@@ -25,6 +25,15 @@
     "#c:ingots/arsenic",
     "#c:ingots/palladium",
     "#c:ingots/cerium",
-    "#c:ingots/thorium"
+    "#c:ingots/thorium",
+    "#c:ingots/adamantite",
+    "#c:ingots/aquarium",
+    "#c:ingots/banglum",
+    "#c:ingots/carmot",
+    "#c:ingots/orichalcum",
+    "#c:ingots/prometheum",
+    "#c:ingots/quadrillum",
+    "#c:ingots/runite",
+    "#c:ingots/mythril"
   ]
 }

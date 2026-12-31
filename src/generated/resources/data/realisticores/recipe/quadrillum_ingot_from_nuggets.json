@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "quadrillum_ingot",
+  "key": {
+    "#": {
+      "item": "realisticores:quadrillum_nugget"
+    }
+  },
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "result": {
+    "count": 1,
+    "id": "realisticores:quadrillum_ingot"
+  }
+}

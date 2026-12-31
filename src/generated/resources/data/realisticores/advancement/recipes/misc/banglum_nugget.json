@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_banglum_ingot": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:banglum_ingot"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "realisticores:banglum_nugget"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_banglum_ingot"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "realisticores:banglum_nugget"
+    ]
+  }
+}

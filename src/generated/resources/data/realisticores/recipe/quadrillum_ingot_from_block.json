@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "quadrillum_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:quadrillum_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:quadrillum_ingot"
+  }
+}

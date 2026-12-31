@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "carmot_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:carmot_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:carmot_ingot"
+  }
+}

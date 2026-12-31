@@ -12,7 +12,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public enum Metal {
     TIN, BRONZE, STEEL, LEAD, SILVER, ANTIMONY, ZINC, NICKEL, COBALT, MANGANESE("_flakes", "_chip"), TUNGSTEN,
     CHROMIUM("_chunk", "_fragment"), MOLYBDENUM, TITANIUM, ALUMINUM, PLATINUM, OSMIUM, IRIDIUM, URANIUM, ZIRCONIUM,
-    LITHIUM, VANADIUM, ARSENIC("_chunk", "_fragment"), PALLADIUM, CERIUM, THORIUM;
+    LITHIUM, VANADIUM, ARSENIC("_chunk", "_fragment"), PALLADIUM, CERIUM, THORIUM, ADAMANTITE, AQUARIUM,
+    BANGLUM, CARMOT, ORICHALCUM, PROMETHEUM, QUADRILLUM, RUNITE, TRUESILVER;
 
     private final String ingotSuffix;
     private final String nuggetSuffix;
@@ -34,12 +35,21 @@ public enum Metal {
     }
 
     /**
-     * Gives the id the metal's items and tags are named after.
+     * Gives the id the metal's items and block are named after.
      *
      * @return lower case name such as {@code tin}
      */
     public String id() {
         return name().toLowerCase(Locale.ROOT);
+    }
+
+    /**
+     * Gives the name of the metal in the common tags.
+     *
+     * @return tag name such as {@code tin}, the id except for truesilver, which counts as mythril
+     */
+    public String tag() {
+        return this == TRUESILVER ? "mythril" : id();
     }
 
     /**

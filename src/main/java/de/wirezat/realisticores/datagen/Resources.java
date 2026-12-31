@@ -409,7 +409,7 @@ final class Resources {
             new Raw(ModItems.MORKITE_CRYSTAL, List.of("mythicmetals:morkite")),
             new Raw(ModItems.RAW_METEORIC_IRON, List.of("raw_materials/iron")),
             new Raw(ModItems.STARRITE_CRYSTAL, List.of("mythicmetals:starrite")),
-            new Raw(ModItems.RAW_UNOBTAINIUM, List.of("mythicmetals:unobtainium")),
+            new Raw(ModItems.RAW_UNOBTAINIUM, List.of()),
             new Raw(ModItems.STELLARITE_PIECE_RAW, List.of()),
             new Raw(ModItems.RAW_RUNITE, fantasy("raw_materials", "runite")),
             new Raw(ModItems.RUNIC_SHARD, List.of()),

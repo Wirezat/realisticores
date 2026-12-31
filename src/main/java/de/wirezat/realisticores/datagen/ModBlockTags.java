@@ -50,7 +50,7 @@ final class ModBlockTags extends BlockTagsProvider {
             mining(resource.block(), Resources.Tool.PICKAXE, resource.tier(), false);
         }
         for (Metal metal : Metal.values()) {
-            TagKey<Block> storage = common("storage_blocks/" + metal.id());
+            TagKey<Block> storage = common("storage_blocks/" + metal.tag());
             tag(storage).add(metal.block().get());
             tag(Tags.Blocks.STORAGE_BLOCKS).addTag(storage);
             mining(metal.block(), Resources.Tool.PICKAXE, Resources.Tier.STONE, false);

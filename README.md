@@ -55,6 +55,8 @@ Thanks to [Gneiss Name](https://www.youtube.com/@GneissName) for the inspiration
 
 Thanks to [DaFuqs](https://github.com/DaFuqs), creator of [Spectrum](https://github.com/DaFuqs/Spectrum), who heavily influenced the style of this project.
 
+Thanks to [Noaaan](https://github.com/Noaaan), creator of [Mythic Metals](https://github.com/Noaaan/MythicMetals), which the fantasy metals of this project are mostly based on. Their raw materials, ingots, nuggets and blocks use its textures; orichalcum, adamantite and truesilver are recolored.
+
 ## AI notice
 
 AI was used as part of the execution process and quality control, but not for the creative work behind this project.

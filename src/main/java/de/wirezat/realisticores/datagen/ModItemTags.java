@@ -56,12 +56,14 @@ final class ModItemTags extends ItemTagsProvider {
                     .forEach(name -> tag(common("raw_materials")).addTag(common(name)));
         }
         for (Metal metal : Metal.values()) {
-            tag(common("ingots/" + metal.id())).add(metal.ingot().get());
-            tag(common("nuggets/" + metal.id())).add(metal.nugget().get());
-            tag(Tags.Items.INGOTS).addTag(common("ingots/" + metal.id()));
-            tag(Tags.Items.NUGGETS).addTag(common("nuggets/" + metal.id()));
-            copy(ModBlockTags.common("storage_blocks/" + metal.id()), common("storage_blocks/" + metal.id()));
+            tag(common("ingots/" + metal.tag())).add(metal.ingot().get());
+            tag(common("nuggets/" + metal.tag())).add(metal.nugget().get());
+            tag(Tags.Items.INGOTS).addTag(common("ingots/" + metal.tag()));
+            tag(Tags.Items.NUGGETS).addTag(common("nuggets/" + metal.tag()));
+            copy(ModBlockTags.common("storage_blocks/" + metal.tag()), common("storage_blocks/" + metal.tag()));
         }
+        tag(common("unobtainium")).add(ModItems.UNOBTAINIUM.get());
+        tag(common("mythicmetals:unobtainium")).add(ModItems.UNOBTAINIUM.get());
         tag(common("nuggets/copper")).add(ModItems.COPPER_NUGGET.get());
         tag(Tags.Items.NUGGETS).addTag(common("nuggets/copper"));
         copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);

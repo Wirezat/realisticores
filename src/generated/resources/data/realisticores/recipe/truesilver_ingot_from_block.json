@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "truesilver_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:truesilver_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:truesilver_ingot"
+  }
+}

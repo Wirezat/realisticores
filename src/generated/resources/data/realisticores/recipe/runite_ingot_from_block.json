@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "runite_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:runite_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:runite_ingot"
+  }
+}

@@ -209,7 +209,8 @@ public final class ModTabs {
                 ModItems.STARRITE_CRYSTAL,
                 ModBlocks.STARRITE_PLACER_GRAVEL, ModBlocks.STARRITE_PLACER_SAND));
         items.put("stellarite", List.of(ModBlocks.STELLARITE_ORE, ModItems.STELLARITE_PIECE_RAW));
-        items.put("unobtainium", List.of(ModBlocks.METEORITE_UNOBTAINIUM_ORE, ModItems.RAW_UNOBTAINIUM));
+        items.put("unobtainium", List.of(ModBlocks.METEORITE_UNOBTAINIUM_ORE, ModItems.RAW_UNOBTAINIUM,
+                ModItems.UNOBTAINIUM));
         items.put("runic_stone", List.of(ModBlocks.LEY_RUNIC_STONE_ORE, ModItems.RUNIC_SHARD));
         items.put("arcane_crystal", List.of(ModBlocks.LEY_ARCANE_CRYSTAL_ORE, ModItems.ARCANE_CRYSTAL_RAW));
         items.put("runite", List.of(ModBlocks.LEY_RUNITE_ORE, ModItems.RAW_RUNITE));

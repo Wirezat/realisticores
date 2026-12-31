@@ -92,7 +92,14 @@ class FantasyDataTest {
         assertTrue(data("c/tags/block/ores/quadrillum").contains("realisticores:meteorite_quadrillum_ore"));
         assertTrue(data("mythicmetals/tags/block/ores/adamantite").contains("realisticores:breccia_adamantite_ore"));
         assertTrue(data("mythicmetals/tags/item/starrite").contains("realisticores:starrite_crystal"));
-        assertTrue(data("mythicmetals/tags/item/unobtainium").contains("realisticores:raw_unobtainium"));
+    }
+
+    @Test
+    void onlyTheFinishedUnobtainiumCountsAsUnobtainium() throws IOException {
+        assertTrue(data("c/tags/item/unobtainium").contains("realisticores:unobtainium"));
+        String mythic = data("mythicmetals/tags/item/unobtainium");
+        assertTrue(mythic.contains("realisticores:unobtainium"));
+        assertFalse(mythic.contains("realisticores:raw_unobtainium"));
     }
 
     @Test

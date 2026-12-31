@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "aquarium_ingot",
+  "ingredients": [
+    {
+      "item": "realisticores:aquarium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "realisticores:aquarium_ingot"
+  }
+}
