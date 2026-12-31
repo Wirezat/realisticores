@@ -1,0 +1,53 @@
+{
+  "values": {
+    "minecraft:iron_ingot": {"melt": "#f2801e", "glow": "#ff9a2c"},
+    "realisticores:chromite": {"melt": "#4cb848", "glow": "#8cf07a"},
+    "realisticores:ilmenite": {"melt": "#7a62ea", "glow": "#a894ff"},
+    "realisticores:copper_nugget": {"melt": "#ee6f2c", "glow": "#3fe08a"},
+    "realisticores:bronze_ingot": {"melt": "#e0923a", "glow": "#9be06a"},
+    "minecraft:gold_nugget": {"melt": "#f7ae1a", "glow": "#ffd24a"},
+    "realisticores:tin_nugget": {"melt": "#b4bdc6", "glow": "#dce8f4"},
+    "realisticores:lead_nugget": {"melt": "#6b7590", "glow": "#8fb0ff"},
+    "realisticores:zinc_nugget": {"melt": "#93aabf", "glow": "#6fe6d6"},
+    "realisticores:silver_nugget": {"melt": "#d8c6c0", "glow": "#ffe6dc"},
+    "realisticores:antimony_nugget": {"melt": "#c29a98", "glow": "#b8f0c0"},
+    "realisticores:arsenic_fragment": {"melt": "#7f8a90", "glow": "#7fb4ff"},
+    "realisticores:manganese_chip": {"melt": "#e0a488", "glow": "#c8ec5a"},
+    "realisticores:cobalt_nugget": {"melt": "#f0b45a", "glow": "#5a8cff"},
+    "realisticores:nickel_nugget": {"melt": "#f0c070", "glow": "#e8f08a"},
+    "realisticores:steel_ingot": {"melt": "#ffc04a", "glow": "#fff0a0"},
+    "realisticores:iron_bloom": {"melt": "#e2521c", "glow": "#ffb040"},
+    "realisticores:vanadium_nugget": {"melt": "#e6cc80", "glow": "#9fd8e8"},
+    "realisticores:platinum_nugget": {"melt": "#f6e6cc", "glow": "#ffffff"},
+    "realisticores:palladium_nugget": {"melt": "#e8cdb8", "glow": "#ffe8d8"},
+    "realisticores:cerium_nugget": {"melt": "#eaa04e", "glow": "#fff08a"},
+    "realisticores:thorium_nugget": {"melt": "#efe0a8", "glow": "#c0ffb8"},
+    "realisticores:slag": {"melt": "#b8501c", "glow": "#ff9a3c"},
+    "realisticores:bort": {"melt": "#8a7466", "glow": "#a89080"},
+    "realisticores:natural_diamond": {"melt": "#e6fbff", "glow": "#ffffff"},
+    "mythicmetals:aquarium_nugget": {
+      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mythicmetals"}],
+      "value": {"melt": "#3f8fe8", "glow": "#7fe8ff"}
+    },
+    "mythicmetals:quadrillum_nugget": {
+      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mythicmetals"}],
+      "value": {"melt": "#1f8088", "glow": "#4ff0d8"}
+    },
+    "mythicmetals:banglum_nugget": {
+      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mythicmetals"}],
+      "value": {"melt": "#b8682a", "glow": "#ff8a3c"}
+    },
+    "mythicmetals:carmot_nugget": {
+      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mythicmetals"}],
+      "value": {"melt": "#d83a62", "glow": "#ff7ac0"}
+    },
+    "mythicmetals:mythril_nugget": {
+      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mythicmetals"}],
+      "value": {"melt": "#46b8e4", "glow": "#a2fde5"}
+    },
+    "mythicmetals:prometheum_nugget": {
+      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mythicmetals"}],
+      "value": {"melt": "#5cae4c", "glow": "#ffab1b"}
+    }
+  }
+}

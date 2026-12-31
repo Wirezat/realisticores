@@ -2,9 +2,11 @@ package de.wirezat.realisticores.smelter;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.machine.MeltColor;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -14,6 +16,8 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 /** Registries of the crucible and the shaft furnace. */
 public final class ModSmelter {
@@ -37,6 +41,10 @@ public final class ModSmelter {
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<SmelterRecipe>> SMELTER_SERIALIZER =
             RECIPE_SERIALIZERS.register("smelter", SmelterRecipe.Serializer::new);
 
+    public static final DataMapType<Item, MeltColor> MELT_COLORS = DataMapType.builder(
+            ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "melt_color"), Registries.ITEM, MeltColor.CODEC)
+            .synced(MeltColor.CODEC, true).build();
+
     private ModSmelter() {
     }
 
@@ -51,7 +59,7 @@ public final class ModSmelter {
     }
 
     /**
-     * Registers the smelter registries and the item handler capability on the mod event bus.
+     * Registers the smelter registries, the melt colours and the item handler capability on the mod event bus.
      *
      * @param modBus the mod event bus
      */
@@ -60,6 +68,7 @@ public final class ModSmelter {
         MENUS.register(modBus);
         RECIPE_TYPES.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
+        modBus.addListener((RegisterDataMapTypesEvent event) -> event.register(MELT_COLORS));
         modBus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(
                 Capabilities.ItemHandler.BLOCK, SMELTER_BLOCK_ENTITY.get(),
                 (smelter, side) -> SmelterSides.handlerFor(smelter.inventory(), side,
