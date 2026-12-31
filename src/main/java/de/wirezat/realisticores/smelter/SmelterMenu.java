@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.smelter;
 
+import de.wirezat.realisticores.machine.MachineBlockEntity;
+import de.wirezat.realisticores.machine.MachineMenu;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -12,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /** Menu of the crucible and the shaft furnace: two inputs, fuel, two outputs and the player inventory. */
-public class SmelterMenu extends AbstractContainerMenu {
+public class SmelterMenu extends AbstractContainerMenu implements MachineMenu {
     private final SmelterBlockEntity smelter;
     private final ContainerData data;
 
@@ -40,18 +42,18 @@ public class SmelterMenu extends AbstractContainerMenu {
         super(ModSmelter.SMELTER_MENU.get(), id);
         this.smelter = smelter;
         this.data = data;
-        addSlot(new SlotItemHandler(smelter.inventory(), SmelterBlockEntity.PRIMARY_SLOT, 17, 18));
-        addSlot(new SlotItemHandler(smelter.inventory(), SmelterBlockEntity.SECONDARY_SLOT, 43, 18));
-        addSlot(new SlotItemHandler(smelter.inventory(), SmelterBlockEntity.FUEL_SLOT, 43, 54));
-        addSlot(new SlotItemHandler(smelter.inventory(), SmelterBlockEntity.RESULT_SLOT, 144, 20));
-        addSlot(new SlotItemHandler(smelter.inventory(), SmelterBlockEntity.BYPRODUCT_SLOT, 144, 54));
+        addSlot(new SlotItemHandler(smelter.inventory(), SmelterBlockEntity.PRIMARY_SLOT, 10, 20));
+        addSlot(new SlotItemHandler(smelter.inventory(), SmelterBlockEntity.SECONDARY_SLOT, 36, 20));
+        addSlot(new SlotItemHandler(smelter.inventory(), SmelterBlockEntity.FUEL_SLOT, 36, 58));
+        addSlot(new SlotItemHandler(smelter.inventory(), SmelterBlockEntity.RESULT_SLOT, 150, 32));
+        addSlot(new SlotItemHandler(smelter.inventory(), SmelterBlockEntity.BYPRODUCT_SLOT, 150, 58));
         for (int row = 0; row < 3; row++) {
             for (int column = 0; column < 9; column++) {
-                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 84 + row * 18));
+                addSlot(new Slot(inventory, column + row * 9 + 9, 8 + column * 18, 95 + row * 18));
             }
         }
         for (int column = 0; column < 9; column++) {
-            addSlot(new Slot(inventory, column, 8 + column * 18, 142));
+            addSlot(new Slot(inventory, column, 8 + column * 18, 153));
         }
         addDataSlots(data);
     }
@@ -65,44 +67,14 @@ public class SmelterMenu extends AbstractContainerMenu {
         return smelter.station();
     }
 
-    /**
-     * Tells whether the smelter is burning.
-     *
-     * @return true while fuel burns
-     */
-    public boolean isLit() {
-        return data.get(0) > 0;
+    @Override
+    public MachineBlockEntity machine() {
+        return smelter;
     }
 
-    /**
-     * Tells whether a run is under way.
-     *
-     * @return true while a recipe can go on and there is progress
-     */
-    public boolean isSmelting() {
-        return data.get(4) > 0 && data.get(2) > 0;
-    }
-
-    /**
-     * Gives the remaining burn time scaled to the flame sprite.
-     *
-     * @param height height of the full flame in pixels
-     * @return flame height in pixels, at least 1 while fuel burns
-     */
-    public int litProgress(int height) {
-        int duration = data.get(1);
-        return duration == 0 ? 0 : Math.ceilDiv(data.get(0) * height, duration);
-    }
-
-    /**
-     * Gives the progress of the run scaled to a length.
-     *
-     * @param length length of the full progress
-     * @return progress from 0 to the length
-     */
-    public int progress(int length) {
-        int total = data.get(3);
-        return total == 0 ? 0 : data.get(2) * length / total;
+    @Override
+    public ContainerData data() {
+        return data;
     }
 
     @Override

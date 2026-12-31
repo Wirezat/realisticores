@@ -605,6 +605,7 @@
   "block.realisticores.chipped_bronze_anvil": "Chipped Bronze Anvil",
   "block.realisticores.damaged_bronze_anvil": "Damaged Bronze Anvil",
   "gui.realisticores.smelter.time": "%s s",
+  "gui.realisticores.machine.time_left": "%s left",
   "emi.category.realisticores.crucible": "Crucible",
   "emi.category.realisticores.shaft_furnace": "Shaft Furnace",
   "subtitles.realisticores.pan_slosh": "Water sloshes",

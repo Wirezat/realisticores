@@ -1,0 +1,225 @@
+package de.wirezat.realisticores.client.machine;
+
+import com.mojang.blaze3d.platform.NativeImage;
+import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.machine.MachineRun;
+import de.wirezat.realisticores.machine.MeltColor;
+import de.wirezat.realisticores.machine.PressPhase;
+import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
+import net.minecraft.util.Mth;
+import net.minecraft.world.item.Items;
+
+/** The moving picture in the window of a machine, coloured by what the machine works on. */
+public final class MachinePicture implements AutoCloseable {
+    static final String PRESS = "crystal_press";
+    private static final int FRAMES = 150;
+    private static final int IDLE_FRAMES = 30;
+    private static final int PER_SECOND = 15;
+    private static final int CLOCK_LOOP = 240;
+    private static final int HEAP = 3;
+    private static final float DIMMED = 0.6F;
+
+    private final String machine;
+    private final ResourceLocation place;
+    private final int[] pixels = new int[MachineSheets.WIDTH * MachineSheets.HEIGHT];
+    private DynamicTexture texture;
+    private Shown shown;
+
+    /**
+     * Creates the picture.
+     *
+     * @param machine block id of the machine
+     * @param user what the picture is for, two pictures of a machine need different users
+     */
+    public MachinePicture(String machine, String user) {
+        this.machine = machine;
+        this.place = ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "machine/" + machine + "_" + user);
+    }
+
+    /**
+     * What the texture shows.
+     *
+     * @param sheet name of the picture sheet
+     * @param frame number of the picture in it
+     * @param run state, colours and yield, without the progress
+     * @param clock number of the picture counted by time, 0 if the picture only follows the progress
+     */
+    private record Shown(String sheet, int frame, MachineRun run, int clock) {
+    }
+
+    /**
+     * Counts pictures by time.
+     *
+     * @return number of the picture, starts again after 16 seconds
+     */
+    static int clock() {
+        return (int) Math.floorMod(Util.getMillis() * PER_SECOND / 1000, (long) CLOCK_LOOP);
+    }
+
+    /**
+     * Draws the picture.
+     *
+     * @param graphics graphics to draw with
+     * @param x left edge
+     * @param y top edge
+     * @param run what the machine does
+     * @param progress share of the run that is done, 0 to 1
+     * @param lit whether fuel burns
+     */
+    void draw(GuiGraphics graphics, int x, int y, MachineRun run, float progress, boolean lit) {
+        Shown now = look(run, progress, lit);
+        if (texture == null) {
+            texture = new DynamicTexture(MachineSheets.WIDTH, MachineSheets.HEIGHT, false);
+            Minecraft.getInstance().getTextureManager().register(place, texture);
+            shown = null;
+        }
+        if (!now.equals(shown)) {
+            paint(now);
+            shown = now;
+        }
+        float brightness = run.state() == MachineRun.State.PAUSED ? DIMMED : 1;
+        graphics.setColor(brightness, brightness, brightness, 1);
+        graphics.blit(place, x, y, 0, 0, MachineSheets.WIDTH, MachineSheets.HEIGHT, MachineSheets.WIDTH,
+                MachineSheets.HEIGHT);
+        graphics.setColor(1, 1, 1, 1);
+    }
+
+    /**
+     * Chooses what to show.
+     *
+     * @param run what the machine does
+     * @param progress share of the run that is done, 0 to 1
+     * @param lit whether fuel burns
+     * @return the look of the picture
+     */
+    private Shown look(MachineRun run, float progress, boolean lit) {
+        boolean press = machine.equals(PRESS);
+        if (run.state() == MachineRun.State.IDLE) {
+            return new Shown(machine + "_idle", lit && !press ? 1 + clock() % IDLE_FRAMES : 0, MachineRun.IDLE, 0);
+        }
+        String sheet = machine.equals("crucible") && run.byproduct() != Items.AIR ? "crucible_byproduct" : machine;
+        MachineRun still = new MachineRun(run.state(), 0, 0, run.tint(), run.byproduct(), run.seed(), run.crystals());
+        return new Shown(sheet, Mth.clamp((int) (progress * FRAMES), 0, FRAMES - 1), still,
+                press && run.state() == MachineRun.State.RUNNING ? clock() : 0);
+    }
+
+    /**
+     * Puts the picture together and hands it to the graphics card.
+     *
+     * @param look what to show
+     */
+    private void paint(Shown look) {
+        compose(look);
+        NativeImage image = texture.getPixels();
+        for (int i = 0; i < pixels.length; i++) {
+            image.setPixelRGBA(i % MachineSheets.WIDTH, i / MachineSheets.WIDTH,
+                    FastColor.ABGR32.fromArgb32(FastColor.ARGB32.opaque(pixels[i])));
+        }
+        texture.upload();
+    }
+
+    /**
+     * Puts the picture together.
+     *
+     * @param look what to show
+     */
+    private void compose(Shown look) {
+        MachineRun run = look.run();
+        if (run.state() == MachineRun.State.IDLE) {
+            copy(look.sheet(), look.frame());
+            return;
+        }
+        copy(look.sheet() + "_run", look.frame());
+        MeltColor color = MeltColor.of(run.tint());
+        if (machine.equals(PRESS)) {
+            float pulse = 0.9F + 0.1F * Mth.sin(look.clock() * Mth.PI / 20);
+            melt(look.sheet() + "_melt", look.frame(), new MeltColor(MachineRenderer.mix(0, color.melt(), pulse),
+                    MachineRenderer.mix(0, color.glow(), pulse)));
+            PressCore.paint(pixels, look.frame() / (float) FRAMES, run.crystals() >= HEAP, run.seed(), color,
+                    look.clock());
+            return;
+        }
+        melt(look.sheet() + "_melt", look.frame(), color);
+        if (run.byproduct() != Items.AIR) {
+            melt(look.sheet() + "_byproduct_melt", look.frame(), MeltColor.of(run.byproduct()));
+        }
+    }
+
+    /**
+     * Copies a picture out of a sheet.
+     *
+     * @param name name of the sheet
+     * @param frame number of the picture
+     */
+    private void copy(String name, int frame) {
+        int[] sheet = MachineSheets.pixels(sheet(name));
+        for (int y = 0; y < MachineSheets.HEIGHT; y++) {
+            System.arraycopy(sheet, MachineSheets.index(sheet, frame, 0, y), pixels, y * MachineSheets.WIDTH,
+                    MachineSheets.WIDTH);
+        }
+    }
+
+    /**
+     * Adds a coloured melt to the picture.
+     *
+     * @param name name of the sheet with the melt
+     * @param frame number of the picture
+     * @param color colours of the melt
+     */
+    private void melt(String name, int frame, MeltColor color) {
+        int[] sheet = MachineSheets.pixels(sheet(name));
+        for (int i = 0; i < pixels.length; i++) {
+            int layer = sheet[MachineSheets.index(sheet, frame, i % MachineSheets.WIDTH, i / MachineSheets.WIDTH)]
+                    & MachineRenderer.WHITE;
+            if (layer != 0) {
+                pixels[i] = color.mix(pixels[i], layer);
+            }
+        }
+    }
+
+    /**
+     * Gives the place of a picture sheet.
+     *
+     * @param name name of the sheet
+     * @return place of the PNG file
+     */
+    private static ResourceLocation sheet(String name) {
+        return ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "textures/gui/machine/" + name + ".png");
+    }
+
+    /**
+     * Gives how a crystal press moves or a smelter runs at some progress.
+     *
+     * @param progress ticks the run has taken so far
+     * @param total ticks the run needs
+     * @return share of the picture sheet that has passed, 0 to 1
+     */
+    float share(int progress, int total) {
+        if (total == 0) {
+            return 0;
+        }
+        return machine.equals(PRESS) ? PressPhase.of(progress, total) : (float) progress / total;
+    }
+
+    /**
+     * Gives the block id of the machine.
+     *
+     * @return the id
+     */
+    String machine() {
+        return machine;
+    }
+
+    @Override
+    public void close() {
+        if (texture != null) {
+            Minecraft.getInstance().getTextureManager().release(place);
+            texture = null;
+        }
+    }
+}

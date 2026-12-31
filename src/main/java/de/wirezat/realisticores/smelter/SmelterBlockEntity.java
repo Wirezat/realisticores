@@ -31,7 +31,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     public static final int RESULT_SLOT = 3;
     public static final int BYPRODUCT_SLOT = 4;
     public static final int SLOTS = 5;
-    public static final int DATA_VALUES = 5;
+    public static final int DATA_VALUES = 4;
 
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
         @Override
@@ -50,7 +50,6 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     };
 
     private final PressCycle cycle = new PressCycle();
-    private boolean running;
     private final RecipeManager.CachedCheck<SmelterInput, SmelterRecipe> recipeCheck =
             RecipeManager.createCheck(ModSmelter.SMELTER_TYPE.get());
 
@@ -61,8 +60,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
                 case 0 -> cycle.litTime();
                 case 1 -> cycle.litDuration();
                 case 2 -> cycle.progress();
-                case 3 -> cycle.total();
-                default -> running ? 1 : 0;
+                default -> cycle.total();
             };
         }
 
@@ -142,7 +140,6 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      */
     public static void tick(Level level, BlockPos pos, BlockState state, SmelterBlockEntity smelter) {
         Optional<SmelterRecipe> recipe = smelter.runnable(level);
-        smelter.running = recipe.isPresent();
         ItemStack fuel = smelter.inventory.getStackInSlot(FUEL_SLOT);
         boolean wasLit = smelter.cycle.isLit();
         PressCycle.Result result = smelter.cycle.tick(recipe.isPresent(),

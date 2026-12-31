@@ -7,6 +7,7 @@ import de.wirezat.realisticores.client.book.BookClient;
 import de.wirezat.realisticores.client.book.BookContent;
 import de.wirezat.realisticores.client.machine.CrucibleRenderer;
 import de.wirezat.realisticores.client.machine.CrystalPressRenderer;
+import de.wirezat.realisticores.client.machine.MachineSheets;
 import de.wirezat.realisticores.client.machine.ShaftFurnaceRenderer;
 import de.wirezat.realisticores.client.machine.SmelterRenderer;
 import de.wirezat.realisticores.indicator.PanTooltip;
@@ -120,13 +121,15 @@ public final class ClientSetup {
     }
 
     /**
-     * Drops the sediment colours and reads the field book whenever the resource packs are loaded again.
+     * Drops the sediment colours and the pictures of the machines and reads the field book whenever the resource packs
+     * are loaded again.
      *
      * @param event the reload listener registration event
      */
     @SubscribeEvent
     public static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
         event.registerReloadListener((ResourceManagerReloadListener) manager -> PanMotions.forgetColors());
+        event.registerReloadListener((ResourceManagerReloadListener) manager -> MachineSheets.forget());
         event.registerReloadListener((ResourceManagerReloadListener) BookContent::load);
     }
 

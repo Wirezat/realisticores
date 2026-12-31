@@ -4,8 +4,10 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.client.CrystalPressScreen;
 import de.wirezat.realisticores.client.SmelterScreen;
 import de.wirezat.realisticores.client.book.RecipeLookup;
+import de.wirezat.realisticores.client.machine.MachineWindow;
 import de.wirezat.realisticores.forge.Forging;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
@@ -16,6 +18,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -25,6 +28,7 @@ import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.RecipeIngredientRole;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -116,11 +120,26 @@ public class PressJeiPlugin implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(IGuiHandlerRegistration registration) {
-        registration.addGuiContainerHandler(SmelterScreen.class, new IGuiContainerHandler<>() {
+        addPictureArea(registration, SmelterScreen.class,
+                screen -> SmelterCategory.type(screen.getMenu().station()));
+        addPictureArea(registration, CrystalPressScreen.class, screen -> PressCategory.TYPE);
+    }
+
+    /**
+     * Makes the picture in a machine window open the recipes of the machine.
+     *
+     * @param <T> window of the machine
+     * @param registration JEI registration of window handlers
+     * @param window class of the window
+     * @param type gives the recipe type a window belongs to
+     */
+    private static <T extends MachineWindow<?>> void addPictureArea(IGuiHandlerRegistration registration,
+            Class<T> window, Function<T, RecipeType<?>> type) {
+        registration.addGuiContainerHandler(window, new IGuiContainerHandler<T>() {
             @Override
-            public Collection<IGuiClickableArea> getGuiClickableAreas(SmelterScreen screen, double x, double y) {
-                return List.of(IGuiClickableArea.createBasic(114, 21, 22, 15,
-                        SmelterCategory.type(screen.getMenu().station())));
+            public Collection<IGuiClickableArea> getGuiClickableAreas(T screen, double x, double y) {
+                return List.of(IGuiClickableArea.createBasic(MachineWindow.PICTURE_X, MachineWindow.PICTURE_Y,
+                        MachineWindow.PICTURE_SIZE, MachineWindow.PICTURE_SIZE, type.apply(screen)));
             }
         });
     }
