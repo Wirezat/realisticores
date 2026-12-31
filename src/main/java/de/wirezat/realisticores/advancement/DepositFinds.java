@@ -77,7 +77,7 @@ public final class DepositFinds {
      *
      * @param resolved the resolved config
      * @param depositId id of the deposit
-     * @return false while the deposit is off or none of its own ores is placed, as for ley lines without fantasy mods
+     * @return false while the deposit is off or none of its own ores is placed
      */
     static boolean findable(OreConfig.Resolved resolved, String depositId) {
         Set<Block> proofs = blocks(depositId);
