@@ -49,6 +49,17 @@ RealisticOres replaces scattered ore blobs with **deposits**: bodies of rock wit
 
 Requires JDK 21. `./gradlew build` puts the jar in `build/libs`, `./gradlew runClient` starts a dev client. After changing datagen, run `./gradlew runData`.
 
+## Credits
+
+Thanks to [Gneiss Name](https://www.youtube.com/@GneissName) for the inspiration behind this project.
+
+Thanks to [DaFuqs](https://github.com/DaFuqs), creator of [Spectrum](https://github.com/DaFuqs/Spectrum), who heavily influenced the style of this project.
+
+## AI notice
+
+AI was used as part of the execution process and quality control, but not for the creative work behind this project.
+All code was manually reviewed and approved by me.
+
 ## License
 
 [MIT](LICENSE)
