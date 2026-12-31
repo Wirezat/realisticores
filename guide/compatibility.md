@@ -22,7 +22,7 @@ featureOres = ["othermod:ore_patch=othermod:some_ore"]
 
 ## Melt colors
 
-The crucible, the shaft furnace and the crystal press glow in the color of what they work on. Anything without a color of its own glows orange. If your datapack adds recipes for these machines, give their items a color in `data/realisticores/data_maps/item/melt_color.json`:
+The crucible, the shaft furnace, the phlegethon forge and the crystal press glow in the color of what they work on. Anything without a color of its own glows orange. If your datapack adds recipes for these machines, give their items a color in `data/realisticores/data_maps/item/melt_color.json`:
 
 ```json
 {
@@ -32,7 +32,28 @@ The crucible, the shaft furnace and the crystal press glow in the color of what 
 }
 ```
 
-`melt` is the liquid, `glow` the light, flames and sparks above it. In the crucible and the shaft furnace, enter the result and the byproduct; in the press, the catalyst and the seed crystal.
+`melt` is the liquid, `glow` the light, flames and sparks above it. In the three furnaces, enter the result and the byproduct; in the press, the catalyst and the seed crystal.
+
+## Phlegethon forge
+
+Recipes of the type `realisticores:smelter` run in the phlegethon forge with `"station": "phlegethon_forge"`. Two optional fields deal with the nether star:
+
+```json
+{
+  "type": "realisticores:smelter",
+  "station": "phlegethon_forge",
+  "primary": {"item": "othermod:raw_mithril", "count": 4},
+  "result": {"id": "othermod:mithril_ingot", "count": 4},
+  "nether_star_count": 6,
+  "time": 200
+}
+```
+
+**`nether_star`**: with `true`, the recipe only runs while a nether star is in the forge. The default is `false`.
+
+**`nether_star_count`**: how many results a run gives with a star in the forge. Without it, the star changes nothing. Use this field for a higher yield, not a second recipe with the same ingredient.
+
+The forge burns what is in the item tag `realisticores:fuel/phlegethon_forge` and also has a burn time. By default, that is the blaze rod.
 
 ## Supported mods
 

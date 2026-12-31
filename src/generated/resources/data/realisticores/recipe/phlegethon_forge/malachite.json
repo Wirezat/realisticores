@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:malachite"
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:copper_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

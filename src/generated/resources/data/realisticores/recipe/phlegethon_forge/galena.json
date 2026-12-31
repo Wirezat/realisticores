@@ -1,0 +1,25 @@
+{
+  "type": "realisticores:smelter",
+  "byproduct": {
+    "count": 4,
+    "id": "realisticores:silver_nugget"
+  },
+  "primary": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "realisticores:galena"
+      },
+      {
+        "item": "realisticores:roasted_galena"
+      }
+    ],
+    "count": 4
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:lead_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

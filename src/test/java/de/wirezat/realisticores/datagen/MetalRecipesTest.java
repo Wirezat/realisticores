@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -58,6 +59,11 @@ class MetalRecipesTest {
             return "-";
         }
         JsonObject stack = recipe.getAsJsonObject(field);
+        if (stack.has("children")) {
+            return stack.get("count").getAsInt() + " " + stack.getAsJsonArray("children").asList().stream()
+                    .map(child -> child.getAsJsonObject().get("item").getAsString().replace("realisticores:", ""))
+                    .collect(Collectors.joining("+"));
+        }
         String id = stack.has("tag") ? "#" + stack.get("tag").getAsString()
                 : stack.get(stack.has("id") ? "id" : "item").getAsString();
         int count = stack.has("count") ? stack.get("count").getAsInt() : 1;
@@ -106,7 +112,6 @@ class MetalRecipesTest {
             "shaft_furnace/raw_nickel_limonite, 4 raw_nickel_limonite, 1 #sand, 4 nickel_nugget, 1 slag, 200",
             "shaft_furnace/roasted_pentlandite, 4 roasted_pentlandite, 1 #sand, 12 nickel_nugget, 1 slag, 200",
             "shaft_furnace/titanomagnetite, 4 titanomagnetite, 1 salt, 4 vanadium_nugget, 1 slag, 200",
-            "crucible/raw_truesilver, 4 raw_truesilver, -, 24 truesilver_nugget, -, 200",
             "crucible/raw_banglum, 4 raw_banglum, -, 16 banglum_nugget, -, 200",
             "crucible/raw_prometheum, 4 raw_prometheum, -, 16 prometheum_nugget, -, 200",
             "crucible/raw_carmot, 4 raw_carmot, 1 #coals, 16 carmot_nugget, -, 200",
@@ -124,6 +129,88 @@ class MetalRecipesTest {
         assertEquals(byproduct, stack(recipe, "byproduct"));
         assertEquals(ticks, recipe.get("time").getAsInt());
         assertModCondition(recipe);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "malachite, 4 malachite, -, 4 minecraft:copper_ingot, -, false",
+            "azurite, 4 azurite, -, 4 minecraft:copper_ingot, -, false",
+            "chalcocite, 4 chalcocite+roasted_chalcocite, -, 4 minecraft:copper_ingot, -, false",
+            "chalcopyrite, 4 chalcopyrite+roasted_chalcopyrite, -, 4 minecraft:copper_ingot, -, false",
+            "cassiterite, 4 cassiterite, -, 4 tin_ingot, -, false",
+            "raw_gold, 4 minecraft:raw_gold, -, 4 minecraft:gold_ingot, -, false",
+            "raw_silver, 4 raw_silver, -, 4 silver_ingot, -, false",
+            "galena, 4 galena+roasted_galena, -, 4 lead_ingot, 4 silver_nugget, false",
+            "raw_hematite, 4 raw_hematite, -, 4 minecraft:iron_ingot, -, false",
+            "raw_magnetite, 4 raw_magnetite, -, 4 minecraft:iron_ingot, -, false",
+            "raw_limonite, 4 raw_limonite+roasted_limonite, -, 4 minecraft:iron_ingot, -, false",
+            "raw_siderite, 4 raw_siderite+roasted_siderite, -, 4 minecraft:iron_ingot, -, false",
+            "raw_meteoric_iron, 4 raw_meteoric_iron, -, 4 minecraft:iron_ingot, -, false",
+            "magnetitite, 4 magnetitite, -, 4 minecraft:iron_ingot, -, false",
+            "titanomagnetite, 4 titanomagnetite, -, 4 minecraft:iron_ingot, 4 vanadium_nugget, false",
+            "pyrolusite, 4 pyrolusite, -, 4 manganese_flakes, -, false",
+            "braunite, 4 braunite, -, 4 manganese_flakes, -, false",
+            "wad, 4 wad, -, 4 manganese_flakes, -, false",
+            "sphalerite, 4 sphalerite+roasted_sphalerite, -, 4 zinc_ingot, -, false",
+            "stibnite, 4 stibnite, -, 4 antimony_ingot, -, false",
+            "arsenopyrite, 4 arsenopyrite, -, 4 arsenic_chunk, -, false",
+            "garnierite, 4 garnierite, -, 4 nickel_ingot, -, false",
+            "pentlandite, 4 pentlandite+roasted_pentlandite, -, 4 nickel_ingot, -, false",
+            "raw_nickel_limonite, 4 raw_nickel_limonite, -, 4 nickel_ingot, -, false",
+            "cobaltite, 4 cobaltite+roasted_cobaltite, -, 4 cobalt_ingot, -, false",
+            "asbolane, 4 asbolane, -, 4 cobalt_ingot, -, false",
+            "bauxite, 4 bauxite, -, 4 aluminum_ingot, -, false",
+            "ilmenite, 4 ilmenite, -, 4 titanium_ingot, -, false",
+            "chromite, 4 chromite, -, 4 chromium_chunk, -, false",
+            "wolframite, 4 wolframite, -, 4 tungsten_ingot, -, false",
+            "scheelite, 4 scheelite, -, 4 tungsten_ingot, -, false",
+            "molybdenite, 4 molybdenite, -, 4 molybdenum_ingot, -, false",
+            "zircon, 4 zircon, -, 4 zirconium_ingot, -, false",
+            "lithium_salt, 4 lithium_salt, -, 4 lithium_ingot, -, false",
+            "zinnwaldite, 4 zinnwaldite, -, 4 lithium_ingot, -, false",
+            "native_platinum, 4 native_platinum, -, 4 platinum_ingot, -, false",
+            "sperrylite, 4 sperrylite, -, 4 platinum_ingot, 4 palladium_nugget, false",
+            "raw_osmium, 4 raw_osmium, -, 4 osmium_ingot, -, false",
+            "raw_iridium, 4 raw_iridium, -, 4 iridium_ingot, -, false",
+            "raw_uranium, 4 raw_uranium, -, 4 uranium_ingot, -, false",
+            "monazite, 4 monazite, -, 4 cerium_ingot, 4 thorium_nugget, false",
+            "raw_banglum, 4 raw_banglum, -, 4 banglum_ingot, -, false",
+            "raw_aquarium, 4 raw_aquarium, -, 4 aquarium_ingot, -, false",
+            "raw_quadrillum, 4 raw_quadrillum, -, 4 quadrillum_ingot, -, false",
+            "raw_prometheum, 4 raw_prometheum, -, 4 prometheum_ingot, -, false",
+            "raw_carmot, 4 raw_carmot, -, 4 carmot_ingot, -, false",
+            "raw_runite, 4 raw_runite, -, 4 runite_ingot, -, false",
+            "raw_truesilver, 4 raw_truesilver, -, 4 truesilver_ingot, -, true",
+            "raw_adamantite, 4 raw_adamantite, -, 4 adamantite_ingot, -, true",
+            "raw_orichalcum, 4 raw_orichalcum, -, 4 orichalcum_ingot, -, true",
+            "raw_unobtainium, 4 raw_unobtainium, -, 4 unobtainium, -, true",
+            "ancient_debris, 4 minecraft:ancient_debris, 4 #c:ingots/gold, 1 minecraft:netherite_ingot, "
+                    + "1 minecraft:netherite_scrap, false",
+            "netherite_scrap, 4 minecraft:netherite_scrap, 4 #c:ingots/gold, 1 minecraft:netherite_ingot, -, false",
+            "slag, 4 slag, -, 3 minecraft:iron_nugget, -, false",
+            "quadrillum_ingot, 1 #c:ingots/quadrillum, 1 manganese_flakes, 2 mythicmetals:durasteel_ingot, -, false"
+    })
+    void phlegethonForgeYieldsWholeIngots(String name, String primary, String secondary, String result,
+            String byproduct, boolean star) throws IOException, URISyntaxException {
+        smelterRunsTheRecipeTable("phlegethon_forge/" + name, primary, secondary, result, byproduct, 200);
+        JsonObject recipe = recipe("phlegethon_forge/" + name);
+        assertEquals(star, recipe.has("nether_star") && recipe.get("nether_star").getAsBoolean());
+    }
+
+    @Test
+    void everyForgeResultHasAColor() throws IOException, URISyntaxException {
+        Set<String> colored = read(data("realisticores/data_maps/item/melt_color.json")).getAsJsonObject("values")
+                .keySet();
+        recipes().forEach((name, recipe) -> {
+            if (name.startsWith("phlegethon_forge/")) {
+                for (String field : List.of("result", "byproduct")) {
+                    if (recipe.has(field)) {
+                        String id = recipe.getAsJsonObject(field).get("id").getAsString();
+                        assertTrue(colored.contains(id), name + " " + id);
+                    }
+                }
+            }
+        });
     }
 
     @ParameterizedTest
@@ -164,8 +251,7 @@ class MetalRecipesTest {
             "ilmenite, 3 titanium_nugget", "raw_osmium, 6 osmium_nugget",
             "raw_iridium, 6 iridium_nugget", "zircon, 4 zirconium_nugget",
             "titanomagnetite, 5 minecraft:iron_nugget", "magnetitite, 5 minecraft:iron_nugget",
-            "raw_orichalcum, 4 orichalcum_nugget", "raw_adamantite, 6 adamantite_nugget",
-            "raw_runite, 6 runite_nugget", "raw_unobtainium, 1 unobtainium"})
+            "raw_runite, 6 runite_nugget"})
     void onlyTheBlastFurnaceSmelts(String source, String result) throws IOException, URISyntaxException {
         String name = result.substring(result.indexOf(result.contains(":") ? ':' : ' ') + 1);
         JsonObject recipe = recipe(name + "_from_blasting_" + source);
@@ -178,9 +264,9 @@ class MetalRecipesTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"runite_nugget_from_blasting_raw_runite", "adamantite_nugget_from_blasting_raw_adamantite",
-            "orichalcum_nugget_from_blasting_raw_orichalcum", "unobtainium_from_blasting_raw_unobtainium",
-            "crucible/raw_truesilver", "crucible/raw_banglum", "crucible/raw_prometheum", "crucible/raw_carmot",
+    @ValueSource(strings = {"runite_nugget_from_blasting_raw_runite", "phlegethon_forge/raw_adamantite",
+            "phlegethon_forge/raw_orichalcum", "phlegethon_forge/raw_unobtainium",
+            "phlegethon_forge/raw_truesilver", "crucible/raw_banglum", "crucible/raw_prometheum", "crucible/raw_carmot",
             "shaft_furnace/raw_aquarium", "shaft_furnace/raw_quadrillum"})
     void fantasyMetalsNeedNoOtherMod(String name) throws IOException, URISyntaxException {
         assertFalse(recipe(name).has("neoforge:conditions"));
@@ -242,7 +328,7 @@ class MetalRecipesTest {
                 assertTrue(seen.add(recipe.get("station") + input.substring(input.indexOf(' '))), name);
             }
         });
-        assertEquals(38, seen.size());
+        assertEquals(92, seen.size());
     }
 
     @Test

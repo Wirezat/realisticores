@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:zinnwaldite"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:lithium_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

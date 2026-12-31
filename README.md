@@ -15,7 +15,7 @@ RealisticOres replaces scattered ore blobs with **deposits**: bodies of rock wit
 
 - **Read the land.** Stained soil, loose ore pieces and bare rock give a deposit away.
 - **Pan the rivers.** Deposits shed grains that lead upstream to their source.
-- **Work the ore.** Roast it, smelt it in the crucible or shaft furnace, forge it on the anvil.
+- **Work the ore.** Roast it, smelt it in the crucible, the shaft furnace or the phlegethon forge, forge it on the anvil.
 - **Set it up your way.** Every deposit and every ore has a switch.
 
 ## Deposits

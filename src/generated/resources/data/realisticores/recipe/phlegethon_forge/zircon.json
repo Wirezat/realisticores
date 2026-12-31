@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:zircon"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:zirconium_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

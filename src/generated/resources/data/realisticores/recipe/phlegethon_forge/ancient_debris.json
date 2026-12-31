@@ -1,0 +1,21 @@
+{
+  "type": "realisticores:smelter",
+  "byproduct": {
+    "count": 1,
+    "id": "minecraft:netherite_scrap"
+  },
+  "primary": {
+    "count": 4,
+    "item": "minecraft:ancient_debris"
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:netherite_ingot"
+  },
+  "secondary": {
+    "count": 4,
+    "tag": "c:ingots/gold"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

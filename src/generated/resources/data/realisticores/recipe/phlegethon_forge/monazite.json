@@ -1,0 +1,17 @@
+{
+  "type": "realisticores:smelter",
+  "byproduct": {
+    "count": 4,
+    "id": "realisticores:thorium_nugget"
+  },
+  "primary": {
+    "count": 4,
+    "item": "realisticores:monazite"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:cerium_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

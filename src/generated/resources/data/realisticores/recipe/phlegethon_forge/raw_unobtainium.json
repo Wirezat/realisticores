@@ -1,0 +1,14 @@
+{
+  "type": "realisticores:smelter",
+  "nether_star": true,
+  "primary": {
+    "count": 4,
+    "item": "realisticores:raw_unobtainium"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:unobtainium"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

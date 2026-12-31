@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:arsenopyrite"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:arsenic_chunk"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

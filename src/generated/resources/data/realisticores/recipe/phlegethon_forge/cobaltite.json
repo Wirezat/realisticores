@@ -1,0 +1,21 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "realisticores:cobaltite"
+      },
+      {
+        "item": "realisticores:roasted_cobaltite"
+      }
+    ],
+    "count": 4
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:cobalt_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

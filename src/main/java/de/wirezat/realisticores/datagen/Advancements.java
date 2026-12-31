@@ -99,6 +99,7 @@ public final class Advancements implements AdvancementProvider.AdvancementGenera
                     has(ModBlocks.BRONZE_ANVIL));
             AdvancementHolder furnace = task("shaft_furnace", anvil, ModBlocks.SHAFT_FURNACE,
                     has(ModBlocks.SHAFT_FURNACE));
+            goal("phlegethon_forge", furnace, ModBlocks.PHLEGETHON_FORGE, has(ModBlocks.PHLEGETHON_FORGE));
             AdvancementHolder bogIron = deposit("bog_iron", furnace, ModBlocks.BOG_IRON_ORE, BogIronDeposit.ID);
             AdvancementHolder iron = goal("iron", bogIron, Items.IRON_INGOT, done(ModTriggers.FORGED_IRON));
 

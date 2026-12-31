@@ -1,6 +1,6 @@
 # Metals
 
-No metal ore of this mod turns into an ingot in the furnace. Ores give nuggets, and better furnaces win more of them. JEI and EMI show every recipe.
+No metal ore of this mod turns into an ingot in a vanilla furnace. Ores give nuggets, and better furnaces win more of them. Only the last one, the phlegethon forge, gives whole ingots. JEI and EMI show every recipe.
 
 1. **Copper.** Smelt malachite or azurite, two copper ores, in a furnace, then build a crucible for more.
 2. **Tin.** Smelt cassiterite, the tin ore, no roasting needed.
@@ -13,12 +13,21 @@ No metal ore of this mod turns into an ingot in the furnace. Ores give nuggets, 
 | Campfire, smoker | vanilla | roasting sulfide ores, limonite and siderite |
 | Crucible | 7 bricks, 1 furnace | copper, tin, precious metals, alloys |
 | Shaft furnace | 5 bronze ingots, 3 bricks, 1 leather | iron, lead, nickel; more copper and tin than the crucible |
+| Phlegethon forge | 2 nether bricks, 2 red nether bricks, 4 blaze powder, 1 shaft furnace, 1 lava bucket | every metal, one ingot per ore |
 | Blast furnace | vanilla | tungsten, titanium, aluminium, platinum and more |
 | Bronze anvil | 3 bronze blocks, 4 bronze ingots | forging; wears down in stages like the vanilla anvil |
 
 To forge, put iron bloom or raw meteoric iron alone into the left slot of any anvil.
 
 The shaft furnace leaves slag. Right-click a water cauldron with it to quench it into sand, one for one; the water stays.
+
+## Phlegethon forge
+
+The last furnace. Four ores give four ingots, raw or roasted, without sand or coal. It only burns blaze rods; one lasts for 12 runs.
+
+A nether star goes into its own slot and stays there. No recipe uses it up, and you get it back when you break the forge. Truesilver, adamantite, orichalcum and unobtainium only melt with the star.
+
+It also makes netherite: four ancient debris and four gold ingots give a netherite ingot and a netherite scrap, four netherite scrap and four gold ingots give a netherite ingot. Four slag give three iron nuggets.
 
 ## Crystal press
 

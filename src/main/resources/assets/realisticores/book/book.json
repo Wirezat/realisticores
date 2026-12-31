@@ -1071,15 +1071,15 @@
       "y": 46,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:adamantite_nugget_from_blasting_raw_adamantite",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/raw_adamantite",
           "input": {
             "item": "realisticores:raw_adamantite",
-            "count": 1
+            "count": 4
           },
           "output": {
-            "item": "realisticores:adamantite_nugget",
-            "count": 6
+            "item": "realisticores:adamantite_ingot",
+            "count": 4
           }
         }
       ]
@@ -1198,14 +1198,14 @@
       "y": 188,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:orichalcum_nugget_from_blasting_raw_orichalcum",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/raw_orichalcum",
           "input": {
             "item": "realisticores:raw_orichalcum",
-            "count": 1
+            "count": 4
           },
           "output": {
-            "item": "realisticores:orichalcum_nugget",
+            "item": "realisticores:orichalcum_ingot",
             "count": 4
           }
         }
@@ -1321,15 +1321,15 @@
       "y": 104,
       "pictures": [
         {
-          "station": "realisticores:crucible",
-          "recipe": "realisticores:crucible/raw_truesilver",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/raw_truesilver",
           "input": {
             "item": "realisticores:raw_truesilver",
             "count": 4
           },
           "output": {
-            "item": "realisticores:truesilver_nugget",
-            "count": 24
+            "item": "realisticores:truesilver_ingot",
+            "count": 4
           }
         }
       ]
@@ -1344,15 +1344,15 @@
       "y": 35,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:unobtainium_from_blasting_raw_unobtainium",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/raw_unobtainium",
           "input": {
             "item": "realisticores:raw_unobtainium",
-            "count": 1
+            "count": 4
           },
           "output": {
             "item": "realisticores:unobtainium",
-            "count": 1
+            "count": 4
           }
         }
       ]
@@ -1380,7 +1380,7 @@
     2,
     2,
     2,
-    2,
+    4,
     2
   ]
 }

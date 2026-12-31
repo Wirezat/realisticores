@@ -26,7 +26,8 @@ import org.junit.jupiter.api.Test;
 class AdvancementsTest {
     private static final Set<String> IDS = Set.of("root", "pan", "grains", "beach_placer", "map", "all", "salt_pan",
             "evaporite", "emerald", "coal_basin", "anthracite", "laterite", "ophiolite", "mafic", "platinum",
-            "porphyry", "crucible", "greisen", "ore_veins", "cinnabar", "bronze_anvil", "shaft_furnace", "bog_iron",
+            "porphyry", "crucible", "greisen", "ore_veins", "cinnabar", "bronze_anvil", "shaft_furnace",
+            "phlegethon_forge", "bog_iron",
             "iron", "iron_formation", "tigers_eye", "kimberlite", "diamond", "press", "impact", "ley_line");
     private static final Map<String, String> SHORT_NAMES = Map.of("evaporite_basin", "evaporite",
             "granite_greisen", "greisen", "impact_crater", "impact", "kimberlite_pipe", "kimberlite",

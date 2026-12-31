@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:cassiterite"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:tin_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

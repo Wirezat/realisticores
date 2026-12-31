@@ -20,8 +20,9 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import org.jetbrains.annotations.Nullable;
 
-/** Recipes that take the ores of the mod to nuggets: roasting, crucible, shaft furnace and the vanilla furnaces. */
+/** Recipes that take the ores of the mod to metal: roasting, the smelters and the vanilla furnaces. */
 final class MetalRecipes {
     private static final int ORES_PER_RUN = 4;
     private static final int RUN_TIME = 200;
@@ -42,6 +43,7 @@ final class MetalRecipes {
         blastFurnace(output);
         crucible(output);
         shaftFurnace(output);
+        phlegethonForge(output);
     }
 
     /**
@@ -109,9 +111,6 @@ final class MetalRecipes {
         blast(output, ModItems.TITANOMAGNETITE, Items.IRON_NUGGET, 5);
         blast(output, ModBlocks.MAGNETITITE, Items.IRON_NUGGET, 5);
         blast(output, ModItems.RAW_RUNITE, Metal.RUNITE.nugget(), 6);
-        blast(output, ModItems.RAW_ADAMANTITE, Metal.ADAMANTITE.nugget(), 6);
-        blast(output, ModItems.RAW_ORICHALCUM, Metal.ORICHALCUM.nugget(), 4);
-        blast(output, ModItems.RAW_UNOBTAINIUM, ModItems.UNOBTAINIUM, 1);
     }
 
     /**
@@ -127,7 +126,6 @@ final class MetalRecipes {
         crucible(output, Items.RAW_GOLD, null, Items.GOLD_NUGGET, 24);
         crucible(output, ModItems.RAW_SILVER, null, Metal.SILVER.nugget(), 24);
         crucible(output, ModItems.ARSENOPYRITE, null, Metal.ARSENIC.nugget(), 16);
-        crucible(output, ModItems.RAW_TRUESILVER, null, Metal.TRUESILVER.nugget(), 24);
         crucible(output, ModItems.RAW_BANGLUM, null, Metal.BANGLUM.nugget(), 16);
         crucible(output, ModItems.RAW_PROMETHEUM, null, Metal.PROMETHEUM.nugget(), 16);
         SizedIngredient coal = SizedIngredient.of(ItemTags.COALS, 1);
@@ -177,6 +175,89 @@ final class MetalRecipes {
         shaft(output, ModItems.RAW_AQUARIUM, sand, Metal.AQUARIUM.nugget(), 16);
         shaft(output, ModItems.RAW_QUADRILLUM, sand, Metal.QUADRILLUM.nugget(), 16);
         shaft(output, ModItems.TITANOMAGNETITE, SizedIngredient.of(ModItems.SALT, 1), Metal.VANADIUM.nugget(), 4);
+    }
+
+    /**
+     * Adds the recipes of the phlegethon forge.
+     *
+     * @param output recipe output
+     */
+    private static void phlegethonForge(RecipeOutput output) {
+        forge(output, false, Items.COPPER_INGOT, null, ModItems.MALACHITE);
+        forge(output, false, Items.COPPER_INGOT, null, ModItems.AZURITE);
+        forge(output, false, Items.COPPER_INGOT, null, ModItems.CHALCOCITE, ModItems.ROASTED_CHALCOCITE);
+        forge(output, false, Items.COPPER_INGOT, null, ModItems.CHALCOPYRITE, ModItems.ROASTED_CHALCOPYRITE);
+        forge(output, false, Metal.TIN.ingot(), null, ModItems.CASSITERITE);
+        forge(output, false, Items.GOLD_INGOT, null, Items.RAW_GOLD);
+        forge(output, false, Metal.SILVER.ingot(), null, ModItems.RAW_SILVER);
+        forge(output, false, Metal.LEAD.ingot(), Metal.SILVER.nugget(), ModItems.GALENA, ModItems.ROASTED_GALENA);
+        forge(output, false, Items.IRON_INGOT, null, ModItems.RAW_HEMATITE);
+        forge(output, false, Items.IRON_INGOT, null, ModItems.RAW_MAGNETITE);
+        forge(output, false, Items.IRON_INGOT, null, ModItems.RAW_LIMONITE, ModItems.ROASTED_LIMONITE);
+        forge(output, false, Items.IRON_INGOT, null, ModItems.RAW_SIDERITE, ModItems.ROASTED_SIDERITE);
+        forge(output, false, Items.IRON_INGOT, null, ModItems.RAW_METEORIC_IRON);
+        forge(output, false, Items.IRON_INGOT, null, ModBlocks.MAGNETITITE);
+        forge(output, false, Items.IRON_INGOT, Metal.VANADIUM.nugget(), ModItems.TITANOMAGNETITE);
+        forge(output, false, Metal.MANGANESE.ingot(), null, ModItems.PYROLUSITE);
+        forge(output, false, Metal.MANGANESE.ingot(), null, ModItems.BRAUNITE);
+        forge(output, false, Metal.MANGANESE.ingot(), null, ModItems.WAD);
+        forge(output, false, Metal.ZINC.ingot(), null, ModItems.SPHALERITE, ModItems.ROASTED_SPHALERITE);
+        forge(output, false, Metal.ANTIMONY.ingot(), null, ModItems.STIBNITE);
+        forge(output, false, Metal.ARSENIC.ingot(), null, ModItems.ARSENOPYRITE);
+        forge(output, false, Metal.NICKEL.ingot(), null, ModItems.GARNIERITE);
+        forge(output, false, Metal.NICKEL.ingot(), null, ModItems.PENTLANDITE, ModItems.ROASTED_PENTLANDITE);
+        forge(output, false, Metal.NICKEL.ingot(), null, ModItems.RAW_NICKEL_LIMONITE);
+        forge(output, false, Metal.COBALT.ingot(), null, ModItems.COBALTITE, ModItems.ROASTED_COBALTITE);
+        forge(output, false, Metal.COBALT.ingot(), null, ModItems.ASBOLANE);
+        forge(output, false, Metal.ALUMINUM.ingot(), null, ModItems.BAUXITE);
+        forge(output, false, Metal.TITANIUM.ingot(), null, ModItems.ILMENITE);
+        forge(output, false, Metal.CHROMIUM.ingot(), null, ModItems.CHROMITE);
+        forge(output, false, Metal.TUNGSTEN.ingot(), null, ModItems.WOLFRAMITE);
+        forge(output, false, Metal.TUNGSTEN.ingot(), null, ModItems.SCHEELITE);
+        forge(output, false, Metal.MOLYBDENUM.ingot(), null, ModItems.MOLYBDENITE);
+        forge(output, false, Metal.ZIRCONIUM.ingot(), null, ModItems.ZIRCON);
+        forge(output, false, Metal.LITHIUM.ingot(), null, ModItems.LITHIUM_SALT);
+        forge(output, false, Metal.LITHIUM.ingot(), null, ModItems.ZINNWALDITE);
+        forge(output, false, Metal.PLATINUM.ingot(), null, ModItems.NATIVE_PLATINUM);
+        forge(output, false, Metal.PLATINUM.ingot(), Metal.PALLADIUM.nugget(), ModItems.SPERRYLITE);
+        forge(output, false, Metal.OSMIUM.ingot(), null, ModItems.RAW_OSMIUM);
+        forge(output, false, Metal.IRIDIUM.ingot(), null, ModItems.RAW_IRIDIUM);
+        forge(output, false, Metal.URANIUM.ingot(), null, ModItems.RAW_URANIUM);
+        forge(output, false, Metal.CERIUM.ingot(), Metal.THORIUM.nugget(), ModItems.MONAZITE);
+        forge(output, false, Metal.BANGLUM.ingot(), null, ModItems.RAW_BANGLUM);
+        forge(output, false, Metal.AQUARIUM.ingot(), null, ModItems.RAW_AQUARIUM);
+        forge(output, false, Metal.QUADRILLUM.ingot(), null, ModItems.RAW_QUADRILLUM);
+        forge(output, false, Metal.PROMETHEUM.ingot(), null, ModItems.RAW_PROMETHEUM);
+        forge(output, false, Metal.CARMOT.ingot(), null, ModItems.RAW_CARMOT);
+        forge(output, false, Metal.RUNITE.ingot(), null, ModItems.RAW_RUNITE);
+        forge(output, true, Metal.TRUESILVER.ingot(), null, ModItems.RAW_TRUESILVER);
+        forge(output, true, Metal.ADAMANTITE.ingot(), null, ModItems.RAW_ADAMANTITE);
+        forge(output, true, Metal.ORICHALCUM.ingot(), null, ModItems.RAW_ORICHALCUM);
+        forge(output, true, ModItems.UNOBTAINIUM, null, ModItems.RAW_UNOBTAINIUM);
+        SizedIngredient gold = SizedIngredient.of(Tags.Items.INGOTS_GOLD, 4);
+        smelter(output, Station.PHLEGETHON_FORGE, "ancient_debris", ores(Items.ANCIENT_DEBRIS), gold,
+                new ItemStack(Items.NETHERITE_INGOT), new ItemStack(Items.NETHERITE_SCRAP));
+        smelter(output, Station.PHLEGETHON_FORGE, "netherite_scrap", ores(Items.NETHERITE_SCRAP), gold,
+                new ItemStack(Items.NETHERITE_INGOT), ItemStack.EMPTY);
+        smelter(output, Station.PHLEGETHON_FORGE, "slag", ores(ModItems.SLAG), null,
+                new ItemStack(Items.IRON_NUGGET, 3), ItemStack.EMPTY);
+    }
+
+    /**
+     * Adds a recipe of the phlegethon forge that turns every ore into a whole ingot.
+     *
+     * @param output recipe output
+     * @param star whether the forge needs a nether star
+     * @param result the ingot, one per ore
+     * @param byproduct second result, one per ore, or null without one
+     * @param ores items the recipe accepts, the first one names it
+     */
+    private static void forge(RecipeOutput output, boolean star, ItemLike result, @Nullable ItemLike byproduct,
+            ItemLike... ores) {
+        smelter(output, Station.PHLEGETHON_FORGE, path(ores[0]),
+                new SizedIngredient(Ingredient.of(ores), ORES_PER_RUN), null, new ItemStack(result, ORES_PER_RUN),
+                byproduct == null ? ItemStack.EMPTY : new ItemStack(byproduct, ORES_PER_RUN),
+                new StarRule(star, Optional.empty()));
     }
 
     /**
@@ -255,7 +336,7 @@ final class MetalRecipes {
     }
 
     /**
-     * Adds a recipe of the crucible or the shaft furnace.
+     * Adds a smelter recipe that ignores the nether star.
      *
      * @param output recipe output
      * @param station furnace the recipe runs in
@@ -267,8 +348,25 @@ final class MetalRecipes {
      */
     private static void smelter(RecipeOutput output, Station station, String source, SizedIngredient primary,
             SizedIngredient secondary, ItemStack result, ItemStack byproduct) {
+        smelter(output, station, source, primary, secondary, result, byproduct, StarRule.NONE);
+    }
+
+    /**
+     * Adds a smelter recipe.
+     *
+     * @param output recipe output
+     * @param station furnace the recipe runs in
+     * @param source name of the first input in the recipe id
+     * @param primary first input
+     * @param secondary second input, or null if the recipe needs none
+     * @param result first output
+     * @param byproduct second output, or an empty stack
+     * @param star what a nether star changes
+     */
+    private static void smelter(RecipeOutput output, Station station, String source, SizedIngredient primary,
+            SizedIngredient secondary, ItemStack result, ItemStack byproduct, StarRule star) {
         output.accept(Recipes.id(station.getSerializedName() + "/" + source), new SmelterRecipe(station, primary,
-                Optional.ofNullable(secondary), result, byproduct, RUN_TIME, StarRule.NONE), null);
+                Optional.ofNullable(secondary), result, byproduct, RUN_TIME, star), null);
     }
 
     /**

@@ -1,0 +1,21 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "realisticores:chalcopyrite"
+      },
+      {
+        "item": "realisticores:roasted_chalcopyrite"
+      }
+    ],
+    "count": 4
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:copper_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

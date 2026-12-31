@@ -1,0 +1,34 @@
+{
+  "parent": "realisticores:shaft_furnace",
+  "criteria": {
+    "phlegethon_forge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "realisticores:phlegethon_forge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.phlegethon_forge.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "realisticores:phlegethon_forge"
+    },
+    "title": {
+      "translate": "advancements.realisticores.phlegethon_forge.title"
+    }
+  },
+  "requirements": [
+    [
+      "phlegethon_forge"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,17 @@
+{
+  "type": "realisticores:smelter",
+  "byproduct": {
+    "count": 4,
+    "id": "realisticores:palladium_nugget"
+  },
+  "primary": {
+    "count": 4,
+    "item": "realisticores:sperrylite"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:platinum_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

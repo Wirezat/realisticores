@@ -1,0 +1,21 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "realisticores:sphalerite"
+      },
+      {
+        "item": "realisticores:roasted_sphalerite"
+      }
+    ],
+    "count": 4
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:zinc_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

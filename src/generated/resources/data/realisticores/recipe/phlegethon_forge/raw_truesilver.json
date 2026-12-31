@@ -1,13 +1,14 @@
 {
   "type": "realisticores:smelter",
+  "nether_star": true,
   "primary": {
     "count": 4,
     "item": "realisticores:raw_truesilver"
   },
   "result": {
-    "count": 24,
-    "id": "realisticores:truesilver_nugget"
+    "count": 4,
+    "id": "realisticores:truesilver_ingot"
   },
-  "station": "crucible",
+  "station": "phlegethon_forge",
   "time": 200
 }

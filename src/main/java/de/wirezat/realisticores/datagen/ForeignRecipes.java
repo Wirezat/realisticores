@@ -46,6 +46,19 @@ final class ForeignRecipes implements DataProvider {
         blasting("raw_truesilver", IRONS, "mithril_scrap", 1, MITHRIL_EXPERIENCE, MITHRIL_BLASTING_TIME, loaded(IRONS));
         cook("smelting", "raw_truesilver", IRONS, "mithril_scrap", 1, MITHRIL_EXPERIENCE, 2 * MITHRIL_BLASTING_TIME,
                 loaded(IRONS), not(MYTHIC));
+        JsonObject durasteel = new JsonObject();
+        durasteel.addProperty("type", "realisticores:smelter");
+        durasteel.addProperty("station", "phlegethon_forge");
+        JsonObject quadrillum = new JsonObject();
+        quadrillum.addProperty("tag", "c:ingots/quadrillum");
+        quadrillum.addProperty("count", 1);
+        durasteel.add("primary", quadrillum);
+        JsonObject manganese = item("manganese_flakes");
+        manganese.addProperty("count", 1);
+        durasteel.add("secondary", manganese);
+        durasteel.add("result", stack(MYTHIC, "durasteel_ingot", 2));
+        durasteel.addProperty("time", 200);
+        save(durasteel, "phlegethon_forge/quadrillum_ingot", loaded(MYTHIC));
         JsonObject verglas = new JsonObject();
         verglas.addProperty("type", "minecraft:crafting_shapeless");
         verglas.addProperty("category", "misc");

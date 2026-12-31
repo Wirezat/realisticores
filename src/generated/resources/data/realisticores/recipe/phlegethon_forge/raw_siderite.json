@@ -1,0 +1,21 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "type": "neoforge:compound",
+    "children": [
+      {
+        "item": "realisticores:raw_siderite"
+      },
+      {
+        "item": "realisticores:roasted_siderite"
+      }
+    ],
+    "count": 4
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:iron_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

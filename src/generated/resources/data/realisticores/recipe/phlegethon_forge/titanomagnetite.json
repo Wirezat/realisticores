@@ -1,0 +1,17 @@
+{
+  "type": "realisticores:smelter",
+  "byproduct": {
+    "count": 4,
+    "id": "realisticores:vanadium_nugget"
+  },
+  "primary": {
+    "count": 4,
+    "item": "realisticores:titanomagnetite"
+  },
+  "result": {
+    "count": 4,
+    "id": "minecraft:iron_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

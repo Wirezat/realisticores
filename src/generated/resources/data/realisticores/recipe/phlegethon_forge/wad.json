@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:wad"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:manganese_flakes"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}

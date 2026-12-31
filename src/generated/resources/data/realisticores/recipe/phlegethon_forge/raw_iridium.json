@@ -1,0 +1,13 @@
+{
+  "type": "realisticores:smelter",
+  "primary": {
+    "count": 4,
+    "item": "realisticores:raw_iridium"
+  },
+  "result": {
+    "count": 4,
+    "id": "realisticores:iridium_ingot"
+  },
+  "station": "phlegethon_forge",
+  "time": 200
+}
