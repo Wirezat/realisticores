@@ -8,6 +8,7 @@ import de.wirezat.realisticores.machine.PressPhase;
 import de.wirezat.realisticores.smelter.SmelterBlockEntity;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
@@ -32,6 +33,9 @@ public final class MachineEffects {
     private static final double PIXEL = 1 / 16.0;
     private static final double PIXEL_PER_SECOND = PIXEL / TICKS;
     private static final int HUM_TICKS = 80;
+    private static final int RIVER_TICKS = 160;
+    private static final int FIRE = 0xFFAE2C;
+    private static final int STAR_FIRE = 0x86C8FA;
     private static final Map<MachineBlockEntity, Long> HUMS = new WeakHashMap<>();
 
     private MachineEffects() {
@@ -50,13 +54,13 @@ public final class MachineEffects {
             return;
         }
         if (!(machine instanceof SmelterBlockEntity smelter)) {
-            hum(machine);
+            repeat(machine, SoundEvents.BEACON_AMBIENT, 0.25F, HUM_TICKS, () -> pushes(machine));
             return;
         }
         switch (smelter.station()) {
             case CRUCIBLE -> crucible(machine);
             case SHAFT_FURNACE -> shaftFurnace(machine);
-            case PHLEGETHON_FORGE -> { }
+            case PHLEGETHON_FORGE -> forge(machine);
         }
     }
 
@@ -122,18 +126,112 @@ public final class MachineEffects {
     }
 
     /**
-     * Keeps the press humming while all pistons push.
+     * Shows sparks and drops over the river of fire.
      *
-     * @param machine the crystal press
+     * @param machine the phlegethon forge
      */
-    private static void hum(MachineBlockEntity machine) {
-        long now = machine.getLevel().getGameTime();
-        if (!pushes(machine)) {
-            HUMS.remove(machine);
-        } else if (now - HUMS.getOrDefault(machine, now - HUM_TICKS) >= HUM_TICKS) {
-            HUMS.put(machine, now);
-            Minecraft.getInstance().getSoundManager().play(new Hum(machine));
+    private static void forge(MachineBlockEntity machine) {
+        MachineRun run = machine.clock().run();
+        RandomSource random = machine.getLevel().random;
+        boolean running = run.state() == MachineRun.State.RUNNING;
+        if (machine.getBlockState().getValue(BlockStateProperties.LIT)) {
+            float time = running ? machine.clock().progress(machine.getLevel().getGameTime(), 0) / run.total() : 0;
+            boolean boils = time > 0.19F && time < 0.6F;
+            int color = run.star() ? STAR_FIRE : FIRE;
+            if (chance(random, 5)) {
+                spark(machine, color, 5, 6.4, 1, 6, 12);
+            }
+            if (chance(random, boils ? 20 : 3)) {
+                spark(machine, color, 5, 6.2, 0, 8, boils ? 18 : 12);
+            }
         }
+        repeat(machine, SoundEvents.LAVA_AMBIENT, 0.25F, RIVER_TICKS, () -> burns(machine, false));
+        if (running) {
+            forgeSounds(machine, run, random);
+        }
+    }
+
+    /**
+     * Plays the ores, the chain, the pouring and the fire of a running forge.
+     *
+     * @param machine the phlegethon forge
+     * @param run what it does
+     * @param random source of chance
+     */
+    private static void forgeSounds(MachineBlockEntity machine, MachineRun run, RandomSource random) {
+        for (int ore = 0; ore < 4; ore++) {
+            if (machine.clock().passed(ThrownItems.landing(ore))) {
+                play(machine, SoundEvents.LANTERN_PLACE, 0.15F);
+            }
+        }
+        if (machine.clock().passed(0.17F) || machine.clock().passed(0.5F)) {
+            play(machine, SoundEvents.CHAIN_STEP, 0.3F);
+        }
+        if (machine.clock().passed(0.21F)) {
+            play(machine, run.star() ? SoundEvents.RESPAWN_ANCHOR_CHARGE : SoundEvents.BUCKET_FILL_LAVA, 0.2F);
+        }
+        if (machine.clock().passed(0.705F)) {
+            play(machine, SoundEvents.BUCKET_EMPTY_LAVA, 0.3F);
+        }
+        if (run.byproduct() != Items.AIR && machine.clock().passed(0.87F)) {
+            play(machine, SoundEvents.LAVA_EXTINGUISH, 0.15F);
+        }
+        if (!run.star()) {
+            if (chance(random, 1 / 2.5F)) {
+                play(machine, SoundEvents.CAMPFIRE_CRACKLE, 0.5F);
+            }
+            return;
+        }
+        if (chance(random, 1 / 2F)) {
+            fading(machine, SoundEvents.FIRE_AMBIENT, 0.25F, () -> burns(machine, true));
+        }
+        if (chance(random, 1 / 5.5F)) {
+            fading(machine, SoundEvents.RESPAWN_ANCHOR_AMBIENT, 0.3F, () -> burns(machine, true));
+        }
+    }
+
+    /**
+     * Tells whether a forge runs with or without a star.
+     *
+     * @param machine the phlegethon forge
+     * @param star whether there has to be a nether star
+     * @return true while it runs that way
+     */
+    private static boolean burns(MachineBlockEntity machine, boolean star) {
+        MachineRun run = machine.clock().run();
+        return !machine.isRemoved() && run.state() == MachineRun.State.RUNNING && run.star() == star;
+    }
+
+    /**
+     * Plays a long sound again and again as long as a condition lasts.
+     *
+     * @param machine the machine
+     * @param sound the sound
+     * @param volume its volume, 0 to 1
+     * @param ticks time from one start to the next
+     * @param lasts tells whether it goes on
+     */
+    private static void repeat(MachineBlockEntity machine, SoundEvent sound, float volume, int ticks,
+            BooleanSupplier lasts) {
+        long now = machine.getLevel().getGameTime();
+        if (!lasts.getAsBoolean()) {
+            HUMS.remove(machine);
+        } else if (now - HUMS.getOrDefault(machine, now - ticks) >= ticks) {
+            HUMS.put(machine, now);
+            fading(machine, sound, volume, lasts);
+        }
+    }
+
+    /**
+     * Plays a long sound that fades out when a condition ends.
+     *
+     * @param machine the machine
+     * @param sound the sound
+     * @param volume its volume, 0 to 1
+     * @param lasts tells whether it goes on
+     */
+    private static void fading(MachineBlockEntity machine, SoundEvent sound, float volume, BooleanSupplier lasts) {
+        Minecraft.getInstance().getSoundManager().play(new Hum(machine, sound, volume, lasts));
     }
 
     /**
@@ -240,22 +338,26 @@ public final class MachineEffects {
                 pos.getZ() + 0.5 + Mth.nextDouble(random, -spread, spread) * PIXEL, xSpeed, ySpeed, zSpeed);
     }
 
-    /** Hum of a press that fades out when the pistons open. */
+    /** Long sound of a machine that fades out when its reason ends. */
     private static final class Hum extends AbstractTickableSoundInstance {
-        private static final float VOLUME = 0.25F;
         private static final int FADE_TICKS = 6;
 
-        private final MachineBlockEntity machine;
+        private final float loudest;
+        private final BooleanSupplier lasts;
 
         /**
-         * Creates the hum.
+         * Creates the sound.
          *
-         * @param machine the crystal press
+         * @param machine the machine
+         * @param sound the sound
+         * @param volume its volume, 0 to 1
+         * @param lasts tells whether it goes on
          */
-        private Hum(MachineBlockEntity machine) {
-            super(SoundEvents.BEACON_AMBIENT, SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
-            this.machine = machine;
-            volume = VOLUME;
+        private Hum(MachineBlockEntity machine, SoundEvent sound, float volume, BooleanSupplier lasts) {
+            super(sound, SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
+            this.loudest = volume;
+            this.lasts = lasts;
+            this.volume = volume;
             x = machine.getBlockPos().getX() + 0.5;
             y = machine.getBlockPos().getY() + 0.5;
             z = machine.getBlockPos().getZ() + 0.5;
@@ -263,8 +365,8 @@ public final class MachineEffects {
 
         @Override
         public void tick() {
-            if (volume < VOLUME || !pushes(machine)) {
-                volume -= VOLUME / FADE_TICKS;
+            if (volume < loudest || !lasts.getAsBoolean()) {
+                volume -= loudest / FADE_TICKS;
             }
             if (volume <= 0) {
                 stop();

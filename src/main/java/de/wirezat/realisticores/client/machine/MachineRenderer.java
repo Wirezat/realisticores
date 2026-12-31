@@ -20,6 +20,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
@@ -207,6 +209,18 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
                 buffers.getBuffer(Sheets.cutoutBlockSheet()), null, minecraft.getModelManager().getModel(place), 1, 1,
                 1, light, OverlayTexture.NO_OVERLAY);
         pose.popPose();
+    }
+
+    /**
+     * Draws an item around the origin, one unit wide.
+     *
+     * @param stack the item
+     * @param brightness packed light the item is drawn with
+     */
+    protected void item(ItemStack stack, int brightness) {
+        Minecraft minecraft = Minecraft.getInstance();
+        minecraft.getItemRenderer().renderStatic(stack, ItemDisplayContext.FIXED, brightness,
+                OverlayTexture.NO_OVERLAY, pose, buffers, minecraft.level, 0);
     }
 
     /**

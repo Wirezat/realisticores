@@ -10,6 +10,7 @@ import net.minecraft.world.phys.AABB;
 public class SmelterRenderer implements BlockEntityRenderer<SmelterBlockEntity> {
     private final CrucibleRenderer crucible = new CrucibleRenderer();
     private final ShaftFurnaceRenderer shaftFurnace = new ShaftFurnaceRenderer();
+    private final PhlegethonForgeRenderer forge = new PhlegethonForgeRenderer();
 
     @Override
     public void render(SmelterBlockEntity smelter, float partialTick, PoseStack pose, MultiBufferSource buffers,
@@ -17,7 +18,7 @@ public class SmelterRenderer implements BlockEntityRenderer<SmelterBlockEntity> 
         switch (smelter.station()) {
             case CRUCIBLE -> crucible.render(smelter, partialTick, pose, buffers, light, overlay);
             case SHAFT_FURNACE -> shaftFurnace.render(smelter, partialTick, pose, buffers, light, overlay);
-            case PHLEGETHON_FORGE -> { }
+            case PHLEGETHON_FORGE -> forge.render(smelter, partialTick, pose, buffers, light, overlay);
         }
     }
 

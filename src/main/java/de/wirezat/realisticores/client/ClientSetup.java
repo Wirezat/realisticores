@@ -8,6 +8,7 @@ import de.wirezat.realisticores.client.book.BookContent;
 import de.wirezat.realisticores.client.machine.CrucibleRenderer;
 import de.wirezat.realisticores.client.machine.CrystalPressRenderer;
 import de.wirezat.realisticores.client.machine.MachineSheets;
+import de.wirezat.realisticores.client.machine.PhlegethonForgeRenderer;
 import de.wirezat.realisticores.client.machine.ShaftFurnaceRenderer;
 import de.wirezat.realisticores.client.machine.SmelterRenderer;
 import de.wirezat.realisticores.indicator.PanTooltip;
@@ -67,6 +68,10 @@ public final class ClientSetup {
         event.register(CrucibleRenderer.HOT_POT);
         event.register(ShaftFurnaceRenderer.LUMPS);
         event.register(ShaftFurnaceRenderer.HOT_LUMPS);
+        event.register(PhlegethonForgeRenderer.PAN);
+        event.register(PhlegethonForgeRenderer.HOT_PAN);
+        event.register(PhlegethonForgeRenderer.GRATE);
+        event.register(PhlegethonForgeRenderer.HOT_GRATE);
     }
 
     /**
