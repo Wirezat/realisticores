@@ -698,9 +698,9 @@ public final class ModBlocks {
     public static final DeferredBlock<ColoredFallingBlock> TRUESILVER_PLACER_SAND =
             placer("truesilver_placer_sand", Blocks.SAND, SAND_DUST, 0xFFA4B8FF);
     public static final DeferredBlock<ColoredFallingBlock> QUADRILLUM_PLACER_GRAVEL =
-            placer("quadrillum_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST, 0xFF5C98F4);
+            placer("quadrillum_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST, 0xFF33C4AE);
     public static final DeferredBlock<ColoredFallingBlock> QUADRILLUM_PLACER_SAND =
-            placer("quadrillum_placer_sand", Blocks.SAND, SAND_DUST, 0xFF5C98F4);
+            placer("quadrillum_placer_sand", Blocks.SAND, SAND_DUST, 0xFF33C4AE);
     public static final DeferredBlock<ColoredFallingBlock> STARRITE_PLACER_GRAVEL =
             placer("starrite_placer_gravel", Blocks.GRAVEL, GRAVEL_DUST, 0xFFF470E4);
     public static final DeferredBlock<ColoredFallingBlock> STARRITE_PLACER_SAND =

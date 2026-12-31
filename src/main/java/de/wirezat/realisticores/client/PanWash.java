@@ -42,7 +42,7 @@ record PanWash(Grain grain, int color, OptionalInt mineral, int elapsed, int dur
             Map.entry("cinnabar", 0xFFC9241A),
             Map.entry("adamantite", 0xFFBCC1CC),
             Map.entry("truesilver", 0xFFA2AED0),
-            Map.entry("quadrillum", 0xFF4F6C96),
+            Map.entry("quadrillum", 0xFF246C72),
             Map.entry("starrite", 0xFFD450C4));
 
     /** Size of the grains of a sediment, from sand over gravel to soil. */

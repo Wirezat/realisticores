@@ -45,7 +45,7 @@ final class PlaceSheet {
             Map.entry("pyrolusite", 0x1D1D25), Map.entry("native_platinum", 0x93A6A0),
             Map.entry("osmiridium", 0x4D7396), Map.entry("gold", 0xE8B400), Map.entry("cinnabar", 0xE02C1C),
             Map.entry("galena", 0x6C7F93), Map.entry("tourmaline", 0x2D7A4F), Map.entry("chalcopyrite", 0xA8842A),
-            Map.entry("starrite", 0x7A5FD0), Map.entry("quadrillum", 0x8B8F96), Map.entry("adamantite", 0x59616B),
+            Map.entry("starrite", 0x7A5FD0), Map.entry("quadrillum", 0x246C72), Map.entry("adamantite", 0x59616B),
             Map.entry("truesilver", 0xA9D3DD));
 
     private final BookCanvas canvas;
