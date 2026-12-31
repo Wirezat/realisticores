@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/orientable_with_bottom",
-  "textures": {
-    "bottom": "realisticores:block/shaft_furnace_side",
-    "front": "realisticores:block/shaft_furnace_front_lit",
-    "side": "realisticores:block/shaft_furnace_side",
-    "top": "realisticores:block/shaft_furnace_top_lit"
-  }
-}

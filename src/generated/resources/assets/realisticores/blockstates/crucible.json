@@ -5,21 +5,21 @@
       "y": 90
     },
     "facing=east,lit=true": {
-      "model": "realisticores:block/crucible_lit",
+      "model": "realisticores:block/crucible",
       "y": 90
     },
     "facing=north,lit=false": {
       "model": "realisticores:block/crucible"
     },
     "facing=north,lit=true": {
-      "model": "realisticores:block/crucible_lit"
+      "model": "realisticores:block/crucible"
     },
     "facing=south,lit=false": {
       "model": "realisticores:block/crucible",
       "y": 180
     },
     "facing=south,lit=true": {
-      "model": "realisticores:block/crucible_lit",
+      "model": "realisticores:block/crucible",
       "y": 180
     },
     "facing=west,lit=false": {
@@ -27,7 +27,7 @@
       "y": 270
     },
     "facing=west,lit=true": {
-      "model": "realisticores:block/crucible_lit",
+      "model": "realisticores:block/crucible",
       "y": 270
     }
   }

@@ -5,6 +5,9 @@ import de.wirezat.realisticores.ModParticles;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.client.book.BookClient;
 import de.wirezat.realisticores.client.book.BookContent;
+import de.wirezat.realisticores.client.machine.CrucibleRenderer;
+import de.wirezat.realisticores.client.machine.ShaftFurnaceRenderer;
+import de.wirezat.realisticores.client.machine.SmelterRenderer;
 import de.wirezat.realisticores.indicator.PanTooltip;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
@@ -14,6 +17,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
@@ -22,7 +26,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-/** Client-only registration of screens, tooltips, colours, particles and the look of the pans. */
+/** Client-only registration of screens, machine renderers, tooltips, colours, particles and the look of the pans. */
 @EventBusSubscriber(modid = RealisticOres.MOD_ID, value = Dist.CLIENT)
 public final class ClientSetup {
     private ClientSetup() {
@@ -37,6 +41,29 @@ public final class ClientSetup {
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModPress.PRESS_MENU.get(), CrystalPressScreen::new);
         event.register(ModSmelter.SMELTER_MENU.get(), SmelterScreen::new);
+    }
+
+    /**
+     * Registers the renderers of the machines.
+     *
+     * @param event the renderer registration event
+     */
+    @SubscribeEvent
+    public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModSmelter.SMELTER_BLOCK_ENTITY.get(), context -> new SmelterRenderer());
+    }
+
+    /**
+     * Registers the models only the renderers of the machines use.
+     *
+     * @param event the model registration event
+     */
+    @SubscribeEvent
+    public static void registerModels(ModelEvent.RegisterAdditional event) {
+        event.register(CrucibleRenderer.POT);
+        event.register(CrucibleRenderer.HOT_POT);
+        event.register(ShaftFurnaceRenderer.LUMPS);
+        event.register(ShaftFurnaceRenderer.HOT_LUMPS);
     }
 
     /**

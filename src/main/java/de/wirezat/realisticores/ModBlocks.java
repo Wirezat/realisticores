@@ -760,7 +760,7 @@ public final class ModBlocks {
      */
     private static DeferredBlock<SmelterBlock> smelter(String name, Station station) {
         return withItem(name, properties -> new SmelterBlock(station, properties),
-                BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE).mapColor(MapColor.COLOR_RED)
+                BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE).mapColor(MapColor.COLOR_RED).noOcclusion()
                         .lightLevel(state -> state.getValue(SmelterBlock.LIT) ? 13 : 0));
     }
 

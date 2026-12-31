@@ -3,7 +3,6 @@ package de.wirezat.realisticores.datagen;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.fantasy.PrometheumTuberBlock;
-import de.wirezat.realisticores.smelter.SmelterBlock;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -19,7 +18,7 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
- * Block states and models of cube blocks, smelters, the bronze anvil, morkite crystals and prometheum tubers, and item
+ * Block states and models of cube blocks, machines, the bronze anvil, morkite crystals and prometheum tubers, and item
  * models of block items.
  */
 final class BlockModels extends BlockStateProvider {
@@ -27,6 +26,8 @@ final class BlockModels extends BlockStateProvider {
             List.of(ModBlocks.MORKITE_BUDDING_COAL, ModBlocks.MORKITE_BUDDING_ANTHRACITE);
     private static final List<DeferredBlock<? extends Block>> BUDS = List.of(ModBlocks.SMALL_MORKITE_BUD,
             ModBlocks.MEDIUM_MORKITE_BUD, ModBlocks.LARGE_MORKITE_BUD, ModBlocks.MORKITE_CLUSTER);
+    private static final List<DeferredBlock<? extends Block>> MACHINES =
+            List.of(ModBlocks.CRUCIBLE, ModBlocks.SHAFT_FURNACE);
 
     /**
      * Creates the provider.
@@ -53,8 +54,7 @@ final class BlockModels extends BlockStateProvider {
             directionalBlock(bud.get(), models().cross(name, modLoc("block/" + name)).renderType("cutout"));
             itemModels().singleTexture(name, mcLoc("item/generated"), "layer0", modLoc("block/" + name));
         });
-        smelter(ModBlocks.CRUCIBLE);
-        smelter(ModBlocks.SHAFT_FURNACE);
+        MACHINES.forEach(this::machine);
         List.of(ModBlocks.BRONZE_ANVIL, ModBlocks.CHIPPED_BRONZE_ANVIL,
                 ModBlocks.DAMAGED_BRONZE_ANVIL).forEach(anvil -> {
             String name = anvil.getId().getPath();
@@ -69,7 +69,7 @@ final class BlockModels extends BlockStateProvider {
         }
         getVariantBuilder(ModBlocks.PROMETHEUM_TUBER.get()).forAllStates(state ->
                 ConfiguredModel.builder().modelFile(tuber[state.getValue(PrometheumTuberBlock.AGE)]).build());
-        Set<Block> handled = Stream.concat(BUDDING.stream(), BUDS.stream()).map(DeferredBlock::get)
+        Set<Block> handled = Stream.of(BUDDING, BUDS, MACHINES).flatMap(List::stream).map(DeferredBlock::get)
                 .collect(Collectors.toSet());
         BuiltInRegistries.ITEM.entrySet().stream()
                 .filter(entry -> entry.getKey().location().getNamespace().equals(RealisticOres.MOD_ID))
@@ -80,27 +80,13 @@ final class BlockModels extends BlockStateProvider {
     }
 
     /**
-     * Adds the block state and both models of a smelter, whose front and top change while it burns.
+     * Adds the block state of a machine with a hand-made model and an item model that shows its moving parts at rest.
      *
-     * @param block the smelter
+     * @param block the machine
      */
-    private void smelter(DeferredBlock<SmelterBlock> block) {
+    private void machine(DeferredBlock<? extends Block> block) {
         String name = block.getId().getPath();
-        ModelFile idle = smelterModel(name, "");
-        ModelFile lit = smelterModel(name, "_lit");
-        horizontalBlock(block.get(), state -> state.getValue(SmelterBlock.LIT) ? lit : idle);
-    }
-
-    /**
-     * Adds one model of a smelter.
-     *
-     * @param name block id
-     * @param suffix suffix of the model and its front and top textures, empty while idle
-     * @return the model
-     */
-    private ModelFile smelterModel(String name, String suffix) {
-        String texture = "block/" + name;
-        return models().orientableWithBottom(name + suffix, modLoc(texture + "_side"),
-                modLoc(texture + "_front" + suffix), modLoc(texture + "_side"), modLoc(texture + "_top" + suffix));
+        horizontalBlock(block.get(), models().getExistingFile(modLoc("block/" + name)));
+        simpleBlockItem(block.get(), models().getExistingFile(modLoc("item/" + name + "_resting")));
     }
 }
