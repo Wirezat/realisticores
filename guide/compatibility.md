@@ -20,6 +20,20 @@ featureOres = ["othermod:ore_patch=othermod:some_ore"]
 
 **`oreBlockOverrides`** places another mod's block instead of ours, for packs that want only one block per ore: `"peridot=othermod:peridot_ore"`.
 
+## Melt colors
+
+The crucible, the shaft furnace and the crystal press glow in the color of what they work on. Anything without a color of its own glows orange. If your datapack adds recipes for these machines, give their items a color in `data/realisticores/data_maps/item/melt_color.json`:
+
+```json
+{
+  "values": {
+    "othermod:brass_ingot": {"melt": "#e0b040", "glow": "#ffe080"}
+  }
+}
+```
+
+`melt` is the liquid, `glow` the light, flames and sparks above it. In the crucible and the shaft furnace, enter the result and the byproduct; in the press, the catalyst and the seed crystal.
+
 ## Supported mods
 
 RealisticOres itself runs on NeoForge. Mods marked *Fabric* have no NeoForge version for 1.21.1; they run through [Sinytra Connector](https://modrinth.com/mod/connector) with the Forgified Fabric API.
