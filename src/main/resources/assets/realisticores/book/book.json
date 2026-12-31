@@ -1118,21 +1118,7 @@
       ],
       "deposit": "ley_line",
       "x": 562,
-      "y": 178,
-      "pictures": [
-        {
-          "station": "minecraft:stonecutter",
-          "recipe": "realisticores:arcane_crystal_from_stonecutting_arcane_crystal_raw",
-          "input": {
-            "item": "realisticores:arcane_crystal_raw",
-            "count": 1
-          },
-          "output": {
-            "item": "forbidden_arcanus:arcane_crystal",
-            "count": 1
-          }
-        }
-      ]
+      "y": 178
     },
     {
       "id": "banglum",
@@ -1191,21 +1177,7 @@
       ],
       "deposit": "ley_line",
       "x": 530,
-      "y": 178,
-      "pictures": [
-        {
-          "station": "minecraft:stonecutter",
-          "recipe": "realisticores:moonstone_from_stonecutting_lunar_shard",
-          "input": {
-            "item": "realisticores:lunar_shard",
-            "count": 1
-          },
-          "output": {
-            "item": "soulsweapons:moonstone",
-            "count": 1
-          }
-        }
-      ]
+      "y": 178
     },
     {
       "id": "morkite",
@@ -1214,21 +1186,7 @@
       ],
       "deposit": "coal_basin",
       "x": 93,
-      "y": 149,
-      "pictures": [
-        {
-          "station": "minecraft:stonecutter",
-          "recipe": "realisticores:morkite_from_stonecutting_morkite_crystal",
-          "input": {
-            "item": "realisticores:morkite_crystal",
-            "count": 1
-          },
-          "output": {
-            "item": "mythicmetals:morkite",
-            "count": 1
-          }
-        }
-      ]
+      "y": 149
     },
     {
       "id": "orichalcum",
@@ -1310,21 +1268,7 @@
       ],
       "deposit": "ley_line",
       "x": 530,
-      "y": 122,
-      "pictures": [
-        {
-          "station": "minecraft:stonecutter",
-          "recipe": "realisticores:rune_from_stonecutting_runic_shard",
-          "input": {
-            "item": "realisticores:runic_shard",
-            "count": 1
-          },
-          "output": {
-            "item": "forbidden_arcanus:rune",
-            "count": 1
-          }
-        }
-      ]
+      "y": 122
     },
     {
       "id": "runite",
@@ -1356,21 +1300,7 @@
       ],
       "deposit": "impact_crater",
       "x": 378,
-      "y": 82,
-      "pictures": [
-        {
-          "station": "minecraft:stonecutter",
-          "recipe": "realisticores:starrite_from_stonecutting_starrite_crystal",
-          "input": {
-            "item": "realisticores:starrite_crystal",
-            "count": 1
-          },
-          "output": {
-            "item": "mythicmetals:starrite",
-            "count": 1
-          }
-        }
-      ]
+      "y": 82
     },
     {
       "id": "stellarite",
@@ -1379,21 +1309,7 @@
       ],
       "deposit": "impact_crater",
       "x": 346,
-      "y": 82,
-      "pictures": [
-        {
-          "station": "minecraft:stonecutter",
-          "recipe": "realisticores:stellarite_piece_from_stonecutting_stellarite_piece_raw",
-          "input": {
-            "item": "realisticores:stellarite_piece_raw",
-            "count": 1
-          },
-          "output": {
-            "item": "forbidden_arcanus:stellarite_piece",
-            "count": 1
-          }
-        }
-      ]
+      "y": 82
     },
     {
       "id": "truesilver",
@@ -1448,21 +1364,7 @@
       ],
       "deposit": "ley_line",
       "x": 578,
-      "y": 150,
-      "pictures": [
-        {
-          "station": "minecraft:crafting_table",
-          "recipe": "realisticores:verglas_from_crafting_verglas_shard",
-          "input": {
-            "item": "realisticores:verglas_shard",
-            "count": 1
-          },
-          "output": {
-            "item": "soulsweapons:verglas",
-            "count": 1
-          }
-        }
-      ]
+      "y": 150
     }
   ],
   "questions": [
