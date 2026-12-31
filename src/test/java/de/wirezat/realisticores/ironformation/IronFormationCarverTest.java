@@ -155,18 +155,18 @@ class IronFormationCarverTest {
         Formation formation = formation();
         BlockPos deep = point(formation, 0.0, 40.0 / Math.tan(formation.dip()));
         ProtoChunk chunk = carved(PARAMS, GENERATOR, deep.getX(), deep.getZ(),
-                TestOres.minerals(IronFormationDeposit.ID, mod -> true));
+                TestOres.minerals(IronFormationDeposit.ID));
         assertTrue(holds(chunk, ModBlocks.BANDED_QUADRILLUM_ORE.get(), -64, GROUND));
     }
 
     @Test
-    void missingModLeavesTheTaconite() {
+    void switchedOffOreLeavesTheTaconite() {
         Formation formation = formation();
         BlockPos deep = point(formation, 0.0, 40.0 / Math.tan(formation.dip()));
         ProtoChunk on = carved(PARAMS, GENERATOR, deep.getX(), deep.getZ(),
-                TestOres.minerals(IronFormationDeposit.ID, mod -> true));
+                TestOres.minerals(IronFormationDeposit.ID));
         ProtoChunk off = carved(PARAMS, GENERATOR, deep.getX(), deep.getZ(),
-                TestOres.minerals(IronFormationDeposit.ID, mod -> false));
+                TestOres.minerals(IronFormationDeposit.ID, TestOres.fantasy()));
         assertEquals(0, count(off, ModBlocks.BANDED_QUADRILLUM_ORE.get()));
         assertEquals(count(on, ModBlocks.BANDED_QUADRILLUM_ORE.get()) + count(on, ModBlocks.MAGNETITE_ORE.get())
                 + count(on, ModBlocks.TACONITE.get()),

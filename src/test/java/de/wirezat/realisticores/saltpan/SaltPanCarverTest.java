@@ -95,10 +95,6 @@ class SaltPanCarverTest {
         return new SaltPanCarver(PARAMS, new PanArea(PARAMS), minerals);
     }
 
-    private static SaltPanCarver carver(boolean modLoaded) {
-        return new SaltPanCarver(PARAMS, new PanArea(PARAMS), TestOres.minerals(SaltPan.ID, mod -> modLoaded));
-    }
-
     private static int count(ProtoChunk chunk, int y, Block block) {
         int found = 0;
         for (int x = 0; x < 16; x++) {
@@ -199,7 +195,7 @@ class SaltPanCarverTest {
 
     @Test
     void carmotAppearsInTheGypsum() {
-        SaltPanCarver carver = carver(true);
+        SaltPanCarver carver = carver(Set.of());
         int carmot = 0;
         for (int cx = 0; cx < 4; cx++) {
             ProtoChunk chunk = chunk(new ChunkPos(cx, 0));
@@ -212,9 +208,9 @@ class SaltPanCarverTest {
     }
 
     @Test
-    void missingModLeavesTheGypsum() {
-        SaltPanCarver on = carver(true);
-        SaltPanCarver off = carver(false);
+    void switchedOffOreLeavesTheGypsum() {
+        SaltPanCarver on = carver(Set.of());
+        SaltPanCarver off = carver(TestOres.fantasy());
         for (int cx = 0; cx < 4; cx++) {
             ProtoChunk withMod = chunk(new ChunkPos(cx, 0));
             ProtoChunk without = chunk(new ChunkPos(cx, 0));

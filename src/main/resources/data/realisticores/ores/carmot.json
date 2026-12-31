@@ -4,9 +4,7 @@
     "c:ores/carmot",
     "mythicmetals:ores/carmot"
   ],
-  "requires": [
-    "mythicmetals"
-  ],
+  "fantasy": true,
   "xp": [
     0,
     1

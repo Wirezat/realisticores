@@ -59,14 +59,14 @@ class PrometheumRootsFeatureTest {
     }
 
     @Test
-    void lushFeatureNeedsTheMod() {
+    void lushFeatureNeedsTheOre() {
         assertEquals(Optional.empty(),
-                PrometheumRootsFeature.prometheum(TestOres.minerals(Laterite.ID, mod -> false)));
+                PrometheumRootsFeature.prometheum(TestOres.minerals(Laterite.ID, TestOres.fantasy())));
     }
 
     @Test
     void lushFeatureReplacesOnlyRootedDirt() {
-        ActiveMineral prometheum = PrometheumRootsFeature.prometheum(TestOres.minerals(Laterite.ID, mod -> true))
+        ActiveMineral prometheum = PrometheumRootsFeature.prometheum(TestOres.minerals(Laterite.ID))
                 .orElseThrow();
         assertTrue(replaced(prometheum, Blocks.ROOTED_DIRT) > 0);
         assertEquals(0, replaced(prometheum, Blocks.DIRT));
@@ -95,7 +95,7 @@ class PrometheumRootsFeatureTest {
                     default -> throw new IllegalStateException(method.getName());
                 });
         PrometheumRootsFeature.scan(level, chunk, PrometheumRootsFeature
-                .prometheum(TestOres.minerals(Laterite.ID, mod -> true)).orElseThrow());
+                .prometheum(TestOres.minerals(Laterite.ID)).orElseThrow());
         assertFalse(changed.isEmpty());
         assertTrue(changed.stream().allMatch(pos -> pos.getX() >= 12), changed.toString());
     }

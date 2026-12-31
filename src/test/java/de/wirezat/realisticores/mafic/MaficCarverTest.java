@@ -169,19 +169,19 @@ class MaficCarverTest {
         IntrusionGenerator generator = generator();
         Site s = site(generator);
         ProtoChunk chunk = chunk(new ChunkPos(new BlockPos(s.x(), 0, s.z())));
-        carver(generator, TestOres.minerals(MaficIntrusion.ID, mod -> true)).carve(chunk, SEED, PROBE);
+        carver(generator, TestOres.minerals(MaficIntrusion.ID)).carve(chunk, SEED, PROBE);
         assertTrue(count(chunk, ModBlocks.PERIDOTITE_ORICHALCUM_ORE.get()) > 0);
     }
 
     @Test
-    void missingModLeavesTheZoneRock() {
+    void switchedOffFantasyOreLeavesTheZoneRock() {
         IntrusionGenerator generator = generator();
         Site s = site(generator);
         ChunkPos pos = new ChunkPos(new BlockPos(s.x(), 0, s.z()));
         ProtoChunk on = chunk(pos);
         ProtoChunk off = chunk(pos);
-        carver(generator, TestOres.minerals(MaficIntrusion.ID, mod -> true)).carve(on, SEED, PROBE);
-        carver(generator, TestOres.minerals(MaficIntrusion.ID, mod -> false)).carve(off, SEED, PROBE);
+        carver(generator, TestOres.minerals(MaficIntrusion.ID)).carve(on, SEED, PROBE);
+        carver(generator, TestOres.minerals(MaficIntrusion.ID, TestOres.fantasy())).carve(off, SEED, PROBE);
         assertEquals(0, count(off, ModBlocks.PERIDOTITE_ORICHALCUM_ORE.get()));
         assertEquals(count(on, ModBlocks.PERIDOTITE_ORICHALCUM_ORE.get())
                 + count(on, ModBlocks.PERIDOTITE.get()), count(off, ModBlocks.PERIDOTITE.get()));

@@ -28,7 +28,7 @@ class VisibilityTest {
         Map<String, DepositSwitch> switches = registry.deposits().values().stream()
                 .collect(Collectors.toMap(Deposit::id, VisibilityTest::withoutCassiteriteAndCraters));
         Visibility visibility = Visibility.of(OreConfig.resolve(registry, List.of(), List.of(), List.of(), switches,
-                List.of(), mod -> true));
+                List.of()));
         assertFalse(visibility.ores().get("granite_greisen").contains("cassiterite"));
         assertFalse(visibility.grains().get("granite_greisen").contains("cassiterite"));
         assertTrue(visibility.ores().get("granite_greisen").contains("wolframite"));

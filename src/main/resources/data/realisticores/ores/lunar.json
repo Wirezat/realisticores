@@ -1,9 +1,7 @@
 {
   "block": "realisticores:lunar_ore",
   "tags": [],
-  "requires": [
-    "soulsweapons"
-  ],
+  "fantasy": true,
   "suppresses": [
     "soulsweapons:moonstone_ore",
     "soulsweapons:moonstone_ore_deepslate"

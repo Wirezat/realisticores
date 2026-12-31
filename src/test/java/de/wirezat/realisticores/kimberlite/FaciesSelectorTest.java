@@ -50,12 +50,12 @@ class FaciesSelectorTest {
 
     @Test
     void adamantiteOnlyInTheRoot() {
-        List<ActiveMineral> on = TestOres.minerals(KimberlitePipe.ID, mod -> true);
+        List<ActiveMineral> on = TestOres.minerals(KimberlitePipe.ID);
         assertEquals(List.of(Facies.ROOT.name()), on.stream().filter(m -> m.ore().equals("adamantite"))
                 .findFirst().orElseThrow().zones());
         assertTrue(on.stream().filter(m -> m.zones().contains(Facies.KIMBERLITE.name()))
                 .allMatch(m -> m.zones().contains(Facies.ROOT.name())));
-        assertTrue(TestOres.minerals(KimberlitePipe.ID, mod -> false).stream()
+        assertTrue(TestOres.minerals(KimberlitePipe.ID, TestOres.fantasy()).stream()
                 .noneMatch(m -> m.ore().equals("adamantite")));
     }
 

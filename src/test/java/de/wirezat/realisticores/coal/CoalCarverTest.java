@@ -12,7 +12,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.BlockTags;
@@ -38,11 +37,11 @@ class CoalCarverTest {
                 List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.STONE))));
     }
 
-    private static ProtoChunk burnt(Predicate<String> modLoaded) {
+    private static ProtoChunk burnt(Set<String> off) {
         ProtoChunk chunk = new ProtoChunk(ChunkPos.ZERO, UpgradeData.EMPTY, LevelHeightAccessor.create(-64, 384),
                 TestBiomes.REGISTRY, null);
         chunk.setPersistedStatus(ChunkStatus.SURFACE);
-        Map<String, CoalCarver.Accent> accents = CoalCarver.accents(TestOres.minerals(CoalBasin.ID, modLoaded));
+        Map<String, CoalCarver.Accent> accents = CoalCarver.accents(TestOres.minerals(CoalBasin.ID, off));
         BlockState burning = ModBlocks.BURNING_COAL_SEAM.get().defaultBlockState();
         for (BlockPos block : BlockPos.betweenClosed(0, 40, 0, 15, SURFACE, 15)) {
             chunk.setBlockState(block, block.getY() != SEAM_Y ? Blocks.STONE.defaultBlockState()
@@ -60,7 +59,7 @@ class CoalCarverTest {
 
     @Test
     void banglumOnlyInTheFireZone() {
-        ProtoChunk chunk = burnt(mod -> true);
+        ProtoChunk chunk = burnt(Set.of());
         int banglum = 0;
         int inSeam = 0;
         for (BlockPos block : BlockPos.betweenClosed(0, 40, 0, 15, SURFACE + 2, 15)) {
@@ -75,9 +74,9 @@ class CoalCarverTest {
     }
 
     @Test
-    void missingModLeavesClinker() {
-        ProtoChunk rich = burnt(mod -> true);
-        ProtoChunk poor = burnt(mod -> false);
+    void switchedOffOreLeavesClinker() {
+        ProtoChunk rich = burnt(Set.of());
+        ProtoChunk poor = burnt(TestOres.fantasy());
         int banglum = 0;
         for (BlockPos block : BlockPos.betweenClosed(0, 40, 0, 15, SURFACE, 15)) {
             if (rich.getBlockState(block).is(ModBlocks.CLINKER_BANGLUM_ORE.get())) {
@@ -92,14 +91,14 @@ class CoalCarverTest {
 
     @Test
     void fireBurnsMorkiteBudsLikeTheSeam() {
-        ProtoChunk chunk = burnt(mod -> true);
+        ProtoChunk chunk = burnt(Set.of());
         for (int z = 0; z < 16; z++) {
             assertFalse(chunk.getBlockState(new BlockPos(0, SEAM_Y, z)).is(ModBlocks.MORKITE_BUDDING_COAL.get()));
         }
     }
 
-    private static int buds(Rank rank, Rock rock, Predicate<String> modLoaded) {
-        return buds(rank, rock, TestOres.minerals(CoalBasin.ID, modLoaded));
+    private static int buds(Rank rank, Rock rock, Set<String> off) {
+        return buds(rank, rock, TestOres.minerals(CoalBasin.ID, off));
     }
 
     private static int buds(Rank rank, Rock rock, List<ActiveMineral> minerals) {
@@ -125,25 +124,25 @@ class CoalCarverTest {
 
     @Test
     void morkiteBudsOnlyInHardCoalAndAnthracite() {
-        assertTrue(buds(Rank.HARD_COAL, Rock.SEAM, mod -> true) > 0);
-        assertTrue(buds(Rank.ANTHRACITE, Rock.SEAM, mod -> true) > 0);
-        assertEquals(0, buds(Rank.HARD_COAL, Rock.FIRECLAY, mod -> true));
+        assertTrue(buds(Rank.HARD_COAL, Rock.SEAM, Set.of()) > 0);
+        assertTrue(buds(Rank.ANTHRACITE, Rock.SEAM, Set.of()) > 0);
+        assertEquals(0, buds(Rank.HARD_COAL, Rock.FIRECLAY, Set.of()));
     }
 
     @Test
     void noMorkiteInLignite() {
-        assertEquals(0, buds(Rank.LIGNITE, Rock.SEAM, mod -> true));
+        assertEquals(0, buds(Rank.LIGNITE, Rock.SEAM, Set.of()));
     }
 
     @Test
-    void missingModLeavesTheSeam() {
-        assertEquals(0, buds(Rank.HARD_COAL, Rock.SEAM, mod -> false));
-        assertEquals(0, buds(Rank.ANTHRACITE, Rock.SEAM, mod -> false));
+    void switchedOffOreLeavesTheSeam() {
+        assertEquals(0, buds(Rank.HARD_COAL, Rock.SEAM, TestOres.fantasy()));
+        assertEquals(0, buds(Rank.ANTHRACITE, Rock.SEAM, TestOres.fantasy()));
     }
 
     @Test
     void switchedOffCoalHoldsNoMorkite() {
-        List<ActiveMineral> minerals = TestOres.minerals(CoalBasin.ID, mod -> true, Set.of("coal"));
+        List<ActiveMineral> minerals = TestOres.minerals(CoalBasin.ID, Set.of("coal"));
         assertEquals(0, buds(Rank.HARD_COAL, Rock.SEAM, minerals));
         assertTrue(buds(Rank.ANTHRACITE, Rock.SEAM, minerals) > 0);
     }

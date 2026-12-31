@@ -1,6 +1,6 @@
 # Impact craters
 
-Meteorite craters on land, the source of meteoric iron and, with fantasy mods, of their star metals.
+Meteorite craters on land, the source of meteoric iron and star metals.
 
 <img src="../.github/assets/3d/impact_crater.png" alt="Cut-away view of the deposit" width="640">
 

@@ -156,15 +156,15 @@ class PodsTest {
 
     @Test
     void lensOreStaysChromiteWithACompanion() {
-        List<ActiveMineral> minerals = TestOres.minerals(Ophiolite.ID, mod -> true);
+        List<ActiveMineral> minerals = TestOres.minerals(Ophiolite.ID);
         assertEquals("orichalcum", minerals.getFirst().ore());
         assertEquals("podiform_chromite", Ophiolites.lens(minerals).orElseThrow().ore());
         assertEquals("orichalcum", Ophiolites.halo(minerals).orElseThrow().ore());
     }
 
     @Test
-    void missingModLeavesThePeridotite() {
-        List<ActiveMineral> minerals = TestOres.minerals(Ophiolite.ID, mod -> false);
+    void switchedOffOreLeavesThePeridotite() {
+        List<ActiveMineral> minerals = TestOres.minerals(Ophiolite.ID, TestOres.fantasy());
         assertTrue(Ophiolites.halo(minerals).isEmpty());
         assertEquals("podiform_chromite", Ophiolites.lens(minerals).orElseThrow().ore());
     }

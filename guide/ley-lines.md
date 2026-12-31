@@ -1,6 +1,6 @@
 # Ley lines
 
-Fantasy ores only: ley lines form while Forbidden Arcanus, Mythic Metals (Fabric) or Soulslike Weaponry (Fabric) is loaded and impact craters are switched on.
+Ley lines form while impact craters are switched on.
 
 <img src="../.github/assets/3d/ley_line.png" alt="Cut-away view of the deposit" width="640">
 
@@ -14,6 +14,6 @@ Three to five straight bands of ley stone, five blocks wide and 6 to 10 km long,
 | Lunar ore | near a node under open sky, and on the standing stones |
 | Verglas | frost rifts, where a line runs under ice or snow blocks |
 
-Each ore needs its mod; Fabric mods run through [Sinytra Connector](compatibility.md#supported-mods). Runite ore grows back after about four hours. Within 16 blocks of a line, the fantasy ores of other deposits are twice as common.
+Runite ore grows back after about four hours. Within 16 blocks of a line, the fantasy ores of other deposits are twice as common.
 
 [Back to the README](../README.md)

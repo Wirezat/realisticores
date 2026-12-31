@@ -4,9 +4,7 @@
     "c:ores/adamantite",
     "mythicmetals:ores/adamantite"
   ],
-  "requires": [
-    "mythicmetals"
-  ],
+  "fantasy": true,
   "xp": [
     3,
     7

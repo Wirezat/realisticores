@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.OreConfig;
+import de.wirezat.realisticores.TestOres;
 import de.wirezat.realisticores.ore.DepositRegistry;
 import de.wirezat.realisticores.ore.DepositSwitch;
 import de.wirezat.realisticores.ore.DepositType;
@@ -16,7 +17,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -58,9 +58,9 @@ class DepositFindsTest {
     }
 
     @Test
-    void onlyLeyLinesAreMissingWithoutFantasyMods() {
-        assertEquals(Set.of("ley_line"), missing(mod -> false));
-        assertEquals(Set.of(), missing(mod -> true));
+    void onlyLeyLinesAreMissingWithoutFantasyOres() {
+        assertEquals(Set.of("ley_line"), missing(TestOres.fantasy()));
+        assertEquals(Set.of(), missing(Set.of()));
     }
 
     @Test
@@ -71,12 +71,14 @@ class DepositFindsTest {
         assertEquals(Optional.empty(), DepositFinds.depositOf(Blocks.STONE));
     }
 
-    private static Set<String> missing(Predicate<String> modLoaded) {
+    private static Set<String> missing(Set<String> off) {
         DepositRegistry registry = OreConfig.registry();
+        Set<String> on = registry.ores().keySet().stream().filter(ore -> !off.contains(ore))
+                .collect(Collectors.toSet());
         Map<String, DepositSwitch> switches = registry.deposits().keySet().stream().collect(
-                Collectors.toMap(id -> id, id -> new DepositSwitch(true, registry.ores().keySet())));
+                Collectors.toMap(id -> id, id -> new DepositSwitch(true, on)));
         OreConfig.Resolved resolved = OreConfig.resolve(registry, List.of(), List.of(), List.of(), switches,
-                List.of(), modLoaded);
+                List.of());
         return DepositFinds.missing(id -> DepositFinds.findable(resolved, id));
     }
 }

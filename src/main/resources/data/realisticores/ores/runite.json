@@ -4,9 +4,7 @@
     "c:ores/runite",
     "mythicmetals:ores/runite"
   ],
-  "requires": [
-    "mythicmetals"
-  ],
+  "fantasy": true,
   "xp": [
     3,
     7

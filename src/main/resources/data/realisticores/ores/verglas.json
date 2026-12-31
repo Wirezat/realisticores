@@ -1,9 +1,7 @@
 {
   "block": "realisticores:verglas_crust",
   "tags": [],
-  "requires": [
-    "soulsweapons"
-  ],
+  "fantasy": true,
   "suppresses": [
     "soulsweapons:verglas_ore",
     "soulsweapons:verglas_ore_deepslate"

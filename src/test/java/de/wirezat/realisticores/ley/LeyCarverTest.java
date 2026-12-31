@@ -80,10 +80,10 @@ class LeyCarverTest {
                         BuiltInRegistries.BLOCK.wrapAsHolder(ModBlocks.SHALE.get()))));
     }
 
-    private static LeyCarver carver(Predicate<String> modLoaded) {
+    private static LeyCarver carver(Set<String> off) {
         return new LeyCarver(PARAMS, new LeyLines(CRATERS, PARAMS),
-                new ImpactCarver(ImpactParams.defaults(), CRATERS, TestOres.minerals(ImpactCrater.ID, modLoaded)),
-                TestOres.minerals(LeyLineDeposit.ID, modLoaded));
+                new ImpactCarver(ImpactParams.defaults(), CRATERS, TestOres.minerals(ImpactCrater.ID, off)),
+                TestOres.minerals(LeyLineDeposit.ID, off));
     }
 
     private static ProtoChunk chunk(ChunkPos pos, Cover cover) {
@@ -164,8 +164,8 @@ class LeyCarverTest {
     }
 
     @Test
-    void noModsNoLine() {
-        List<ProtoChunk> carved = carveAround(carver(mod -> false), CRATER.x(), CRATER.z(), 32, GRASS);
+    void noOresNoLine() {
+        List<ProtoChunk> carved = carveAround(carver(TestOres.fantasy()), CRATER.x(), CRATER.z(), 32, GRASS);
         for (ProtoChunk chunk : carved) {
             ProtoChunk fresh = chunk(chunk.getPos(), GRASS);
             ChunkPos pos = chunk.getPos();
@@ -177,8 +177,9 @@ class LeyCarverTest {
     }
 
     @Test
-    void soulslikeAloneGivesLunarAndRift() {
-        List<ProtoChunk> chunks = carveAround(carver("soulsweapons"::equals), CRATER.x(), CRATER.z(), 64, ICE_AWAY);
+    void lunarAndVerglasAloneGiveLineAndRift() {
+        LeyCarver carver = carver(Set.of("runic_stone", "arcane_crystal", "runite"));
+        List<ProtoChunk> chunks = carveAround(carver, CRATER.x(), CRATER.z(), 64, ICE_AWAY);
         assertTrue(find(chunks, ModBlocks.LEY_STONE.get()).size() > 100);
         assertTrue(find(chunks, ModBlocks.LUNAR_ORE.get()).size() > 0);
         assertTrue(find(chunks, ModBlocks.VERGLAS_CRUST.get()).size() > 0);
@@ -191,13 +192,13 @@ class LeyCarverTest {
     @Test
     void lineRewritesHostRock() {
         int[] far = along(LAYOUT.of(CRATER).get(0), 1000);
-        List<ProtoChunk> chunks = carveAround(carver(mod -> true), far[0], far[1], 24, (x, z) -> Ground.SHALE);
+        List<ProtoChunk> chunks = carveAround(carver(Set.of()), far[0], far[1], 24, (x, z) -> Ground.SHALE);
         assertTrue(find(chunks, ModBlocks.LEY_STONE.get()).size() > 0);
     }
 
     @Test
     void runiteOnlyNearNodesAndShallow() {
-        LeyCarver carver = carver(mod -> true);
+        LeyCarver carver = carver(Set.of());
         int[] far = along(LAYOUT.of(CRATER).get(0), 2000);
         List<ProtoChunk> chunks = new ArrayList<>(carveAround(carver, CRATER.x(), CRATER.z(), 48, GRASS));
         chunks.addAll(carveAround(carver, far[0], far[1], 24, GRASS));
@@ -214,7 +215,7 @@ class LeyCarverTest {
     @Test
     void lunarOnlyUnderOpenSky() {
         Cover halfSea = (x, z) -> x < CRATER.x() ? Ground.WATER : Ground.GRASS;
-        List<ProtoChunk> chunks = carveAround(carver(mod -> true), CRATER.x(), CRATER.z(), 32, halfSea);
+        List<ProtoChunk> chunks = carveAround(carver(Set.of()), CRATER.x(), CRATER.z(), 32, halfSea);
         List<BlockPos> lunar = find(chunks, ModBlocks.LUNAR_ORE.get());
         assertTrue(lunar.size() > 0);
         for (BlockPos pos : lunar) {
@@ -228,7 +229,7 @@ class LeyCarverTest {
         LeyNode centre = new LeyNode(CRATER.x(), CRATER.z(), true);
         LeyNode crossing = LAYOUT.nodes(SEED, CRATER.x(), CRATER.z(), 20000, impact -> true).stream()
                 .filter(node -> !node.craterCentre()).findFirst().orElseThrow();
-        LeyCarver carver = carver(mod -> true);
+        LeyCarver carver = carver(Set.of());
         for (LeyNode node : List.of(centre, crossing)) {
             List<BlockPos> stones = find(carveAround(carver, node.x(), node.z(), 24, GRASS),
                     ModBlocks.LEY_STONE.get()).stream().filter(pos -> pos.getY() > GROUND).toList();
@@ -244,7 +245,7 @@ class LeyCarverTest {
 
     @Test
     void riftOnlyUnderIce() {
-        List<ProtoChunk> chunks = carveAround(carver(mod -> true), CRATER.x(), CRATER.z(), 64, ICE_AWAY);
+        List<ProtoChunk> chunks = carveAround(carver(Set.of()), CRATER.x(), CRATER.z(), 64, ICE_AWAY);
         List<BlockPos> verglas = find(chunks, ModBlocks.VERGLAS_CRUST.get());
         assertTrue(verglas.size() > 0);
         verglas.forEach(pos -> assertEquals(Ground.ICE, ICE_AWAY.apply(pos.getX(), pos.getZ()), pos.toShortString()));
@@ -261,7 +262,7 @@ class LeyCarverTest {
     @Test
     void bandRunsThroughItsCraterWithoutTouchingCraterOres() {
         ImpactCarver craters = new ImpactCarver(ImpactParams.defaults(), CRATERS,
-                TestOres.minerals(ImpactCrater.ID, mod -> true));
+                TestOres.minerals(ImpactCrater.ID));
         List<ProtoChunk> chunks = new ArrayList<>();
         for (int cx = (CRATER.x() - 48) >> 4; cx <= (CRATER.x() + 48) >> 4; cx++) {
             for (int cz = (CRATER.z() - 48) >> 4; cz <= (CRATER.z() + 48) >> 4; cz++) {
@@ -275,7 +276,7 @@ class LeyCarverTest {
                 ModBlocks.STREWN_STARRITE_ORE.get(), ModBlocks.STELLARITE_ORE.get(),
                 ModBlocks.BRECCIA_ADAMANTITE_ORE.get());
         Map<Block, List<BlockPos>> before = craterOres.stream().collect(Collectors.toMap(b -> b, b -> find(chunks, b)));
-        LeyCarver carver = carver(mod -> true);
+        LeyCarver carver = carver(Set.of());
         chunks.forEach(chunk -> carver.carve(chunk, SEED, LAND));
         craterOres.forEach(b -> assertEquals(before.get(b), find(chunks, b), b.toString()));
         Set<Block> band = Set.of(ModBlocks.LEY_STONE.get(), ModBlocks.LEY_RUNIC_STONE_ORE.get(),
@@ -303,7 +304,7 @@ class LeyCarverTest {
         TerrainProbe sea = TestBiomes.probe(63, (x, z) -> GROUND,
                 (x, z) -> Math.hypot(x - far[0], z - far[1]) < 100 ? Biomes.OCEAN : Biomes.PLAINS);
         Cover ice = (x, z) -> Ground.ICE;
-        List<ProtoChunk> chunks = carveAround(carver(mod -> true), far[0], far[1], 24, ice, sea);
+        List<ProtoChunk> chunks = carveAround(carver(Set.of()), far[0], far[1], 24, ice, sea);
         assertTrue(find(chunks, ModBlocks.LEY_STONE.get()).size() > 0);
         assertEquals(0, find(chunks, ModBlocks.VERGLAS_CRUST.get()).size());
         assertTrue(find(chunks, Blocks.AIR).stream()
@@ -313,7 +314,7 @@ class LeyCarverTest {
     @Test
     void stonesNeverStandOverARift() {
         Cover ice = (x, z) -> Ground.ICE;
-        List<ProtoChunk> chunks = carveAround(carver(mod -> true), CRATER.x(), CRATER.z(), 24, ice);
+        List<ProtoChunk> chunks = carveAround(carver(Set.of()), CRATER.x(), CRATER.z(), 24, ice);
         List<BlockPos> stones = find(chunks, ModBlocks.LEY_STONE.get()).stream()
                 .filter(pos -> pos.getY() > GROUND).toList();
         assertTrue(stones.size() > 0);
@@ -329,7 +330,7 @@ class LeyCarverTest {
         List<LeyShape.Geode> geodes = LeyShape.geodes(line, SEED, PARAMS, (int) line.x0(), (int) line.z0(),
                 (int) length + 1, LAND::terrainHeight);
         assertEquals((int) (length / PARAMS.geodeSpacing()), geodes.size());
-        LeyCarver carver = carver(mod -> true);
+        LeyCarver carver = carver(Set.of());
         int r = PARAMS.geodeRadius();
         int shell = 0;
         int arcane = 0;
@@ -354,7 +355,7 @@ class LeyCarverTest {
 
     @Test
     void runicIsThreeTimesAsCommonNearANode() {
-        LeyCarver carver = carver(mod -> true);
+        LeyCarver carver = carver(Set.of());
         int[] far = along(LAYOUT.of(CRATER).get(0), 2000);
         double near = runicShare(carveAround(carver, CRATER.x(), CRATER.z(), 32, GRASS),
                 pos -> Math.hypot(pos.getX() - CRATER.x(), pos.getZ() - CRATER.z()) <= PARAMS.runicRadius() - 2);
@@ -378,18 +379,18 @@ class LeyCarverTest {
         int offZ = on[1] + (int) Math.round((line.x1() - line.x0()) / length * 30);
         TerrainProbe seaCrater = TestBiomes.probe(63, (x, z) -> GROUND,
                 (x, z) -> Math.hypot(x - CRATER.x(), z - CRATER.z()) < 1000 ? Biomes.OCEAN : Biomes.PLAINS);
-        assertTrue(carver(mod -> true).enriched(SEED, on[0], on[1], LAND));
-        assertTrue(!carver(mod -> true).enriched(SEED, offX, offZ, LAND));
-        assertTrue(!carver(mod -> true).enriched(SEED, on[0], on[1], seaCrater));
-        assertTrue(!carver(mod -> false).enriched(SEED, on[0], on[1], LAND));
+        assertTrue(carver(Set.of()).enriched(SEED, on[0], on[1], LAND));
+        assertTrue(!carver(Set.of()).enriched(SEED, offX, offZ, LAND));
+        assertTrue(!carver(Set.of()).enriched(SEED, on[0], on[1], seaCrater));
+        assertTrue(!carver(TestOres.fantasy()).enriched(SEED, on[0], on[1], LAND));
     }
 
     @Test
     void locateFindsTheNearestNode() {
-        LeyCarver carver = carver(mod -> true);
+        LeyCarver carver = carver(Set.of());
         assertEquals(new LeyNode(CRATER.x(), CRATER.z(), true),
                 carver.nearestNode(SEED, LAND, CRATER.x() + 5, CRATER.z() - 3, 1000).orElseThrow());
-        assertTrue(carver(mod -> false).nearestNode(SEED, LAND, CRATER.x(), CRATER.z(), 1000).isEmpty());
+        assertTrue(carver(TestOres.fantasy()).nearestNode(SEED, LAND, CRATER.x(), CRATER.z(), 1000).isEmpty());
     }
 
     @Test
@@ -397,13 +398,13 @@ class LeyCarverTest {
         int[] at = along(LAYOUT.of(CRATER).get(0), 1500);
         ChunkPos a = new ChunkPos(at[0] >> 4, at[1] >> 4);
         ChunkPos b = new ChunkPos(a.x + 1, a.z);
-        LeyCarver warm = carver(mod -> true);
+        LeyCarver warm = carver(Set.of());
         ProtoChunk neighbour = chunk(b, GRASS);
         warm.carve(neighbour, SEED, LAND);
         ProtoChunk warmA = chunk(a, GRASS);
         warm.carve(warmA, SEED, LAND);
         ProtoChunk coldA = chunk(a, GRASS);
-        carver(mod -> true).carve(coldA, SEED, LAND);
+        carver(Set.of()).carve(coldA, SEED, LAND);
         List<LeyLine> lines = LAYOUT.near(SEED, at[0], at[1], 64, impact -> true);
         int band = 0;
         for (ProtoChunk chunk : List.of(coldA, neighbour)) {
@@ -427,7 +428,7 @@ class LeyCarverTest {
 
     @Test
     void linePointLiesOnALineOnLandAndAwayFromTheCrater() {
-        LeyCarver carver = carver(mod -> true);
+        LeyCarver carver = carver(Set.of());
         int x = CRATER.x() + 50;
         int z = CRATER.z();
         BlockPos nearest = carver.nearestLinePoint(SEED, LAND, x, z, 40000).orElseThrow();
@@ -446,7 +447,7 @@ class LeyCarverTest {
 
     @Test
     void aLineBelongsToItsCraterAlongItsWholeLength() {
-        LeyCarver carver = carver(mod -> true);
+        LeyCarver carver = carver(Set.of());
         for (LeyLine line : LAYOUT.of(CRATER)) {
             Site expected = new Site(CRATER.x(), CRATER.z(), (int) line.x1(), (int) line.z1(), false);
             for (double share : new double[] {0.1, 0.5, 0.9}) {

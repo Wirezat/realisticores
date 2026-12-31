@@ -5,10 +5,7 @@
     "mythicmetals:ores/mythril",
     "c:ores/mithril"
   ],
-  "requires": [
-    "mythicmetals",
-    "irons_spellbooks"
-  ],
+  "fantasy": true,
   "xp": [
     0,
     1

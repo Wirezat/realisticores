@@ -24,7 +24,6 @@ import de.wirezat.realisticores.veins.OreVeins;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.Holder;
@@ -44,28 +43,27 @@ import org.junit.jupiter.api.Test;
 
 class OreConfigTest {
     private static OreConfig.Resolved resolve(Map<String, DepositSwitch> switches) {
-        return OreConfig.resolve(DepositRegistry.load(), List.of(), List.of(), List.of(), switches, List.of(),
-                mod -> true);
+        return OreConfig.resolve(DepositRegistry.load(), List.of(), List.of(), List.of(), switches, List.of());
     }
 
-    private static OreConfig.Resolved resolveFantasy(Predicate<String> modLoaded) {
+    private static OreConfig.Resolved resolveFantasy(boolean on) {
         Deposit deposit = new Deposit("test_deposit", List.of(new Mineral("test_fantasy", List.of("ZONE"), 0.1, false,
                 Map.of(), "minecraft:stone")), List.of());
         DepositRegistry registry = new DepositRegistry(Map.of("test_fantasy", new OreDefinition("test_fantasy",
-                "minecraft:emerald_ore", List.of("c:ores/test_fantasy"), 0, 0, List.of("mod_a", "mod_b"),
-                List.of())), Map.of("test_deposit", deposit));
-        return OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of("test_deposit", new DepositSwitch(true, Set.of("test_fantasy"))), List.of(), modLoaded);
+                "minecraft:emerald_ore", List.of("c:ores/test_fantasy"), 0, 0, true, List.of())),
+                Map.of("test_deposit", deposit));
+        return OreConfig.resolve(registry, List.of(), List.of(), List.of(), Map.of("test_deposit",
+                new DepositSwitch(true, on ? Set.of("test_fantasy") : Set.of())), List.of());
     }
 
-    private static OreMatcher resolveLunar(Predicate<String> modLoaded) {
+    private static OreMatcher resolveLunar(boolean on) {
         Deposit deposit = new Deposit("test_deposit", List.of(new Mineral("lunar", List.of("ZONE"), 0.1, false,
                 Map.of(), "minecraft:stone")), List.of());
         DepositRegistry registry = new DepositRegistry(Map.of("lunar", new OreDefinition("lunar",
-                "minecraft:emerald_ore", List.of(), 0, 0, List.of("soulsweapons"),
-                List.of("minecraft:emerald_ore"))), Map.of("test_deposit", deposit));
-        return OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of("test_deposit", new DepositSwitch(true, Set.of("lunar"))), List.of(), modLoaded).matcher();
+                "minecraft:emerald_ore", List.of(), 0, 0, true, List.of("minecraft:emerald_ore"))),
+                Map.of("test_deposit", deposit));
+        return OreConfig.resolve(registry, List.of(), List.of(), List.of(), Map.of("test_deposit",
+                new DepositSwitch(true, on ? Set.of("lunar") : Set.of())), List.of()).matcher();
     }
 
     private static void bindFantasyTag() {
@@ -79,27 +77,21 @@ class OreConfigTest {
     @Test
     void moonstoneOreIsSuppressedByBlockId() {
         bindFantasyTag();
-        assertTrue(resolveLunar("soulsweapons"::equals).suppresses(Level.OVERWORLD,
-                Holder.direct(ore(Blocks.EMERALD_ORE))));
-        assertFalse(resolveLunar(mod -> false).suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.EMERALD_ORE))));
+        assertTrue(resolveLunar(true).suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.EMERALD_ORE))));
+        assertFalse(resolveLunar(false).suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.EMERALD_ORE))));
     }
 
     @Test
-    void oreOfAMissingModLeavesTheZoneRock() {
+    void fantasyOreNeedsOnlyItsSwitch() {
         bindFantasyTag();
-        OreConfig.Resolved resolved = resolveFantasy(mod -> false);
-        assertTrue(resolved.minerals("test_deposit").stream()
-                .noneMatch(m -> m.ore().equals("test_fantasy") && m.enabled()));
-        assertFalse(resolved.matcher().suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.EMERALD_ORE))));
-    }
-
-    @Test
-    void oreNeedsOnlyOneOfItsMods() {
-        bindFantasyTag();
-        OreConfig.Resolved resolved = resolveFantasy("mod_b"::equals);
-        assertTrue(resolved.minerals("test_deposit").stream()
+        OreConfig.Resolved on = resolveFantasy(true);
+        assertTrue(on.minerals("test_deposit").stream()
                 .anyMatch(m -> m.ore().equals("test_fantasy") && m.enabled()));
-        assertTrue(resolved.matcher().suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.EMERALD_ORE))));
+        assertTrue(on.matcher().suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.EMERALD_ORE))));
+        OreConfig.Resolved off = resolveFantasy(false);
+        assertTrue(off.minerals("test_deposit").stream()
+                .allMatch(m -> !m.enabled() && m.block().equals("minecraft:stone")));
+        assertFalse(off.matcher().suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.EMERALD_ORE))));
     }
 
     @Test
@@ -144,19 +136,12 @@ class OreConfigTest {
     }
 
     @Test
-    void fantasyGrainsVanishWithoutTheirMod() {
+    void fantasyGrainsVanishWithTheirOre() {
         Map<String, String> grains = Map.of(KimberlitePipe.ID, "adamantite", OreVeins.ID, "truesilver",
                 IronFormationDeposit.ID, "quadrillum");
-        Map<String, DepositSwitch> on = grains.keySet().stream().collect(Collectors.toMap(id -> id,
-                id -> new DepositSwitch(true, OreConfig.registry().deposits().get(id).minerals().stream()
-                        .map(Mineral::ore).collect(Collectors.toSet()))));
-        OreConfig.Resolved without = OreConfig.resolve(DepositRegistry.load(), List.of(), List.of(), List.of(), on,
-                List.of(), mod -> false);
-        OreConfig.Resolved with = OreConfig.resolve(DepositRegistry.load(), List.of(), List.of(), List.of(), on,
-                List.of(), mod -> true);
         grains.forEach((deposit, grain) -> {
-            assertTrue(without.indicatorsOff(deposit).contains(grain), grain);
-            assertFalse(with.indicatorsOff(deposit).contains(grain), grain);
+            assertTrue(TestOres.resolved(deposit, TestOres.fantasy()).indicatorsOff(deposit).contains(grain), grain);
+            assertFalse(TestOres.resolved(deposit, Set.of()).indicatorsOff(deposit).contains(grain), grain);
         });
     }
 
@@ -173,7 +158,7 @@ class OreConfigTest {
         Set<String> ores = registry.deposits().get(GraniteGreisen.ID).minerals().stream().map(m -> m.ore())
                 .collect(Collectors.toSet());
         OreMatcher matcher = OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of(GraniteGreisen.ID, new DepositSwitch(true, ores)), List.of(), mod -> true).matcher();
+                Map.of(GraniteGreisen.ID, new DepositSwitch(true, ores)), List.of()).matcher();
         for (Block vanilla : List.of(Blocks.IRON_ORE, Blocks.COPPER_ORE)) {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
                     new OreConfiguration(new BlockMatchTest(Blocks.STONE), vanilla.defaultBlockState(), 9));
@@ -197,7 +182,7 @@ class OreConfigTest {
                 deposit -> deposit.id(), deposit -> new DepositSwitch(true, deposit.minerals().stream()
                         .map(mineral -> mineral.ore()).collect(Collectors.toSet()))));
         OreMatcher matcher =
-                OreConfig.resolve(registry, List.of(), List.of(), List.of(), allOn, List.of(), mod -> true)
+                OreConfig.resolve(registry, List.of(), List.of(), List.of(), allOn, List.of())
                         .matcher();
         for (Block vanilla : List.of(Blocks.IRON_ORE, Blocks.COPPER_ORE, Blocks.GOLD_ORE)) {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
@@ -219,9 +204,9 @@ class OreConfigTest {
         Set<String> ores = registry.deposits().get(Laterite.ID).minerals().stream().map(m -> m.ore())
                 .collect(Collectors.toSet());
         OreMatcher on = OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of(Laterite.ID, new DepositSwitch(true, ores)), List.of(), mod -> true).matcher();
+                Map.of(Laterite.ID, new DepositSwitch(true, ores)), List.of()).matcher();
         OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of(Laterite.ID, new DepositSwitch(false, ores)), List.of(), mod -> true).matcher();
+                Map.of(Laterite.ID, new DepositSwitch(false, ores)), List.of()).matcher();
         for (Block standIn : List.of(Blocks.EMERALD_ORE, Blocks.LAPIS_ORE)) {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
                     new OreConfiguration(new BlockMatchTest(Blocks.STONE), standIn.defaultBlockState(), 9));
@@ -241,8 +226,8 @@ class OreConfigTest {
                 List.of(BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.LAPIS_ORE))));
         DepositRegistry registry = DepositRegistry.load();
         OreMatcher monaziteOff = OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of(BeachPlacer.ID, new DepositSwitch(true, Set.of("beach_ilmenite", "zircon"))), List.of(),
-                mod -> true).matcher();
+                Map.of(BeachPlacer.ID, new DepositSwitch(true, Set.of("beach_ilmenite", "zircon"))), List.of())
+                .matcher();
         assertFalse(monaziteOff.suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.EMERALD_ORE))));
         assertTrue(monaziteOff.suppresses(Level.OVERWORLD, Holder.direct(ore(Blocks.LAPIS_ORE))));
     }
@@ -266,9 +251,9 @@ class OreConfigTest {
         Set<String> ores = registry.deposits().get(EvaporiteBasin.ID).minerals().stream().map(m -> m.ore())
                 .collect(Collectors.toSet());
         OreMatcher on = OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of(EvaporiteBasin.ID, new DepositSwitch(true, ores)), List.of(), mod -> true).matcher();
+                Map.of(EvaporiteBasin.ID, new DepositSwitch(true, ores)), List.of()).matcher();
         OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of(EvaporiteBasin.ID, new DepositSwitch(false, ores)), List.of(), mod -> true).matcher();
+                Map.of(EvaporiteBasin.ID, new DepositSwitch(false, ores)), List.of()).matcher();
         for (Block standIn : standIns.values()) {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
                     new OreConfiguration(new BlockMatchTest(Blocks.STONE), standIn.defaultBlockState(), 9));
@@ -293,9 +278,9 @@ class OreConfigTest {
         Set<String> withoutSperrylite = ores.stream().filter(ore -> !ore.equals("sperrylite"))
                 .collect(Collectors.toSet());
         OreMatcher on = OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of(MaficIntrusion.ID, new DepositSwitch(true, ores)), List.of(), mod -> true).matcher();
+                Map.of(MaficIntrusion.ID, new DepositSwitch(true, ores)), List.of()).matcher();
         OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of(MaficIntrusion.ID, new DepositSwitch(true, withoutSperrylite)), List.of(), mod -> true)
+                Map.of(MaficIntrusion.ID, new DepositSwitch(true, withoutSperrylite)), List.of())
                 .matcher();
         for (Block standIn : standIns.values()) {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
@@ -318,9 +303,9 @@ class OreConfigTest {
         Set<String> ores = registry.deposits().get(SaltPan.ID).minerals().stream().map(m -> m.ore())
                 .collect(Collectors.toSet());
         OreMatcher on = OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of(SaltPan.ID, new DepositSwitch(true, ores)), List.of(), mod -> true).matcher();
+                Map.of(SaltPan.ID, new DepositSwitch(true, ores)), List.of()).matcher();
         OreMatcher off = OreConfig.resolve(registry, List.of(), List.of(), List.of(),
-                Map.of(SaltPan.ID, new DepositSwitch(false, ores)), List.of(), mod -> true).matcher();
+                Map.of(SaltPan.ID, new DepositSwitch(false, ores)), List.of()).matcher();
         for (Block standIn : List.of(Blocks.COAL_ORE, Blocks.COPPER_ORE)) {
             ConfiguredFeature<?, ?> feature = new ConfiguredFeature<>(Feature.ORE,
                     new OreConfiguration(new BlockMatchTest(Blocks.STONE), standIn.defaultBlockState(), 9));

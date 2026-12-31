@@ -38,7 +38,7 @@ The crucible, the shaft furnace and the crystal press glow in the color of what 
 
 RealisticOres itself runs on NeoForge. Mods marked *Fabric* have no NeoForge version for 1.21.1; they run through [Sinytra Connector](https://modrinth.com/mod/connector) with the Forgified Fabric API.
 
-- **Mythic Metals (Fabric), Soulslike Weaponry (Fabric), Forbidden Arcanus:** their ores grow in fitting deposits, craters and [ley lines](ley-lines.md). Truesilver also forms with Iron's Spells 'n Spellbooks alone.
+- **Mythic Metals (Fabric), Soulslike Weaponry (Fabric), Forbidden Arcanus, Iron's Spells 'n Spellbooks:** their ores are replaced by ours, which grow in fitting deposits, craters and [ley lines](ley-lines.md). Our fantasy ores also grow without these mods; each has its own switch in the config.
 - **JEI and EMI:** all machine recipes. JEI also shows the grains and ores of every deposit.
 - **C2ME with Lithosphere:** chunks generate at half speed, with or without this mod, because of C2ME's density function compiler. Set `useDensityFunctionCompiler = false` in `config/c2me.toml`.
 

@@ -41,7 +41,7 @@ class DepositCategoryTest {
         Set<String> ores = REGISTRY.deposits().get(PorphyryCopper.ID).minerals().stream().map(Mineral::ore)
                 .filter(ore -> !ore.equals(disabledOre)).collect(Collectors.toSet());
         return DepositCategory.Recipe.all(OreConfig.resolve(REGISTRY, List.of(), List.of(), List.of(),
-                Map.of(PorphyryCopper.ID, new DepositSwitch(enabled, ores)), List.of(), mod -> true));
+                Map.of(PorphyryCopper.ID, new DepositSwitch(enabled, ores)), List.of()));
     }
 
     private static DepositCategory.Recipe page(String deposit) {
@@ -49,7 +49,7 @@ class DepositCategoryTest {
                 Deposit::id, d -> new DepositSwitch(true,
                         d.minerals().stream().map(Mineral::ore).collect(Collectors.toSet()))));
         return DepositCategory.Recipe.all(OreConfig.resolve(REGISTRY, List.of(), List.of(), List.of(), switches,
-                List.of(), mod -> true)).stream().filter(recipe -> recipe.deposit().equals(deposit)).findFirst()
+                List.of())).stream().filter(recipe -> recipe.deposit().equals(deposit)).findFirst()
                 .orElseThrow();
     }
 

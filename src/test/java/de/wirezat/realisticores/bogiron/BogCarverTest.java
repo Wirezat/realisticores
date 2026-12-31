@@ -178,8 +178,8 @@ class BogCarverTest {
     void aquariumOnlyOnTheLakeBed() {
         ProtoChunk lake = chunk(Blocks.SAND, Blocks.SAND, 3, Blocks.SAND);
         ProtoChunk dry = chunk(Blocks.DIRT, Blocks.GRASS_BLOCK, 0, null);
-        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID, mod -> true)).carve(lake, SEED, SEA);
-        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID, mod -> true)).carve(dry, SEED, SEA);
+        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID)).carve(lake, SEED, SEA);
+        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID)).carve(dry, SEED, SEA);
         int aquarium = 0;
         for (BlockPos block : BlockPos.betweenClosed(0, -64, 0, 15, 80, 15)) {
             assertFalse(dry.getBlockState(block).is(ModBlocks.LAKE_AQUARIUM_ORE.get()), block.toString());
@@ -192,11 +192,11 @@ class BogCarverTest {
     }
 
     @Test
-    void missingModLeavesLakeIron() {
+    void switchedOffOreLeavesLakeIron() {
         ProtoChunk rich = chunk(Blocks.SAND, Blocks.SAND, 3, Blocks.SAND);
         ProtoChunk poor = chunk(Blocks.SAND, Blocks.SAND, 3, Blocks.SAND);
-        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID, mod -> true)).carve(rich, SEED, SEA);
-        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID, mod -> false)).carve(poor, SEED, SEA);
+        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID)).carve(rich, SEED, SEA);
+        carver(new IntRange(1, 1), TestOres.minerals(BogIronDeposit.ID, TestOres.fantasy())).carve(poor, SEED, SEA);
         int aquarium = 0;
         for (BlockPos block : BlockPos.betweenClosed(0, SEA - 3, 0, 15, SEA - 3, 15)) {
             if (rich.getBlockState(block).is(ModBlocks.LAKE_AQUARIUM_ORE.get())) {

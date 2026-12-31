@@ -10,20 +10,16 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.EnchantedBookItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -57,11 +53,7 @@ public final class ModTabs {
         for (String key : SECTIONS) {
             new CreativeSubTab.Builder(MAIN.get(), ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, key),
                     Component.translatable("itemGroup." + RealisticOres.MOD_ID + "." + key))
-                    .entries((parameters, output) -> {
-                        Set<Item> missing = missingFantasyItems();
-                        output.acceptAll(sections(parameters.holders()).get(key).stream()
-                                .filter(stack -> !missing.contains(stack.getItem())).toList());
-                    })
+                    .entries((parameters, output) -> output.acceptAll(sections(parameters.holders()).get(key)))
                     .build();
         }
     }
@@ -224,17 +216,6 @@ public final class ModTabs {
         items.put("lunar", List.of(ModBlocks.LUNAR_ORE, ModItems.LUNAR_SHARD));
         items.put("verglas", List.of(ModBlocks.VERGLAS_CRUST, ModItems.VERGLAS_SHARD));
         return items;
-    }
-
-    /**
-     * Lists the items of fantasy ores none of whose mods is loaded.
-     *
-     * @return items left out of the creative tab
-     */
-    private static Set<Item> missingFantasyItems() {
-        return fantasyItems().entrySet().stream()
-                .filter(ore -> !OreConfig.registry().ores().get(ore.getKey()).available(ModList.get()::isLoaded))
-                .flatMap(ore -> ore.getValue().stream()).map(ItemLike::asItem).collect(Collectors.toSet());
     }
 
     /**

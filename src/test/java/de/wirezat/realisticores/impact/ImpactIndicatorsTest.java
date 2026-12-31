@@ -13,7 +13,6 @@ import de.wirezat.realisticores.indicator.Plumes;
 import de.wirezat.realisticores.worldgen.TerrainProbe;
 import de.wirezat.realisticores.worldgen.TestBiomes;
 import java.util.List;
-import java.util.Set;
 import net.minecraft.world.level.biome.Biomes;
 import org.junit.jupiter.api.Test;
 
@@ -37,8 +36,8 @@ class ImpactIndicatorsTest {
     }
 
     @Test
-    void withoutMythicOnlyMeteoricIronShows() {
-        OreConfig.Resolved without = TestOres.resolved(ImpactCrater.ID, mod -> false, Set.of());
+    void withoutStarriteOnlyMeteoricIronShows() {
+        OreConfig.Resolved without = TestOres.resolved(ImpactCrater.ID, TestOres.fantasy());
         assertTrue(without.indicatorsOff(ImpactCrater.ID).contains("starrite"));
         assertFalse(without.indicatorsOff(ImpactCrater.ID).contains("meteoric_iron"));
     }

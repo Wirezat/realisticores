@@ -4,9 +4,7 @@
     "c:ores/starrite",
     "mythicmetals:ores/starrite"
   ],
-  "requires": [
-    "mythicmetals"
-  ],
+  "fantasy": true,
   "xp": [
     3,
     7

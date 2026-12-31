@@ -18,9 +18,9 @@ class DepositSetupTest {
                     new Mineral("peridot", List.of("PERIDOTITE"), 0.1, false, Map.of(), "mod:other")), List.of());
     private static final DepositRegistry REGISTRY = new DepositRegistry(
             Map.of("diamond", new OreDefinition("diamond", "mod:diamond_ore", List.of("c:ores/diamond"), 3, 7,
-                    List.of(), List.of()),
+                    false, List.of()),
                     "peridot", new OreDefinition("peridot", "mod:peridot_ore", List.of("c:ores/peridot"), 2, 5,
-                    List.of(), List.of())),
+                    false, List.of())),
             Map.of("pipe", DEPOSIT));
 
     @Test
@@ -55,7 +55,7 @@ class DepositSetupTest {
                 false, Map.of("MUDSTONE", "mod:mudstone_ore"), "")), List.of());
         DepositRegistry registry = new DepositRegistry(
                 Map.of("siderite", new OreDefinition("siderite", "mod:shale_ore", List.of("c:ores/siderite"), 0, 0,
-                        List.of(), List.of())),
+                        false, List.of())),
                 Map.of("basin", deposit));
         ActiveMineral on = DepositSetup.activeMinerals(deposit, registry, Set.of("siderite"), Map.of()).get(0);
         assertEquals("mod:shale_ore", on.blockFor("SHALE"));

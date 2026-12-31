@@ -4,9 +4,7 @@
     "c:ores/unobtainium",
     "mythicmetals:ores/unobtainium"
   ],
-  "requires": [
-    "mythicmetals"
-  ],
+  "fantasy": true,
   "xp": [
     3,
     7

@@ -5,9 +5,7 @@
     "c:ores/prometheum",
     "mythicmetals:ores/prometheum"
   ],
-  "requires": [
-    "mythicmetals"
-  ],
+  "fantasy": true,
   "xp": [
     0,
     1

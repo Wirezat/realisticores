@@ -13,8 +13,8 @@ import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.IntBinaryOperator;
-import java.util.function.Predicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.tags.BlockTags;
@@ -49,8 +49,8 @@ class ImpactCarverTest {
                         BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.TERRACOTTA))));
     }
 
-    private static ImpactCarver carver(Predicate<String> modLoaded) {
-        List<ActiveMineral> minerals = TestOres.minerals(ImpactCrater.ID, modLoaded);
+    private static ImpactCarver carver(Set<String> off) {
+        List<ActiveMineral> minerals = TestOres.minerals(ImpactCrater.ID, off);
         return new ImpactCarver(ImpactParams.defaults(), new ImpactGenerator(ImpactParams.defaults()), minerals);
     }
 
@@ -114,8 +114,8 @@ class ImpactCarverTest {
     }
 
     @Test
-    void craterWithoutModsHoldsOnlyMeteoricIron() {
-        List<ProtoChunk> chunks = carveAll(carver(mod -> false), find(ImpactSize.LARGE, ImpactAngle.STEEP), LAND);
+    void craterWithoutFantasyOresHoldsOnlyMeteoricIron() {
+        List<ProtoChunk> chunks = carveAll(carver(TestOres.fantasy()), find(ImpactSize.LARGE, ImpactAngle.STEEP), LAND);
         assertTrue(find(chunks, ModBlocks.METEORITE.get()).size() > 100);
         assertTrue(find(chunks, ModBlocks.IMPACT_BRECCIA.get()).size() > 1000);
         for (Block fantasy : List.of(ModBlocks.METEORITE_UNOBTAINIUM_ORE.get(),
@@ -128,7 +128,7 @@ class ImpactCarverTest {
 
     @Test
     void unobtainiumOnlyInLargeCraters() {
-        ImpactCarver carver = carver(mod -> true);
+        ImpactCarver carver = carver(Set.of());
         Block unobtainium = ModBlocks.METEORITE_UNOBTAINIUM_ORE.get();
         assertTrue(find(carveAll(carver, find(ImpactSize.LARGE, ImpactAngle.STEEP), LAND), unobtainium).size() > 5);
         for (ImpactAngle angle : ImpactAngle.values()) {
@@ -141,7 +141,7 @@ class ImpactCarverTest {
     @Test
     void stellariteOnlyInTheCentralPeak() {
         Impact impact = find(ImpactSize.LARGE, ImpactAngle.STEEP);
-        List<BlockPos> stellarite = find(carveAll(carver(mod -> true), impact, LAND), ModBlocks.STELLARITE_ORE.get());
+        List<BlockPos> stellarite = find(carveAll(carver(Set.of()), impact, LAND), ModBlocks.STELLARITE_ORE.get());
         assertTrue(stellarite.size() > 0);
         for (BlockPos pos : stellarite) {
             assertEquals(Optional.of(Zone.CENTRAL_PEAK), ImpactShape.zone(impact,
@@ -156,8 +156,8 @@ class ImpactCarverTest {
         ChunkPos pos = new ChunkPos(new BlockPos(impact.x() + impact.diameter() / 2 - 8, 0, impact.z()));
         ProtoChunk first = chunk(pos);
         ProtoChunk second = chunk(pos);
-        carver(mod -> true).carve(first, SEED, LAND);
-        ImpactCarver later = carver(mod -> true);
+        carver(Set.of()).carve(first, SEED, LAND);
+        ImpactCarver later = carver(Set.of());
         later.carve(chunk(new ChunkPos(pos.x - 1, pos.z)), SEED, LAND);
         later.carve(second, SEED, LAND);
         ProtoChunk pristine = chunk(pos);
@@ -182,7 +182,7 @@ class ImpactCarverTest {
     void meteoriteIsNotShearedOnASlope() {
         Impact impact = find(ImpactSize.LARGE, ImpactAngle.STEEP);
         IntBinaryOperator height = slope(impact, 1);
-        List<BlockPos> meteorite = find(carveAll(carver(mod -> false), impact, slopeProbe(height), height),
+        List<BlockPos> meteorite = find(carveAll(carver(TestOres.fantasy()), impact, slopeProbe(height), height),
                 ModBlocks.METEORITE.get());
         int low = meteorite.stream().filter(b -> b.getX() == impact.x() && b.getZ() == impact.z())
                 .mapToInt(BlockPos::getY).min().orElseThrow();
@@ -205,7 +205,7 @@ class ImpactCarverTest {
                         && (i.seed() >>> 1 & 1) == 1 && i.diameter() <= 20)
                 .findFirst().orElseThrow();
         IntBinaryOperator height = slope(impact, 6);
-        List<BlockPos> meteorite = find(carveAll(carver(mod -> false), impact, slopeProbe(height), height),
+        List<BlockPos> meteorite = find(carveAll(carver(TestOres.fantasy()), impact, slopeProbe(height), height),
                 ModBlocks.METEORITE.get());
         assertTrue(meteorite.size() > 0);
         for (BlockPos b : meteorite) {
@@ -217,12 +217,12 @@ class ImpactCarverTest {
     @Test
     void noCraterInOceans() {
         Impact impact = find(ImpactSize.LARGE, ImpactAngle.STEEP);
-        ImpactCarver carver = carver(mod -> true);
+        ImpactCarver carver = carver(Set.of());
         for (ProtoChunk chunk : carveAll(carver, impact, SEA)) {
             assertEquals(0, find(List.of(chunk), ModBlocks.IMPACT_BRECCIA.get()).size());
         }
         assertTrue(carver.nearest(SEED, SEA, impact.x(), impact.z(), 20000).isEmpty());
-        assertTrue(carver(mod -> true).nearest(SEED, LAND, impact.x(), impact.z(), 20000).isPresent());
+        assertTrue(carver(Set.of()).nearest(SEED, LAND, impact.x(), impact.z(), 20000).isPresent());
     }
 
     private static ProtoChunk centreChunk(Impact impact, Block layer, int from) {
@@ -240,7 +240,7 @@ class ImpactCarverTest {
     void nothingSolidStaysAboveTheBowl() {
         Impact impact = find(ImpactSize.LARGE, ImpactAngle.STEEP);
         ProtoChunk chunk = centreChunk(impact, Blocks.SANDSTONE, GROUND - 1);
-        carver(mod -> true).carve(chunk, SEED, LAND);
+        carver(Set.of()).carve(chunk, SEED, LAND);
         int floor = ImpactShape.floor(impact, impact.x(), impact.z(), GROUND);
         assertTrue(floor < GROUND - 5);
         for (int y = floor + 1; y <= GROUND + 20; y++) {
@@ -252,7 +252,7 @@ class ImpactCarverTest {
     void craterRewritesTerracotta() {
         Impact impact = find(ImpactSize.LARGE, ImpactAngle.STEEP);
         ProtoChunk chunk = centreChunk(impact, Blocks.TERRACOTTA, 0);
-        carver(mod -> false).carve(chunk, SEED, LAND);
+        carver(TestOres.fantasy()).carve(chunk, SEED, LAND);
         assertTrue(find(List.of(chunk), ModBlocks.METEORITE.get()).size() > 0);
         assertTrue(find(List.of(chunk), ModBlocks.IMPACT_BRECCIA.get()).size() > 0);
     }
@@ -261,7 +261,7 @@ class ImpactCarverTest {
     void bowlUnderWaterStaysFlooded() {
         Impact impact = find(ImpactSize.LARGE, ImpactAngle.STEEP);
         ProtoChunk chunk = centreChunk(impact, Blocks.WATER, GROUND - 2);
-        carver(mod -> true).carve(chunk, SEED, LAND);
+        carver(Set.of()).carve(chunk, SEED, LAND);
         int floor = ImpactShape.floor(impact, impact.x(), impact.z(), GROUND - 3);
         for (int y = floor + 1; y <= GROUND; y++) {
             assertTrue(chunk.getBlockState(new BlockPos(impact.x(), y, impact.z())).is(Blocks.WATER), "y " + y);

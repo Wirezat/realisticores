@@ -157,19 +157,20 @@ class EvaporiteCarverTest {
     void carmotAppearsInTheCapRock() {
         Evaporite b = basin(PARAMS);
         ProtoChunk chunk = domeChunk(b);
-        new EvaporiteCarver(PARAMS, new EvaporiteGenerator(PARAMS), TestOres.minerals(EvaporiteBasin.ID, mod -> true))
+        new EvaporiteCarver(PARAMS, new EvaporiteGenerator(PARAMS), TestOres.minerals(EvaporiteBasin.ID))
                 .carve(chunk, SEED, PROBE);
         assertTrue(count(chunk, ModBlocks.CAP_CARMOT_ORE.get()) > 0);
     }
 
     @Test
-    void missingModLeavesTheCapRock() {
+    void switchedOffOreLeavesTheCapRock() {
         Evaporite b = basin(PARAMS);
         ProtoChunk on = domeChunk(b);
         ProtoChunk off = domeChunk(b);
-        new EvaporiteCarver(PARAMS, new EvaporiteGenerator(PARAMS), TestOres.minerals(EvaporiteBasin.ID, mod -> true))
+        new EvaporiteCarver(PARAMS, new EvaporiteGenerator(PARAMS), TestOres.minerals(EvaporiteBasin.ID))
                 .carve(on, SEED, PROBE);
-        new EvaporiteCarver(PARAMS, new EvaporiteGenerator(PARAMS), TestOres.minerals(EvaporiteBasin.ID, mod -> false))
+        new EvaporiteCarver(PARAMS, new EvaporiteGenerator(PARAMS),
+                TestOres.minerals(EvaporiteBasin.ID, TestOres.fantasy()))
                 .carve(off, SEED, PROBE);
         assertEquals(0, count(off, ModBlocks.CAP_CARMOT_ORE.get()));
         int capOn = count(on, ModBlocks.CAP_CARMOT_ORE.get()) + count(on, ModBlocks.NATIVE_SULFUR_ORE.get())

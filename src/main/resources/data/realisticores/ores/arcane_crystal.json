@@ -3,9 +3,7 @@
   "tags": [
     "c:ores/arcane_crystal"
   ],
-  "requires": [
-    "forbidden_arcanus"
-  ],
+  "fantasy": true,
   "xp": [
     3,
     7

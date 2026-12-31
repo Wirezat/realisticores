@@ -62,10 +62,10 @@ public final class MineralRoll {
         return Fantasy.IDS.contains(ore) && line.test(seed, x, z) ? roll / LINE_FACTOR : roll;
     }
 
-    /** The ores that need another mod, read once from the shipped data. */
+    /** The fantasy ores, read once from the shipped data. */
     private static final class Fantasy {
         static final Set<String> IDS = OreConfig.registry().ores().entrySet().stream()
-                .filter(ore -> !ore.getValue().requires().isEmpty()).map(Map.Entry::getKey)
+                .filter(ore -> ore.getValue().fantasy()).map(Map.Entry::getKey)
                 .collect(Collectors.toUnmodifiableSet());
     }
 

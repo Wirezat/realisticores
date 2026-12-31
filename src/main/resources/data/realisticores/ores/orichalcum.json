@@ -4,9 +4,7 @@
     "c:ores/orichalcum",
     "mythicmetals:ores/orichalcum"
   ],
-  "requires": [
-    "mythicmetals"
-  ],
+  "fantasy": true,
   "xp": [
     0,
     1

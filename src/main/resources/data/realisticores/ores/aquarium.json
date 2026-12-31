@@ -4,9 +4,7 @@
     "c:ores/aquarium",
     "mythicmetals:ores/aquarium"
   ],
-  "requires": [
-    "mythicmetals"
-  ],
+  "fantasy": true,
   "xp": [
     0,
     0

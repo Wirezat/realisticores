@@ -111,10 +111,10 @@ class VeinCarverTest {
     }
 
     @Test
-    void missingModLeavesTheVeinQuartz() {
-        assertTrue(VeinCarver.oreBlocks(TestOres.minerals(OreVeins.ID, mod -> true)).get(Zone.VEIN_DEEP).stream()
+    void switchedOffOreLeavesTheVeinQuartz() {
+        assertTrue(VeinCarver.oreBlocks(TestOres.minerals(OreVeins.ID)).get(Zone.VEIN_DEEP).stream()
                 .anyMatch(ore -> ore.mineral().ore().equals("truesilver")));
-        assertTrue(VeinCarver.oreBlocks(TestOres.minerals(OreVeins.ID, mod -> false)).get(Zone.VEIN_DEEP).stream()
+        assertTrue(VeinCarver.oreBlocks(TestOres.minerals(OreVeins.ID, TestOres.fantasy())).get(Zone.VEIN_DEEP).stream()
                 .noneMatch(ore -> ore.mineral().ore().equals("truesilver")));
     }
 

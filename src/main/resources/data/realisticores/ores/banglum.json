@@ -4,9 +4,7 @@
     "c:ores/banglum",
     "mythicmetals:ores/banglum"
   ],
-  "requires": [
-    "mythicmetals"
-  ],
+  "fantasy": true,
   "xp": [
     0,
     1

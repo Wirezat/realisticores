@@ -3,9 +3,7 @@
   "tags": [
     "c:ores/runic"
   ],
-  "requires": [
-    "forbidden_arcanus"
-  ],
+  "fantasy": true,
   "xp": [
     3,
     7

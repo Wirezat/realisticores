@@ -4,9 +4,7 @@
     "c:ores/quadrillum",
     "mythicmetals:ores/quadrillum"
   ],
-  "requires": [
-    "mythicmetals"
-  ],
+  "fantasy": true,
   "xp": [
     0,
     1
