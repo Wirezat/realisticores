@@ -1,0 +1,21 @@
+{
+  "type": "realisticores:smelter",
+  "byproduct": {
+    "count": 1,
+    "id": "realisticores:slag"
+  },
+  "primary": {
+    "count": 4,
+    "item": "realisticores:roasted_chalcocite"
+  },
+  "result": {
+    "count": 28,
+    "id": "realisticores:copper_nugget"
+  },
+  "secondary": {
+    "count": 1,
+    "tag": "minecraft:sand"
+  },
+  "station": "shaft_furnace",
+  "time": 200
+}

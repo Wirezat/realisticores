@@ -91,6 +91,10 @@ class MetalRecipesTest {
             "crucible/arsenopyrite, 4 arsenopyrite, -, 16 arsenic_fragment, -, 200",
             "crucible/sperrylite, 4 sperrylite, 1 nitratine, 16 platinum_nugget, 4 palladium_nugget, 200",
             "crucible/monazite, 4 monazite, 1 sulfur, 12 cerium_nugget, 4 thorium_nugget, 200",
+            "shaft_furnace/malachite, 4 malachite, 1 #sand, 20 copper_nugget, 1 slag, 200",
+            "shaft_furnace/azurite, 4 azurite, 1 #sand, 20 copper_nugget, 1 slag, 200",
+            "shaft_furnace/roasted_chalcocite, 4 roasted_chalcocite, 1 #sand, 28 copper_nugget, 1 slag, 200",
+            "shaft_furnace/cassiterite, 4 cassiterite, 1 #sand, 28 tin_nugget, 1 slag, 200",
             "shaft_furnace/roasted_chalcopyrite, 4 roasted_chalcopyrite, 1 #sand, 12 copper_nugget, 1 slag, 200",
             "shaft_furnace/raw_hematite, 4 raw_hematite, 1 #sand, 3 iron_bloom, 1 slag, 200",
             "shaft_furnace/raw_magnetite, 4 raw_magnetite, 1 #sand, 3 iron_bloom, 1 slag, 200",
@@ -228,7 +232,7 @@ class MetalRecipesTest {
                 assertTrue(seen.add(recipe.get("station") + input.substring(input.indexOf(' '))), name);
             }
         });
-        assertEquals(34, seen.size());
+        assertEquals(38, seen.size());
     }
 
     @Test

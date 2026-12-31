@@ -152,6 +152,10 @@ final class MetalRecipes {
      */
     private static void shaftFurnace(RecipeOutput output) {
         SizedIngredient sand = SizedIngredient.of(ItemTags.SAND, 1);
+        shaft(output, ModItems.MALACHITE, sand, ModItems.COPPER_NUGGET, 20);
+        shaft(output, ModItems.AZURITE, sand, ModItems.COPPER_NUGGET, 20);
+        shaft(output, ModItems.ROASTED_CHALCOCITE, sand, ModItems.COPPER_NUGGET, 28);
+        shaft(output, ModItems.CASSITERITE, sand, Metal.TIN.nugget(), 28);
         shaft(output, ModItems.ROASTED_CHALCOPYRITE, sand, ModItems.COPPER_NUGGET, 12);
         shaft(output, ModItems.RAW_HEMATITE, sand, ModItems.IRON_BLOOM, 3);
         shaft(output, ModItems.RAW_MAGNETITE, sand, ModItems.IRON_BLOOM, 3);
