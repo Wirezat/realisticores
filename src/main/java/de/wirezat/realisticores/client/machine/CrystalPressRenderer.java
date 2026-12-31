@@ -9,6 +9,8 @@ import java.util.stream.IntStream;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 /** Draws the crystal press at work: four pistons follow a block of graphite that shrinks and turns into diamond. */
@@ -20,7 +22,6 @@ public class CrystalPressRenderer extends MachineRenderer<CrystalPressBlockEntit
     private static final ResourceLocation GOLD = part("gold");
     private static final ResourceLocation GEM = part("gem");
     private static final ResourceLocation CONVEYOR = part("conveyor");
-    private static final ResourceLocation SEED = part("core_seed");
     private static final ResourceLocation[] CORE = stages("core_");
     private static final ResourceLocation[] SEEDED = stages("core_seeded_");
     private static final Direction[] CORE_SIDES = {Direction.UP, Direction.NORTH, Direction.WEST, Direction.EAST};
@@ -31,7 +32,8 @@ public class CrystalPressRenderer extends MachineRenderer<CrystalPressBlockEntit
     private static final float RIGHT = 13.9F;
     private static final float DEPTH = 5.6F;
     private static final float WALL = 6.6F;
-    private static final float SEED_SIZE = 1.55F;
+    private static final int DARK = 0x1D1B20;
+    private static final float LIFT = 0.02F;
 
     private MeltColor color;
     private float heat;
@@ -68,7 +70,7 @@ public class CrystalPressRenderer extends MachineRenderer<CrystalPressBlockEntit
         if (run.crystals() >= HEAP && done > 0.93F) {
             heap(middle, rest);
         } else {
-            core(run, middle, rest, half, grown);
+            core(run, middle, rest, half, grown, 1 - part(time, 0.16F, 0.36F));
         }
         if (heat > 0) {
             glow(8, 8, DEPTH, 6, 0.4F * heat, grown > 0.6F ? GEM_LIGHT : warm());
@@ -172,50 +174,71 @@ public class CrystalPressRenderer extends MachineRenderer<CrystalPressBlockEntit
     }
 
     /**
-     * Draws the block of graphite with the diamond growing in it, as far as it is inside the press.
+     * Draws the block of real items with the diamond growing in it, as far as it is inside the press.
      *
      * @param run what the press does
      * @param middle middle of the block from the left
      * @param rest height it rests on
      * @param half half its size
      * @param grown share that is diamond, 0 to 1
+     * @param catalyst share of the catalyst that has not melted, 0 to 1
      */
-    private void core(MachineRun run, float middle, float rest, float half, float grown) {
+    private void core(MachineRun run, float middle, float rest, float half, float grown, float catalyst) {
+        boolean seeded = run.seed() != Items.AIR;
+        int stage = Math.min(STAGES - 1, Mth.floor(grown * STAGES));
+        if (stage < STAGES - 1) {
+            cube(opaque(BLANK), middle, rest + LIFT, DEPTH, half - LIFT, opaque(DARK), false);
+            VertexConsumer material = opaque(icon(run.primary()));
+            for (int part = 0; part < 8; part++) {
+                cube(material, middle + (part % 2 - 0.5F) * half, rest + part / 2 % 2 * half,
+                        DEPTH + (part / 4 - 0.5F) * half, half / 2, opaque(WHITE), false);
+            }
+        }
+        cube(opaque((seeded ? SEEDED : CORE)[stage]), middle, rest - LIFT, DEPTH, half + LIFT, opaque(WHITE), false);
+        if (seeded && grown < 0.92F) {
+            front(run.seed(), middle, rest + half, DEPTH - half - 2 * LIFT, half / 2);
+        }
+        if (catalyst > 0) {
+            front(run.tint(), middle, rest + half, DEPTH - half - (seeded ? 3 : 0.5F) * LIFT, half / 2 * catalyst);
+        }
+        if (heat > 0) {
+            cube(clear(BLANK), middle, rest - 4 * LIFT, DEPTH, half + 4 * LIFT, veil(warm(), heat * 0.22F), true);
+        }
+    }
+
+    /**
+     * Gives the picture of an item.
+     *
+     * @param item the item
+     * @return its place in the block atlas
+     */
+    private static ResourceLocation icon(Item item) {
+        return WarmItem.model(new ItemStack(item)).getParticleIcon().contents().name();
+    }
+
+    /**
+     * Draws a cube cut off at the walls, each side showing the whole texture, unless it is outside the press.
+     *
+     * @param target target of the corners
+     * @param middle middle of the cube from the left
+     * @param rest height of its lower side
+     * @param depth depth of its middle
+     * @param half half its size
+     * @param argb colour the texture is multiplied with
+     * @param glowing whether it shines by itself
+     */
+    private void cube(VertexConsumer target, float middle, float rest, float depth, float half, int argb,
+            boolean glowing) {
         float from = Math.max(LEFT, middle - half);
         float to = Math.min(RIGHT, middle + half);
         if (to - from < 0.1F) {
             return;
         }
-        boolean seeded = run.seed() != Items.AIR;
-        int stage = Math.min(STAGES - 1, Mth.floor(grown * STAGES));
-        cube(opaque((seeded ? SEEDED : CORE)[stage]), from, to, middle, rest, half, opaque(WHITE), false);
-        if (seeded && grown < 0.92F && middle - SEED_SIZE > LEFT) {
-            seed(MeltColor.of(run.seed()).glow(), middle, rest + half, DEPTH - half - 0.02F);
-        }
-        if (heat > 0) {
-            cube(clear(BLANK), from, to, middle, rest, half, veil(warm(), heat * 0.22F), true);
-        }
-    }
-
-    /**
-     * Draws a cube cut off at the walls, each side showing the whole texture.
-     *
-     * @param target target of the corners
-     * @param from left end that is inside the press
-     * @param to right end that is inside the press
-     * @param middle middle of the cube from the left
-     * @param rest height of its lower side
-     * @param half half its size
-     * @param argb colour the texture is multiplied with
-     * @param glowing whether it shines by itself
-     */
-    private void cube(VertexConsumer target, float from, float to, float middle, float rest, float half, int argb,
-            boolean glowing) {
         float u0 = (from - middle + half) / (2 * half);
         float u1 = (to - middle + half) / (2 * half);
         float top = rest + 2 * half;
-        float front = DEPTH - half;
-        float back = DEPTH + half;
+        float front = depth - half;
+        float back = depth + half;
         for (Direction side : CORE_SIDES) {
             for (int i = 0; i < 4; i++) {
                 boolean second = i == 1 || i == 2;
@@ -235,19 +258,25 @@ public class CrystalPressRenderer extends MachineRenderer<CrystalPressBlockEntit
     }
 
     /**
-     * Draws the seed crystal on the front of the block.
+     * Draws an item flat on the front of the block, cut off at the left wall.
      *
-     * @param rgb colour of the seed as 0xRRGGBB
+     * @param item the item
      * @param x middle from the left
      * @param y middle height
      * @param z depth
+     * @param size half the edge length
      */
-    private void seed(int rgb, float x, float y, float z) {
-        VertexConsumer target = opaque(SEED);
+    private void front(Item item, float x, float y, float z, float size) {
+        float from = Math.max(LEFT, x - size);
+        if (x + size <= from) {
+            return;
+        }
+        float start = (from - x + size) / (2 * size);
+        VertexConsumer target = opaque(icon(item));
         for (int i = 0; i < 4; i++) {
             boolean lower = i == 1 || i == 2;
-            corner(target, i > 1 ? x + SEED_SIZE : x - SEED_SIZE, lower ? y - SEED_SIZE : y + SEED_SIZE, z,
-                    i > 1 ? 1 : 0, lower ? 1 : 0, opaque(rgb), false, Direction.NORTH);
+            corner(target, i > 1 ? x + size : from, lower ? y - size : y + size, z, i > 1 ? 1 : start,
+                    lower ? 1 : 0, opaque(WHITE), false, Direction.NORTH);
         }
     }
 

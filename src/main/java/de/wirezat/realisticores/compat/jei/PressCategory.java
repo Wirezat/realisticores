@@ -20,6 +20,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 
 /** JEI category showing the crystal press recipes. */
 public class PressCategory implements IRecipeCategory<PressRecipe> {
@@ -80,11 +81,22 @@ public class PressCategory implements IRecipeCategory<PressRecipe> {
                 .addItemStack(recipe.result());
     }
 
+    /**
+     * Gives the first item an ingredient takes.
+     *
+     * @param ingredient the ingredient
+     * @return the item, air without one
+     */
+    private static Item first(Ingredient ingredient) {
+        return Arrays.stream(ingredient.getItems()).findFirst().orElse(ItemStack.EMPTY).getItem();
+    }
+
     @Override
     public void draw(PressRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics, double mouseX, double mouseY) {
-        Item catalyst = Arrays.stream(recipe.catalyst().getItems()).findFirst().orElse(ItemStack.EMPTY).getItem();
+        Item material = first(recipe.material());
+        Item catalyst = first(recipe.catalyst());
         card.draw(graphics, new MachineRun(MachineRun.State.RUNNING, 0, 0, catalyst, Items.AIR, Items.AIR,
-                recipe.result().getCount()),
+                recipe.result().getCount()).withInputs(material, Items.AIR),
                 Component.translatable("gui.realisticores.crystal_press.time", recipe.time() / 20));
     }
 }

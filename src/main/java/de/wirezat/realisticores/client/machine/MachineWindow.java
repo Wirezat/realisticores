@@ -106,7 +106,9 @@ public abstract class MachineWindow<T extends AbstractContainerMenu & MachineMen
                 ThrownItems.draw(graphics, left, top, run, time);
                 graphics.setColor(1, 1, 1, 1);
             }
-        } else if (!picture.machine().equals(MachinePicture.PRESS) && run.state() != MachineRun.State.IDLE) {
+        } else if (picture.machine().equals(MachinePicture.PRESS) && run.state() != MachineRun.State.IDLE) {
+            PressCore.draw(graphics, left, top, picture, run, time);
+        } else if (run.state() != MachineRun.State.IDLE) {
             MeltingItems items = picture.machine().equals("crucible") ? MeltingItems.CRUCIBLE
                     : MeltingItems.SHAFT_FURNACE;
             items.draw(graphics, left, top, picture, run, time);

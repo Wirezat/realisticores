@@ -160,6 +160,7 @@ public class CrystalPressBlockEntity extends MachineBlockEntity implements MenuP
      */
     public static void tick(Level level, BlockPos pos, BlockState state, CrystalPressBlockEntity press) {
         Optional<RecipeHolder<PressRecipe>> recipe = press.currentRecipe(level);
+        Item material = press.inventory.getStackInSlot(MATERIAL_SLOT).getItem();
         Item catalyst = press.inventory.getStackInSlot(CATALYST_SLOT).getItem();
         ItemStack fuel = press.inventory.getStackInSlot(FUEL_SLOT);
         int burnTime = fuel.isEmpty() ? 0 : fuel.getBurnTime(RecipeType.SMELTING);
@@ -186,24 +187,25 @@ public class CrystalPressBlockEntity extends MachineBlockEntity implements MenuP
         if (result.burnFuel() || result.craft() || wasLit != press.cycle.isLit()) {
             press.setChanged();
         }
-        press.report(press.run(canWork ? recipe : Optional.empty(), catalyst));
+        press.report(press.run(canWork ? recipe : Optional.empty(), material, catalyst));
     }
 
     /**
      * Describes the current run for clients.
      *
      * @param recipe the recipe the press can run, empty if it has to wait
+     * @param material what is pressed
      * @param catalyst catalyst of the run
      * @return the run
      */
-    private MachineRun run(Optional<RecipeHolder<PressRecipe>> recipe, Item catalyst) {
+    private MachineRun run(Optional<RecipeHolder<PressRecipe>> recipe, Item material, Item catalyst) {
         MachineRun.State state = MachineRun.state(recipe.isPresent(), cycle.isLit(), cycle.progress());
         if (state == MachineRun.State.IDLE) {
             return MachineRun.IDLE;
         }
         return new MachineRun(state, cycle.progress(), cycle.total(), catalyst, Items.AIR,
                 seeds.left() > 0 ? seedItem : Items.AIR,
-                seeds.crystals(recipe.orElseThrow().value().result().getCount()));
+                seeds.crystals(recipe.orElseThrow().value().result().getCount())).withInputs(material, Items.AIR);
     }
 
     /**

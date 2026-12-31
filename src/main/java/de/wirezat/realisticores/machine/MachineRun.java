@@ -16,7 +16,7 @@ import net.minecraft.world.item.Items;
  * @param byproduct second result of a smelter, air without one
  * @param seed seed crystal at work in the press, air without one
  * @param crystals number of crystals the run yields, 0 in a smelter
- * @param primary item in the first input slot of a running smelter, air otherwise
+ * @param primary item in the first input slot of a running smelter or the material of a running press, air otherwise
  * @param secondary item the recipe takes from the second input slot, air without one
  * @param star whether a nether star is in the machine
  * @param powered whether the block has a redstone signal

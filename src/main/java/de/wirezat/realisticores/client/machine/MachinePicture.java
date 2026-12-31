@@ -23,15 +23,17 @@ public final class MachinePicture implements AutoCloseable {
     private static final int IDLE_FRAMES = 30;
     private static final int PER_SECOND = 15;
     private static final int CLOCK_LOOP = 240;
-    private static final int HEAP = 3;
     private static final float DIMMED = 0.6F;
     private static final int INSIDE = 51;
     private static final int MELT = 60;
 
     private final String machine;
     private final ResourceLocation place;
+    private final ResourceLocation frontPlace;
     private final int[] pixels = new int[MachineSheets.WIDTH * MachineSheets.HEIGHT];
+    private final int[] front;
     private DynamicTexture texture;
+    private DynamicTexture frontTexture;
     private Shown shown;
     private int surface;
 
@@ -44,6 +46,8 @@ public final class MachinePicture implements AutoCloseable {
     public MachinePicture(String machine, String user) {
         this.machine = machine;
         this.place = ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "machine/" + machine + "_" + user);
+        this.frontPlace = place.withSuffix("_front");
+        this.front = machine.equals(PRESS) ? new int[pixels.length] : null;
     }
 
     /**
@@ -81,6 +85,10 @@ public final class MachinePicture implements AutoCloseable {
         if (texture == null) {
             texture = new DynamicTexture(MachineSheets.WIDTH, MachineSheets.HEIGHT, false);
             Minecraft.getInstance().getTextureManager().register(place, texture);
+            if (front != null) {
+                frontTexture = new DynamicTexture(MachineSheets.WIDTH, MachineSheets.HEIGHT, false);
+                Minecraft.getInstance().getTextureManager().register(frontPlace, frontTexture);
+            }
             shown = null;
         }
         if (!now.equals(shown)) {
@@ -109,6 +117,30 @@ public final class MachinePicture implements AutoCloseable {
         graphics.blit(place, x + column, y + row, column, row, width, MachineSheets.HEIGHT - row, MachineSheets.WIDTH,
                 MachineSheets.HEIGHT);
         RenderSystem.disableBlend();
+    }
+
+    /**
+     * Draws what lies in front of the items in the press.
+     *
+     * @param graphics graphics to draw with
+     * @param x left edge of the picture
+     * @param y top edge of the picture
+     */
+    void front(GuiGraphics graphics, int x, int y) {
+        RenderSystem.enableBlend();
+        graphics.blit(frontPlace, x, y, 0, 0, MachineSheets.WIDTH, MachineSheets.HEIGHT, MachineSheets.WIDTH,
+                MachineSheets.HEIGHT);
+        RenderSystem.disableBlend();
+    }
+
+    /**
+     * Gives the number of the picture for a point in the run.
+     *
+     * @param progress share of the run that is done, 0 to 1
+     * @return number from 0 to 149
+     */
+    static int frame(float progress) {
+        return Mth.clamp((int) (progress * FRAMES), 0, FRAMES - 1);
     }
 
     /**
@@ -150,7 +182,7 @@ public final class MachinePicture implements AutoCloseable {
         boolean twice = (machine.equals("crucible") || machine.equals(FORGE)) && run.byproduct() != Items.AIR;
         String sheet = twice ? machine + "_byproduct" : machine;
         MachineRun still = run.at(0, 0);
-        return new Shown(sheet, Mth.clamp((int) (progress * FRAMES), 0, FRAMES - 1), still,
+        return new Shown(sheet, frame(progress), still,
                 press && run.state() == MachineRun.State.RUNNING ? clock() : 0);
     }
 
@@ -172,12 +204,28 @@ public final class MachinePicture implements AutoCloseable {
      */
     private void paint(Shown look) {
         compose(look);
-        NativeImage image = texture.getPixels();
         for (int i = 0; i < pixels.length; i++) {
-            image.setPixelRGBA(i % MachineSheets.WIDTH, i / MachineSheets.WIDTH,
-                    FastColor.ABGR32.fromArgb32(FastColor.ARGB32.opaque(pixels[i])));
+            pixels[i] = FastColor.ARGB32.opaque(pixels[i]);
         }
-        texture.upload();
+        upload(texture, pixels);
+        if (front != null) {
+            upload(frontTexture, front);
+        }
+    }
+
+    /**
+     * Hands pixels to the graphics card.
+     *
+     * @param target texture they go to
+     * @param colors colours as 0xAARRGGBB, row by row
+     */
+    private static void upload(DynamicTexture target, int[] colors) {
+        NativeImage image = target.getPixels();
+        for (int i = 0; i < colors.length; i++) {
+            image.setPixelRGBA(i % MachineSheets.WIDTH, i / MachineSheets.WIDTH,
+                    FastColor.ABGR32.fromArgb32(colors[i]));
+        }
+        target.upload();
     }
 
     /**
@@ -197,8 +245,8 @@ public final class MachinePicture implements AutoCloseable {
             float pulse = 0.9F + 0.1F * Mth.sin(look.clock() * Mth.PI / 20);
             melt(look.sheet() + "_melt", look.frame(), new MeltColor(MachineRenderer.mix(0, color.melt(), pulse),
                     MachineRenderer.mix(0, color.glow(), pulse)));
-            PressCore.paint(pixels, look.frame() / (float) FRAMES, run.crystals() >= HEAP, run.seed(), color,
-                    look.clock());
+            PressCore.paint(pixels, front, look.frame() / (float) FRAMES, PressCore.many(run),
+                    run.seed() != Items.AIR, color, look.clock());
             return;
         }
         melt(look.sheet() + "_melt", look.frame(), color);
@@ -296,6 +344,9 @@ public final class MachinePicture implements AutoCloseable {
         if (texture != null) {
             Minecraft.getInstance().getTextureManager().release(place);
             texture = null;
+            if (front != null) {
+                Minecraft.getInstance().getTextureManager().release(frontPlace);
+            }
         }
     }
 }
