@@ -42,11 +42,13 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
     private static final RenderType GLOW = RenderType.eyes(
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "textures/entity/machine_glow.png"));
     private static final int VIEW_DISTANCE = 48;
+    private static final int DAY = 24_000;
     private static final float GLOW_LIFT = 0.6F;
     private static final double MARGIN = 0.6;
 
     protected PoseStack pose;
     protected int light;
+    protected float seconds;
     private MultiBufferSource buffers;
     private Direction facing;
 
@@ -79,12 +81,14 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
         buffers = source;
         light = packedLight;
         facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+        long gameTime = machine.getLevel().getGameTime();
+        seconds = (gameTime % DAY + partialTick) / 20;
         stack.pushPose();
         stack.translate(0.5F, 0, 0.5F);
         stack.mulPose(Axis.YP.rotationDegrees(180 - facing.toYRot()));
         stack.translate(-0.5F, 0, -0.5F);
         stack.scale(1 / 16F, 1 / 16F, 1 / 16F);
-        draw(run, time(machine.clock().progress(machine.getLevel().getGameTime(), partialTick), run.total()),
+        draw(run, time(machine.clock().progress(gameTime, partialTick), run.total()),
                 state.getValue(BlockStateProperties.LIT));
         stack.popPose();
     }
@@ -179,6 +183,15 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
     private VertexConsumer on(ResourceLocation texture, RenderType type) {
         return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture)
                 .wrap(buffers.getBuffer(type));
+    }
+
+    /**
+     * Starts drawing triangles of coloured light that are added to the picture.
+     *
+     * @return target for corners with a place and a colour
+     */
+    protected VertexConsumer rays() {
+        return buffers.getBuffer(RenderType.dragonRays());
     }
 
     /**

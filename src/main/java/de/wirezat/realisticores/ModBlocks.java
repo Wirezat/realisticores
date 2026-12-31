@@ -632,7 +632,7 @@ public final class ModBlocks {
                     .instabreak().noCollission().noOcclusion().pushReaction(PushReaction.DESTROY));
 
     public static final DeferredBlock<CrystalPressBlock> CRYSTAL_PRESS = withItem("crystal_press",
-            CrystalPressBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE)
+            CrystalPressBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BLAST_FURNACE).noOcclusion()
                     .lightLevel(state -> state.getValue(CrystalPressBlock.LIT) ? 13 : 0));
     public static final DeferredBlock<SmelterBlock> CRUCIBLE = smelter("crucible", Station.CRUCIBLE);
     public static final DeferredBlock<SmelterBlock> SHAFT_FURNACE = smelter("shaft_furnace", Station.SHAFT_FURNACE);

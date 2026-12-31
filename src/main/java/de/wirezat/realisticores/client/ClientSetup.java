@@ -6,6 +6,7 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.client.book.BookClient;
 import de.wirezat.realisticores.client.book.BookContent;
 import de.wirezat.realisticores.client.machine.CrucibleRenderer;
+import de.wirezat.realisticores.client.machine.CrystalPressRenderer;
 import de.wirezat.realisticores.client.machine.ShaftFurnaceRenderer;
 import de.wirezat.realisticores.client.machine.SmelterRenderer;
 import de.wirezat.realisticores.indicator.PanTooltip;
@@ -51,6 +52,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModSmelter.SMELTER_BLOCK_ENTITY.get(), context -> new SmelterRenderer());
+        event.registerBlockEntityRenderer(ModPress.PRESS_BLOCK_ENTITY.get(), context -> new CrystalPressRenderer());
     }
 
     /**
