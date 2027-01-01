@@ -1,9 +1,13 @@
 package de.wirezat.realisticores.client.machine;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import de.wirezat.realisticores.machine.MachineRun;
+import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
+import org.joml.Matrix4f;
 
 /** The slot of the nether star in the window of the phlegethon forge, with the grate that holds the star. */
 public final class StarCage {
@@ -18,35 +22,171 @@ public final class StarCage {
     private static final int HOT_FRAME = 0xFFC0301A;
     private static final int BARS = 0xFF7A1218;
     private static final int HOT_BARS = 0xFFE8431C;
+    private static final float SIZE = 0.85F;
+    private static final float MIDDLE = 8.5F;
+    private static final int SHADE = 0x142C4C;
+    private static final int LIGHT_SHADE = 0x1C3F66;
+    private static final int ABOVE = 38;
+    private static final int SURFACE = 9;
+    private static final int BELOW = 15;
+    private static final int LEFT = 5;
+    private static final int WIDTH = 60;
 
     private StarCage() {
     }
 
     /**
-     * Draws the star behind its bars, or a pale star in the empty slot.
+     * Draws the star behind its bars or on its way through the forge, or a pale star in the empty slot.
      *
      * @param graphics graphics to draw with
      * @param left left edge of the window
      * @param top top edge of the window
      * @param run what the forge does
-     * @param time point in the run, 0 to 1
+     * @param star how the moving star looks, empty if it hangs still
      * @param lit whether fuel burns
      */
-    static void draw(GuiGraphics graphics, int left, int top, MachineRun run, float time, boolean lit) {
+    static void draw(GuiGraphics graphics, int left, int top, MachineRun run, Optional<StarPose> star, boolean lit) {
         int x = left + X;
         int y = top + Y;
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, HEIGHT);
-        RenderSystem.enableBlend();
-        graphics.setColor(1, 1, 1, run.star() ? 1 : HINT);
-        graphics.blit(STAR, x, y, 0, 0, ICON, ICON, ICON, ICON);
-        graphics.setColor(1, 1, 1, 1);
-        RenderSystem.disableBlend();
+        if (star.isPresent()) {
+            star.get().lit = lit ? 1 : 0;
+            living(graphics, x, y, star.get());
+        } else {
+            RenderSystem.enableBlend();
+            graphics.setColor(1, 1, 1, run.star() ? 1 : HINT);
+            graphics.blit(STAR, x, y, 0, 0, ICON, ICON, ICON, ICON);
+            graphics.setColor(1, 1, 1, 1);
+            RenderSystem.disableBlend();
+        }
         if (run.star()) {
-            bars(graphics, x, y, lit ? HOT_FRAME : FRAME, -1, ICON);
-            bars(graphics, x, y, lit ? HOT_BARS : BARS, 4, 11);
+            int moved = x + star.map(pose -> Math.round(pose.bars * 0.45F)).orElse(0);
+            bars(graphics, moved, y, lit ? HOT_FRAME : FRAME, -1, ICON);
+            bars(graphics, moved, y, lit ? HOT_BARS : BARS, 4, 11);
         }
         graphics.pose().popPose();
+    }
+
+    /**
+     * Draws the moving star and everything that flies around it.
+     *
+     * @param graphics graphics to draw with
+     * @param x left edge of the slot
+     * @param y top edge of the slot
+     * @param star how the star looks
+     */
+    private static void living(GuiGraphics graphics, int x, int y, StarPose star) {
+        if (star.spray != null) {
+            for (StarPose.Bit drop : star.spray.drops()) {
+                dot(graphics, x + star.spray.window() + 8 + drop.x() * 3.4F,
+                        y - 4 + drop.y() * 0.9F - drop.height() * 3, StarBody.drop(star, drop.color()));
+            }
+        }
+        if (star.win != null) {
+            outside(graphics, x, y, star);
+            return;
+        }
+        if (!star.hidden) {
+            graphics.enableScissor(x - 1, y - 1, x - 1 + LENGTH, y - 1 + LENGTH);
+            if (star.lit > 0) {
+                shade(graphics, x, y, star);
+            }
+            body(graphics, x + star.slot[0], y + star.slot[1], star, SIZE, 1);
+            graphics.disableScissor();
+        }
+        for (StarPose.Bit bit : star.bits) {
+            dot(graphics, x + 8 + bit.x() + star.slot[0], y + 8 + bit.y() + star.slot[1], bit.color());
+        }
+    }
+
+    /**
+     * Draws the star on the river, half see-through below the surface, or in the pan, cut off at its bottom.
+     *
+     * @param graphics graphics to draw with
+     * @param x left edge of the slot
+     * @param y top edge of the slot
+     * @param star how the star looks
+     */
+    private static void outside(GuiGraphics graphics, int x, int y, StarPose star) {
+        float placeX = x + star.win[0];
+        float placeY = y + star.win[1];
+        float floor = star.win[3];
+        int surface = floor > 0 ? y - Y + (int) floor : y - SURFACE;
+        graphics.enableScissor(x - LEFT, y - ABOVE, x - LEFT + WIDTH, surface);
+        body(graphics, placeX, placeY, star, star.win[2], 1);
+        graphics.disableScissor();
+        if (floor == 0) {
+            graphics.enableScissor(x - LEFT, surface, x - LEFT + WIDTH, y + BELOW);
+            body(graphics, placeX, placeY, star, star.win[2], 0.5F);
+            graphics.disableScissor();
+        }
+        for (StarPose.Bit bit : star.bits) {
+            dot(graphics, placeX + 8 + bit.x(), placeY + 4 + bit.y() - bit.height() * 3, bit.color());
+        }
+    }
+
+    /**
+     * Draws the star itself.
+     *
+     * @param graphics graphics to draw with
+     * @param x left edge of its texture
+     * @param y top edge of its texture
+     * @param star how the star looks
+     * @param size size compared to the texture
+     * @param alpha how solid it is, 0 to 1
+     */
+    private static void body(GuiGraphics graphics, float x, float y, StarPose star, float size, float alpha) {
+        float scale = (1 - 0.4F * star.deep) * star.size * size;
+        int solid = Math.round(255 * alpha * (1 - star.deep)) << 24;
+        int eyes = Math.round(255 * alpha * (1 - star.deep * star.deep * star.deep)) << 24;
+        Matrix4f place = graphics.pose().last().pose();
+        graphics.drawManaged(() -> {
+            VertexConsumer target = graphics.bufferSource().getBuffer(RenderType.gui());
+            StarBody.draw(star, (piece, right, down, argb, layer) -> {
+                int color = argb & 0xFFFFFF | (layer == StarBody.Layer.EYES ? eyes : solid);
+                for (int corner = 0; corner < 4; corner++) {
+                    target.addVertex(place, x + MIDDLE + right[corner] * scale, y + MIDDLE + down[corner] * scale, 0)
+                            .setColor(color);
+                }
+            });
+        });
+    }
+
+    /**
+     * Darkens the fire behind the star.
+     *
+     * @param graphics graphics to draw with
+     * @param x left edge of the slot
+     * @param y top edge of the slot
+     * @param star how the star looks
+     */
+    private static void shade(GuiGraphics graphics, int x, int y, StarPose star) {
+        graphics.drawManaged(() -> {
+            for (int row = -1; row < LENGTH - 1; row++) {
+                for (int column = -1; column < LENGTH - 1; column++) {
+                    float dark = StarBody.shadow(Math.hypot(column - 8 - star.x * 0.5 - star.slot[0],
+                            row - 8 - star.y * 0.5 - star.slot[1]));
+                    int alpha = Math.round(Math.round(dark * 5) / 5F * 0.8F * 255);
+                    int color = (column * 3 + row * 5) % 7 < 2 ? LIGHT_SHADE : SHADE;
+                    graphics.fill(x + column, y + row, x + column + 1, y + row + 1, alpha << 24 | color);
+                }
+            }
+        });
+    }
+
+    /**
+     * Draws one pixel.
+     *
+     * @param graphics graphics to draw with
+     * @param x column in the window
+     * @param y row in the window
+     * @param color colour as 0xRRGGBB
+     */
+    private static void dot(GuiGraphics graphics, float x, float y, int color) {
+        int column = Math.round(x);
+        int row = Math.round(y);
+        graphics.fill(column, row, column + 1, row + 1, 0xFF000000 | color);
     }
 
     /**

@@ -1,10 +1,13 @@
 package de.wirezat.realisticores.client.machine;
 
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineMenu;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.machine.MeltColor;
 import java.util.Locale;
+import java.util.Optional;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -96,10 +99,26 @@ public abstract class MachineWindow<T extends AbstractContainerMenu & MachineMen
      */
     public static void draw(GuiGraphics graphics, int left, int top, MachinePicture picture, MachineRun run,
             int flame) {
+        draw(graphics, left, top, picture, run, flame, Optional.empty());
+    }
+
+    /**
+     * Draws the picture, the progress bar and the flame of the fuel into an empty window.
+     *
+     * @param graphics graphics to draw with
+     * @param left left edge of the window
+     * @param top top edge of the window
+     * @param picture picture of the machine
+     * @param run what the machine does, with the progress to show
+     * @param flame height of the flame in pixels, 0 without fire
+     * @param star how the captive nether star looks, empty if it hangs still or there is none
+     */
+    static void draw(GuiGraphics graphics, int left, int top, MachinePicture picture, MachineRun run, int flame,
+            Optional<StarPose> star) {
         float time = picture.share(run.progress(), run.total());
         picture.draw(graphics, left + PICTURE_X, top + PICTURE_Y, run, time, flame > 0);
         if (picture.machine().equals(MachinePicture.FORGE)) {
-            StarCage.draw(graphics, left, top, run, time, flame > 0);
+            StarCage.draw(graphics, left, top, run, star, flame > 0);
             if (run.state() != MachineRun.State.IDLE) {
                 float brightness = MachinePicture.brightness(run);
                 graphics.setColor(brightness, brightness, brightness, 1);
@@ -163,7 +182,21 @@ public abstract class MachineWindow<T extends AbstractContainerMenu & MachineMen
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.blit(sheet(picture.machine()), leftPos, topPos, 0, 0, imageWidth, imageHeight);
-        draw(graphics, leftPos, topPos, picture, run(), menu.litProgress(FLAME_SIZE));
+        draw(graphics, leftPos, topPos, picture, run(), menu.litProgress(FLAME_SIZE), star());
+    }
+
+    /**
+     * Gives how the captive nether star looks, the same as in the block.
+     *
+     * @return the pose, empty if the star hangs still or there is none
+     */
+    private Optional<StarPose> star() {
+        MachineBlockEntity machine = menu.machine();
+        MachineRun run = machine.clock().run();
+        long gameTime = machine.getLevel().getGameTime();
+        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
+        float share = run.total() == 0 ? 0 : machine.clock().progress(gameTime, partialTick) / run.total();
+        return Stars.of(machine, gameTime).map(mind -> mind.pose(run, share, partialTick));
     }
 
     @Override
