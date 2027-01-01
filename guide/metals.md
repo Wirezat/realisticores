@@ -14,7 +14,7 @@ No metal ore of this mod turns into an ingot in a vanilla furnace. Ores give nug
 | Crucible | 7 bricks, 1 furnace | copper, tin, precious metals, alloys |
 | Shaft furnace | 5 bronze ingots, 3 bricks, 1 leather | iron, lead, nickel; more copper and tin than the crucible |
 | Phlegethon forge | 2 nether bricks, 2 red nether bricks, 4 blaze powder, 1 shaft furnace, 1 lava bucket | every metal, one ingot per ore |
-| Blast furnace | vanilla | tungsten, titanium, aluminium, platinum and more |
+| Blast furnace | vanilla | titanomagnetite, magnetitite, runite; graphite from coal blocks |
 | Bronze anvil | 3 bronze blocks, 4 bronze ingots | forging; wears down in stages like the vanilla anvil |
 
 To forge, put iron bloom or raw meteoric iron alone into the left slot of any anvil.
@@ -24,6 +24,8 @@ The shaft furnace leaves slag. Right-click a water cauldron with it to quench it
 ## Phlegethon forge
 
 The last furnace. Four ores give four ingots, raw or roasted, without sand or coal. It only burns blaze rods; one lasts for 12 runs.
+
+Aluminium, titanium, tungsten, molybdenum, chromium, zirconium, lithium, uranium, osmium, iridium, cerium and thorium come only from this forge.
 
 A nether star goes into its own slot and stays there. No recipe uses it up, and you get it back when you break the forge. Truesilver, adamantite, orichalcum and unobtainium only melt with the star.
 
