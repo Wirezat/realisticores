@@ -11,8 +11,6 @@ import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ColorParticleOption;
@@ -133,7 +131,7 @@ public final class MachineEffects {
     }
 
     /**
-     * Moves the star and shows sparks and drops over the river of fire.
+     * Moves the star, lets the charged grate crackle and shows sparks and drops over the river of fire.
      *
      * @param machine the phlegethon forge
      */
@@ -146,6 +144,11 @@ public final class MachineEffects {
                 .distanceTo(machine.getBlockPos().getCenter());
         Stars.tick(machine, GlobalPos.of(level.dimension(), machine.getBlockPos()), level.getGameTime(), distance,
                 ClientConfig.STAR_ANIMATION.get());
+        boolean shocked = Stars.of(machine, level.getGameTime())
+                .filter(mind -> mind.scene().mood() == StarScene.Mood.SHOCK).isPresent();
+        if (run.powered() && !shocked && chance(random, 0.6F)) {
+            StarVoice.crackle(machine);
+        }
         if (machine.getBlockState().getValue(BlockStateProperties.LIT)) {
             float time = running ? machine.clock().progress(machine.getLevel().getGameTime(), 0) / run.total() : 0;
             boolean boils = time > 0.19F && time < 0.6F;
@@ -243,7 +246,7 @@ public final class MachineEffects {
      * @param lasts tells whether it goes on
      */
     private static void fading(MachineBlockEntity machine, SoundEvent sound, float volume, BooleanSupplier lasts) {
-        Minecraft.getInstance().getSoundManager().play(new Hum(machine, sound, volume, lasts));
+        Minecraft.getInstance().getSoundManager().play(new Hum(machine, sound, volume, 1, lasts));
     }
 
     /**
@@ -348,41 +351,5 @@ public final class MachineEffects {
         machine.getLevel().addParticle(particle,
                 pos.getX() + 0.5 + Mth.nextDouble(random, -spread, spread) * PIXEL, pos.getY() + height * PIXEL,
                 pos.getZ() + 0.5 + Mth.nextDouble(random, -spread, spread) * PIXEL, xSpeed, ySpeed, zSpeed);
-    }
-
-    /** Long sound of a machine that fades out when its reason ends. */
-    private static final class Hum extends AbstractTickableSoundInstance {
-        private static final int FADE_TICKS = 6;
-
-        private final float loudest;
-        private final BooleanSupplier lasts;
-
-        /**
-         * Creates the sound.
-         *
-         * @param machine the machine
-         * @param sound the sound
-         * @param volume its volume, 0 to 1
-         * @param lasts tells whether it goes on
-         */
-        private Hum(MachineBlockEntity machine, SoundEvent sound, float volume, BooleanSupplier lasts) {
-            super(sound, SoundSource.BLOCKS, SoundInstance.createUnseededRandom());
-            this.loudest = volume;
-            this.lasts = lasts;
-            this.volume = volume;
-            x = machine.getBlockPos().getX() + 0.5;
-            y = machine.getBlockPos().getY() + 0.5;
-            z = machine.getBlockPos().getZ() + 0.5;
-        }
-
-        @Override
-        public void tick() {
-            if (volume < loudest || !lasts.getAsBoolean()) {
-                volume -= loudest / FADE_TICKS;
-            }
-            if (volume <= 0) {
-                stop();
-            }
-        }
     }
 }

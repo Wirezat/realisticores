@@ -3,6 +3,7 @@ package de.wirezat.realisticores.client.machine;
 import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
@@ -11,6 +12,8 @@ import net.minecraft.core.GlobalPos;
 /** The captive nether stars near the player. */
 final class Stars {
     private static final int FRESH_TICKS = 2;
+    private static final List<StarScene.Cue> WIRED_TOIL_CUES =
+            StarGrateScenes.join(StarGrateScenes.TOIL_CUES, StarGrateScenes.TOIL_SHOCK_CUES);
     private static final Map<MachineBlockEntity, Alive> ALIVE = new WeakHashMap<>();
     private static final Map<GlobalPos, Visit> VISITS = new HashMap<>();
 
@@ -47,6 +50,27 @@ final class Stars {
         StarMind mind = alive == null ? new StarMind(Math::random) : alive.mind();
         mind.tick(run, run.total() == 0 ? 0 : machine.clock().progress(gameTime, 0) / run.total(), welcome);
         ALIVE.put(machine, new Alive(mind, gameTime));
+        speak(machine, mind, run.powered());
+    }
+
+    /**
+     * Plays what the star lets one hear in this tick.
+     *
+     * @param machine the phlegethon forge
+     * @param mind what the star does
+     * @param powered whether the grate is charged
+     */
+    private static void speak(MachineBlockEntity machine, StarMind mind, boolean powered) {
+        StarScene.Mood mood = mind.scene().mood();
+        List<StarScene.Cue> cues = mind.cues();
+        if (mood == StarScene.Mood.TOIL) {
+            cues = (powered ? WIRED_TOIL_CUES : StarGrateScenes.TOIL_CUES).stream()
+                    .filter(cue -> machine.clock().passed(cue.at())).toList();
+        }
+        for (StarScene.Cue cue : cues) {
+            StarVoice.play(machine, cue, () -> mind.scene().mood() == mood
+                    && of(machine, machine.getLevel().getGameTime()).isPresent());
+        }
     }
 
     /**

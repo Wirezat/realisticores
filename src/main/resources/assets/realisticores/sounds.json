@@ -7,5 +7,135 @@
         "type": "event"
       }
     ]
+  },
+  "star_scream": {
+    "subtitle": "subtitles.realisticores.star_scream",
+    "sounds": [
+      "minecraft:mob/ghast/scream1",
+      "minecraft:mob/ghast/scream2",
+      "minecraft:mob/ghast/scream3",
+      "minecraft:mob/ghast/scream4",
+      "minecraft:mob/ghast/scream5"
+    ]
+  },
+  "star_hurt": {
+    "subtitle": "subtitles.realisticores.star_hurt",
+    "sounds": [
+      "minecraft:mob/ghast/affectionate_scream"
+    ]
+  },
+  "star_rage": {
+    "subtitle": "subtitles.realisticores.star_rage",
+    "sounds": [
+      "minecraft:mob/ghast/charge"
+    ]
+  },
+  "star_mope": {
+    "subtitle": "subtitles.realisticores.star_mope",
+    "sounds": [
+      "minecraft:mob/ghast/moan1",
+      "minecraft:mob/ghast/moan2",
+      "minecraft:mob/ghast/moan3",
+      "minecraft:mob/ghast/moan4",
+      "minecraft:mob/ghast/moan5",
+      "minecraft:mob/ghast/moan6",
+      "minecraft:mob/ghast/moan7"
+    ]
+  },
+  "star_happy": {
+    "subtitle": "subtitles.realisticores.star_happy",
+    "sounds": [
+      "minecraft:mob/ghast/moan1",
+      "minecraft:mob/ghast/moan2",
+      "minecraft:mob/ghast/moan3",
+      "minecraft:mob/ghast/moan4",
+      "minecraft:mob/ghast/moan5",
+      "minecraft:mob/ghast/moan6",
+      "minecraft:mob/ghast/moan7"
+    ]
+  },
+  "star_snore": {
+    "subtitle": "subtitles.realisticores.star_snore",
+    "sounds": [
+      "minecraft:mob/fox/sleep1",
+      "minecraft:mob/fox/sleep2",
+      "minecraft:mob/fox/sleep3",
+      "minecraft:mob/fox/sleep4",
+      "minecraft:mob/fox/sleep5"
+    ]
+  },
+  "star_sniff": {
+    "subtitle": "subtitles.realisticores.star_sniff",
+    "sounds": [
+      "minecraft:mob/fox/sniff1",
+      "minecraft:mob/fox/sniff2",
+      "minecraft:mob/fox/sniff3",
+      "minecraft:mob/fox/sniff4"
+    ]
+  },
+  "star_cough": {
+    "subtitle": "subtitles.realisticores.star_cough",
+    "sounds": [
+      "minecraft:mob/fox/spit1",
+      "minecraft:mob/fox/spit2",
+      "minecraft:mob/fox/spit3"
+    ]
+  },
+  "star_shake": {
+    "subtitle": "subtitles.realisticores.star_shake",
+    "sounds": [
+      "minecraft:mob/wolf/shake"
+    ]
+  },
+  "star_splash": {
+    "subtitle": "subtitles.realisticores.star_splash",
+    "sounds": [
+      "minecraft:mob/dolphin/splash1",
+      "minecraft:mob/dolphin/splash2",
+      "minecraft:mob/dolphin/splash3"
+    ]
+  },
+  "star_bubble": {
+    "subtitle": "subtitles.realisticores.star_bubble",
+    "sounds": [
+      "minecraft:block/bubble_column/bubble1",
+      "minecraft:block/bubble_column/bubble2",
+      "minecraft:block/bubble_column/bubble3"
+    ]
+  },
+  "star_clank": {
+    "subtitle": "subtitles.realisticores.star_clank",
+    "sounds": [
+      "minecraft:block/chain/step1",
+      "minecraft:block/chain/step2",
+      "minecraft:block/chain/step3",
+      "minecraft:block/chain/step4",
+      "minecraft:block/chain/step5",
+      "minecraft:block/chain/step6"
+    ]
+  },
+  "star_ram": {
+    "subtitle": "subtitles.realisticores.star_ram",
+    "sounds": [
+      "minecraft:random/anvil_land"
+    ]
+  },
+  "star_zap": {
+    "subtitle": "subtitles.realisticores.star_zap",
+    "sounds": [
+      "minecraft:enchant/thorns/hit1",
+      "minecraft:enchant/thorns/hit2",
+      "minecraft:enchant/thorns/hit3",
+      "minecraft:enchant/thorns/hit4"
+    ]
+  },
+  "grate_crackle": {
+    "subtitle": "subtitles.realisticores.grate_crackle",
+    "sounds": [
+      "minecraft:enchant/thorns/hit1",
+      "minecraft:enchant/thorns/hit2",
+      "minecraft:enchant/thorns/hit3",
+      "minecraft:enchant/thorns/hit4"
+    ]
   }
 }
