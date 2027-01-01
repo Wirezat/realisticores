@@ -9,7 +9,10 @@ import static de.wirezat.realisticores.client.machine.StarMotion.rand;
 import de.wirezat.realisticores.client.machine.StarScene.Cue;
 import de.wirezat.realisticores.client.machine.StarScene.Mood;
 import de.wirezat.realisticores.machine.MachineRun;
+import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.DoubleSupplier;
 import net.minecraft.util.Mth;
@@ -21,6 +24,7 @@ final class StarMind {
     private static final float SHORTEST_WAIT = 20;
     private static final float LONGEST_WAIT = 120;
     private static final float LARGEST_CHANCE = 0.0043F;
+    private static final float CLEAN = 0.05F;
     private static final float SHOCK_FROM = 0.165F;
     private static final float SHOCK_TO = 0.26F;
     private static final Set<Mood> WIRED = Set.of(Mood.SHOCK, Mood.SAFE, Mood.FLEE);
@@ -46,7 +50,8 @@ final class StarMind {
     private boolean hurt;
     private boolean awaitsSafety;
     private boolean awaitsJoy;
-    private boolean washes;
+    private final Map<StarVoice.Role, Integer> spoken = new EnumMap<>(StarVoice.Role.class);
+    private float washed;
     private float soot;
 
     /**
@@ -80,6 +85,7 @@ final class StarMind {
         elapsed = 0;
         heard = -1;
         moved = false;
+        spoken.clear();
     }
 
     /**
@@ -98,6 +104,24 @@ final class StarMind {
      */
     List<Cue> cues() {
         return cues;
+    }
+
+    /**
+     * Leaves out sounds that follow too soon on the same one in this scene.
+     *
+     * @param due the sounds of this tick
+     * @return the sounds to play
+     */
+    List<Cue> spaced(List<Cue> due) {
+        List<Cue> kept = new ArrayList<>();
+        for (Cue cue : due) {
+            Integer last = spoken.get(cue.role());
+            if (last == null || elapsed - last >= cue.role().gap()) {
+                spoken.put(cue.role(), elapsed);
+                kept.add(cue);
+            }
+        }
+        return kept;
     }
 
     /**
@@ -141,7 +165,7 @@ final class StarMind {
         if (scene.mood() == Mood.FLEE) {
             if (over()) {
                 begin(TOIL);
-                washes = true;
+                washed = 1;
             }
         } else if (scene != TOIL) {
             StarPose seen = scene.at(elapsed / TICKS);
@@ -150,7 +174,7 @@ final class StarMind {
                 begin(StarRiverScenes.flee(seen, Math.min(StarRiverScenes.leap(seen), Math.max(left, 1 / TICKS))));
             } else {
                 begin(TOIL);
-                washes = false;
+                washed = seen.soot > CLEAN ? seen.soot : 0;
             }
         }
         if (scene == TOIL) {
@@ -175,9 +199,9 @@ final class StarMind {
             }
         }
         StarPose pose = scene.at(elapsed / TICKS);
-        boolean free = pose.win == null && !pose.hidden && pose.deep <= 0;
+        boolean free = pose.win == null && !pose.hidden && pose.deep <= 0 && pose.soot <= CLEAN;
         if (scene == TOIL) {
-            begin(soot > 0.05F ? StarRiverScenes.clean(random) : StarGrateScenes.stand(random));
+            begin(soot > CLEAN ? StarRiverScenes.clean(random) : StarGrateScenes.stand(random));
         } else if (scene.mood() == Mood.FLEE) {
             if (over()) {
                 begin(StarRiverScenes.clean(random));
@@ -298,7 +322,7 @@ final class StarMind {
     }
 
     /**
-     * Shows the star while the forge runs, at first still shaking off the soot of its flight.
+     * Shows the star while the forge runs, at first still shaking off its soot.
      *
      * @param share point in the run, 0 to 1
      * @param partialTick part of the current tick, 0 to 1
@@ -308,8 +332,8 @@ final class StarMind {
         float seconds = seconds(partialTick);
         StarPose pose = StarGrateScenes.toil(share, seconds);
         double wash = (elapsed + partialTick) / TICKS;
-        if (washes && wash < 1) {
-            pose.soot = Math.max(pose.soot, (float) keys(wash, 0.1, 1, 0.9, 0));
+        if (washed > 0 && wash < 1) {
+            pose.soot = Math.max(pose.soot, (float) keys(wash, 0.1, washed, 0.9, 0));
             pose.rot += (float) (Math.sin(seconds * 36) * 24 * keys(wash, 0, 0, 0.15, 1, 0.7, 1, 0.9, 0));
             pose.bits(fling(wash, 0.1, 0.8));
         }

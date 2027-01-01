@@ -59,6 +59,15 @@ final class StarVoice {
         }
 
         /**
+         * Gives how soon the sound may come again while the forge runs.
+         *
+         * @return shortest time in ticks
+         */
+        int gap() {
+            return voice ? 10 : 3;
+        }
+
+        /**
          * Gives the sound.
          *
          * @return its name in {@code sounds.json}

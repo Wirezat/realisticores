@@ -12,6 +12,7 @@ import net.minecraft.core.GlobalPos;
 /** The captive nether stars near the player. */
 final class Stars {
     private static final int FRESH_TICKS = 2;
+    private static final int FORGOTTEN_TICKS = 20;
     private static final List<StarScene.Cue> WIRED_TOIL_CUES =
             StarGrateScenes.join(StarGrateScenes.TOIL_CUES, StarGrateScenes.TOIL_SHOCK_CUES);
     private static final Map<MachineBlockEntity, Alive> ALIVE = new WeakHashMap<>();
@@ -47,7 +48,8 @@ final class Stars {
             return;
         }
         Alive alive = ALIVE.get(machine);
-        StarMind mind = alive == null ? new StarMind(Math::random) : alive.mind();
+        StarMind mind = alive == null || gameTime - alive.gameTime() > FORGOTTEN_TICKS
+                ? new StarMind(Math::random) : alive.mind();
         mind.tick(run, run.total() == 0 ? 0 : machine.clock().progress(gameTime, 0) / run.total(), welcome);
         ALIVE.put(machine, new Alive(mind, gameTime));
         speak(machine, mind, run.powered());
@@ -64,8 +66,8 @@ final class Stars {
         StarScene.Mood mood = mind.scene().mood();
         List<StarScene.Cue> cues = mind.cues();
         if (mood == StarScene.Mood.TOIL) {
-            cues = (powered ? WIRED_TOIL_CUES : StarGrateScenes.TOIL_CUES).stream()
-                    .filter(cue -> machine.clock().passed(cue.at())).toList();
+            cues = mind.spaced((powered ? WIRED_TOIL_CUES : StarGrateScenes.TOIL_CUES).stream()
+                    .filter(cue -> machine.clock().passed(cue.at())).toList());
         }
         for (StarScene.Cue cue : cues) {
             StarVoice.play(machine, cue, () -> mind.scene().mood() == mood
@@ -96,9 +98,12 @@ final class Stars {
     static final class Visit {
         private static final int ABSENCE = 6000;
         private static final double CLOSE = 5;
+        private static final int LOADING = 100;
 
         private long last = -ABSENCE;
+        private long since;
         private boolean open;
+        private boolean starBefore;
 
         /**
          * Takes note that the player is near.
@@ -110,8 +115,15 @@ final class Stars {
          * @return true in the one tick in which the star sees the player again
          */
         boolean welcome(long gameTime, double distance, boolean star, boolean running) {
-            open |= gameTime - last >= ABSENCE;
+            if (gameTime - last >= ABSENCE) {
+                open = true;
+                since = gameTime;
+            }
             last = gameTime;
+            if (star && !starBefore && gameTime - since > LOADING) {
+                open = false;
+            }
+            starBefore = star;
             if (!open || distance > CLOSE) {
                 return false;
             }

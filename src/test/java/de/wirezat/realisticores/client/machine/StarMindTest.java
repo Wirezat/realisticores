@@ -122,4 +122,79 @@ class StarMindTest {
         assertFalse(visit.welcome(6_000, 3, true, false));
         assertTrue(visit.welcome(12_001, 3, true, false));
     }
+
+    @Test
+    void sootIsShakenOffWhenTheForgeStarts() {
+        StarMind mind = new StarMind(HALF);
+        mind.begin(StarGrateScenes.shock(HALF));
+        for (int tick = 0; tick < 100; tick++) {
+            mind.tick(run(State.IDLE, 0, false), 0, false);
+        }
+        MachineRun running = run(State.RUNNING, 200, false);
+        mind.tick(running, 0, false);
+        assertTrue(mind.pose(running, 0, 0).soot > 0.5F);
+        for (int tick = 1; tick <= 20; tick++) {
+            mind.tick(running, tick / 200F, false);
+        }
+        assertEquals(0, mind.pose(running, 0.1F, 0).soot, 0.01F);
+    }
+
+    @Test
+    void shakesOffSootBeforeHeTestsTheGrate() {
+        StarMind mind = new StarMind(HALF);
+        mind.begin(StarGrateScenes.rage(HALF));
+        MachineRun powered = run(State.IDLE, 0, true);
+        while (mind.scene().mood() != Mood.SHOCK) {
+            mind.tick(powered, 0, false);
+        }
+        mind.begin(StarGrateScenes.disgust(HALF));
+        for (int tick = 0; tick < 30; tick++) {
+            mind.tick(powered, 0, false);
+        }
+        MachineRun idle = run(State.IDLE, 0, false);
+        float soot = 1;
+        while (mind.scene().mood() == Mood.DISGUST) {
+            soot = mind.pose(idle, 0, 0).soot;
+            mind.tick(idle, 0, false);
+        }
+        assertEquals(Mood.SAFE, mind.scene().mood());
+        assertEquals(0, soot, 0.1F);
+    }
+
+    @Test
+    void soundsOfAShortRunDoNotPileUp() {
+        assertEquals(1, screams(40));
+        assertEquals(4, screams(200));
+    }
+
+    private static int screams(int total) {
+        StarMind mind = new StarMind(HALF);
+        int screams = 0;
+        for (int tick = 0; tick < total; tick++) {
+            mind.tick(run(State.RUNNING, total, false), (float) tick / total, false);
+            float from = (tick - 1F) / total;
+            float to = (float) tick / total;
+            screams += (int) mind.spaced(StarGrateScenes.TOIL_CUES.stream()
+                    .filter(cue -> cue.at() > from && cue.at() <= to).toList()).stream()
+                    .filter(cue -> cue.role() == StarVoice.Role.SCREAM).count();
+        }
+        return screams;
+    }
+
+    @Test
+    void aStarThatWasJustPutInDoesNotCheer() {
+        Visit visit = new Visit();
+        assertFalse(visit.welcome(0, 10, false, false));
+        assertFalse(visit.welcome(200, 6, false, false));
+        assertFalse(visit.welcome(201, 6, true, false));
+        assertFalse(visit.welcome(202, 4, true, false));
+    }
+
+    @Test
+    void aStarThatLoadsLateStillCheers() {
+        Visit visit = new Visit();
+        assertFalse(visit.welcome(0, 10, false, false));
+        assertFalse(visit.welcome(3, 10, true, false));
+        assertTrue(visit.welcome(50, 4, true, false));
+    }
 }

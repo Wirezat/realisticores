@@ -1,5 +1,7 @@
 package de.wirezat.realisticores.client.machine;
 
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.ModBlocks;
@@ -28,5 +30,16 @@ class StarsTest {
         assertTrue(Stars.of(forge, 5).isPresent());
         forge.setRemoved();
         assertTrue(Stars.of(forge, 5).isEmpty());
+    }
+
+    @Test
+    void aStarLeftAloneStartsAfresh() {
+        forge.clock().set(MachineRun.IDLE.withStar(true), 0);
+        Stars.tick(forge, PLACE, 0, 10, true);
+        StarMind first = Stars.of(forge, 0).orElseThrow();
+        Stars.tick(forge, PLACE, 2, 10, true);
+        assertSame(first, Stars.of(forge, 2).orElseThrow());
+        Stars.tick(forge, PLACE, 600, 10, true);
+        assertNotSame(first, Stars.of(forge, 600).orElseThrow());
     }
 }
