@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.machine.MeltColor;
 import de.wirezat.realisticores.smelter.SmelterBlockEntity;
+import java.util.Optional;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
@@ -22,6 +23,8 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
     public static final ModelResourceLocation HOT_GRATE = model("phlegethon_forge_grate_hot");
 
     private static final ResourceLocation CHAIN = part("phlegethon_chain");
+    private static final ResourceLocation BARS = part("phlegethon_grate");
+    private static final ResourceLocation HOT_BARS = part("phlegethon_grate_hot");
     private static final ResourceLocation LICK = part("phlegethon_lick");
     private static final ResourceLocation STAR_LICK = part("phlegethon_lick_star");
     private static final ResourceLocation MELT = part("melt");
@@ -40,6 +43,8 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
     private static final float DROP = 0.17F;
     private static final float SPARK = 0.15F;
     private static final int SHOCK_LIGHT = 0xFF7A5C;
+    private static final int SPARK_LIGHT = 0xFF3A24;
+    private static final int COLD_TINT = 0x8645DB;
     private static final float STAR_SIZE = 4.64F;
     private static final float ORE_SIZE = 3.8F;
     private static final float[][] ORES = {{5.9F, 6.6F, 0}, {10.1F, 6.6F, 0}, {8, 9.8F, 0.3F}, {8, 7.4F, 1.3F}};
@@ -63,6 +68,7 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
                 .map(mind -> mind.pose(run, time, partialTick)).orElse(null);
         river(run.star(), lit);
         model(lit ? HOT_GRATE : GRATE);
+        bars(run, lit);
         pan(angle, working && part(time, 0.2F, 0.32F) - 0.75F * part(time, 0.6F, 0.9F) > 0.5F);
         if (working) {
             ores(run, time);
@@ -117,6 +123,37 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
             for (float z : new float[] {2.6F, 13.4F}) {
                 lick(lick, 2, 14, z);
                 lick(lick, 14, 2, z);
+            }
+        }
+    }
+
+    /**
+     * Draws the bars of the grate, which glow with the fire or a redstone signal and move when the star hits them.
+     *
+     * @param run what the forge does
+     * @param lit whether fuel burns
+     */
+    private void bars(MachineRun run, boolean lit) {
+        float charge = StarCage.charge(run, Optional.ofNullable(star), seconds);
+        float heat = Math.max(lit ? 1 : 0, charge);
+        VertexConsumer target = opaque(heat > 0 ? HOT_BARS : BARS);
+        int tint = opaque(heat > 0 ? mix(COLD_TINT, WHITE, heat) : WHITE);
+        float shift = star == null ? 0 : star.bars * 0.12F;
+        float push = star == null ? 0 : star.push;
+        for (int bar = 4; bar <= 12; bar += 2) {
+            float x = bar + shift;
+            box(target, x - 0.2F, 1, 0.5F - push, x + 0.2F, bar == 4 || bar == 12 ? 8 : 9, 0.9F - push, tint,
+                    charge > 0, ALL);
+        }
+        for (float y = 2.5F; y < 7; y += 2) {
+            for (int x = 3; x < 13; x += 5) {
+                box(target, x, y, 0.51F - push, x + 5, y + 0.4F, 0.89F - push, tint, charge > 0, ALL);
+            }
+        }
+        if (run.powered() && run.star()) {
+            for (float[] spark : StarCage.sparks(seconds)) {
+                glow(spark[0], spark[1], 0.3F, 1.3F, 0.6F, SPARK_LIGHT);
+                dot(opaque(BLANK), spark[0], spark[1], 0.35F, 0.14F, StarCage.SPARK);
             }
         }
     }

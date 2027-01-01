@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import de.wirezat.realisticores.machine.MachineRun;
 import java.util.Optional;
+import net.minecraft.Util;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
@@ -11,6 +12,7 @@ import org.joml.Matrix4f;
 
 /** The slot of the nether star in the window of the phlegethon forge, with the grate that holds the star. */
 public final class StarCage {
+    static final int SPARK = 0xFFE3D6;
     private static final ResourceLocation STAR = ResourceLocation.withDefaultNamespace("textures/item/nether_star.png");
     private static final int X = 71;
     private static final int Y = 55;
@@ -31,6 +33,8 @@ public final class StarCage {
     private static final int BELOW = 15;
     private static final int LEFT = 5;
     private static final int WIDTH = 60;
+    private static final int SPARKS = 4;
+    private static final int CLOCK = 1_000_000;
 
     private StarCage() {
     }
@@ -61,11 +65,52 @@ public final class StarCage {
             RenderSystem.disableBlend();
         }
         if (run.star()) {
+            float seconds = Util.getMillis() % CLOCK / 1000F;
+            float heat = Math.max(lit ? 1 : 0, charge(run, star, seconds));
             int moved = x + star.map(pose -> Math.round(pose.bars * 0.45F)).orElse(0);
-            bars(graphics, moved, y, lit ? HOT_FRAME : FRAME, -1, ICON);
-            bars(graphics, moved, y, lit ? HOT_BARS : BARS, 4, 11);
+            bars(graphics, moved, y, MachineRenderer.opaque(MachineRenderer.mix(FRAME, HOT_FRAME, heat)), -1, ICON);
+            bars(graphics, moved, y, MachineRenderer.opaque(MachineRenderer.mix(BARS, HOT_BARS, heat)), 4, 11);
+            if (run.powered()) {
+                for (float[] spark : sparks(seconds)) {
+                    dot(graphics, moved - 1 + Math.round((spark[0] - 3) * 1.8F),
+                            y + ICON - Math.round((spark[1] - 1) * 2.2F), SPARK);
+                }
+            }
         }
         graphics.pose().popPose();
+    }
+
+    /**
+     * Gives how bright the redstone signal makes the grate.
+     *
+     * @param run what the forge does
+     * @param star how the moving star looks, empty if it hangs still or there is none
+     * @param seconds a running time
+     * @return 0 without a signal to 1 during a shock
+     */
+    static float charge(MachineRun run, Optional<StarPose> star, float seconds) {
+        if (star.isPresent() && star.get().volt > 0) {
+            return 1;
+        }
+        return run.powered() ? 0.45F + 0.35F * (float) StarMotion.noise(Math.floor(seconds * 8), 3) : 0;
+    }
+
+    /**
+     * Lets sparks jump about on the bars of the charged grate.
+     *
+     * @param seconds a running time
+     * @return places from the left and heights in block pixels
+     */
+    static float[][] sparks(float seconds) {
+        float[][] sparks = new float[SPARKS][];
+        for (int i = 0; i < SPARKS; i++) {
+            double n = Math.floor(seconds * 7 + i * 0.25);
+            double first = StarMotion.noise(n, i + 1);
+            double second = StarMotion.noise(i + 5, n);
+            sparks[i] = i % 2 == 1 ? new float[] {4 + 2 * (int) (first * 5), (float) (1.5 + second * 6)}
+                    : new float[] {(float) (3.5 + first * 9), 2.7F + 2 * (int) (second * 3)};
+        }
+        return sparks;
     }
 
     /**
