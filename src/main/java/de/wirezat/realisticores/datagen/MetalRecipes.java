@@ -94,20 +94,6 @@ final class MetalRecipes {
      * @param output recipe output
      */
     private static void blastFurnace(RecipeOutput output) {
-        blast(output, ModItems.WOLFRAMITE, Metal.TUNGSTEN.nugget(), 4);
-        blast(output, ModItems.SCHEELITE, Metal.TUNGSTEN.nugget(), 4);
-        blast(output, ModItems.CHROMITE, Metal.CHROMIUM.nugget(), 4);
-        blast(output, ModItems.BAUXITE, Metal.ALUMINUM.nugget(), 3);
-        blast(output, ModItems.LITHIUM_SALT, Metal.LITHIUM.nugget(), 3);
-        blast(output, ModItems.ZINNWALDITE, Metal.LITHIUM.nugget(), 1);
-        blast(output, ModItems.MOLYBDENITE, Metal.MOLYBDENUM.nugget(), 4);
-        blast(output, ModItems.RAW_URANIUM, Metal.URANIUM.nugget(), 6);
-        blast(output, ModItems.SPERRYLITE, Metal.PLATINUM.nugget(), 4);
-        blast(output, ModItems.NATIVE_PLATINUM, Metal.PLATINUM.nugget(), 6);
-        blast(output, ModItems.ILMENITE, Metal.TITANIUM.nugget(), 3);
-        blast(output, ModItems.RAW_OSMIUM, Metal.OSMIUM.nugget(), 6);
-        blast(output, ModItems.RAW_IRIDIUM, Metal.IRIDIUM.nugget(), 6);
-        blast(output, ModItems.ZIRCON, Metal.ZIRCONIUM.nugget(), 4);
         blast(output, ModItems.TITANOMAGNETITE, Items.IRON_NUGGET, 5);
         blast(output, ModBlocks.MAGNETITITE, Items.IRON_NUGGET, 5);
         blast(output, ModItems.RAW_RUNITE, Metal.RUNITE.nugget(), 6);
@@ -147,9 +133,6 @@ final class MetalRecipes {
         smelter(output, Station.CRUCIBLE, "sperrylite", ores(ModItems.SPERRYLITE),
                 SizedIngredient.of(ModItems.NITRATINE, 1), new ItemStack(Metal.PLATINUM.nugget().get(), 16),
                 new ItemStack(Metal.PALLADIUM.nugget().get(), 4));
-        smelter(output, Station.CRUCIBLE, "monazite", ores(ModItems.MONAZITE),
-                SizedIngredient.of(ModItems.SULFUR, 1), new ItemStack(Metal.CERIUM.nugget().get(), 12),
-                new ItemStack(Metal.THORIUM.nugget().get(), 4));
     }
 
     /**

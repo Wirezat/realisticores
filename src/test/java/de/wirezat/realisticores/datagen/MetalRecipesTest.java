@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
@@ -17,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
@@ -97,7 +99,6 @@ class MetalRecipesTest {
             "crucible/iron_ingot, 4 #c:ingots/iron, 1 #coals, 4 steel_ingot, -, 200",
             "crucible/arsenopyrite, 4 arsenopyrite, -, 16 arsenic_fragment, -, 200",
             "crucible/sperrylite, 4 sperrylite, 1 nitratine, 16 platinum_nugget, 4 palladium_nugget, 200",
-            "crucible/monazite, 4 monazite, 1 sulfur, 12 cerium_nugget, 4 thorium_nugget, 200",
             "shaft_furnace/malachite, 4 malachite, 1 #sand, 20 copper_nugget, 1 slag, 200",
             "shaft_furnace/azurite, 4 azurite, 1 #sand, 20 copper_nugget, 1 slag, 200",
             "shaft_furnace/roasted_chalcocite, 4 roasted_chalcocite, 1 #sand, 28 copper_nugget, 1 slag, 200",
@@ -243,14 +244,7 @@ class MetalRecipesTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"wolframite, 4 tungsten_nugget", "scheelite, 4 tungsten_nugget",
-            "chromite, 4 chromium_fragment", "bauxite, 3 aluminum_nugget",
-            "lithium_salt, 3 lithium_nugget", "zinnwaldite, 1 lithium_nugget",
-            "molybdenite, 4 molybdenum_nugget", "raw_uranium, 6 uranium_nugget",
-            "sperrylite, 4 platinum_nugget", "native_platinum, 6 platinum_nugget",
-            "ilmenite, 3 titanium_nugget", "raw_osmium, 6 osmium_nugget",
-            "raw_iridium, 6 iridium_nugget", "zircon, 4 zirconium_nugget",
-            "titanomagnetite, 5 minecraft:iron_nugget", "magnetitite, 5 minecraft:iron_nugget",
+    @CsvSource({"titanomagnetite, 5 minecraft:iron_nugget", "magnetitite, 5 minecraft:iron_nugget",
             "raw_runite, 6 runite_nugget"})
     void onlyTheBlastFurnaceSmelts(String source, String result) throws IOException, URISyntaxException {
         String name = result.substring(result.indexOf(result.contains(":") ? ':' : ' ') + 1);
@@ -261,6 +255,25 @@ class MetalRecipesTest {
         assertEquals(100, recipe.get("cookingtime").getAsInt());
         assertModCondition(recipe);
         assertFalse(recipes().containsKey(name + "_from_smelting_" + source));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"bauxite, phlegethon_forge", "ilmenite, phlegethon_forge", "scheelite, phlegethon_forge",
+            "wolframite, phlegethon_forge", "molybdenite, phlegethon_forge", "zircon, phlegethon_forge",
+            "lithium_salt, phlegethon_forge", "zinnwaldite, phlegethon_forge", "chromite, phlegethon_forge",
+            "native_platinum, phlegethon_forge", "sperrylite, crucible+phlegethon_forge",
+            "raw_uranium, phlegethon_forge", "raw_iridium, phlegethon_forge", "raw_osmium, phlegethon_forge",
+            "monazite, phlegethon_forge"})
+    void onlyTheseFurnacesSmelt(String ore, String furnaces) throws IOException, URISyntaxException {
+        Set<String> found = new TreeSet<>();
+        recipes().forEach((name, recipe) -> {
+            JsonElement input = recipe.has("station") ? recipe.get("primary")
+                    : recipe.has("cookingtime") ? recipe.get("ingredient") : null;
+            if (input != null && input.toString().contains("\"realisticores:" + ore + "\"")) {
+                found.add(recipe.has("station") ? recipe.get("station").getAsString() : type(recipe));
+            }
+        });
+        assertEquals(furnaces, String.join("+", found));
     }
 
     @ParameterizedTest
@@ -328,7 +341,7 @@ class MetalRecipesTest {
                 assertTrue(seen.add(recipe.get("station") + input.substring(input.indexOf(' '))), name);
             }
         });
-        assertEquals(92, seen.size());
+        assertEquals(91, seen.size());
     }
 
     @Test

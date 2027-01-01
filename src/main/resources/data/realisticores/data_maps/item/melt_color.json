@@ -20,7 +20,6 @@
     "realisticores:vanadium_nugget": {"melt": "#e6cc80", "glow": "#9fd8e8"},
     "realisticores:platinum_nugget": {"melt": "#f6e6cc", "glow": "#ffffff"},
     "realisticores:palladium_nugget": {"melt": "#e8cdb8", "glow": "#ffe8d8"},
-    "realisticores:cerium_nugget": {"melt": "#eaa04e", "glow": "#fff08a"},
     "realisticores:thorium_nugget": {"melt": "#efe0a8", "glow": "#c0ffb8"},
     "realisticores:slag": {"melt": "#b8501c", "glow": "#ff9a3c"},
     "realisticores:bort": {"melt": "#8a7466", "glow": "#a89080"},

@@ -102,15 +102,15 @@
       "y": 224,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:titanium_nugget_from_blasting_ilmenite",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/ilmenite",
           "input": {
             "item": "realisticores:ilmenite",
-            "count": 1
+            "count": 4
           },
           "output": {
-            "item": "realisticores:titanium_nugget",
-            "count": 3
+            "item": "realisticores:titanium_ingot",
+            "count": 4
           }
         }
       ]
@@ -125,14 +125,14 @@
       "y": 279,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:zirconium_nugget_from_blasting_zircon",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/zircon",
           "input": {
             "item": "realisticores:zircon",
-            "count": 1
+            "count": 4
           },
           "output": {
-            "item": "realisticores:zirconium_nugget",
+            "item": "realisticores:zirconium_ingot",
             "count": 4
           }
         }
@@ -148,19 +148,15 @@
       "y": 260,
       "pictures": [
         {
-          "station": "realisticores:crucible",
-          "recipe": "realisticores:crucible/monazite",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/monazite",
           "input": {
             "item": "realisticores:monazite",
             "count": 4
           },
-          "extra": {
-            "item": "realisticores:sulfur",
-            "count": 1
-          },
           "output": {
-            "item": "realisticores:cerium_nugget",
-            "count": 12
+            "item": "realisticores:cerium_ingot",
+            "count": 4
           }
         }
       ]
@@ -296,15 +292,15 @@
       "y": 181,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:uranium_nugget_from_blasting_raw_uranium",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/raw_uranium",
           "input": {
             "item": "realisticores:raw_uranium",
-            "count": 1
+            "count": 4
           },
           "output": {
-            "item": "realisticores:uranium_nugget",
-            "count": 6
+            "item": "realisticores:uranium_ingot",
+            "count": 4
           }
         }
       ]
@@ -362,25 +358,7 @@
       ],
       "deposit": "evaporite_basin",
       "x": 355,
-      "y": 270,
-      "pictures": [
-        {
-          "station": "realisticores:crucible",
-          "recipe": "realisticores:crucible/monazite",
-          "input": {
-            "item": "realisticores:monazite",
-            "count": 4
-          },
-          "extra": {
-            "item": "realisticores:sulfur",
-            "count": 1
-          },
-          "output": {
-            "item": "realisticores:cerium_nugget",
-            "count": 12
-          }
-        }
-      ]
+      "y": 270
     },
     {
       "id": "emerald",
@@ -425,14 +403,14 @@
       "y": 60,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:tungsten_nugget_from_blasting_wolframite",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/wolframite",
           "input": {
             "item": "realisticores:wolframite",
-            "count": 1
+            "count": 4
           },
           "output": {
-            "item": "realisticores:tungsten_nugget",
+            "item": "realisticores:tungsten_ingot",
             "count": 4
           }
         }
@@ -483,15 +461,15 @@
       "y": 72,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:lithium_nugget_from_blasting_lithium_salt",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/lithium_salt",
           "input": {
             "item": "realisticores:lithium_salt",
-            "count": 1
+            "count": 4
           },
           "output": {
-            "item": "realisticores:lithium_nugget",
-            "count": 3
+            "item": "realisticores:lithium_ingot",
+            "count": 4
           }
         }
       ]
@@ -650,15 +628,15 @@
       "y": 220,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:aluminum_nugget_from_blasting_bauxite",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/bauxite",
           "input": {
             "item": "realisticores:bauxite",
-            "count": 1
+            "count": 4
           },
           "output": {
-            "item": "realisticores:aluminum_nugget",
-            "count": 3
+            "item": "realisticores:aluminum_ingot",
+            "count": 4
           }
         }
       ]
@@ -785,14 +763,14 @@
       "y": 130,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:chromium_fragment_from_blasting_chromite",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/chromite",
           "input": {
             "item": "realisticores:chromite",
-            "count": 1
+            "count": 4
           },
           "output": {
-            "item": "realisticores:chromium_fragment",
+            "item": "realisticores:chromium_chunk",
             "count": 4
           }
         }
@@ -884,14 +862,14 @@
       "y": 57,
       "pictures": [
         {
-          "station": "minecraft:blast_furnace",
-          "recipe": "realisticores:molybdenum_nugget_from_blasting_molybdenite",
+          "station": "realisticores:phlegethon_forge",
+          "recipe": "realisticores:phlegethon_forge/molybdenite",
           "input": {
             "item": "realisticores:molybdenite",
-            "count": 1
+            "count": 4
           },
           "output": {
-            "item": "realisticores:molybdenum_nugget",
+            "item": "realisticores:molybdenum_ingot",
             "count": 4
           }
         }
