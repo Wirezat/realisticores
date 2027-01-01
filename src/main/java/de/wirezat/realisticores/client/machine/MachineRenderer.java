@@ -55,6 +55,8 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
     protected PoseStack pose;
     protected int light;
     protected float seconds;
+    protected float partialTick;
+    protected T machine;
     private MultiBufferSource buffers;
     private Direction facing;
 
@@ -83,6 +85,8 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
             int overlay) {
         BlockState state = machine.getBlockState();
         MachineRun run = machine.clock().run();
+        this.machine = machine;
+        this.partialTick = partialTick;
         pose = stack;
         buffers = source;
         light = packedLight;
@@ -97,6 +101,7 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
         draw(run, time(machine.clock().progress(gameTime, partialTick), run.total()),
                 state.getValue(BlockStateProperties.LIT));
         stack.popPose();
+        this.machine = null;
     }
 
     @Override

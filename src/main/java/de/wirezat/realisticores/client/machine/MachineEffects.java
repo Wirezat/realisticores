@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.client.machine;
 
+import de.wirezat.realisticores.ClientConfig;
 import de.wirezat.realisticores.ModParticles;
 import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
@@ -13,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
@@ -62,6 +64,11 @@ public final class MachineEffects {
             case SHAFT_FURNACE -> shaftFurnace(machine);
             case PHLEGETHON_FORGE -> forge(machine);
         }
+    }
+
+    /** Forgets what it knows about the machines of a world. */
+    public static void forget() {
+        Stars.forget();
     }
 
     /**
@@ -126,7 +133,7 @@ public final class MachineEffects {
     }
 
     /**
-     * Shows sparks and drops over the river of fire.
+     * Moves the star and shows sparks and drops over the river of fire.
      *
      * @param machine the phlegethon forge
      */
@@ -134,6 +141,11 @@ public final class MachineEffects {
         MachineRun run = machine.clock().run();
         RandomSource random = machine.getLevel().random;
         boolean running = run.state() == MachineRun.State.RUNNING;
+        Level level = machine.getLevel();
+        double distance = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
+                .distanceTo(machine.getBlockPos().getCenter());
+        Stars.tick(machine, GlobalPos.of(level.dimension(), machine.getBlockPos()), level.getGameTime(), distance,
+                ClientConfig.STAR_ANIMATION.get());
         if (machine.getBlockState().getValue(BlockStateProperties.LIT)) {
             float time = running ? machine.clock().progress(machine.getLevel().getGameTime(), 0) / run.total() : 0;
             boolean boils = time > 0.19F && time < 0.6F;

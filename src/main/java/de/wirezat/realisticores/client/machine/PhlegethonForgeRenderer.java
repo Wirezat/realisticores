@@ -35,6 +35,11 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
     private static final float TILT = 0.45F;
     private static final float SURFACE = 6;
     private static final int FIELD = 2;
+    private static final float STAR_PIXEL = 0.29F;
+    private static final float STAR_SHADOW = 0.8F;
+    private static final float DROP = 0.17F;
+    private static final float SPARK = 0.15F;
+    private static final int SHOCK_LIGHT = 0xFF7A5C;
     private static final float STAR_SIZE = 4.64F;
     private static final float ORE_SIZE = 3.8F;
     private static final float[][] ORES = {{5.9F, 6.6F, 0}, {10.1F, 6.6F, 0}, {8, 9.8F, 0.3F}, {8, 7.4F, 1.3F}};
@@ -42,6 +47,7 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
     private float rim;
     private float sin;
     private float cos;
+    private StarPose star;
 
     @Override
     protected void draw(MachineRun run, float time, boolean lit) {
@@ -53,6 +59,8 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
                 * (1 - part(time, 0.94F, 1)) : 0;
         sin = Mth.sin(angle);
         cos = Mth.cos(angle);
+        star = Stars.of(machine, machine.getLevel().getGameTime())
+                .map(mind -> mind.pose(run, time, partialTick)).orElse(null);
         river(run.star(), lit);
         model(lit ? HOT_GRATE : GRATE);
         pan(angle, working && part(time, 0.2F, 0.32F) - 0.75F * part(time, 0.6F, 0.9F) > 0.5F);
@@ -65,8 +73,11 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
                 pour(MeltColor.of(late ? run.byproduct() : run.tint()), late, time < end);
             }
         }
-        if (run.star()) {
-            star(7, 3.7F, 1.3F, 0);
+        if (star != null) {
+            star.lit = lit ? 1 : 0;
+            livingStar();
+        } else if (run.star()) {
+            stillStar();
         }
         if (lit) {
             int color = run.star() ? STAR_FLOW : FLOW;
@@ -86,19 +97,19 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
         VertexConsumer top = opaque(part("phlegethon_river" + (star ? "_star_top" : "") + heat));
         for (int x = 2; x < 14; x += FIELD) {
             for (int z = 2; z < 14; z += FIELD) {
-                flow(top, x + FIELD, SURFACE, z, 16 - z);
-                flow(top, x + FIELD, SURFACE, z + FIELD, 16 - z - FIELD);
-                flow(top, x, SURFACE, z + FIELD, 16 - z - FIELD);
-                flow(top, x, SURFACE, z, 16 - z);
+                flow(top, x + FIELD, SURFACE, z, 16 - z, 1);
+                flow(top, x + FIELD, SURFACE, z + FIELD, 16 - z - FIELD, 1);
+                flow(top, x, SURFACE, z + FIELD, 16 - z - FIELD, 1);
+                flow(top, x, SURFACE, z, 16 - z, 1);
             }
         }
         VertexConsumer front = opaque(part("phlegethon_river" + (star ? "_star_front" : "") + heat));
-        for (int x = 2; x < 14; x += FIELD) {
-            for (int y = 0; y < SURFACE; y += FIELD) {
-                flow(front, x, y + FIELD, 2.02F, 16 - y - FIELD);
-                flow(front, x, y, 2.02F, 16 - y);
-                flow(front, x + FIELD, y, 2.02F, 16 - y);
-                flow(front, x + FIELD, y + FIELD, 2.02F, 16 - y - FIELD);
+        for (int x = 2; x < 14; x++) {
+            for (int y = 0; y < SURFACE; y++) {
+                flow(front, x, y + 1, 2.02F, 15 - y, brightness(x, y + 1, lit));
+                flow(front, x, y, 2.02F, 16 - y, brightness(x, y, lit));
+                flow(front, x + 1, y, 2.02F, 16 - y, brightness(x + 1, y, lit));
+                flow(front, x + 1, y + 1, 2.02F, 15 - y, brightness(x + 1, y + 1, lit));
             }
         }
         if (lit) {
@@ -118,21 +129,25 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
      * @param y height
      * @param z depth
      * @param row row in the texture in pixels
+     * @param brightness brightness from 0 to 1
      */
-    private void flow(VertexConsumer target, float x, float y, float z, float row) {
-        corner(target, x, y, z, x / 16, row / 16, opaque(mix(0, WHITE, brightness(x, y, z))), true, Direction.UP);
+    private void flow(VertexConsumer target, float x, float y, float z, float row, float brightness) {
+        corner(target, x, y, z, x / 16, row / 16, opaque(mix(0, WHITE, brightness)), true, Direction.UP);
     }
 
     /**
-     * Gives how bright the river is at a place.
+     * Gives how bright the front of the river is behind the star.
      *
      * @param x place from the left
      * @param y height
-     * @param z depth
+     * @param lit whether fuel burns
      * @return brightness from 0 to 1
      */
-    private float brightness(float x, float y, float z) {
-        return 1;
+    private float brightness(float x, float y, boolean lit) {
+        if (star == null || !lit) {
+            return 1;
+        }
+        return 1 - STAR_SHADOW * StarBody.shadow(Math.hypot(x - star.at[0], y - star.at[1]) / STAR_PIXEL);
     }
 
     /**
@@ -272,23 +287,124 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
         }
     }
 
+    /** Draws a nether star that hangs still, with its light. */
+    private void stillStar() {
+        ItemStack stack = new ItemStack(Items.NETHER_STAR);
+        stack.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
+        pose.pushPose();
+        pose.translate(9, 3.7F, 1.3F);
+        pose.scale(STAR_SIZE, STAR_SIZE, STAR_SIZE);
+        item(stack, LightTexture.FULL_BRIGHT);
+        pose.popPose();
+        glow(7, 3.7F, 1.1F, 2.6F, 0.3F, STAR_LIGHT);
+    }
+
+    /** Draws the moving star with its light and everything that flies around it. */
+    private void livingStar() {
+        VertexConsumer target = opaque(BLANK);
+        if (star.spray != null) {
+            for (StarPose.Bit drop : star.spray.drops()) {
+                float x = star.spray.x() + drop.x();
+                float z = star.spray.z() + drop.y();
+                if (x > 2.1F && x < 13.9F && z > 2.1F && z < 13.9F) {
+                    dot(target, x, SURFACE + 0.05F + drop.height(), z, DROP, StarBody.drop(star, drop.color()));
+                }
+            }
+        }
+        if (!star.hidden) {
+            StarBody.draw(star, this::starPixel);
+            float[] middle = world(star.x, star.y, -0.5F);
+            if (star.volt > 0) {
+                glow(middle[0], middle[1], middle[2], 8, 0.4F * star.volt, SHOCK_LIGHT);
+            }
+            glow(middle[0], middle[1], middle[2], 2.6F + 2 * star.hot, (0.22F + 0.2F * star.hot) * (1 - star.dim)
+                    * (1 - 0.7F * star.soot) * (1 - star.deep) * (1 - 0.75F * star.lit), STAR_LIGHT);
+        }
+        for (StarPose.Bit bit : star.bits) {
+            float[] place = star.surface ? new float[] {star.at[0] + bit.x() * STAR_PIXEL * star.size,
+                star.at[1] - bit.y() * STAR_PIXEL * star.size, 1.92F} : world(bit.x(), bit.y(), -bit.height());
+            dot(target, place[0], place[1], place[2], SPARK, bit.color());
+        }
+    }
+
     /**
-     * Draws the nether star with its light.
+     * Draws a tiny glowing cube.
      *
+     * @param target target of the corners
      * @param x place of its middle from the left
      * @param y height of its middle
      * @param z depth of its middle
-     * @param roll angle around the axis to the back in radians
+     * @param half half of its edge length
+     * @param color colour as 0xRRGGBB
      */
-    private void star(float x, float y, float z, float roll) {
-        ItemStack star = new ItemStack(Items.NETHER_STAR);
-        star.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
-        pose.pushPose();
-        pose.translate(16 - x, y, z);
-        pose.mulPose(Axis.ZP.rotation(roll));
-        pose.scale(STAR_SIZE, STAR_SIZE, STAR_SIZE);
-        item(star, LightTexture.FULL_BRIGHT);
-        pose.popPose();
-        glow(x, y, z - 0.2F, 2.6F, 0.3F, STAR_LIGHT);
+    private void dot(VertexConsumer target, float x, float y, float z, float half, int color) {
+        box(target, x - half, y - half, z - half, x + half, y + half, z + half, opaque(color), true, ALL);
+    }
+
+    /**
+     * Draws one pixel of the star: flat for its dark edge and its eyes, as a thin box for its body.
+     *
+     * @param piece number of the piece it belongs to, 0 for the core
+     * @param x distances of its corners from the middle of the star to the right in pixels of the texture
+     * @param y distances downwards
+     * @param argb colour as 0xAARRGGBB
+     * @param layer what it is part of
+     */
+    private void starPixel(int piece, float[] x, float[] y, int argb, StarBody.Layer layer) {
+        VertexConsumer target = opaque(BLANK);
+        if (layer != StarBody.Layer.BODY) {
+            float depth = layer == StarBody.Layer.EDGE ? 0.36F : -0.34F;
+            for (int corner = 0; corner < 4; corner++) {
+                starCorner(target, x[corner], y[corner], depth, argb);
+            }
+            return;
+        }
+        float half = piece == 0 ? 0.3F : 0.21F - 0.004F * piece;
+        int side = opaque(mix(0, argb & WHITE, 0.85F));
+        for (int corner = 0; corner < 4; corner++) {
+            starCorner(target, x[corner], y[corner], -half, argb);
+        }
+        for (int corner = 3; corner >= 0; corner--) {
+            starCorner(target, x[corner], y[corner], half, side);
+        }
+        for (int corner = 0; corner < 4; corner++) {
+            int next = (corner + 1) % 4;
+            starCorner(target, x[corner], y[corner], half, side);
+            starCorner(target, x[next], y[next], half, side);
+            starCorner(target, x[next], y[next], -half, side);
+            starCorner(target, x[corner], y[corner], -half, side);
+        }
+    }
+
+    /**
+     * Draws one corner of the star.
+     *
+     * @param target target of the corners
+     * @param x distance from the middle of the star to the right in pixels of its texture
+     * @param y distance downwards
+     * @param depth distance behind the middle in block pixels
+     * @param argb colour as 0xAARRGGBB
+     */
+    private void starCorner(VertexConsumer target, float x, float y, float depth, int argb) {
+        float[] place = world(x, y, depth);
+        corner(target, place[0], place[1], place[2], 0.5F, 0.5F, argb, true, Direction.UP);
+    }
+
+    /**
+     * Gives where in the block a point of the star is, as it lies and turns.
+     *
+     * @param x distance from the middle of the star to the right in pixels of its texture
+     * @param y distance downwards
+     * @param depth distance behind the middle in block pixels
+     * @return place from the left, height and depth
+     */
+    private float[] world(float x, float y, float depth) {
+        float scale = STAR_PIXEL * star.size;
+        float right = x * scale;
+        float up = -y * scale;
+        float back = up * Mth.sin(star.lie) + depth * Mth.cos(star.lie);
+        float high = up * Mth.cos(star.lie) - depth * Mth.sin(star.lie);
+        return new float[] {star.at[0] + right * Mth.cos(star.yaw) - back * Mth.sin(star.yaw), star.at[1] + high,
+            star.at[2] + right * Mth.sin(star.yaw) + back * Mth.cos(star.yaw)};
     }
 }

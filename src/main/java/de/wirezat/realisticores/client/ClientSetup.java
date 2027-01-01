@@ -7,6 +7,7 @@ import de.wirezat.realisticores.client.book.BookClient;
 import de.wirezat.realisticores.client.book.BookContent;
 import de.wirezat.realisticores.client.machine.CrucibleRenderer;
 import de.wirezat.realisticores.client.machine.CrystalPressRenderer;
+import de.wirezat.realisticores.client.machine.MachineEffects;
 import de.wirezat.realisticores.client.machine.MachineSheets;
 import de.wirezat.realisticores.client.machine.PhlegethonForgeRenderer;
 import de.wirezat.realisticores.client.machine.ShaftFurnaceRenderer;
@@ -141,13 +142,14 @@ public final class ClientSetup {
     }
 
     /**
-     * Forgets the field book when the player leaves the world.
+     * Forgets the field book and the captive nether stars when the player leaves the world.
      *
      * @param event the logout event
      */
     @SubscribeEvent
-    public static void forgetBook(ClientPlayerNetworkEvent.LoggingOut event) {
+    public static void forgetWorld(ClientPlayerNetworkEvent.LoggingOut event) {
         BookClient.forget();
+        MachineEffects.forget();
     }
 
     /**

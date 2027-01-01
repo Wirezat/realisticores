@@ -11,7 +11,7 @@ Files live in `config/realisticores/` and reload while the game runs. Changes to
 | `[placer]` | switches placers |
 | `suppressedOres`, `exemptMods`, `featureOres`, `oreBlockOverrides` | see [Compatibility](compatibility.md) |
 
-`client.toml` holds `panAnimation`, the moving water in the pan.
+`client.toml` holds `panAnimation`, the moving water in the pan, and `starAnimation`, the living Nether Star in the Phlegethon Forge.
 
 Datapacks can change ore shares and replacement blocks in `data/realisticores/deposits/*.json`.
 
