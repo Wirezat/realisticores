@@ -86,7 +86,7 @@ public final class Basin {
      * @return true if it is the same one and still liquid
      */
     public boolean holds(FluidStack melt) {
-        return !clogged && !isEmpty() && FluidStack.isSameFluidSameComponents(metal, melt);
+        return !clogged && !isEmpty() && MoltenMetals.isSame(metal, melt);
     }
 
     /**
@@ -111,7 +111,7 @@ public final class Basin {
         }
         int added = Math.min(melt.getAmount(), CAPACITY - amount());
         if (!simulate && added > 0) {
-            metal = melt.copyWithAmount(amount() + added);
+            metal = MoltenMetals.main(melt).copyWithAmount(amount() + added);
         }
         return added;
     }
@@ -167,7 +167,7 @@ public final class Basin {
      * @param registries registry lookup
      */
     void load(CompoundTag tag, HolderLookup.Provider registries) {
-        metal = FluidStack.parseOptional(registries, tag.getCompound(METAL));
+        metal = MoltenMetals.main(FluidStack.parseOptional(registries, tag.getCompound(METAL)));
         clogged = tag.getBoolean(CLOGGED);
     }
 }

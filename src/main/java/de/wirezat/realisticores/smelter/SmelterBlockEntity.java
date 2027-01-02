@@ -109,6 +109,11 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
 
     private final FluidTank molten = new FluidTank(MOLTEN_CAPACITY, this::isMoltenIngredient) {
         @Override
+        public int fill(FluidStack resource, FluidAction action) {
+            return super.fill(MoltenMetals.main(resource), action);
+        }
+
+        @Override
         public FluidStack drain(int maxDrain, FluidAction action) {
             return FluidStack.EMPTY;
         }
@@ -640,8 +645,10 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         CompoundTag kept = tag.getCompound(RESTS);
         kept.getAllKeys().forEach(key -> Optional.ofNullable(ResourceLocation.tryParse(key))
                 .flatMap(BuiltInRegistries.FLUID::getOptional)
-                .ifPresent(fluid -> rests.put(fluid, kept.getInt(key))));
+                .map(fluid -> MoltenMetals.main(new FluidStack(fluid, kept.getInt(key))))
+                .ifPresent(rest -> rests.merge(rest.getFluid(), rest.getAmount(), Integer::sum)));
         molten.readFromNBT(registries, tag.getCompound(MOLTEN));
+        molten.setFluid(MoltenMetals.main(molten.getFluid()));
         smelts = tag.getBoolean(SMELTS);
         recycles = tag.getBoolean(RECYCLES);
         cycle.restore(tag.getInt("LitTime"), tag.getInt("LitDuration"), tag.getInt("Progress"), tag.getInt("Total"));

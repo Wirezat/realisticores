@@ -9,6 +9,7 @@ import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.widgets.IRecipeExtrasBuilder;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.neoforge.NeoForgeTypes;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
@@ -16,6 +17,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.fluids.FluidStack;
 
 /** JEI category showing what the molds make of each molten metal. */
 public class CastingCategory implements IRecipeCategory<MoldRecipe> {
@@ -65,7 +67,8 @@ public class CastingCategory implements IRecipeCategory<MoldRecipe> {
     public void setRecipe(IRecipeLayoutBuilder builder, MoldRecipe recipe, IFocusGroup focuses) {
         builder.addSlot(RecipeIngredientRole.INPUT, 1, 1).setStandardSlotBackground()
                 .setFluidRenderer(Basin.CAPACITY, false, 16, 16)
-                .addFluidStack(recipe.metal().source().get(), recipe.mold().amount());
+                .addIngredients(NeoForgeTypes.FLUID_STACK, recipe.metal().liquids().stream()
+                        .map(liquid -> new FluidStack(liquid, recipe.mold().amount())).toList());
         if (recipe.mold() == Mold.BUCKET) {
             builder.addSlot(RecipeIngredientRole.INPUT, 21, 1).setStandardSlotBackground().addItemLike(Items.BUCKET);
         }

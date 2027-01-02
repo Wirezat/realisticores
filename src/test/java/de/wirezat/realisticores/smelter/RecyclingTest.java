@@ -12,6 +12,7 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.casting.MoltenMetal;
+import de.wirezat.realisticores.casting.TestMetals;
 import de.wirezat.realisticores.metal.Metal;
 import java.util.EnumMap;
 import java.util.List;
@@ -32,6 +33,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -233,5 +235,21 @@ class RecyclingTest {
         assertTrue(content(forge, SmelterBlockEntity.SECONDARY_SLOT).isEmpty());
         assertTrue(content(forge, SmelterBlockEntity.RESULT_SLOT).is(Items.NETHERITE_INGOT));
         assertNull(furnace(Station.SHAFT_FURNACE, Items.AIR, 1, Items.AIR).fluidHandler(Direction.UP));
+    }
+
+    @Test
+    void goldOfAnotherModBecomesOursInTheForge() {
+        Fluid gold = ModCasting.METALS.stream().filter(metal -> metal.id().equals("gold")).findFirst().orElseThrow()
+                .source().get();
+        SmelterBlockEntity forge = furnace(Station.PHLEGETHON_FORGE, Items.AIR, 1, Items.AIR);
+        IFluidHandler top = forge.fluidHandler(Direction.UP);
+        CompoundTag saved = new CompoundTag();
+        CompoundTag fluid = new CompoundTag();
+        fluid.put("Fluid", new FluidStack(Fluids.LAVA, 360).save(REGISTRIES));
+        saved.put("Molten", fluid);
+        TestMetals.withTags(Map.of("molten_gold", List.of(Fluids.LAVA)), () -> {
+            forge.loadWithComponents(saved, REGISTRIES);
+            assertTrue(FluidStack.matches(new FluidStack(gold, 360), top.getFluidInTank(0)));
+        });
     }
 }

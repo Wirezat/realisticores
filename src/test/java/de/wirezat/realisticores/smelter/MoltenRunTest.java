@@ -112,6 +112,14 @@ class MoltenRunTest {
         assertTrue(SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.INPUT).stack().isEmpty());
     }
 
+    @Test
+    void aRecipeForTheIngotOfAnotherModGivesItsLiquid() {
+        load(4);
+        run(90, recipe(new ItemStack(Items.NETHER_BRICK, 4), ItemStack.EMPTY), null);
+        assertTrue(FluidStack.matches(TestMetals.water(360),
+                SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.RESULT).stack()));
+    }
+
     private MachineRun.State state(boolean connected) {
         return smelter.run(connected).state();
     }

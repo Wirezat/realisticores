@@ -5,6 +5,7 @@ import de.wirezat.realisticores.casting.Mold;
 import de.wirezat.realisticores.casting.MoldRecipe;
 import dev.emi.emi.api.recipe.BasicEmiRecipe;
 import dev.emi.emi.api.recipe.EmiRecipeCategory;
+import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import java.util.Locale;
@@ -28,7 +29,8 @@ public class CastingEmiRecipe extends BasicEmiRecipe {
         super(category, ResourceLocation.fromNamespaceAndPath(category.getId().getNamespace(), "/casting/"
                 + recipe.metal().tag() + "_" + recipe.mold().name().toLowerCase(Locale.ROOT)), 126, 32);
         this.recipe = recipe;
-        inputs.add(EmiStack.of(recipe.metal().source().get(), recipe.mold().amount()));
+        inputs.add(EmiIngredient.of(recipe.metal().liquids().stream()
+                .map(liquid -> EmiStack.of(liquid, recipe.mold().amount())).toList()));
         if (recipe.mold() == Mold.BUCKET) {
             inputs.add(EmiStack.of(Items.BUCKET));
         }

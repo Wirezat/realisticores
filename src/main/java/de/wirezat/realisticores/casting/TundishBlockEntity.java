@@ -89,7 +89,8 @@ public class TundishBlockEntity extends BlockEntity {
 
         @Override
         public FluidStack drain(FluidStack resource, FluidAction action) {
-            return basin.holds(resource) ? drain(resource.getAmount(), action) : FluidStack.EMPTY;
+            return FluidStack.isSameFluidSameComponents(basin.metal(), resource)
+                    ? drain(resource.getAmount(), action) : FluidStack.EMPTY;
         }
 
         @Override
@@ -278,7 +279,7 @@ public class TundishBlockEntity extends BlockEntity {
      * @param melt the metal
      */
     private void pass(FluidStack melt) {
-        passing = melt.copyWithAmount(1);
+        passing = MoltenMetals.main(melt).copyWithAmount(1);
         passingTicks = AFTERGLOW;
     }
 
@@ -357,7 +358,7 @@ public class TundishBlockEntity extends BlockEntity {
      */
     private boolean isForeignTo(TundishBlockEntity other) {
         return !basin.isEmpty() && !other.basin.isEmpty()
-                && !FluidStack.isSameFluidSameComponents(basin.metal(), other.basin.metal());
+                && !MoltenMetals.isSame(basin.metal(), other.basin.metal());
     }
 
     /** Tells clients when they would see a difference. */

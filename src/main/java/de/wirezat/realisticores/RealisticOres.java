@@ -4,6 +4,7 @@ import de.wirezat.realisticores.advancement.AdvancementEvents;
 import de.wirezat.realisticores.advancement.ModTriggers;
 import de.wirezat.realisticores.book.ModBook;
 import de.wirezat.realisticores.casting.ModCasting;
+import de.wirezat.realisticores.casting.MoltenMetals;
 import de.wirezat.realisticores.coal.PlacePieces;
 import de.wirezat.realisticores.forge.ForgingEvents;
 import de.wirezat.realisticores.indicator.ModPan;
@@ -74,10 +75,23 @@ public class RealisticOres {
         NeoForge.EVENT_BUS.addListener(SurveyEvents::onLoot);
         NeoForge.EVENT_BUS.addListener(ForeignCooking::onReload);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ForeignCooking::onTagsUpdated);
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, RealisticOres::findMetals);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (TagsUpdatedEvent event) -> Recycling.forget());
         NeoForge.EVENT_BUS.addListener((DataMapsUpdatedEvent event) -> Recycling.forget());
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
                 LocateDepositCommand.register(event.getDispatcher()));
+    }
+
+    /**
+     * Looks for the molten metals in the new tags.
+     *
+     * @param event the tag event
+     */
+    private static void findMetals(TagsUpdatedEvent event) {
+        if (event.shouldUpdateStaticData()) {
+            MoltenMetals.find();
+            Recycling.forget();
+        }
     }
 
     /**

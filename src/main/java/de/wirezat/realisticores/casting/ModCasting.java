@@ -6,9 +6,7 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.metal.Metal;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.EnumSet;
 import java.util.List;
-import java.util.Set;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
@@ -31,8 +29,6 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 /** Registries of the molten metals and of the tundish and its molds. */
 public final class ModCasting {
     private static final MoltenRegister MOLTEN = new MoltenRegister(RealisticOres.MOD_ID);
-    private static final Set<Metal> SOLID =
-            EnumSet.of(Metal.TUNGSTEN, Metal.MOLYBDENUM, Metal.MANGANESE, Metal.CHROMIUM, Metal.ARSENIC);
 
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, RealisticOres.MOD_ID);
@@ -64,7 +60,7 @@ public final class ModCasting {
                         () -> new CastItems(Items.GOLD_NUGGET, Items.GOLD_INGOT, Items.GOLD_BLOCK)),
                 MOLTEN.metal("iron", "iron",
                         () -> new CastItems(Items.IRON_NUGGET, Items.IRON_INGOT, Items.IRON_BLOCK))));
-        Arrays.stream(Metal.values()).filter(metal -> !SOLID.contains(metal))
+        Arrays.stream(Metal.values()).filter(metal -> !MoltenMetals.SOLID.contains(metal))
                 .map(metal -> MOLTEN.metal(metal.id(), metal.tag(), () -> new CastItems(metal.nugget().get(),
                         metal.ingot().get(), metal.block().asItem()))).forEach(metals::add);
         metals.forEach(MoltenMetals::join);
@@ -77,7 +73,7 @@ public final class ModCasting {
         FluidInteractionRegistry.InteractionInformation stone =
                 new FluidInteractionRegistry.InteractionInformation(NeoForgeMod.WATER_TYPE.value(),
                         state -> (state.isSource() ? Blocks.OBSIDIAN : Blocks.COBBLESTONE).defaultBlockState());
-        MoltenMetals.all().stream().filter(MoltenMetal::isMade).forEach(metal ->
+        MoltenMetals.made().forEach(metal ->
                 FluidInteractionRegistry.addInteraction(metal.source().get().getFluidType(), stone));
     }
 

@@ -1,7 +1,17 @@
 package de.wirezat.realisticores.casting;
 
+import com.mojang.datafixers.util.Pair;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -25,5 +35,27 @@ public final class TestMetals {
      */
     public static FluidStack water(int amount) {
         return new FluidStack(Fluids.WATER, amount);
+    }
+
+    /**
+     * Runs a check while only the given liquids have tags.
+     *
+     * @param liquids liquids by path of their common tag
+     * @param check the check
+     */
+    public static void withTags(Map<String, List<Fluid>> liquids, Runnable check) {
+        Map<TagKey<Fluid>, List<Holder<Fluid>>> before = BuiltInRegistries.FLUID.getTags()
+                .collect(Collectors.toMap(Pair::getFirst, entry -> entry.getSecond().stream()
+                        .filter(liquid -> liquid.is(entry.getFirst())).toList()));
+        try {
+            BuiltInRegistries.FLUID.bindTags(liquids.entrySet().stream().collect(Collectors.toMap(
+                    entry -> FluidTags.create(ResourceLocation.fromNamespaceAndPath("c", entry.getKey())),
+                    entry -> entry.getValue().stream().map(BuiltInRegistries.FLUID::wrapAsHolder).toList())));
+            MoltenMetals.find();
+            check.run();
+        } finally {
+            BuiltInRegistries.FLUID.bindTags(before);
+            MoltenMetals.find();
+        }
     }
 }

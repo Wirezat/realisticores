@@ -87,7 +87,7 @@ public final class Cast {
      * @return amount in mB, 0 if it was another metal
      */
     private int rest(FluidStack melt) {
-        return FluidStack.isSameFluidSameComponents(rest, melt) ? rest.getAmount() : 0;
+        return MoltenMetals.isSame(rest, melt) ? rest.getAmount() : 0;
     }
 
     /**
@@ -253,10 +253,10 @@ public final class Cast {
      * @param registries registry lookup
      */
     void load(CompoundTag tag, HolderLookup.Provider registries) {
-        metal = FluidStack.parseOptional(registries, tag.getCompound(METAL));
+        metal = MoltenMetals.main(FluidStack.parseOptional(registries, tag.getCompound(METAL)));
         done = tag.getInt(DONE);
         item = ItemStack.parseOptional(registries, tag.getCompound(ITEM));
-        rest = FluidStack.parseOptional(registries, tag.getCompound(REST));
+        rest = MoltenMetals.main(FluidStack.parseOptional(registries, tag.getCompound(REST)));
         stalled = tag.getBoolean(STALLED);
     }
 }

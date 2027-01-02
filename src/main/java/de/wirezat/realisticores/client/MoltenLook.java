@@ -4,6 +4,7 @@ import com.mojang.blaze3d.shaders.FogShape;
 import com.mojang.blaze3d.systems.RenderSystem;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.casting.MoltenMetal;
+import de.wirezat.realisticores.casting.MoltenMetals;
 import de.wirezat.realisticores.machine.MeltColor;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -49,7 +50,8 @@ public record MoltenLook(MoltenMetal metal) implements IClientFluidTypeExtension
 
     @Override
     public int getTintColor() {
-        return 0xFF000000 | MeltColor.of(metal.ownItems().get().ingot()).melt();
+        MoltenMetal found = MoltenMetals.of(metal.source().get()).orElse(metal);
+        return 0xFF000000 | MeltColor.of(found.ownItems().get().ingot()).melt();
     }
 
     @Override

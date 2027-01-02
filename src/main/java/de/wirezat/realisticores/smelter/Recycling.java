@@ -75,7 +75,7 @@ public record Recycling(Station station, List<SmelterRecipe> recipes, Map<Molten
             Map<Station, Recycling> found = new LinkedHashMap<>();
             for (Station each : Station.values()) {
                 found.put(each, of(each, all,
-                        metal -> metal.source().get().builtInRegistryHolder().getData(ModSmelter.MELTS_IN)));
+                        metal -> metal.data(ModSmelter.MELTS_IN).orElse(null)));
             }
             return found;
         }).get(station);
