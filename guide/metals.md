@@ -44,7 +44,7 @@ The switch in the window of the crucible and the phlegethon forge decides about 
 
 Tungsten, molybdenum, manganese, chromium and arsenic always stay solid, and so does slag.
 
-Sides of a furnace for hoppers and pipes, as seen from the front: ingredients from above, fuel from the left, molten metal out to the right, solid products and empty buckets out below. The crucible also takes molten copper for bronze from above.
+Sides of a furnace for hoppers and pipes, as seen from the front: ingredients from above, fuel from the left, molten metal out to the right, solid products and empty buckets out below. From above, the crucible also takes molten copper for bronze and the phlegethon forge molten gold for netherite.
 
 ## Phlegethon forge
 
@@ -54,7 +54,7 @@ Aluminium, titanium, tungsten, molybdenum, chromium, zirconium, lithium, uranium
 
 A nether star goes into its own slot and stays there. No recipe uses it up, and you get it back when you break the forge. Truesilver, adamantite, orichalcum and unobtainium only melt with the star.
 
-It also makes netherite: four ancient debris and four gold ingots give a netherite ingot and a netherite scrap, four netherite scrap and four gold ingots give a netherite ingot. Four slag give three iron nuggets.
+It also makes netherite: four ancient debris and four gold ingots give a netherite ingot and a netherite scrap, four netherite scrap and four gold ingots give a netherite ingot. 360 mB of molten gold can replace the gold ingots. Four slag give three iron nuggets.
 
 ## Crystal press
 
