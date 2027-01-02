@@ -27,8 +27,8 @@ public class SmelterMenu extends AbstractContainerMenu implements MachineMenu {
     public static final int FUEL_Y = 64;
     public static final int MOLTEN_OUTPUT_X = 130;
     public static final int OUTPUT_X = 150;
-    public static final int RESULT_Y = 34;
-    public static final int BYPRODUCT_Y = 60;
+    public static final int RESULT_Y = 41;
+    public static final int BYPRODUCT_Y = 64;
     public static final int STAR_X = 67;
     public static final int STAR_Y = 57;
     private static final int PLAYER_END = SmelterBlockEntity.SLOTS + 36;
