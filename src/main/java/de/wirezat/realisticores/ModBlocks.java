@@ -789,7 +789,8 @@ public final class ModBlocks {
         for (Mold mold : Mold.values()) {
             molds.put(mold, withItem(mold.name().toLowerCase(Locale.ROOT) + "_mold",
                     properties -> new MoldBlock(mold, properties),
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3, 6).noOcclusion()));
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3, 6).noOcclusion()
+                            .forceSolidOn()));
         }
         return molds;
     }

@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.casting;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import de.wirezat.realisticores.ModBlocks;
 import java.util.Map;
@@ -58,5 +59,13 @@ class TundishBlockTest {
         assertEquals(Direction.SOUTH, placed(Map.of(BlockPos.ZERO.north(), tundish)));
         assertEquals(Direction.EAST,
                 placed(Map.of(BlockPos.ZERO.north(), tundish, BlockPos.ZERO.south(), furnace)));
+    }
+
+    @Test
+    void runningWaterDoesNotWashThemAway() {
+        for (Mold mold : Mold.values()) {
+            assertTrue(ModBlocks.MOLDS.get(mold).get().defaultBlockState().blocksMotion(), mold.name());
+        }
+        assertTrue(ModBlocks.TUNDISH.get().defaultBlockState().blocksMotion());
     }
 }
