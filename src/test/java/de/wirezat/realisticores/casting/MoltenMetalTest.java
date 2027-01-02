@@ -63,6 +63,7 @@ class MoltenMetalTest {
         assertEquals(90, amount(Items.IRON_INGOT, 1));
         assertEquals(810, amount(Items.IRON_BLOCK, 1));
         assertEquals(360, amount(Items.IRON_INGOT, 4));
+        assertEquals(90, amount(Items.NETHERITE_INGOT, 1));
         assertEquals("iron", Melt.of(new ItemStack(Items.IRON_INGOT)).orElseThrow().metal().id());
     }
 
@@ -74,21 +75,21 @@ class MoltenMetalTest {
     @Test
     void solidMetalsAndOtherItemsDoNotMelt() {
         assertEquals(Optional.empty(), Melt.of(new ItemStack(Metal.TUNGSTEN.ingot().get())));
-        assertEquals(Optional.empty(), Melt.of(new ItemStack(Items.NETHERITE_INGOT)));
         assertEquals(Optional.empty(), Melt.of(new ItemStack(Items.DIRT)));
         assertEquals(Optional.empty(), Melt.of(ItemStack.EMPTY));
     }
 
     @Test
     void everyMetalHasItemsColorTagsAndNames() throws IOException {
-        assertEquals(33, ModCasting.METALS.size());
+        assertEquals(34, ModCasting.METALS.size());
         JsonObject colors = json("data/realisticores/data_maps/item/melt_color").getAsJsonObject("values");
         JsonObject english = json("assets/realisticores/lang/en_us");
         JsonObject german = json("assets/realisticores/lang/de_de");
         for (MoltenMetal metal : ModCasting.METALS) {
             CastItems items = metal.castItems();
-            for (Item item : List.of(items.nugget().orElseThrow(), items.ingot(), items.block().orElseThrow(),
-                    metal.bucket())) {
+            assertEquals(metal.id().equals("netherite"), items.nugget().isEmpty(), metal.id());
+            for (Item item : List.of(items.nugget().orElse(items.ingot()), items.ingot(),
+                    items.block().orElseThrow(), metal.bucket())) {
                 assertNotEquals(Items.AIR, item, metal.id());
             }
             assertTrue(colors.has(BuiltInRegistries.ITEM.getKey(items.ingot()).toString()), metal.id());

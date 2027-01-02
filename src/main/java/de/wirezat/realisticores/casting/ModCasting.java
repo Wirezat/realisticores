@@ -7,6 +7,7 @@ import de.wirezat.realisticores.metal.Metal;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
@@ -48,7 +49,7 @@ public final class ModCasting {
     }
 
     /**
-     * Registers copper, gold, iron and every metal of the mod that melts.
+     * Registers copper, gold, iron, netherite and every metal of the mod that melts.
      *
      * @return the metals in tab order
      */
@@ -59,7 +60,9 @@ public final class ModCasting {
                 MOLTEN.metal("gold", "gold",
                         () -> new CastItems(Items.GOLD_NUGGET, Items.GOLD_INGOT, Items.GOLD_BLOCK)),
                 MOLTEN.metal("iron", "iron",
-                        () -> new CastItems(Items.IRON_NUGGET, Items.IRON_INGOT, Items.IRON_BLOCK))));
+                        () -> new CastItems(Items.IRON_NUGGET, Items.IRON_INGOT, Items.IRON_BLOCK)),
+                MOLTEN.metal("netherite", "netherite", () -> new CastItems(Optional.empty(), Items.NETHERITE_INGOT,
+                        Optional.of(Items.NETHERITE_BLOCK)))));
         Arrays.stream(Metal.values()).filter(metal -> !MoltenMetals.SOLID.contains(metal))
                 .map(metal -> MOLTEN.metal(metal.id(), metal.tag(), () -> new CastItems(metal.nugget().get(),
                         metal.ingot().get(), metal.block().asItem()))).forEach(metals::add);
