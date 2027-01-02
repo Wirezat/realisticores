@@ -35,6 +35,8 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class MoltenRunTest {
     private static final RegistryAccess REGISTRIES =
@@ -263,18 +265,33 @@ class MoltenRunTest {
         assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.GOLD_INGOT, 5);
     }
 
-    @Test
-    void aTankThatTakesLessThanItSaidCreatesNoMetal() {
+    @ParameterizedTest
+    @CsvSource({"minecraft:gold_ingot, 15, minecraft:gold_nugget, 34, 365",
+            "minecraft:nether_brick, 150, minecraft:nether_brick, 2, 390"})
+    void metalATankRefusesStaysAndNothingIsLost(String made, int accepted, String cooled, int count, int next) {
         load(4);
         FluidTank odd = new FluidTank(1000) {
             @Override
             public int fill(FluidStack resource, FluidAction action) {
-                return super.fill(action.execute() ? resource.copyWithAmount(15) : resource, action);
+                return super.fill(action.execute() ? resource.copyWithAmount(accepted) : resource, action);
             }
         };
-        run(80, recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY), odd);
-        assertEquals(15, odd.getFluidAmount());
-        assertEquals(340, smelter.fluidHandler(Direction.WEST).getFluidInTank(0).getAmount());
+        Optional<SmelterRecipe> recipe =
+                recipe(new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(made)), 4), ItemStack.EMPTY);
+        run(80, recipe, odd);
+        assertEquals(accepted, odd.getFluidAmount());
+        assertEquals(360 - accepted, smelter.fluidHandler(Direction.WEST).getFluidInTank(0).getAmount());
+        run(140, recipe, new FluidTank(0));
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, BuiltInRegistries.ITEM.get(ResourceLocation.parse(cooled)),
+                count);
+        smelter = loaded(smelter.saveWithoutMetadata(REGISTRIES));
+        CompoundTag lit = smelter.saveWithoutMetadata(REGISTRIES);
+        lit.putInt("LitTime", 1000);
+        smelter = loaded(lit);
+        load(4);
+        FluidTank tank = new FluidTank(1000);
+        run(80, recipe, tank);
+        assertEquals(next, tank.getFluidAmount());
     }
 
     @Test

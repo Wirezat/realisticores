@@ -2,7 +2,6 @@ package de.wirezat.realisticores.smelter;
 
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.casting.Melt;
-import de.wirezat.realisticores.casting.MoltenMetal;
 import de.wirezat.realisticores.casting.MoltenMetals;
 import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
@@ -464,9 +463,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
             if (!liquid.isEmpty()) {
                 int room = product.drain(neighbor.fill(liquid, FluidAction.SIMULATE), true);
                 if (room > 0) {
-                    int filled = neighbor.fill(liquid.copyWithAmount(room), FluidAction.EXECUTE);
-                    int step = MoltenMetals.of(liquid.getFluid()).map(MoltenMetal::step).orElse(Melt.NUGGET);
-                    product.drain(Math.ceilDiv(filled, step) * step, false);
+                    product.remove(neighbor.fill(liquid.copyWithAmount(room), FluidAction.EXECUTE));
                     setChanged();
                 }
             }
@@ -485,7 +482,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
                 ItemStack solid = product.solid(connected);
                 if (SmelterOutputs.fits(inventory.getStackInSlot(RESULT_SLOT + index), solid)) {
                     addOutput(RESULT_SLOT + index, solid);
-                    product.clear();
+                    product.settle(connected);
                     setChanged();
                 }
             }
@@ -604,7 +601,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
             tag.put(NETHER_STAR, star.getStackInSlot(0).save(registries));
         }
         for (int index = 0; index < products.size(); index++) {
-            if (!products.get(index).isEmpty()) {
+            if (products.get(index).hasContent()) {
                 tag.put(PRODUCTS.get(index), products.get(index).save(registries));
             }
         }

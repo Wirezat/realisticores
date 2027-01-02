@@ -49,6 +49,10 @@ public final class Cast {
             metal = FluidStack.EMPTY;
             return 0;
         }
+        if (isCasting() && !MoltenMetals.of(metal.getFluid()).filter(mold::casts).isPresent()) {
+            stalled = true;
+            return 0;
+        }
         if (!isCasting()) {
             int amount = isFinished() || mold == Mold.BUCKET && item.isEmpty() ? 0
                     : MoltenMetals.of(basin.metal().getFluid()).filter(mold::casts)
@@ -87,7 +91,7 @@ public final class Cast {
     }
 
     /**
-     * Tells whether the cast waits for metal the tundish no longer has.
+     * Tells whether the cast waits for metal the tundish no longer has or for an item a data pack has taken away.
      *
      * @return true until it goes on
      */

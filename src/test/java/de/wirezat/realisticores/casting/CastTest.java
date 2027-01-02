@@ -143,6 +143,21 @@ class CastTest {
     }
 
     @Test
+    void aCastWaitsWhileItsMetalHasNoSuchItem() {
+        CompoundTag tag = new CompoundTag();
+        RegistryAccess registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        tag.put("Metal", TestMetals.water(90).save(registries));
+        tag.putInt("Done", 350);
+        Cast cast = new Cast(Mold.NUGGET);
+        cast.load(tag, registries);
+        Basin basin = new Basin();
+        basin.fill(TestMetals.water(500), false);
+        assertEquals(0, cast.tick(basin, false));
+        assertTrue(cast.isCasting() && cast.isStalled());
+        assertEquals(500, basin.amount());
+    }
+
+    @Test
     void aCastIsLostWithoutItsTundish() {
         Basin basin = gold(180);
         Cast cast = new Cast(Mold.INGOT);

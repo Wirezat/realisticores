@@ -23,7 +23,7 @@ record MoltenOutput(List<Product> products, Runnable changed) implements IFluidH
 
     @Override
     public int getTankCapacity(int tank) {
-        return SmelterBlockEntity.MOLTEN_CAPACITY;
+        return Math.max(SmelterBlockEntity.MOLTEN_CAPACITY, products.get(tank).liquid().getAmount());
     }
 
     @Override

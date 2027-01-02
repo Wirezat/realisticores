@@ -1,14 +1,19 @@
 package de.wirezat.realisticores.smelter;
 
 import de.wirezat.realisticores.casting.Melt;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /** What a run has made and what is still in the furnace: molten metal or a solid, until it has cooled down. */
@@ -17,6 +22,7 @@ final class Product {
     private static final TagKey<Item> SLAG =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "slag"));
 
+    private final Map<Fluid, Integer> rests = new HashMap<>();
     private ItemStack stack = ItemStack.EMPTY;
     private Optional<Melt> melt = Optional.empty();
     private int amount;
@@ -25,7 +31,7 @@ final class Product {
     private int duration;
 
     /**
-     * Takes in what a run yields.
+     * Takes in what a run yields and adds what earlier runs have left of the same metal.
      *
      * @param made the stack of the recipe, may be empty
      * @param coolingTime ticks it needs to cool down; slag needs none
@@ -33,7 +39,8 @@ final class Product {
     void set(ItemStack made, int coolingTime) {
         stack = made.copy();
         melt = SmelterRecipe.melt(stack);
-        amount = melt.map(Melt::amount).orElse(0);
+        amount = melt.map(full -> full.amount()
+                + Objects.requireNonNullElse(rests.remove(full.metal().source().get()), 0)).orElse(0);
         waited = 0;
         cooled = 0;
         duration = stack.is(SLAG) ? 0 : coolingTime;
@@ -51,6 +58,15 @@ final class Product {
      */
     boolean isEmpty() {
         return stack.isEmpty();
+    }
+
+    /**
+     * Tells whether there is anything to save.
+     *
+     * @return true with a product or with metal earlier runs have left
+     */
+    boolean hasContent() {
+        return !isEmpty() || !rests.isEmpty();
     }
 
     /**
@@ -99,7 +115,7 @@ final class Product {
     }
 
     /**
-     * Drains metal in steps of one nugget, or of one ingot if the metal has no nugget, and lets the cooling start anew.
+     * Drains everything or, if that is too much, steps of one nugget, or of one ingot if the metal has no nugget.
      *
      * @param most largest amount to drain in mB
      * @param simulate true to change nothing
@@ -107,16 +123,27 @@ final class Product {
      */
     int drain(int most, boolean simulate) {
         int step = melt.map(full -> full.metal().step()).orElse(Melt.NUGGET);
-        int taken = Math.min(most, amount) / step * step;
-        if (!simulate && taken > 0) {
-            amount -= taken;
+        int taken = most >= amount ? amount : most / step * step;
+        if (!simulate) {
+            remove(taken);
+        }
+        return taken;
+    }
+
+    /**
+     * Removes metal that has run out and lets the cooling start anew.
+     *
+     * @param taken amount in mB
+     */
+    void remove(int taken) {
+        if (taken > 0) {
+            amount = Math.max(0, amount - taken);
             waited = 0;
             cooled = 0;
             if (amount == 0) {
                 clear();
             }
         }
-        return taken;
     }
 
     /**
@@ -154,6 +181,22 @@ final class Product {
     }
 
     /**
+     * Leaves the place empty after the items were taken and keeps what was too little for another one.
+     *
+     * @param connected whether something that takes liquids is next to the furnace
+     */
+    void settle(boolean connected) {
+        melt.ifPresent(full -> {
+            int used = connected || amount < full.amount()
+                    ? amount / full.metal().step() * full.metal().step() : full.amount();
+            if (amount > used) {
+                rests.put(full.metal().source().get(), amount - used);
+            }
+        });
+        clear();
+    }
+
+    /**
      * Writes the product into a tag.
      *
      * @param registries registry lookup
@@ -166,6 +209,9 @@ final class Product {
         tag.putInt("Waited", waited);
         tag.putInt("Cooled", cooled);
         tag.putInt("Duration", duration);
+        CompoundTag kept = new CompoundTag();
+        rests.forEach((fluid, rest) -> kept.putInt(BuiltInRegistries.FLUID.getKey(fluid).toString(), rest));
+        tag.put("Rests", kept);
         return tag;
     }
 
@@ -176,9 +222,13 @@ final class Product {
      * @param registries registry lookup
      */
     void load(CompoundTag tag, HolderLookup.Provider registries) {
+        rests.clear();
         set(ItemStack.parseOptional(registries, tag.getCompound("Stack")), tag.getInt("Duration"));
-        amount = Math.min(amount, tag.getInt("Amount"));
+        amount = melt.isPresent() ? tag.getInt("Amount") : 0;
         waited = tag.getInt("Waited");
         cooled = tag.getInt("Cooled");
+        CompoundTag kept = tag.getCompound("Rests");
+        kept.getAllKeys().forEach(key -> BuiltInRegistries.FLUID.getOptional(ResourceLocation.parse(key))
+                .ifPresent(fluid -> rests.put(fluid, kept.getInt(key))));
     }
 }
