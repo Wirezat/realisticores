@@ -26,7 +26,7 @@ public class CastingEmiRecipe extends BasicEmiRecipe {
      */
     public CastingEmiRecipe(EmiRecipeCategory category, MoldRecipe recipe) {
         super(category, ResourceLocation.fromNamespaceAndPath(category.getId().getNamespace(), "/casting/"
-                + recipe.metal().id() + "_" + recipe.mold().name().toLowerCase(Locale.ROOT)), 126, 32);
+                + recipe.metal().tag() + "_" + recipe.mold().name().toLowerCase(Locale.ROOT)), 126, 32);
         this.recipe = recipe;
         inputs.add(EmiStack.of(recipe.metal().source().get(), recipe.mold().amount()));
         if (recipe.mold() == Mold.BUCKET) {

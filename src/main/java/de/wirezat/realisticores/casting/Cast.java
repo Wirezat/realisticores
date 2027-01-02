@@ -35,7 +35,8 @@ public final class Cast {
     }
 
     /**
-     * Casts for one tick. Without the metal it has begun with, the cast is lost.
+     * Casts for one tick. The cast is lost without the metal it has begun with, and if no mod
+     * knows that metal any more.
      *
      * @param basin the tundish above, null without one
      * @param water whether water cools the mold
@@ -43,7 +44,8 @@ public final class Cast {
      */
     int tick(@Nullable Basin basin, boolean water) {
         stalled = false;
-        if (basin == null || basin.isClogged() || isCasting() && !basin.isEmpty() && !basin.holds(metal)) {
+        if (basin == null || basin.isClogged() || isCasting() && (MoltenMetals.of(metal.getFluid()).isEmpty()
+                || !basin.isEmpty() && !basin.holds(metal))) {
             metal = FluidStack.EMPTY;
             return 0;
         }

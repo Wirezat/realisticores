@@ -4,8 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidStack;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -120,6 +125,21 @@ class CastTest {
         assertFalse(cast.insert(new ItemStack(Items.BUCKET), false));
         assertTrue(cast.extract(1, false).isEmpty());
         assertFalse(new Cast(Mold.INGOT).insert(new ItemStack(Items.BUCKET), false));
+    }
+
+    @Test
+    void aSavedCastOfAMetalNobodyKnowsAnyMoreIsLost() {
+        CompoundTag tag = new CompoundTag();
+        RegistryAccess registries = RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+        tag.put("Metal", new FluidStack(Fluids.LAVA, 90).save(registries));
+        tag.putInt("Done", 350);
+        Cast cast = new Cast(Mold.INGOT);
+        cast.load(tag, registries);
+        assertTrue(cast.isCasting());
+        Basin basin = new Basin();
+        basin.fill(new FluidStack(Fluids.LAVA, 500), false);
+        assertEquals(0, cast.tick(basin, false));
+        assertFalse(cast.isBusy());
     }
 
     @Test

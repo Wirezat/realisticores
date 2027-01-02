@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.fluids.FluidStack;
 import org.joml.Vector3f;
 
 /**
@@ -23,6 +24,28 @@ public record MoltenLook(MoltenMetal metal) implements IClientFluidTypeExtension
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "block/molten_still");
     public static final ResourceLocation FLOWING =
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "block/molten_flow");
+
+    /**
+     * Gives the texture of a resting liquid.
+     *
+     * @param metal the liquid
+     * @return its own texture, ours if it has none
+     */
+    public static ResourceLocation still(FluidStack metal) {
+        ResourceLocation own = IClientFluidTypeExtensions.of(metal.getFluid()).getStillTexture(metal);
+        return own == null ? STILL : own;
+    }
+
+    /**
+     * Gives the texture of a running liquid.
+     *
+     * @param metal the liquid
+     * @return its own texture, ours if it has none
+     */
+    public static ResourceLocation flowing(FluidStack metal) {
+        ResourceLocation own = IClientFluidTypeExtensions.of(metal.getFluid()).getFlowingTexture(metal);
+        return own == null ? FLOWING : own;
+    }
 
     @Override
     public int getTintColor() {

@@ -213,8 +213,8 @@ public record Recycling(Station station, List<SmelterRecipe> recipes, Map<Molten
         Map<String, SmelterRecipe> runs = new LinkedHashMap<>();
         for (MoltenMetal metal : metals.keySet()) {
             ItemStack ingot = new ItemStack(metal.castItems().ingot());
-            add(runs, metal.id() + "_ingot", metal, ingots(metal), ingot.copyWithCount(LOAD));
-            add(runs, metal.id() + "_equipment", metal, equipment(metal.tag()), ingot);
+            add(runs, metal.tag() + "_ingot", metal, ingots(metal), ingot.copyWithCount(LOAD));
+            add(runs, metal.tag() + "_equipment", metal, equipment(metal.tag()), ingot);
         }
         return runs;
     }

@@ -71,8 +71,8 @@ abstract class CastingRenderer<T extends BlockEntity> implements BlockEntityRend
          * @return its own texture and colour, glowing
          */
         static Look molten(FluidStack metal) {
-            IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(metal.getFluid());
-            return new Look(look.getStillTexture(metal), look.getTintColor(metal), true);
+            return new Look(MoltenLook.still(metal),
+                    IClientFluidTypeExtensions.of(metal.getFluid()).getTintColor(metal), true);
         }
 
         /**
@@ -116,7 +116,7 @@ abstract class CastingRenderer<T extends BlockEntity> implements BlockEntityRend
      */
     protected void stream(FluidStack metal, float from, float to, float bottom, float top) {
         IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(metal.getFluid());
-        VertexConsumer target = on(look.getFlowingTexture(metal));
+        VertexConsumer target = on(MoltenLook.flowing(metal));
         float length = Math.min(1, (top - bottom) / 16);
         for (Direction side : UPRIGHT) {
             for (int corner = 0; corner < 4; corner++) {

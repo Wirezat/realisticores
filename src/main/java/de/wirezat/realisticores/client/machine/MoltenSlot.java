@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.client.machine;
 
+import de.wirezat.realisticores.client.MoltenLook;
 import de.wirezat.realisticores.machine.MeltColor;
 import de.wirezat.realisticores.smelter.SmelterMenu;
 import de.wirezat.realisticores.smelter.Station;
@@ -98,7 +99,7 @@ public final class MoltenSlot {
         int melt = look.getTintColor(metal.stack()) & MachineRenderer.WHITE;
         int color = matt(melt, metal.cooled());
         TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
-                .apply(look.getStillTexture(metal.stack()));
+                .apply(MoltenLook.still(metal.stack()));
         int height = height(metal.stack().getAmount());
         graphics.fill(x, y, x + SIZE, y + SIZE, EMPTY);
         graphics.enableScissor(x, y + SIZE - height, x + SIZE, y + SIZE);

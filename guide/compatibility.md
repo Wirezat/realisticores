@@ -52,7 +52,7 @@ The molds make the items of this mod. To cast those of another mod, name them in
 }
 ```
 
-`nugget` and `block` may be missing. The metal then has no such cast, and items with its tag for that form do not melt. Without a nugget, it leaves a furnace only in steps of 90 mB, so what stays behind cools down to whole ingots.
+`nugget` and `block` may be missing. The metal then has no such cast, and items with its tag for that form do not melt. Without a nugget, it leaves a furnace only in steps of 90 mB, so what stays behind cools down to whole ingots. Less than an ingot of it in the inlet of a crucible is lost when you break the block.
 
 Equipment melts into one ingot if it is in the item tag `realisticores:equipment/<metal>`, for example `realisticores:equipment/iron`. By default, that is the vanilla equipment of iron and gold.
 
@@ -81,7 +81,7 @@ A mod adds its own metals in its constructor. It needs a dependency on `realisti
 
 ```java
 MoltenMetals.create(modBus, "othermod", "brass", "brass",
-        () -> new CastItems(BRASS_NUGGET.get(), BRASS_INGOT.get(), BRASS_BLOCK.get()));
+        () -> new CastItems(BRASS_NUGGET.get(), BRASS_INGOT.get(), BRASS_BLOCK.asItem()));
 MoltenMetals.add("cast_iron", "cast_iron",
         () -> new CastItems(Optional.empty(), CAST_IRON_INGOT.get(), Optional.empty()), () -> MOLTEN_CAST_IRON.get());
 ```
