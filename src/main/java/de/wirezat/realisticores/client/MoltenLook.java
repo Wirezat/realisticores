@@ -18,10 +18,10 @@ import org.joml.Vector3f;
  *
  * @param metal the metal
  */
-record MoltenLook(MoltenMetal metal) implements IClientFluidTypeExtensions {
-    private static final ResourceLocation STILL =
+public record MoltenLook(MoltenMetal metal) implements IClientFluidTypeExtensions {
+    public static final ResourceLocation STILL =
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "block/molten_still");
-    private static final ResourceLocation FLOWING =
+    public static final ResourceLocation FLOWING =
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "block/molten_flow");
 
     @Override

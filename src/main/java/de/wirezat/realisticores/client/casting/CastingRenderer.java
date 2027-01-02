@@ -3,6 +3,7 @@ package de.wirezat.realisticores.client.casting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import de.wirezat.realisticores.client.MoltenLook;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.FaceInfo;
 import net.minecraft.client.renderer.LightTexture;
@@ -68,7 +69,6 @@ abstract class CastingRenderer<T extends BlockEntity> implements BlockEntityRend
     /**
      * Draws the level surface of a resting metal.
      *
-     * @param metal the metal
      * @param x0 left end
      * @param z0 front end
      * @param x1 right end
@@ -77,9 +77,8 @@ abstract class CastingRenderer<T extends BlockEntity> implements BlockEntityRend
      * @param argb colour the texture is multiplied with
      * @param glowing whether it shines by itself
      */
-    protected void surface(FluidStack metal, float x0, float z0, float x1, float z1, float y, int argb,
-            boolean glowing) {
-        VertexConsumer target = on(IClientFluidTypeExtensions.of(metal.getFluid()).getStillTexture(metal));
+    protected void surface(float x0, float z0, float x1, float z1, float y, int argb, boolean glowing) {
+        VertexConsumer target = on(MoltenLook.STILL);
         float[][] corners = {{x1, z0}, {x1, z1}, {x0, z1}, {x0, z0}};
         for (float[] corner : corners) {
             corner(target, corner[0], y, corner[1], corner[0] / 16, corner[1] / 16, argb, glowing);
@@ -96,7 +95,7 @@ abstract class CastingRenderer<T extends BlockEntity> implements BlockEntityRend
      * @param top upper end
      */
     protected void stream(FluidStack metal, float from, float to, float bottom, float top) {
-        VertexConsumer target = on(IClientFluidTypeExtensions.of(metal.getFluid()).getFlowingTexture(metal));
+        VertexConsumer target = on(MoltenLook.FLOWING);
         float length = Math.min(1, (top - bottom) / 16);
         for (Direction side : UPRIGHT) {
             for (int corner = 0; corner < 4; corner++) {

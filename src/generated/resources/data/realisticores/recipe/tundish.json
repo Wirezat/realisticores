@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "tag": "c:ingots/bronze"
+    },
+    "K": {
+      "tag": "c:bricks/normal"
+    }
+  },
+  "pattern": [
+    "B B",
+    "B B",
+    "KBK"
+  ],
+  "result": {
+    "count": 1,
+    "id": "realisticores:tundish"
+  }
+}

@@ -74,6 +74,7 @@ final class ModBlockTags extends BlockTagsProvider {
                 ModBlocks.SHAFT_FURNACE.get(), ModBlocks.PHLEGETHON_FORGE.get(), ModBlocks.TUNDISH.get(),
                 ModBlocks.BRONZE_ANVIL.get(), ModBlocks.CHIPPED_BRONZE_ANVIL.get(),
                 ModBlocks.DAMAGED_BRONZE_ANVIL.get());
+        ModBlocks.MOLDS.values().forEach(mold -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(mold.get()));
         tag(BlockTags.ANVIL).add(ModBlocks.BRONZE_ANVIL.get(), ModBlocks.CHIPPED_BRONZE_ANVIL.get(),
                 ModBlocks.DAMAGED_BRONZE_ANVIL.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.NATURAL_DIAMOND_BLOCK.get());

@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "bucket=false,facing=east": {
+      "model": "realisticores:block/ingot_mold",
+      "y": 90
+    },
+    "bucket=false,facing=north": {
+      "model": "realisticores:block/ingot_mold"
+    },
+    "bucket=false,facing=south": {
+      "model": "realisticores:block/ingot_mold",
+      "y": 180
+    },
+    "bucket=false,facing=west": {
+      "model": "realisticores:block/ingot_mold",
+      "y": 270
+    },
+    "bucket=true,facing=east": {
+      "model": "realisticores:block/ingot_mold",
+      "y": 90
+    },
+    "bucket=true,facing=north": {
+      "model": "realisticores:block/ingot_mold"
+    },
+    "bucket=true,facing=south": {
+      "model": "realisticores:block/ingot_mold",
+      "y": 180
+    },
+    "bucket=true,facing=west": {
+      "model": "realisticores:block/ingot_mold",
+      "y": 270
+    }
+  }
+}

@@ -235,6 +235,10 @@
     "realisticores:tundish",
     "realisticores:bronze_anvil",
     "realisticores:chipped_bronze_anvil",
-    "realisticores:damaged_bronze_anvil"
+    "realisticores:damaged_bronze_anvil",
+    "realisticores:nugget_mold",
+    "realisticores:ingot_mold",
+    "realisticores:block_mold",
+    "realisticores:bucket_mold"
   ]
 }

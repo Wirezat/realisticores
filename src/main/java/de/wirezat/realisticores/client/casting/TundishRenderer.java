@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.client.casting;
 
 import de.wirezat.realisticores.casting.Basin;
+import de.wirezat.realisticores.casting.MoldBlock;
 import de.wirezat.realisticores.casting.TundishBlock;
 import de.wirezat.realisticores.casting.TundishBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -13,6 +14,8 @@ public final class TundishRenderer extends CastingRenderer<TundishBlockEntity> {
     private static final float FLOOR = 5;
     private static final float CHANNEL = 9;
     private static final float FILM = 0.9F;
+    private static final float MOLD_FLOOR = -13;
+    private static final float TANK_FLOOR = -6;
 
     @Override
     protected void draw(TundishBlockEntity tundish, float partialTick) {
@@ -21,8 +24,8 @@ public final class TundishRenderer extends CastingRenderer<TundishBlockEntity> {
         if (!metal.isEmpty()) {
             float level = FLOOR + (CHANNEL + FILM - FLOOR) * basin.amount() / Basin.CAPACITY;
             int argb = basin.isClogged() ? SLAG : color(metal);
-            surface(metal, 2, 2, 9, 10, level, argb, !basin.isClogged());
-            surface(metal, 9, 6, 14, 10, level, argb, !basin.isClogged());
+            surface(2, 2, 9, 10, level, argb, !basin.isClogged());
+            surface(9, 6, 14, 10, level, argb, !basin.isClogged());
         }
         BlockState state = tundish.getBlockState();
         FluidStack passing = tundish.passing();
@@ -41,7 +44,8 @@ public final class TundishRenderer extends CastingRenderer<TundishBlockEntity> {
             channel(metal, 14, 16, 6, 10);
         }
         if (tundish.isPouring() && !metal.isEmpty()) {
-            stream(metal, 7, 9, -6, 2);
+            stream(metal, 7, 9, tundish.getLevel().getBlockState(tundish.getBlockPos().below()).getBlock()
+                    instanceof MoldBlock ? MOLD_FLOOR : TANK_FLOOR, 2);
         }
     }
 
@@ -66,7 +70,7 @@ public final class TundishRenderer extends CastingRenderer<TundishBlockEntity> {
      * @param z1 back end
      */
     private void channel(FluidStack metal, float x0, float x1, float z0, float z1) {
-        surface(metal, x0, z0, x1, z1, CHANNEL + FILM, color(metal), true);
+        surface(x0, z0, x1, z1, CHANNEL + FILM, color(metal), true);
     }
 
     @Override

@@ -2,6 +2,8 @@ package de.wirezat.realisticores;
 
 import de.wirezat.realisticores.bogiron.BogOreBlock;
 import de.wirezat.realisticores.bogiron.IronSheenBlock;
+import de.wirezat.realisticores.casting.Mold;
+import de.wirezat.realisticores.casting.MoldBlock;
 import de.wirezat.realisticores.casting.TundishBlock;
 import de.wirezat.realisticores.coal.BurningSeamBlock;
 import de.wirezat.realisticores.coal.CoalPiecesBlock;
@@ -24,6 +26,7 @@ import de.wirezat.realisticores.smelter.Station;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -644,6 +647,7 @@ public final class ModBlocks {
     public static final DeferredBlock<TundishBlock> TUNDISH = withItem("tundish", TundishBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BROWN)
                     .sound(SoundType.COPPER).noOcclusion());
+    public static final Map<Mold, DeferredBlock<MoldBlock>> MOLDS = molds();
     public static final DeferredBlock<AnvilBlock> BRONZE_ANVIL = bronzeAnvil("bronze_anvil");
     public static final DeferredBlock<AnvilBlock> CHIPPED_BRONZE_ANVIL = bronzeAnvil("chipped_bronze_anvil");
     public static final DeferredBlock<AnvilBlock> DAMAGED_BRONZE_ANVIL = bronzeAnvil("damaged_bronze_anvil");
@@ -773,6 +777,21 @@ public final class ModBlocks {
         return withItem(name, properties -> new SmelterBlock(station, properties),
                 BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE).mapColor(color).sound(sound).noOcclusion()
                         .lightLevel(state -> state.getValue(SmelterBlock.LIT) ? 13 : 0));
+    }
+
+    /**
+     * Registers the molds with their block items.
+     *
+     * @return block per mold
+     */
+    private static Map<Mold, DeferredBlock<MoldBlock>> molds() {
+        Map<Mold, DeferredBlock<MoldBlock>> molds = new EnumMap<>(Mold.class);
+        for (Mold mold : Mold.values()) {
+            molds.put(mold, withItem(mold.name().toLowerCase(Locale.ROOT) + "_mold",
+                    properties -> new MoldBlock(mold, properties),
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(3, 6).noOcclusion()));
+        }
+        return molds;
     }
 
     /**

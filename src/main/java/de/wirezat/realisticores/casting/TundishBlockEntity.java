@@ -27,6 +27,7 @@ import org.jetbrains.annotations.Nullable;
 public class TundishBlockEntity extends BlockEntity {
     private static final int SPEED = 10;
     private static final int AFTERGLOW = 20;
+    private static final int POUR_AFTERGLOW = 5;
     private static final int LEVEL_STEP = 50;
     private static final String PASSING = "Passing";
     private static final String POURING = "Pouring";
@@ -272,6 +273,26 @@ public class TundishBlockEntity extends BlockEntity {
         passingTicks = AFTERGLOW;
     }
 
+    /** Shows metal running out below and saves what is left. */
+    void ran() {
+        pouringTicks = POUR_AFTERGLOW;
+        setChanged();
+    }
+
+    /**
+     * Hands surplus metal on to the next tundish while the mold below is busy.
+     *
+     * @param needed amount in mB the running cast still needs
+     */
+    void passOn(int needed) {
+        TundishBlockEntity next = next();
+        if (next != null && basin.passOn(next.basin, needed)) {
+            next.pass(next.basin.metal());
+            next.setChanged();
+            setChanged();
+        }
+    }
+
     /**
      * Gives metal away for one tick and keeps the gates and the picture of the clients up to date.
      *
@@ -286,7 +307,7 @@ public class TundishBlockEntity extends BlockEntity {
             tundish.pouringTicks--;
         }
         if (below != null && !FluidUtil.tryFluidTransfer(below, tundish.tank, SPEED, true).isEmpty()) {
-            tundish.pouringTicks = AFTERGLOW;
+            tundish.ran();
         }
         if (tundish.passingTicks > 0 && --tundish.passingTicks == 0) {
             tundish.passing = FluidStack.EMPTY;

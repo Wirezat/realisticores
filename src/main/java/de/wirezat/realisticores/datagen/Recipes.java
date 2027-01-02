@@ -3,6 +3,7 @@ package de.wirezat.realisticores.datagen;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.casting.Mold;
 import de.wirezat.realisticores.indicator.PanTiers;
 import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.ophiolite.RefiningCondition;
@@ -132,6 +133,18 @@ final class Recipes extends RecipeProvider {
                 .pattern("RLN")
                 .unlockedBy("has_shaft_furnace", has(ModBlocks.SHAFT_FURNACE))
                 .save(output);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.TUNDISH)
+                .define('B', tag("c:ingots/bronze"))
+                .define('K', Tags.Items.BRICKS_NORMAL)
+                .pattern("B B")
+                .pattern("B B")
+                .pattern("KBK")
+                .unlockedBy("has_bronze_ingot", has(tag("c:ingots/bronze")))
+                .save(output);
+        mold(output, Mold.NUGGET, "bronze", Tags.Items.NUGGETS_IRON);
+        mold(output, Mold.BUCKET, "bronze", Tags.Items.BUCKETS_EMPTY);
+        mold(output, Mold.INGOT, "steel", Tags.Items.INGOTS_IRON);
+        mold(output, Mold.BLOCK, "steel", Tags.Items.STORAGE_BLOCKS_IRON);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.BRONZE_ANVIL)
                 .define('B', tag("c:storage_blocks/bronze"))
                 .define('I', tag("c:ingots/bronze"))
@@ -250,6 +263,25 @@ final class Recipes extends RecipeProvider {
                 .pattern("M M")
                 .pattern(" M ")
                 .unlockedBy(unlock, has(material))
+                .save(output);
+    }
+
+    /**
+     * Adds the recipe of a mold.
+     *
+     * @param output sink for the generated recipes
+     * @param mold what it casts
+     * @param metal metal it is made of
+     * @param shape what is pressed into it
+     */
+    private static void mold(RecipeOutput output, Mold mold, String metal, TagKey<Item> shape) {
+        TagKey<Item> ingot = tag("c:ingots/" + metal);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, ModBlocks.MOLDS.get(mold))
+                .define('M', ingot)
+                .define('X', shape)
+                .pattern("MXM")
+                .pattern("MMM")
+                .unlockedBy("has_" + metal + "_ingot", has(ingot))
                 .save(output);
     }
 

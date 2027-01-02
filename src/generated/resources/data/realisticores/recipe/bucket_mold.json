@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "M": {
+      "tag": "c:ingots/bronze"
+    },
+    "X": {
+      "tag": "c:buckets/empty"
+    }
+  },
+  "pattern": [
+    "MXM",
+    "MMM"
+  ],
+  "result": {
+    "count": 1,
+    "id": "realisticores:bucket_mold"
+  }
+}

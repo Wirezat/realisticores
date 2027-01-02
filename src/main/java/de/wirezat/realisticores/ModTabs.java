@@ -74,12 +74,15 @@ public final class ModTabs {
         prospecting.addAll(stacks(ModBlocks.CRYSTAL_PRESS));
         prospecting.addAll(trailSenseBooks(holders));
         sections.put("prospecting", prospecting);
-        sections.put("smelting", stacks(ModBlocks.CRUCIBLE, ModBlocks.SHAFT_FURNACE, ModBlocks.PHLEGETHON_FORGE,
-                ModBlocks.TUNDISH, ModBlocks.BRONZE_ANVIL, ModBlocks.CHIPPED_BRONZE_ANVIL,
+        List<ItemStack> smelting = new ArrayList<>(stacks(ModBlocks.CRUCIBLE, ModBlocks.SHAFT_FURNACE,
+                ModBlocks.PHLEGETHON_FORGE, ModBlocks.TUNDISH));
+        ModBlocks.MOLDS.values().forEach(mold -> smelting.addAll(stacks(mold)));
+        smelting.addAll(stacks(ModBlocks.BRONZE_ANVIL, ModBlocks.CHIPPED_BRONZE_ANVIL,
                 ModBlocks.DAMAGED_BRONZE_ANVIL, ModItems.ROASTED_CHALCOCITE, ModItems.ROASTED_CHALCOPYRITE,
                 ModItems.ROASTED_LIMONITE, ModItems.ROASTED_SIDERITE, ModItems.ROASTED_GALENA,
                 ModItems.ROASTED_SPHALERITE, ModItems.ROASTED_PENTLANDITE, ModItems.ROASTED_COBALTITE,
                 ModItems.IRON_BLOOM, ModItems.SLAG));
+        sections.put("smelting", smelting);
         List<ItemStack> metals = new ArrayList<>(stacks(ModItems.COPPER_NUGGET));
         for (Metal metal : Metal.values()) {
             metals.addAll(stacks(metal.ingot(), metal.nugget(), metal.block()));

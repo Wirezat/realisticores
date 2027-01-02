@@ -3,6 +3,8 @@ package de.wirezat.realisticores.datagen;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.casting.ModCasting;
+import de.wirezat.realisticores.casting.Mold;
+import de.wirezat.realisticores.casting.MoldBlock;
 import de.wirezat.realisticores.casting.TundishBlock;
 import de.wirezat.realisticores.fantasy.PrometheumTuberBlock;
 import java.util.LinkedHashMap;
@@ -26,7 +28,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
  * Block states and models of cube blocks, machines, the bronze anvil, morkite crystals, prometheum tubers, molten
- * metals and the tundish, and item models of block items.
+ * metals, the tundish and its molds, and item models of block items.
  */
 final class BlockModels extends BlockStateProvider {
     private static final List<DeferredBlock<? extends Block>> BUDDING =
@@ -79,6 +81,9 @@ final class BlockModels extends BlockStateProvider {
         ModelFile molten = models().getBuilder("molten_metal").texture("particle", modLoc("block/molten_still"));
         ModCasting.METALS.forEach(metal -> simpleBlock(metal.block().get(), molten));
         tundish();
+        ModBlocks.MOLDS.forEach((mold, block) -> horizontalBlock(block.get(),
+                state -> models().getExistingFile(modLoc("block/" + block.getId().getPath()
+                        + (mold == Mold.BUCKET && state.getValue(MoldBlock.BUCKET) ? "_with_bucket" : "")))));
         Set<Block> handled = Stream.of(BUDDING, BUDS, MACHINES, List.of(ModBlocks.TUNDISH)).flatMap(List::stream)
                 .map(DeferredBlock::get).collect(Collectors.toSet());
         BuiltInRegistries.ITEM.entrySet().stream()
