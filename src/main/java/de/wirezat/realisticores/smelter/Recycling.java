@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -31,6 +32,7 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 public record Recycling(Station station, List<SmelterRecipe> recipes, Map<MoltenMetal, Boolean> metals) {
     private static final int LOAD = 4;
     private static final int TIME = 200;
+    private static final Map<String, TagKey<Item>> EQUIPMENT = new ConcurrentHashMap<>();
     private static final Map<RecipeManager, Map<Station, Recycling>> CACHE =
             Collections.synchronizedMap(new WeakHashMap<>());
 
@@ -80,8 +82,8 @@ public record Recycling(Station station, List<SmelterRecipe> recipes, Map<Molten
      * @return the item tag
      */
     public static TagKey<Item> equipment(String metal) {
-        return TagKey.create(Registries.ITEM,
-                ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "equipment/" + metal));
+        return EQUIPMENT.computeIfAbsent(metal, name -> TagKey.create(Registries.ITEM,
+                ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "equipment/" + name)));
     }
 
     /**
@@ -101,7 +103,8 @@ public record Recycling(Station station, List<SmelterRecipe> recipes, Map<Molten
      * @return the metal, empty for anything else
      */
     private Optional<MoltenMetal> ingot(ItemStack stack) {
-        return metals.keySet().stream().filter(metal -> stack.is(ingots(metal))).findFirst();
+        return Melt.of(stack).filter(melt -> melt.amount() == Melt.INGOT * stack.getCount()).map(Melt::metal)
+                .filter(metals::containsKey);
     }
 
     /**
@@ -156,7 +159,8 @@ public record Recycling(Station station, List<SmelterRecipe> recipes, Map<Molten
      * @return the run for one piece of equipment or up to four ingots, empty if nothing melts
      */
     Optional<SmelterRecipe> find(SmelterInput input, boolean smelts) {
-        return Stream.of(input.primary(), input.secondary()).filter(stack -> takes(stack, smelts))
+        return Stream.of(input.primary(), input.secondary())
+                .filter(stack -> !stack.isEmpty() && takes(stack, smelts))
                 .flatMap(stack -> run(stack).stream())
                 .filter(run -> input.netherStar() || !run.star().needed()).findFirst();
     }

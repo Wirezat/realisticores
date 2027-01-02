@@ -90,7 +90,10 @@ public class PressEmiPlugin implements EmiPlugin {
         for (RecipeHolder<SmelterRecipe> holder
                 : registry.getRecipeManager().getAllRecipesFor(ModSmelter.SMELTER_TYPE.get())) {
             if (holder.value().station() == station) {
-                registry.addRecipe(new SmelterEmiRecipe(category, holder.id(), holder.value()));
+                List<SmelterRecipe> variants = holder.value().variants();
+                registry.addRecipe(new SmelterEmiRecipe(category, holder.id(), variants.getFirst()));
+                variants.stream().skip(1).forEach(molten -> registry.addRecipe(new SmelterEmiRecipe(category,
+                        holder.id().withPath(path -> "/" + path + "_molten"), molten)));
             }
         }
         Recycling.of(station, registry.getRecipeManager()).all().forEach((name, recipe) -> registry.addRecipe(

@@ -45,10 +45,11 @@ public enum Mold {
      * Gives how much metal the next cast uses up. The nugget mold also takes the rest that is too little for a nugget.
      *
      * @param available amount in the tundish in mB
+     * @param rest amount of the same metal the last cast has left in the mold in mB
      * @return amount in mB, 0 if it is not enough for a cast
      */
-    int take(int available) {
-        if (this == NUGGET && available >= Melt.NUGGET && available < amount + Melt.NUGGET) {
+    int take(int available, int rest) {
+        if (this == NUGGET && available + rest >= Melt.NUGGET && available < amount + Melt.NUGGET) {
             return available;
         }
         return available < amount ? 0 : amount;

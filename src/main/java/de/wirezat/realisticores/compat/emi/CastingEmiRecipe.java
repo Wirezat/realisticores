@@ -8,6 +8,7 @@ import dev.emi.emi.api.recipe.EmiRecipeCategory;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.WidgetHolder;
 import java.util.Locale;
+import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 
@@ -43,6 +44,7 @@ public class CastingEmiRecipe extends BasicEmiRecipe {
         widgets.addSlot(catalysts.getFirst(), 44, 0).catalyst(true);
         widgets.addFillingArrow(70, 1, recipe.time(false) * TICK_MILLIS);
         widgets.addSlot(outputs.getFirst(), 104, 0).recipeContext(this);
-        widgets.addText(recipe.timeText(), 0, 22, 0xFF404040, false);
+        widgets.addText(recipe.timeText(Minecraft.getInstance().getLanguageManager().getJavaLocale()),
+                0, 22, 0xFF404040, false);
     }
 }

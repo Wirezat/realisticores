@@ -233,7 +233,8 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
             if (left <= 0 || fall <= 0) {
                 continue;
             }
-            boolean second = run.secondary() != Items.AIR && ore % 2 == 1;
+            boolean second = ThrownItems.input(ore, run.primary() != Items.AIR,
+                    run.secondary() != Items.AIR) == 1;
             pose.pushPose();
             pose.translate(16 - ORES[ore][0], rim - 1.6F + ORES[ore][2] + (19 - rim) * (1 - fall * fall),
                     ORES[ore][1]);

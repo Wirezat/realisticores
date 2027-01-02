@@ -153,6 +153,15 @@ class RecyclingTest {
     }
 
     @Test
+    void whatLiesInTheSecondSlotIsThrownFromThere() {
+        SmelterBlockEntity crucible = furnace(Station.CRUCIBLE, Items.AIR, 1, TIN);
+        crucible.setSmelts(true);
+        run(crucible, 10, new FluidTank(1000));
+        assertEquals(List.of(Items.AIR, TIN),
+                List.of(crucible.run(true).primary(), crucible.run(true).secondary()));
+    }
+
+    @Test
     void theSwitchIsOnMixAtFirstAndSurvivesSaving() {
         SmelterBlockEntity crucible = furnace(Station.CRUCIBLE, Items.AIR, 1, Items.AIR);
         assertFalse(crucible.smelts());

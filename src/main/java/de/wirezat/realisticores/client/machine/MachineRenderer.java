@@ -254,7 +254,8 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
                 continue;
             }
             float[] place = places[item];
-            boolean second = MeltingItems.input(item, run.secondary() != Items.AIR) == 1;
+            boolean second = MeltingItems.input(item, run.primary() != Items.AIR,
+                    run.secondary() != Items.AIR) == 1;
             Item thrown = second ? run.secondary() : run.primary();
             boolean solid = WarmItem.model(new ItemStack(thrown)).isGui3d();
             float width = size * left * (solid ? SOLID : 1);

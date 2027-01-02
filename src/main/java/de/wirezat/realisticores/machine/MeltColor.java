@@ -2,10 +2,13 @@ package de.wirezat.realisticores.machine;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import de.wirezat.realisticores.casting.Melt;
 import de.wirezat.realisticores.smelter.ModSmelter;
+import java.util.Optional;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Colours an item has while a machine works on it, as 0xRRGGBB.
@@ -25,11 +28,21 @@ public record MeltColor(int melt, int glow) {
      * Gives the colours of an item.
      *
      * @param item the item
-     * @return its colours, glowing orange if it has none of its own
+     * @return its colours, those of its metal if it has none of its own, glowing orange without either
      */
     public static MeltColor of(Item item) {
-        MeltColor color = BuiltInRegistries.ITEM.wrapAsHolder(item).getData(ModSmelter.MELT_COLORS);
-        return color == null ? DEFAULT : color;
+        return own(item).or(() -> Melt.of(new ItemStack(item))
+                .flatMap(melt -> own(melt.metal().ownItems().get().ingot()))).orElse(DEFAULT);
+    }
+
+    /**
+     * Looks up the colours of an item.
+     *
+     * @param item the item
+     * @return its entry in the data map {@code melt_color}
+     */
+    private static Optional<MeltColor> own(Item item) {
+        return Optional.ofNullable(BuiltInRegistries.ITEM.wrapAsHolder(item).getData(ModSmelter.MELT_COLORS));
     }
 
     /**

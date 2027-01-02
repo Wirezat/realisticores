@@ -128,12 +128,13 @@ public class MoldBlockEntity extends BlockEntity {
         TundishBlockEntity tundish =
                 level.getBlockEntity(pos.above()) instanceof TundishBlockEntity above ? above : null;
         boolean wasCasting = mold.cast.isCasting();
+        boolean wasStalled = mold.cast.isStalled();
         int drawn = mold.cast.tick(tundish == null ? null : tundish.basin(), isBesideWater(level, pos));
         if (drawn > 0) {
             tundish.ran();
             mold.setChanged();
         }
-        if (mold.cast.isCasting() != wasCasting) {
+        if (mold.cast.isCasting() != wasCasting || mold.cast.isStalled() != wasStalled) {
             mold.update();
             if (mold.cast.isFinished() && ((MoldBlock) state.getBlock()).mold() == Mold.INGOT) {
                 ((ServerLevel) level).getPlayers(player -> pos.closerToCenterThan(player.position(), WATCH_DISTANCE))

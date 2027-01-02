@@ -15,11 +15,15 @@ public final class Cast {
     private static final String METAL = "Metal";
     private static final String DONE = "Done";
     private static final String ITEM = "Item";
+    private static final String REST = "Rest";
+    private static final String STALLED = "Stalled";
 
     private final Mold mold;
     private FluidStack metal = FluidStack.EMPTY;
     private int done;
     private ItemStack item = ItemStack.EMPTY;
+    private FluidStack rest = FluidStack.EMPTY;
+    private boolean stalled;
 
     /**
      * Creates an empty mold.
@@ -38,12 +42,14 @@ public final class Cast {
      * @return metal that ran out of the basin in mB
      */
     int tick(@Nullable Basin basin, boolean water) {
+        stalled = false;
         if (basin == null || basin.isClogged() || isCasting() && !basin.isEmpty() && !basin.holds(metal)) {
             metal = FluidStack.EMPTY;
             return 0;
         }
         if (!isCasting()) {
-            int amount = isFinished() || mold == Mold.BUCKET && item.isEmpty() ? 0 : mold.take(basin.amount());
+            int amount = isFinished() || mold == Mold.BUCKET && item.isEmpty() ? 0
+                    : mold.take(basin.amount(), rest(basin.metal()));
             if (amount == 0) {
                 return 0;
             }
@@ -53,15 +59,37 @@ public final class Cast {
         int now = after(water);
         int drawn = now / PARTS - done / PARTS;
         if (basin.amount() < drawn) {
+            stalled = true;
             return 0;
         }
         basin.drain(drawn, false);
         done = now;
         if (done == metal.getAmount() * PARTS) {
-            item = mold.result(ModCasting.metalOf(metal.getFluid()).orElseThrow(), metal.getAmount());
+            int used = metal.getAmount() + rest(metal);
+            item = mold.result(ModCasting.metalOf(metal.getFluid()).orElseThrow(), used);
+            rest = metal.copyWithAmount(used % Melt.NUGGET);
             metal = FluidStack.EMPTY;
         }
         return drawn;
+    }
+
+    /**
+     * Gives what the last cast has left because it was too little for a nugget.
+     *
+     * @param melt the metal of the next cast
+     * @return amount in mB, 0 if it was another metal
+     */
+    private int rest(FluidStack melt) {
+        return FluidStack.isSameFluidSameComponents(rest, melt) ? rest.getAmount() : 0;
+    }
+
+    /**
+     * Tells whether the cast waits for metal the tundish no longer has.
+     *
+     * @return true until it goes on
+     */
+    boolean isStalled() {
+        return stalled;
     }
 
     /**
@@ -70,7 +98,9 @@ public final class Cast {
      * @param water whether water cools the mold
      */
     void fillUp(boolean water) {
-        done = after(water);
+        if (!stalled) {
+            done = after(water);
+        }
     }
 
     /**
@@ -205,6 +235,8 @@ public final class Cast {
         tag.put(METAL, metal.saveOptional(registries));
         tag.putInt(DONE, done);
         tag.put(ITEM, item.saveOptional(registries));
+        tag.put(REST, rest.saveOptional(registries));
+        tag.putBoolean(STALLED, stalled);
     }
 
     /**
@@ -217,5 +249,7 @@ public final class Cast {
         metal = FluidStack.parseOptional(registries, tag.getCompound(METAL));
         done = tag.getInt(DONE);
         item = ItemStack.parseOptional(registries, tag.getCompound(ITEM));
+        rest = FluidStack.parseOptional(registries, tag.getCompound(REST));
+        stalled = tag.getBoolean(STALLED);
     }
 }

@@ -66,11 +66,12 @@ enum MeltingItems {
      * Gives which input an item is.
      *
      * @param item number of the item, 0 to 3
-     * @param two whether the recipe takes two inputs
+     * @param first whether something comes from the first input slot
+     * @param second whether something comes from the second input slot
      * @return number of the input slot, 0 or 1
      */
-    static int input(int item, boolean two) {
-        return two && item == SECOND ? 1 : 0;
+    static int input(int item, boolean first, boolean second) {
+        return second && (!first || item == SECOND) ? 1 : 0;
     }
 
     /**
@@ -101,10 +102,11 @@ enum MeltingItems {
      * Gives the icons to show in the window.
      *
      * @param time point in the run, 0 to 1
-     * @param two whether the recipe takes two inputs
+     * @param first whether something comes from the first input slot
+     * @param second whether something comes from the second input slot
      * @return the visible icons in the order they are thrown
      */
-    List<ThrownItems.Thrown> at(float time, boolean two) {
+    List<ThrownItems.Thrown> at(float time, boolean first, boolean second) {
         List<ThrownItems.Thrown> found = new ArrayList<>();
         for (int item = 0; item < COUNT; item++) {
             float fly = ThrownItems.flight(time, item);
@@ -112,7 +114,7 @@ enum MeltingItems {
             if (left <= 0 || fly <= 0) {
                 continue;
             }
-            int input = input(item, two);
+            int input = input(item, first, second);
             float over = Math.min(1, fly / MOUTH);
             float fall = Math.max(0, (fly - MOUTH) / (1 - MOUTH));
             float end = MachineLayout.SMELTER.pictureY() + places[item][1]
@@ -136,7 +138,7 @@ enum MeltingItems {
      * @param time point in the run, 0 to 1
      */
     void draw(GuiGraphics graphics, int left, int top, MachinePicture picture, MachineRun run, float time) {
-        List<ThrownItems.Thrown> items = at(time, run.secondary() != Items.AIR);
+        List<ThrownItems.Thrown> items = at(time, run.primary() != Items.AIR, run.secondary() != Items.AIR);
         if (items.isEmpty()) {
             return;
         }

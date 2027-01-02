@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.smelter;
 
 import de.wirezat.realisticores.casting.Melt;
+import java.util.Optional;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -17,6 +18,7 @@ final class Product {
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "slag"));
 
     private ItemStack stack = ItemStack.EMPTY;
+    private Optional<Melt> melt = Optional.empty();
     private int amount;
     private int waited;
     private int cooled;
@@ -30,7 +32,8 @@ final class Product {
      */
     void set(ItemStack made, int coolingTime) {
         stack = made.copy();
-        amount = Melt.of(stack).map(Melt::amount).orElse(0);
+        melt = SmelterRecipe.melt(stack);
+        amount = melt.map(Melt::amount).orElse(0);
         waited = 0;
         cooled = 0;
         duration = stack.is(SLAG) ? 0 : coolingTime;
@@ -92,7 +95,7 @@ final class Product {
      * @return the liquid, empty for a solid
      */
     FluidStack liquid() {
-        return amount == 0 ? FluidStack.EMPTY : new FluidStack(melt().metal().source().get(), amount);
+        return amount == 0 ? FluidStack.EMPTY : new FluidStack(melt.orElseThrow().metal().source().get(), amount);
     }
 
     /**
@@ -145,19 +148,18 @@ final class Product {
      * @return the stack of the recipe if nobody could drain it, nuggets otherwise
      */
     ItemStack solid(boolean connected) {
-        if (amount == 0 || !connected && amount == melt().amount()) {
-            return stack.copy();
-        }
-        return new ItemStack(melt().metal().castItems().nugget(), amount / Melt.NUGGET);
+        return melt.filter(full -> connected || amount < full.amount())
+                .map(full -> nuggets(new Melt(full.metal(), amount))).orElseGet(stack::copy);
     }
 
     /**
-     * Gives what the stack of the recipe is when molten.
+     * Gives the nuggets a rest of metal turns into.
      *
-     * @return metal and full amount
+     * @param rest metal and amount
+     * @return one nugget for each 10 mB
      */
-    private Melt melt() {
-        return Melt.of(stack).orElseThrow();
+    static ItemStack nuggets(Melt rest) {
+        return new ItemStack(rest.metal().castItems().nugget(), rest.amount() / Melt.NUGGET);
     }
 
     /**

@@ -248,12 +248,12 @@ public class TundishBlockEntity extends BlockEntity {
         for (TundishBlockEntity tundish = this; tundish != null; tundish = tundish.next()) {
             row.add(tundish);
         }
-        List<Integer> before = row.stream().map(tundish -> tundish.basin.amount()).toList();
+        List<Integer> before = row.stream().map(TundishBlockEntity::content).toList();
         int poured = Basin.pour(row.stream().map(TundishBlockEntity::basin).toList(), melt, simulate);
         if (!simulate && poured > 0) {
             int last = 0;
             for (int at = 0; at < row.size(); at++) {
-                if (row.get(at).basin.amount() != before.get(at)) {
+                if (row.get(at).content() != before.get(at)) {
                     last = at;
                     row.get(at).setChanged();
                 }
@@ -261,6 +261,15 @@ public class TundishBlockEntity extends BlockEntity {
             row.subList(0, last + 1).forEach(tundish -> tundish.pass(melt));
         }
         return poured;
+    }
+
+    /**
+     * Gives a number that changes with every change of the content.
+     *
+     * @return amount in mB, -1 if it is clogged
+     */
+    private int content() {
+        return basin.isClogged() ? -1 : basin.amount();
     }
 
     /**

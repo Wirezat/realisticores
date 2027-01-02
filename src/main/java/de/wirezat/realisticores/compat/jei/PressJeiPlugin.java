@@ -75,7 +75,8 @@ public class PressJeiPlugin implements IModPlugin {
                 .getAllRecipesFor(ModSmelter.SMELTER_TYPE.get()).stream().map(RecipeHolder::value).toList();
         for (Station station : Station.values()) {
             registration.addRecipes(SmelterCategory.type(station),
-                    smelting.stream().filter(recipe -> recipe.station() == station).toList());
+                    smelting.stream().filter(recipe -> recipe.station() == station)
+                            .flatMap(recipe -> recipe.variants().stream()).toList());
             registration.addRecipes(SmelterCategory.type(station), List.copyOf(Recycling.of(station,
                     Minecraft.getInstance().level.getRecipeManager()).all().values()));
         }

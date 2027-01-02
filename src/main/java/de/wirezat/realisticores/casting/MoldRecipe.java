@@ -1,8 +1,10 @@
 package de.wirezat.realisticores.casting;
 
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 
@@ -47,10 +49,11 @@ public record MoldRecipe(MoltenMetal metal, Mold mold) {
     /**
      * Describes how long a full cast takes.
      *
+     * @param locale language the numbers are written in
      * @return seconds without and with water
      */
-    public Component timeText() {
-        DecimalFormat format = new DecimalFormat("0.#");
+    public Component timeText(Locale locale) {
+        DecimalFormat format = new DecimalFormat("0.#", DecimalFormatSymbols.getInstance(locale));
         return Component.translatable("gui.realisticores.casting.time", format.format(time(false) / TICKS_PER_SECOND),
                 format.format(time(true) / TICKS_PER_SECOND));
     }

@@ -314,12 +314,14 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     /**
      * Finds what is connected to the outlet.
      *
-     * @return the neighbour on the right, null if it takes no liquids
+     * @return the neighbour on the right, null if it takes no liquids or is the outlet of another furnace
      */
     @Nullable
     private IFluidHandler neighbor() {
         Direction side = SmelterSides.outlet(getBlockState().getValue(SmelterBlock.FACING));
-        return level.getCapability(Capabilities.FluidHandler.BLOCK, worldPosition.relative(side), side.getOpposite());
+        IFluidHandler found = level.getCapability(Capabilities.FluidHandler.BLOCK, worldPosition.relative(side),
+                side.getOpposite());
+        return found instanceof MoltenOutput ? null : found;
     }
 
     /**
@@ -429,7 +431,8 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      * @return true if it fits into the slot or the neighbour takes some of it
      */
     private boolean leaves(int slot, ItemStack made, @Nullable IFluidHandler neighbor) {
-        return SmelterOutputs.fits(inventory.getStackInSlot(slot), made) || runsOut(made, neighbor);
+        ItemStack solid = neighbor == null ? made : SmelterRecipe.melt(made).map(Product::nuggets).orElse(made);
+        return SmelterOutputs.fits(inventory.getStackInSlot(slot), solid) || runsOut(made, neighbor);
     }
 
     /**
@@ -440,7 +443,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      * @return true if it is a metal that melts and there is room for a nugget
      */
     private static boolean runsOut(ItemStack made, @Nullable IFluidHandler neighbor) {
-        return neighbor != null && Melt.of(made)
+        return neighbor != null && SmelterRecipe.melt(made)
                 .map(melt -> neighbor.fill(new FluidStack(melt.metal().source().get(), Melt.NUGGET),
                         FluidAction.SIMULATE) == Melt.NUGGET).orElse(false);
     }
@@ -459,7 +462,8 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
             if (!liquid.isEmpty()) {
                 int room = product.drain(neighbor.fill(liquid, FluidAction.SIMULATE), true);
                 if (room > 0) {
-                    product.drain(neighbor.fill(liquid.copyWithAmount(room), FluidAction.EXECUTE), false);
+                    int filled = neighbor.fill(liquid.copyWithAmount(room), FluidAction.EXECUTE);
+                    product.drain(Math.ceilDiv(filled, Melt.NUGGET) * Melt.NUGGET, false);
                     setChanged();
                 }
             }
@@ -501,22 +505,24 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
             return MachineRun.IDLE;
         }
         SmelterRecipe current = melting.orElseThrow();
+        int first = primarySlot(current);
         return new MachineRun(state, cycle.progress(), cycle.total(), current.result(hasStar()).getItem(),
                 current.byproduct().getItem(), Items.AIR, 0)
-                .withInputs(primary(current).getItem(), current.secondary().isPresent()
-                        ? inventory.getStackInSlot(SECONDARY_SLOT).getItem() : Items.AIR);
+                .withInputs(first == PRIMARY_SLOT ? inventory.getStackInSlot(PRIMARY_SLOT).getItem() : Items.AIR,
+                        first == SECONDARY_SLOT || current.secondary().isPresent()
+                                ? inventory.getStackInSlot(SECONDARY_SLOT).getItem() : Items.AIR);
     }
 
     /**
-     * Finds the stack a run uses up first.
+     * Finds the slot a run takes its first input from.
      *
      * @param recipe the recipe
-     * @return the stack in the first slot, or in the second one if only that melts
+     * @return the first slot, or the second one if only that melts
      */
-    private ItemStack primary(SmelterRecipe recipe) {
-        ItemStack first = inventory.getStackInSlot(PRIMARY_SLOT);
-        boolean second = recipe.secondary().isEmpty() && !recipe.primary().ingredient().test(first);
-        return second ? inventory.getStackInSlot(SECONDARY_SLOT) : first;
+    private int primarySlot(SmelterRecipe recipe) {
+        return recipe.secondary().isEmpty()
+                && !recipe.primary().ingredient().test(inventory.getStackInSlot(PRIMARY_SLOT))
+                ? SECONDARY_SLOT : PRIMARY_SLOT;
     }
 
     /**
@@ -543,7 +549,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         if (recipe.takes(molten.getFluid())) {
             molten.getFluid().shrink(recipe.primaryMolten().orElseThrow().amount());
         } else {
-            primary(recipe).shrink(recipe.primary().count());
+            inventory.getStackInSlot(primarySlot(recipe)).shrink(recipe.primary().count());
         }
         recipe.secondary().ifPresent(second -> inventory.getStackInSlot(SECONDARY_SLOT).shrink(second.count()));
         products.getFirst().set(recipe.result(hasStar()), recipe.coolingTime());

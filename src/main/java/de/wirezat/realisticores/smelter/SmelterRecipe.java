@@ -5,6 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.wirezat.realisticores.casting.Melt;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
@@ -134,6 +135,27 @@ public record SmelterRecipe(Station station, SizedIngredient primary, Optional<S
     }
 
     /**
+     * Gives what a product is when molten.
+     *
+     * @param product what a run makes, may be empty
+     * @return metal and amount, empty if it stays solid or is more than the furnace holds
+     */
+    public static Optional<Melt> melt(ItemStack product) {
+        return Melt.of(product).filter(melt -> melt.amount() <= SmelterBlockEntity.MOLTEN_CAPACITY);
+    }
+
+    /**
+     * Lists the ways to feed the recipe, for recipe viewers.
+     *
+     * @return the recipe with items only and, if it takes a liquid, a second one with the liquid instead
+     */
+    public List<SmelterRecipe> variants() {
+        SmelterRecipe solid = new SmelterRecipe(station, primary, secondary, result, byproduct, time, star);
+        return primaryMolten.isEmpty() ? List.of(this) : List.of(solid, new SmelterRecipe(station,
+                new SizedIngredient(Ingredient.EMPTY, 1), primaryMolten, secondary, result, byproduct, time, star));
+    }
+
+    /**
      * Tells whether a liquid can take the place of the first input.
      *
      * @param molten the liquid
@@ -149,8 +171,8 @@ public record SmelterRecipe(Station station, SizedIngredient primary, Optional<S
      * @return true if the first input is the same metal in the same amount as the result
      */
     public boolean onlyMelts() {
-        return Melt.of(result).isPresent()
-                && Arrays.stream(primary.getItems()).anyMatch(stack -> Melt.of(stack).equals(Melt.of(result)));
+        return melt(result).isPresent()
+                && Arrays.stream(primary.getItems()).anyMatch(stack -> Melt.of(stack).equals(melt(result)));
     }
 
     /**

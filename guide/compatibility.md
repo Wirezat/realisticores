@@ -36,7 +36,7 @@ The crucible, the shaft furnace, the phlegethon forge and the crystal press glow
 
 ## Molten metals
 
-Every metal of this mod that melts has a liquid, `realisticores:molten_<metal>`, with the tag `c:molten_<metal>`. 10 mB are a nugget, 90 mB an ingot, 810 mB a block. A furnace gives a product out as a liquid if the item carries the tag `c:ingots/<metal>`, `c:nuggets/<metal>` or `c:storage_blocks/<metal>`, from any mod.
+Every metal of this mod that melts has a liquid, `realisticores:molten_<metal>`, with the tag `c:molten_<metal>`. All tags, here and below, use the common name of the metal. It differs from ours only for Truesilver: the liquid is `realisticores:molten_truesilver`, the tags are `c:molten_mythril`, `c:ingots/mythril` and `realisticores:equipment/mythril`. 10 mB are a nugget, 90 mB an ingot, 810 mB a block. A furnace gives a product out as a liquid if the item carries the tag `c:ingots/<metal>`, `c:nuggets/<metal>` or `c:storage_blocks/<metal>`, from any mod.
 
 The molds make the items of this mod. To cast those of another mod, name them in `data/realisticores/data_maps/fluid/cast_items.json`:
 
@@ -52,7 +52,7 @@ The molds make the items of this mod. To cast those of another mod, name them in
 }
 ```
 
-Equipment melts into one ingot if it is in the item tag `realisticores:equipment/<metal>`. By default, that is the vanilla equipment of iron and gold. Each furnace melts the metals its own recipes make.
+Equipment melts into one ingot if it is in the item tag `realisticores:equipment/<metal>`, for example `realisticores:equipment/iron`. By default, that is the vanilla equipment of iron and gold. Each furnace melts the metals its own recipes make.
 
 A recipe of the type `realisticores:smelter` can take a liquid in place of its first ingredient. `primary_molten` names it with its amount in mB; the crucible is the only furnace with an inlet for it:
 

@@ -13,6 +13,7 @@ import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Items;
 
@@ -77,6 +78,7 @@ public class CastingCategory implements IRecipeCategory<MoldRecipe> {
     @Override
     public void createRecipeExtras(IRecipeExtrasBuilder builder, MoldRecipe recipe, IFocusGroup focuses) {
         builder.addAnimatedRecipeArrowWidget(recipe.time(false)).setPosition(70, 1);
-        builder.addText(recipe.timeText(), WIDTH, 10).setPosition(0, 22).setColor(TEXT_COLOR);
+        builder.addText(recipe.timeText(Minecraft.getInstance().getLanguageManager().getJavaLocale()), WIDTH,
+                10).setPosition(0, 22).setColor(TEXT_COLOR);
     }
 }

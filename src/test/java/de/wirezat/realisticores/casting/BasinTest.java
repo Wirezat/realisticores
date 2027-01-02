@@ -15,7 +15,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 class BasinTest {
     private static final int LOAD = 80;
     private static final int HOUR = 72_000;
-    private static final int CAST = 40;
 
     private static FluidStack melt(String id, int amount) {
         return ModCasting.METALS.stream().filter(metal -> metal.id().equals(id)).findFirst()
@@ -91,10 +90,12 @@ class BasinTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"2, 160, 40", "3, 360, 40"})
-    void sperryliteRunsForAnHourWithoutClogging(int count, int platinum, int palladium) {
+    @CsvSource({"2, false, platinum, 160, palladium, 40", "3, false, platinum, 360, palladium, 40",
+            "2, true, lead, 240, silver, 20", "3, false, lead, 240, silver, 20"})
+    void twoMetalsRunForAnHourWithoutClogging(int count, boolean water, String metal, int amount, String byproduct,
+            int trace) {
         List<Basin> chain = Stream.generate(Basin::new).limit(count).toList();
-        int[] casting = new int[count];
+        List<Cast> casts = Stream.generate(() -> new Cast(Mold.INGOT)).limit(count).toList();
         List<FluidStack> products = new ArrayList<>();
         int loads = 0;
         int melting = 0;
@@ -102,22 +103,17 @@ class BasinTest {
             if (products.isEmpty() && ++melting == LOAD) {
                 melting = 0;
                 loads++;
-                products.addAll(List.of(melt("platinum", platinum), melt("palladium", palladium)));
+                products.addAll(List.of(melt(metal, amount), melt(byproduct, trace)));
             }
             products.forEach(product -> product.shrink(Basin.pour(chain, product, false)));
             products.removeIf(FluidStack::isEmpty);
             for (int at = 0; at < count; at++) {
-                Basin basin = chain.get(at);
-                if (casting[at] == 0 && basin.amount() >= Melt.INGOT) {
-                    casting[at] = CAST;
+                Cast cast = casts.get(at);
+                cast.tick(chain.get(at), water);
+                if (at + 1 < count && cast.isBusy()) {
+                    chain.get(at).passOn(chain.get(at + 1), cast.needed());
                 }
-                if (casting[at] > 0) {
-                    int done = CAST - casting[at]--;
-                    basin.drain(Melt.INGOT * (done + 1) / CAST - Melt.INGOT * done / CAST, false);
-                    if (at + 1 < count) {
-                        basin.passOn(chain.get(at + 1), Melt.INGOT * casting[at] / CAST);
-                    }
-                }
+                cast.extract(1, false);
             }
             assertTrue(chain.stream().noneMatch(Basin::isClogged), "clogged at tick " + tick);
         }

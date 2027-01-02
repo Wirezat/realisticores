@@ -74,13 +74,26 @@ public final class ThrownItems {
     }
 
     /**
+     * Gives which input an item is.
+     *
+     * @param item number of the item, 0 to 3
+     * @param first whether something comes from the first input slot
+     * @param second whether something comes from the second input slot
+     * @return number of the input slot, 0 or 1
+     */
+    static int input(int item, boolean first, boolean second) {
+        return second && (!first || item % 2 == 1) ? 1 : 0;
+    }
+
+    /**
      * Gives the icons to show.
      *
      * @param time point in the run, 0 to 1
-     * @param two whether the recipe takes two inputs, which then take turns
+     * @param first whether something comes from the first input slot
+     * @param second whether something comes from the second input slot; with both they take turns
      * @return the visible icons in the order they are thrown
      */
-    static List<Thrown> at(float time, boolean two) {
+    static List<Thrown> at(float time, boolean first, boolean second) {
         List<Thrown> found = new ArrayList<>();
         float left = left(time);
         float rim = 34 + Math.round(24 * MachineRenderer.part(time, 0.17F, 0.27F));
@@ -89,7 +102,7 @@ public final class ThrownItems {
             if (left <= 0 || fly <= 0) {
                 continue;
             }
-            int input = two ? item % 2 : 0;
+            int input = input(item, first, second);
             float arc = ARCS[input] * fly * (1 - fly);
             found.add(new Thrown(input, Mth.lerp(fly, SLOTS[input][0], PAN_X + PLACES[item][0]),
                     Mth.lerp(fly, SLOTS[input][1], rim + PLACES[item][1]) - arc, (ICON - 8 * fly) * left));
@@ -110,7 +123,7 @@ public final class ThrownItems {
         if (time >= BURNT) {
             return;
         }
-        for (Thrown thrown : at(time, run.secondary() != Items.AIR)) {
+        for (Thrown thrown : at(time, run.primary() != Items.AIR, run.secondary() != Items.AIR)) {
             Item item = thrown.input() == 0 ? run.primary() : run.secondary();
             graphics.pose().pushPose();
             graphics.pose().translate(left + thrown.x() - thrown.size() / 2, top + thrown.y() - thrown.size() / 2,

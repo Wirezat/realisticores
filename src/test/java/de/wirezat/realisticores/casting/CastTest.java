@@ -87,6 +87,32 @@ class CastTest {
     }
 
     @Test
+    void theNuggetMoldKeepsARestForItsNextCast() {
+        Cast cast = new Cast(Mold.NUGGET);
+        ticks(cast, gold(15), false);
+        assertEquals(1, cast.extract(64, false).getCount());
+        ticks(cast, gold(15), false);
+        assertEquals(2, cast.extract(64, false).getCount());
+        assertEquals(0, cast.tick(gold(9), false));
+    }
+
+    @Test
+    void aCastThatWaitsForMetalDoesNotRiseInThePicture() {
+        Basin basin = gold(90);
+        Cast cast = new Cast(Mold.INGOT);
+        cast.tick(basin, false);
+        basin.drain(1000, false);
+        cast.tick(basin, false);
+        float share = cast.share();
+        cast.fillUp(false);
+        assertEquals(share, cast.share());
+        basin.fill(new Melt(GOLD, 90).liquid(), false);
+        cast.tick(basin, false);
+        cast.fillUp(false);
+        assertTrue(cast.share() > share);
+    }
+
+    @Test
     void theBucketMoldNeedsABucketAndKeepsItUntilItIsFull() {
         Cast cast = new Cast(Mold.BUCKET);
         assertEquals(0, cast.tick(gold(1000), false));

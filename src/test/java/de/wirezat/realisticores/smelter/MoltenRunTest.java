@@ -207,7 +207,7 @@ class MoltenRunTest {
     }
 
     @Test
-    void coldMetalThatDoesNotFitWaitsWithoutFuelAndCanStillBeDrained() {
+    void coldMetalThatDoesNotFitWaitsAndCanStillBeDrained() {
         smelter = smelter(100);
         load(4);
         smelter.inventory().setStackInSlot(SmelterBlockEntity.RESULT_SLOT, new ItemStack(Items.GOLD_INGOT, 2));
@@ -234,6 +234,52 @@ class MoltenRunTest {
     }
 
     @Test
+    void nuggetsThatWouldNotFitKeepARunFromBeginning() {
+        load(4);
+        smelter.inventory().setStackInSlot(SmelterBlockEntity.RESULT_SLOT, new ItemStack(Items.GOLD_INGOT, 4));
+        Optional<SmelterRecipe> recipe = recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY);
+        run(80, recipe, new FluidTank(0));
+        assertEquals(4, output(SmelterBlockEntity.PRIMARY_SLOT).getCount());
+        run(80, recipe, null);
+        assertTrue(output(SmelterBlockEntity.PRIMARY_SLOT).isEmpty());
+    }
+
+    @Test
+    void moreThanTheFurnaceHoldsStaysSolid() {
+        load(4);
+        FluidTank tank = new FluidTank(1000);
+        run(200, recipe(new ItemStack(Items.GOLD_INGOT, 5), ItemStack.EMPTY), tank);
+        assertTrue(tank.isEmpty());
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.GOLD_INGOT, 5);
+    }
+
+    @Test
+    void aTankThatTakesLessThanItSaidCreatesNoMetal() {
+        load(4);
+        FluidTank odd = new FluidTank(1000) {
+            @Override
+            public int fill(FluidStack resource, FluidAction action) {
+                return super.fill(action.execute() ? resource.copyWithAmount(15) : resource, action);
+            }
+        };
+        run(80, recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY), odd);
+        assertEquals(15, odd.getFluidAmount());
+        assertEquals(340, smelter.fluidHandler(Direction.WEST).getFluidInTank(0).getAmount());
+    }
+
+    @Test
+    void metalThatLosesItsTagInTheFurnaceCanStillBeDrained() {
+        load(4);
+        run(90, recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY), null);
+        BuiltInRegistries.ITEM.bindTags(Map.of());
+        try {
+            assertEquals(360, smelter.fluidHandler(Direction.WEST).drain(1000, FluidAction.EXECUTE).getAmount());
+        } finally {
+            bindTags();
+        }
+    }
+
+    @Test
     void liquidMetalSurvivesSaving() {
         load(4);
         run(100, recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY), null);
@@ -250,6 +296,10 @@ class MoltenRunTest {
                 Optional.of(SizedFluidIngredient.of(molten("copper"), 270)),
                 Optional.of(SizedIngredient.of(Items.CLAY_BALL, 1)), new ItemStack(Items.BRICK, 4), ItemStack.EMPTY,
                 200, StarRule.NONE);
+        assertEquals(List.of(false, true), bronze.variants().stream().map(way -> way.primary().ingredient().isEmpty())
+                .toList());
+        assertEquals(List.of(false, true), bronze.variants().stream().map(way -> way.primaryMolten().isPresent())
+                .toList());
         ItemStack tin = new ItemStack(Items.CLAY_BALL);
         assertTrue(bronze.matches(copper(270, tin), null));
         assertTrue(!bronze.matches(copper(260, tin), null) && !bronze.matches(copper(270, ItemStack.EMPTY), null));

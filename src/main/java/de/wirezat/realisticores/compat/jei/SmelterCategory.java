@@ -1,7 +1,6 @@
 package de.wirezat.realisticores.compat.jei;
 
 import de.wirezat.realisticores.RealisticOres;
-import de.wirezat.realisticores.casting.Melt;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.smelter.ModSmelter;
 import de.wirezat.realisticores.smelter.SmelterBlockEntity;
@@ -134,7 +133,8 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
      * @param y row in the window
      */
     private static void molten(IRecipeLayoutBuilder builder, ItemStack product, int y) {
-        Melt.of(product).ifPresent(melt -> liquid(builder, RecipeIngredientRole.OUTPUT, SmelterMenu.MOLTEN_OUTPUT_X, y)
+        SmelterRecipe.melt(product).ifPresent(melt -> liquid(builder, RecipeIngredientRole.OUTPUT,
+                SmelterMenu.MOLTEN_OUTPUT_X, y)
                 .addFluidStack(melt.metal().source().get(), melt.amount()));
     }
 
