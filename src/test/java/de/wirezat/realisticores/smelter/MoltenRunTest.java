@@ -1,0 +1,236 @@
+package de.wirezat.realisticores.smelter;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.ModItems;
+import de.wirezat.realisticores.casting.ModCasting;
+import de.wirezat.realisticores.metal.Metal;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+class MoltenRunTest {
+    private static final RegistryAccess REGISTRIES =
+            RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+
+    private SmelterBlockEntity smelter = smelter(100_000);
+
+    private static Map.Entry<TagKey<Item>, List<Holder<Item>>> tag(String path, Item item) {
+        return Map.entry(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", path)),
+                List.of(BuiltInRegistries.ITEM.wrapAsHolder(item)));
+    }
+
+    @BeforeAll
+    static void bindTags() {
+        BuiltInRegistries.ITEM.bindTags(Map.ofEntries(tag("nuggets/gold", Items.GOLD_NUGGET),
+                tag("ingots/gold", Items.GOLD_INGOT), tag("nuggets/silver", Metal.SILVER.nugget().get()),
+                tag("slag", ModItems.SLAG.get())));
+    }
+
+    private static SmelterBlockEntity smelter(int litTime) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("LitTime", litTime);
+        return loaded(tag);
+    }
+
+    private static SmelterBlockEntity loaded(CompoundTag tag) {
+        SmelterBlockEntity smelter =
+                new SmelterBlockEntity(BlockPos.ZERO, ModBlocks.CRUCIBLE.get().defaultBlockState());
+        smelter.loadWithComponents(tag, REGISTRIES);
+        return smelter;
+    }
+
+    private static Optional<SmelterRecipe> recipe(ItemStack result, ItemStack byproduct) {
+        return Optional.of(new SmelterRecipe(Station.CRUCIBLE, SizedIngredient.of(Items.RAW_GOLD, 4),
+                Optional.empty(), result, byproduct, 200, StarRule.NONE));
+    }
+
+    private static Fluid molten(String id) {
+        return ModCasting.METALS.stream().filter(metal -> metal.id().equals(id)).findFirst().orElseThrow()
+                .source().get();
+    }
+
+    private void run(int ticks, Optional<SmelterRecipe> recipe, IFluidHandler neighbor) {
+        for (int tick = 0; tick < ticks; tick++) {
+            boolean enough = smelter.inventory().getStackInSlot(SmelterBlockEntity.PRIMARY_SLOT).getCount() >= 4;
+            smelter.advance(recipe.filter(any -> enough), neighbor);
+        }
+    }
+
+    private void load(int ores) {
+        smelter.inventory().setStackInSlot(SmelterBlockEntity.PRIMARY_SLOT, new ItemStack(Items.RAW_GOLD, ores));
+    }
+
+    private ItemStack output(int slot) {
+        return smelter.inventory().getStackInSlot(slot);
+    }
+
+    private void assertOutput(int slot, Item item, int count) {
+        assertEquals(count, output(slot).getCount());
+        assertTrue(count == 0 || output(slot).is(item), output(slot).toString());
+    }
+
+    @Test
+    void withoutNeighborARunYieldsTheRecipeAfterItsWholeTime() {
+        load(8);
+        Optional<SmelterRecipe> recipe = recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY);
+        run(80, recipe, null);
+        assertEquals(4, output(SmelterBlockEntity.PRIMARY_SLOT).getCount());
+        run(119, recipe, null);
+        assertTrue(output(SmelterBlockEntity.RESULT_SLOT).isEmpty());
+        run(1, recipe, null);
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.GOLD_INGOT, 4);
+        run(200, recipe, null);
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.GOLD_INGOT, 8);
+    }
+
+    @Test
+    void neighborTakesEverythingAndTheNextRunFollowsAtOnce() {
+        load(8);
+        FluidTank tank = new FluidTank(1000);
+        run(160, recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY), tank);
+        assertEquals(720, tank.getFluidAmount());
+        assertTrue(output(SmelterBlockEntity.RESULT_SLOT).isEmpty());
+    }
+
+    @Test
+    void restBecomesNuggetsAndPouringStartsTheTimeAnew() {
+        load(4);
+        FluidTank tank = new FluidTank(105);
+        Optional<SmelterRecipe> recipe = recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY);
+        run(80 + 139, recipe, tank);
+        assertEquals(100, tank.getFluidAmount());
+        tank.setFluid(FluidStack.EMPTY);
+        run(1 + 139, recipe, tank);
+        assertEquals(100, tank.getFluidAmount());
+        assertTrue(output(SmelterBlockEntity.RESULT_SLOT).isEmpty());
+        run(1, recipe, tank);
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.GOLD_NUGGET, 16);
+    }
+
+    @Test
+    void solidResultStaysAndTakesTheWholeTime() {
+        load(4);
+        FluidTank tank = new FluidTank(1000);
+        Optional<SmelterRecipe> recipe = recipe(new ItemStack(Metal.TUNGSTEN.ingot().get(), 4), ItemStack.EMPTY);
+        run(199, recipe, tank);
+        assertTrue(output(SmelterBlockEntity.RESULT_SLOT).isEmpty());
+        run(1, recipe, tank);
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Metal.TUNGSTEN.ingot().get(), 4);
+        assertTrue(tank.isEmpty());
+    }
+
+    @Test
+    void slagIsSolidAtOnce() {
+        load(4);
+        run(80, recipe(new ItemStack(Items.GOLD_NUGGET, 20), new ItemStack(ModItems.SLAG.get())), null);
+        assertOutput(SmelterBlockEntity.BYPRODUCT_SLOT, ModItems.SLAG.get(), 1);
+        assertTrue(output(SmelterBlockEntity.RESULT_SLOT).isEmpty());
+    }
+
+    @Test
+    void byproductRunsOutEvenIfTheMainMetalFindsNoRoom() {
+        load(4);
+        FluidTank silverOnly = new FluidTank(1000, stack -> stack.is(molten("silver")));
+        run(80, recipe(new ItemStack(Items.GOLD_NUGGET, 24), new ItemStack(Metal.SILVER.nugget().get(), 2)),
+                silverOnly);
+        assertEquals(20, silverOnly.getFluidAmount());
+        run(140, Optional.empty(), silverOnly);
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.GOLD_NUGGET, 24);
+    }
+
+    @Test
+    void coldMetalThatDoesNotFitWaitsWithoutFuelAndCanStillBeDrained() {
+        smelter = smelter(100);
+        load(4);
+        smelter.inventory().setStackInSlot(SmelterBlockEntity.RESULT_SLOT, new ItemStack(Items.GOLD_INGOT, 2));
+        FluidTank tank = new FluidTank(20);
+        run(2000, recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY), tank);
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.GOLD_INGOT, 2);
+        IFluidHandler outlet = smelter.fluidHandler(Direction.WEST);
+        assertEquals(340, outlet.drain(1000, FluidAction.EXECUTE).getAmount());
+        assertNull(smelter.fluidHandler(Direction.EAST));
+    }
+
+    @Test
+    void fullSlotAndFullNeighborKeepARunFromBeginning() {
+        load(4);
+        smelter.inventory().setStackInSlot(SmelterBlockEntity.RESULT_SLOT, new ItemStack(Items.GOLD_INGOT, 64));
+        FluidTank full = new FluidTank(1000);
+        full.setFluid(new FluidStack(molten("gold"), 1000));
+        Optional<SmelterRecipe> recipe = recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY);
+        run(80, recipe, full);
+        assertEquals(4, output(SmelterBlockEntity.PRIMARY_SLOT).getCount());
+        full.setFluid(FluidStack.EMPTY);
+        run(80, recipe, full);
+        assertEquals(360, full.getFluidAmount());
+    }
+
+    @Test
+    void liquidMetalSurvivesSaving() {
+        load(4);
+        run(100, recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY), null);
+        smelter = loaded(smelter.saveWithoutMetadata(REGISTRIES));
+        run(99, Optional.empty(), null);
+        assertTrue(output(SmelterBlockEntity.RESULT_SLOT).isEmpty());
+        run(1, Optional.empty(), null);
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.GOLD_INGOT, 4);
+    }
+
+    @Test
+    void moltenCopperAndTinMakeBronze() {
+        SmelterRecipe bronze = new SmelterRecipe(Station.CRUCIBLE, SizedIngredient.of(Items.COPPER_INGOT, 3),
+                Optional.of(SizedFluidIngredient.of(molten("copper"), 270)),
+                Optional.of(SizedIngredient.of(Items.CLAY_BALL, 1)), new ItemStack(Items.BRICK, 4), ItemStack.EMPTY,
+                200, StarRule.NONE);
+        ItemStack tin = new ItemStack(Items.CLAY_BALL);
+        assertTrue(bronze.matches(copper(270, tin), null));
+        assertTrue(!bronze.matches(copper(260, tin), null) && !bronze.matches(copper(270, ItemStack.EMPTY), null));
+        CompoundTag tag = smelter.saveWithoutMetadata(REGISTRIES);
+        CompoundTag fluid = new CompoundTag();
+        fluid.put("Fluid", new FluidStack(molten("copper"), 360).save(REGISTRIES));
+        tag.put("Molten", fluid);
+        smelter = loaded(tag);
+        smelter.inventory().setStackInSlot(SmelterBlockEntity.SECONDARY_SLOT, tin);
+        for (int tick = 0; tick < 80; tick++) {
+            smelter.advance(Optional.of(bronze), null);
+        }
+        IFluidHandler top = smelter.fluidHandler(Direction.UP);
+        assertNotNull(top);
+        assertEquals(90, top.getFluidInTank(0).getAmount());
+        assertTrue(top.drain(90, FluidAction.SIMULATE).isEmpty());
+        assertTrue(output(SmelterBlockEntity.SECONDARY_SLOT).isEmpty());
+        run(120, Optional.empty(), null);
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.BRICK, 4);
+    }
+
+    private static SmelterInput copper(int amount, ItemStack tin) {
+        return new SmelterInput(Station.CRUCIBLE, ItemStack.EMPTY, tin, new FluidStack(molten("copper"), amount),
+                false);
+    }
+}

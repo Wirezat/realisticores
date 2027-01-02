@@ -28,16 +28,9 @@ public final class PressCycle {
     public Result tick(boolean canWork, int fuelBurnTime, int recipeTime) {
         boolean burnFuel = false;
         boolean craft = false;
-        if (litTime > 0) {
-            litTime--;
-        }
         if (canWork) {
             total = recipeTime;
-            if (litTime == 0 && fuelBurnTime > 0) {
-                litTime = fuelBurnTime;
-                litDuration = fuelBurnTime;
-                burnFuel = true;
-            }
+            burnFuel = keepLit(fuelBurnTime);
             if (litTime > 0) {
                 progress++;
                 if (progress >= total) {
@@ -46,9 +39,26 @@ public final class PressCycle {
                 }
             }
         } else {
+            litTime = Math.max(0, litTime - 1);
             progress = Math.max(0, progress - 2);
         }
         return new Result(burnFuel, craft);
+    }
+
+    /**
+     * Burns for one tick without progress and takes new fuel once the old one is used up.
+     *
+     * @param fuelBurnTime burn time in ticks of the fuel in the fuel slot, 0 if there is none
+     * @return true if a fuel item has to be consumed now
+     */
+    public boolean keepLit(int fuelBurnTime) {
+        litTime = Math.max(0, litTime - 1);
+        if (litTime > 0 || fuelBurnTime == 0) {
+            return false;
+        }
+        litTime = fuelBurnTime;
+        litDuration = fuelBurnTime;
+        return true;
     }
 
     /**

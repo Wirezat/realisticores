@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,22 +24,37 @@ class SmelterSidesTest {
         };
     }
 
-    private static void assertFeeds(Direction side, int slot) {
+    @Test
+    void topFeedsBothInputs() {
         ItemStackHandler inventory = inventory();
-        IItemHandler face = SmelterSides.handlerFor(inventory, side, Direction.NORTH);
-        assertEquals(1, face.getSlots());
-        assertTrue(face.insertItem(0, new ItemStack(Items.COAL), false).isEmpty());
-        assertTrue(inventory.getStackInSlot(slot).is(Items.COAL));
-        assertTrue(face.extractItem(0, 1, true).isEmpty());
+        IItemHandler top = SmelterSides.handlerFor(inventory, Direction.UP, Direction.NORTH);
+        assertEquals(2, top.getSlots());
+        assertTrue(top.insertItem(0, new ItemStack(Items.RAW_GOLD), false).isEmpty());
+        assertTrue(top.insertItem(1, new ItemStack(Items.SAND), false).isEmpty());
+        assertTrue(inventory.getStackInSlot(SmelterBlockEntity.PRIMARY_SLOT).is(Items.RAW_GOLD));
+        assertTrue(inventory.getStackInSlot(SmelterBlockEntity.SECONDARY_SLOT).is(Items.SAND));
+        assertTrue(top.extractItem(0, 1, true).isEmpty());
     }
 
     @Test
-    void facesFeedTheirSlotRelativeToFront() {
-        assertFeeds(Direction.UP, SmelterBlockEntity.PRIMARY_SLOT);
-        assertFeeds(Direction.EAST, SmelterBlockEntity.SECONDARY_SLOT);
-        assertFeeds(Direction.WEST, SmelterBlockEntity.SECONDARY_SLOT);
-        assertFeeds(Direction.SOUTH, SmelterBlockEntity.FUEL_SLOT);
-        assertNull(SmelterSides.handlerFor(inventory(), Direction.NORTH, Direction.NORTH));
+    void oneIngredientDoesNotFillBothInputs() {
+        IItemHandler top = SmelterSides.handlerFor(inventory(), Direction.UP, Direction.NORTH);
+        top.insertItem(0, new ItemStack(Items.IRON_INGOT), false);
+        assertEquals(1, top.insertItem(1, new ItemStack(Items.IRON_INGOT), false).getCount());
+    }
+
+    @Test
+    void leftFeedsFuelAndTheOtherFacesNothing() {
+        ItemStackHandler inventory = inventory();
+        IItemHandler left = SmelterSides.handlerFor(inventory, Direction.EAST, Direction.NORTH);
+        assertEquals(1, left.getSlots());
+        assertTrue(left.insertItem(0, new ItemStack(Items.COAL), false).isEmpty());
+        assertTrue(inventory.getStackInSlot(SmelterBlockEntity.FUEL_SLOT).is(Items.COAL));
+        assertTrue(left.extractItem(0, 1, true).isEmpty());
+        for (Direction side : List.of(Direction.NORTH, Direction.SOUTH, Direction.WEST)) {
+            assertNull(SmelterSides.handlerFor(inventory, side, Direction.NORTH));
+        }
+        assertEquals(Direction.WEST, SmelterSides.outlet(Direction.NORTH));
     }
 
     @Test

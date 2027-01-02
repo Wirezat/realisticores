@@ -64,7 +64,7 @@ public final class ModSmelter {
     }
 
     /**
-     * Registers the smelter registries, the melt colours and the item handler capability on the mod event bus.
+     * Registers the smelter registries, the melt colours and the item and fluid handlers on the mod event bus.
      *
      * @param modBus the mod event bus
      */
@@ -74,9 +74,12 @@ public final class ModSmelter {
         RECIPE_TYPES.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
         modBus.addListener((RegisterDataMapTypesEvent event) -> event.register(MELT_COLORS));
-        modBus.addListener((RegisterCapabilitiesEvent event) -> event.registerBlockEntity(
-                Capabilities.ItemHandler.BLOCK, SMELTER_BLOCK_ENTITY.get(),
-                (smelter, side) -> SmelterSides.handlerFor(smelter.inventory(), side,
-                        smelter.getBlockState().getValue(SmelterBlock.FACING))));
+        modBus.addListener((RegisterCapabilitiesEvent event) -> {
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SMELTER_BLOCK_ENTITY.get(),
+                    (smelter, side) -> SmelterSides.handlerFor(smelter.inventory(), side,
+                            smelter.getBlockState().getValue(SmelterBlock.FACING)));
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SMELTER_BLOCK_ENTITY.get(),
+                    SmelterBlockEntity::fluidHandler);
+        });
     }
 }

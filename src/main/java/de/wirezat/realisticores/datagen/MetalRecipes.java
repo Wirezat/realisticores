@@ -2,6 +2,7 @@ package de.wirezat.realisticores.datagen;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
+import de.wirezat.realisticores.casting.Melt;
 import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.StarRule;
@@ -13,13 +14,17 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import org.jetbrains.annotations.Nullable;
 
 /** Recipes that take the ores of the mod to metal: roasting, the smelters and the vanilla furnaces. */
@@ -122,9 +127,12 @@ final class MetalRecipes {
         crucible(output, ModItems.PYROLUSITE, coal, Metal.MANGANESE.nugget(), 16);
         crucible(output, ModItems.BRAUNITE, coal, Metal.MANGANESE.nugget(), 16);
         crucible(output, ModItems.WAD, coal, Metal.MANGANESE.nugget(), 12);
-        smelter(output, Station.CRUCIBLE, "copper_ingot", SizedIngredient.of(Tags.Items.INGOTS_COPPER, 3),
-                SizedIngredient.of(Recipes.tag("c:ingots/tin"), 1), new ItemStack(Metal.BRONZE.ingot().get(), 4),
-                ItemStack.EMPTY);
+        TagKey<Fluid> moltenCopper = FluidTags.create(ResourceLocation.fromNamespaceAndPath("c", "molten_copper"));
+        output.accept(Recipes.id("crucible/copper_ingot"), new SmelterRecipe(Station.CRUCIBLE,
+                SizedIngredient.of(Tags.Items.INGOTS_COPPER, 3),
+                Optional.of(SizedFluidIngredient.of(moltenCopper, 3 * Melt.INGOT)),
+                Optional.of(SizedIngredient.of(Recipes.tag("c:ingots/tin"), 1)),
+                new ItemStack(Metal.BRONZE.ingot().get(), 4), ItemStack.EMPTY, RUN_TIME, StarRule.NONE), null);
         smelter(output, Station.CRUCIBLE, "iron_ingot", SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), coal,
                 new ItemStack(Metal.STEEL.ingot().get(), 4), ItemStack.EMPTY);
         smelter(output, Station.CRUCIBLE, "stibnite", ores(ModItems.STIBNITE),

@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -89,6 +90,16 @@ public final class ModCasting {
                 new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
         self[0] = new MoltenMetal(id, tag, items, type, source, flowing, block, bucket);
         return self[0];
+    }
+
+    /**
+     * Finds the metal of a liquid.
+     *
+     * @param fluid resting liquid
+     * @return the metal, empty for any other liquid
+     */
+    public static Optional<MoltenMetal> metalOf(Fluid fluid) {
+        return METALS.stream().filter(metal -> metal.source().get() == fluid).findFirst();
     }
 
     /** Lets every molten metal turn to stone in water like lava. */

@@ -4,6 +4,10 @@
     "count": 3,
     "tag": "c:ingots/copper"
   },
+  "primary_molten": {
+    "amount": 270,
+    "tag": "c:molten_copper"
+  },
   "result": {
     "count": 4,
     "id": "realisticores:bronze_ingot"

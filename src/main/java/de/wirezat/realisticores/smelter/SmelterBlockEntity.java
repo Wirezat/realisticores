@@ -1,11 +1,15 @@
 package de.wirezat.realisticores.smelter;
 
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.casting.Melt;
+import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.press.PressCycle;
+import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -26,9 +30,18 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
 
-/** Block entity of the smelters: two inputs, fuel, two outputs, a place for a nether star and the burn cycle. */
+/**
+ * Block entity of the smelters: two inputs, fuel, two outputs, a place for a nether star, the burn cycle and the metal
+ * that is still liquid.
+ */
 public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvider {
     public static final int PRIMARY_SLOT = 0;
     public static final int SECONDARY_SLOT = 1;
@@ -41,6 +54,9 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     public static final TagKey<Item> PHLEGETHON_FUEL = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "fuel/phlegethon_forge"));
     private static final String NETHER_STAR = "NetherStar";
+    private static final String MOLTEN = "Molten";
+    private static final List<String> PRODUCTS = List.of("Metal", "Byproduct");
+    private static final int MOLTEN_CAPACITY = 360;
 
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
         @Override
@@ -80,6 +96,20 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         }
     };
 
+    private final FluidTank molten = new FluidTank(MOLTEN_CAPACITY, this::isMoltenIngredient) {
+        @Override
+        public FluidStack drain(int maxDrain, FluidAction action) {
+            return FluidStack.EMPTY;
+        }
+
+        @Override
+        protected void onContentsChanged() {
+            setChanged();
+        }
+    };
+
+    private final List<Product> products = List.of(new Product(), new Product());
+    private final MoltenOutput outlet = new MoltenOutput(products, this::setChanged);
     private final PressCycle cycle = new PressCycle();
     private final RecipeManager.CachedCheck<SmelterInput, SmelterRecipe> recipeCheck =
             RecipeManager.createCheck(ModSmelter.SMELTER_TYPE.get());
@@ -177,17 +207,41 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     }
 
     /**
-     * Finds the recipe the station can run now: inputs match and both outputs fit.
+     * Tells whether any recipe of this station takes a liquid as its first input.
      *
-     * @param level the world
-     * @return the recipe, empty if the smelter has to wait
+     * @param stack the liquid
+     * @return true if a recipe uses it
      */
-    private Optional<SmelterRecipe> runnable(Level level) {
-        SmelterInput input = new SmelterInput(station(), inventory.getStackInSlot(PRIMARY_SLOT),
-                inventory.getStackInSlot(SECONDARY_SLOT), hasStar());
-        return recipeCheck.getRecipeFor(input, level).map(RecipeHolder::value)
-                .filter(recipe -> SmelterOutputs.fits(inventory.getStackInSlot(RESULT_SLOT), recipe.result(hasStar()))
-                        && SmelterOutputs.fits(inventory.getStackInSlot(BYPRODUCT_SLOT), recipe.byproduct()));
+    private boolean isMoltenIngredient(FluidStack stack) {
+        return level != null && level.getRecipeManager().getAllRecipesFor(ModSmelter.SMELTER_TYPE.get()).stream()
+                .map(RecipeHolder::value).filter(recipe -> recipe.station() == station())
+                .anyMatch(recipe -> recipe.primaryMolten()
+                        .map(ingredient -> ingredient.ingredient().test(stack)).orElse(false));
+    }
+
+    /**
+     * Gives the liquids a face of the furnace lets in or out.
+     *
+     * @param side the face, or null for none in particular
+     * @return the metal of the furnace on the right, the liquid input on top of the crucible, null elsewhere
+     */
+    @Nullable
+    IFluidHandler fluidHandler(@Nullable Direction side) {
+        if (side == Direction.UP && station() == Station.CRUCIBLE) {
+            return molten;
+        }
+        return side == SmelterSides.outlet(getBlockState().getValue(SmelterBlock.FACING)) ? outlet : null;
+    }
+
+    /**
+     * Finds what is connected to the outlet.
+     *
+     * @return the neighbour on the right, null if it takes no liquids
+     */
+    @Nullable
+    private IFluidHandler neighbor() {
+        Direction side = SmelterSides.outlet(getBlockState().getValue(SmelterBlock.FACING));
+        return level.getCapability(Capabilities.FluidHandler.BLOCK, worldPosition.relative(side), side.getOpposite());
     }
 
     /**
@@ -199,36 +253,129 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      * @param smelter the block entity
      */
     public static void tick(Level level, BlockPos pos, BlockState state, SmelterBlockEntity smelter) {
-        Optional<SmelterRecipe> recipe = smelter.runnable(level);
-        ItemStack fuel = smelter.inventory.getStackInSlot(FUEL_SLOT);
+        SmelterInput input = new SmelterInput(smelter.station(), smelter.inventory.getStackInSlot(PRIMARY_SLOT),
+                smelter.inventory.getStackInSlot(SECONDARY_SLOT), smelter.molten.getFluid(), smelter.hasStar());
         boolean wasLit = smelter.cycle.isLit();
-        PressCycle.Result result = smelter.cycle.tick(recipe.isPresent(), smelter.burnTicks(fuel),
-                recipe.map(SmelterRecipe::time).orElse(1));
-        if (result.burnFuel()) {
-            ItemStack remainder = fuel.getCraftingRemainingItem();
-            fuel.shrink(1);
-            if (fuel.isEmpty()) {
-                smelter.inventory.setStackInSlot(FUEL_SLOT, remainder);
-            }
-        }
-        if (result.craft()) {
-            recipe.ifPresent(smelter::craft);
-        }
+        Optional<SmelterRecipe> running = smelter.advance(
+                smelter.recipeCheck.getRecipeFor(input, level).map(RecipeHolder::value), smelter.neighbor());
         boolean lit = smelter.cycle.isLit();
         if (wasLit != lit) {
             level.setBlockAndUpdate(pos, state.setValue(SmelterBlock.LIT, lit));
-        }
-        if (result.burnFuel() || result.craft() || wasLit != lit) {
             smelter.setChanged();
         }
-        smelter.report(smelter.run(recipe).withStar(smelter.hasStar())
+        smelter.report(smelter.run(running).withStar(smelter.hasStar())
                 .withPowered(smelter.station().holdsStar() && level.hasNeighborSignal(pos)));
+    }
+
+    /**
+     * Melts or, while there is still something of the last run in the furnace, pours and cools for one tick.
+     *
+     * @param recipe the recipe the inputs match, empty without one
+     * @param neighbor what is connected to the outlet, null without it
+     * @return the recipe that melts, empty if none does
+     */
+    Optional<SmelterRecipe> advance(Optional<SmelterRecipe> recipe, @Nullable IFluidHandler neighbor) {
+        ItemStack fuel = inventory.getStackInSlot(FUEL_SLOT);
+        Optional<SmelterRecipe> running = Optional.empty();
+        boolean burnFuel;
+        if (products.stream().allMatch(Product::isEmpty)) {
+            running = recipe.filter(found -> cycle.progress() > 0 || canStart(found, neighbor));
+            PressCycle.Result result = cycle.tick(running.isPresent(), burnTicks(fuel),
+                    running.map(SmelterRecipe::meltingTime).orElse(1));
+            burnFuel = result.burnFuel();
+            if (result.craft()) {
+                running.ifPresent(this::craft);
+                pour(neighbor);
+                settle(neighbor != null);
+            }
+        } else {
+            products.forEach(product -> product.tick(neighbor != null));
+            pour(neighbor);
+            settle(neighbor != null);
+            boolean hot = products.stream().anyMatch(product -> !product.isEmpty() && !product.isCold());
+            burnFuel = cycle.keepLit(hot ? burnTicks(fuel) : 0);
+        }
+        if (burnFuel) {
+            ItemStack remainder = fuel.getCraftingRemainingItem();
+            fuel.shrink(1);
+            if (fuel.isEmpty()) {
+                inventory.setStackInSlot(FUEL_SLOT, remainder);
+            }
+            setChanged();
+        }
+        return running;
+    }
+
+    /**
+     * Tells whether a run may begin: each of its products fits into its slot or finds some room outside.
+     *
+     * @param recipe the recipe
+     * @param neighbor what is connected to the outlet, null without it
+     * @return true if it may
+     */
+    private boolean canStart(SmelterRecipe recipe, @Nullable IFluidHandler neighbor) {
+        return leaves(RESULT_SLOT, recipe.result(hasStar()), neighbor)
+                && leaves(BYPRODUCT_SLOT, recipe.byproduct(), neighbor);
+    }
+
+    /**
+     * Tells whether a product could leave the furnace.
+     *
+     * @param slot its output slot
+     * @param made the product, may be empty
+     * @param neighbor what is connected to the outlet, null without it
+     * @return true if it fits into the slot or the neighbour takes some of it
+     */
+    private boolean leaves(int slot, ItemStack made, @Nullable IFluidHandler neighbor) {
+        return SmelterOutputs.fits(inventory.getStackInSlot(slot), made) || neighbor != null
+                && Melt.of(made).map(melt -> neighbor.fill(new FluidStack(melt.metal().source().get(), Melt.NUGGET),
+                        FluidAction.SIMULATE) == Melt.NUGGET).orElse(false);
+    }
+
+    /**
+     * Pushes as much molten metal as fits into the neighbour, the main metal first.
+     *
+     * @param neighbor what is connected to the outlet, null without it
+     */
+    private void pour(@Nullable IFluidHandler neighbor) {
+        if (neighbor == null) {
+            return;
+        }
+        for (Product product : products) {
+            FluidStack liquid = product.liquid();
+            if (!liquid.isEmpty()) {
+                int room = product.drain(neighbor.fill(liquid, FluidAction.SIMULATE), true);
+                if (room > 0) {
+                    product.drain(neighbor.fill(liquid.copyWithAmount(room), FluidAction.EXECUTE), false);
+                    setChanged();
+                }
+            }
+        }
+    }
+
+    /**
+     * Moves the products that have cooled down into their slots, as far as they fit.
+     *
+     * @param connected whether something that takes liquids is next to the outlet
+     */
+    private void settle(boolean connected) {
+        for (int index = 0; index < products.size(); index++) {
+            Product product = products.get(index);
+            if (!product.isEmpty() && product.isCold()) {
+                ItemStack solid = product.solid(connected);
+                if (SmelterOutputs.fits(inventory.getStackInSlot(RESULT_SLOT + index), solid)) {
+                    addOutput(RESULT_SLOT + index, solid);
+                    product.clear();
+                    setChanged();
+                }
+            }
+        }
     }
 
     /**
      * Describes the current run for clients.
      *
-     * @param recipe the recipe the smelter can run, empty if it has to wait
+     * @param recipe the recipe that melts, empty if none does
      * @return the run
      */
     private MachineRun run(Optional<SmelterRecipe> recipe) {
@@ -244,15 +391,20 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     }
 
     /**
-     * Finishes a run: consumes the inputs of the recipe and adds its outputs.
+     * Finishes the melting: consumes the inputs of the recipe and keeps its products in the furnace.
      *
      * @param recipe the recipe
      */
     private void craft(SmelterRecipe recipe) {
-        inventory.getStackInSlot(PRIMARY_SLOT).shrink(recipe.primary().count());
+        if (recipe.takes(molten.getFluid())) {
+            molten.getFluid().shrink(recipe.primaryMolten().orElseThrow().amount());
+        } else {
+            inventory.getStackInSlot(PRIMARY_SLOT).shrink(recipe.primary().count());
+        }
         recipe.secondary().ifPresent(second -> inventory.getStackInSlot(SECONDARY_SLOT).shrink(second.count()));
-        addOutput(RESULT_SLOT, recipe.result(hasStar()));
-        addOutput(BYPRODUCT_SLOT, recipe.byproduct());
+        products.getFirst().set(recipe.result(hasStar()), recipe.coolingTime());
+        products.getLast().set(recipe.byproduct(), recipe.coolingTime());
+        setChanged();
     }
 
     /**
@@ -270,14 +422,25 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         }
     }
 
-    /** Drops the contents of all slots and the nether star at the block position. */
+    /** Drops the contents of all slots, the nether star and the metal as if it had cooled down. */
     public void dropContents() {
         for (int slot = 0; slot < SLOTS; slot++) {
-            Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
-                    inventory.getStackInSlot(slot));
+            drop(inventory.getStackInSlot(slot));
         }
-        Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
-                star.getStackInSlot(0));
+        drop(star.getStackInSlot(0));
+        boolean connected = neighbor() != null;
+        products.stream().filter(product -> !product.isEmpty()).forEach(product -> drop(product.solid(connected)));
+        ModCasting.metalOf(molten.getFluid().getFluid()).ifPresent(metal -> drop(
+                new ItemStack(metal.castItems().nugget(), molten.getFluidAmount() / Melt.NUGGET)));
+    }
+
+    /**
+     * Drops a stack at the block position.
+     *
+     * @param stack the stack, may be empty
+     */
+    private void drop(ItemStack stack) {
+        Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), stack);
     }
 
     @Override
@@ -286,6 +449,14 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         tag.put("Inventory", inventory.serializeNBT(registries));
         if (hasStar()) {
             tag.put(NETHER_STAR, star.getStackInSlot(0).save(registries));
+        }
+        for (int index = 0; index < products.size(); index++) {
+            if (!products.get(index).isEmpty()) {
+                tag.put(PRODUCTS.get(index), products.get(index).save(registries));
+            }
+        }
+        if (!molten.isEmpty()) {
+            tag.put(MOLTEN, molten.writeToNBT(registries, new CompoundTag()));
         }
         tag.putInt("LitTime", cycle.litTime());
         tag.putInt("LitDuration", cycle.litDuration());
@@ -298,6 +469,10 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         super.loadAdditional(tag, registries);
         inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
         star.setStackInSlot(0, ItemStack.parseOptional(registries, tag.getCompound(NETHER_STAR)));
+        for (int index = 0; index < products.size(); index++) {
+            products.get(index).load(tag.getCompound(PRODUCTS.get(index)), registries);
+        }
+        molten.readFromNBT(registries, tag.getCompound(MOLTEN));
         cycle.restore(tag.getInt("LitTime"), tag.getInt("LitDuration"), tag.getInt("Progress"), tag.getInt("Total"));
     }
 

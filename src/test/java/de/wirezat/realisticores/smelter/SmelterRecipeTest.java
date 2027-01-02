@@ -11,6 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.fluids.FluidStack;
 import org.junit.jupiter.api.Test;
 
 class SmelterRecipeTest {
@@ -27,7 +28,7 @@ class SmelterRecipeTest {
 
     private static SmelterInput input(Station station, Item primary, int count, Item secondary, int secondaryCount) {
         return new SmelterInput(station, new ItemStack(primary, count), new ItemStack(secondary, secondaryCount),
-                false);
+                FluidStack.EMPTY, false);
     }
 
     @Test
@@ -57,7 +58,8 @@ class SmelterRecipeTest {
     }
 
     private static SmelterInput gold(boolean netherStar) {
-        return new SmelterInput(Station.CRUCIBLE, new ItemStack(Items.RAW_GOLD, 4), ItemStack.EMPTY, netherStar);
+        return new SmelterInput(Station.CRUCIBLE, new ItemStack(Items.RAW_GOLD, 4), ItemStack.EMPTY, FluidStack.EMPTY,
+                netherStar);
     }
 
     @Test

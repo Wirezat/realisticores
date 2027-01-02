@@ -17,7 +17,8 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
-import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 /**
  * Recipe of the crucible, the shaft furnace or the phlegethon forge: one or two inputs are smelted into a result and
@@ -25,17 +26,20 @@ import net.neoforged.neoforge.network.codec.NeoForgeStreamCodecs;
  *
  * @param station furnace the recipe runs in
  * @param primary ingredient and count one run consumes from the first input slot
+ * @param primaryMolten liquid one run may consume instead of the first input slot, empty if it takes none
  * @param secondary ingredient and count one run consumes from the second input slot, empty if it needs none
  * @param result item produced by one run
  * @param byproduct second item produced by one run, or an empty stack
- * @param time duration of one run in ticks of burning fuel
+ * @param time duration of one run in ticks, melting and cooling together
  * @param star what a nether star in the furnace changes
  */
-public record SmelterRecipe(Station station, SizedIngredient primary, Optional<SizedIngredient> secondary,
-        ItemStack result, ItemStack byproduct, int time, StarRule star) implements Recipe<SmelterInput> {
+public record SmelterRecipe(Station station, SizedIngredient primary, Optional<SizedFluidIngredient> primaryMolten,
+        Optional<SizedIngredient> secondary, ItemStack result, ItemStack byproduct, int time, StarRule star)
+        implements Recipe<SmelterInput> {
     public static final MapCodec<SmelterRecipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
             Station.CODEC.fieldOf("station").forGetter(SmelterRecipe::station),
             SizedIngredient.FLAT_CODEC.fieldOf("primary").forGetter(SmelterRecipe::primary),
+            SizedFluidIngredient.FLAT_CODEC.optionalFieldOf("primary_molten").forGetter(SmelterRecipe::primaryMolten),
             SizedIngredient.FLAT_CODEC.optionalFieldOf("secondary").forGetter(SmelterRecipe::secondary),
             ItemStack.CODEC.fieldOf("result").forGetter(SmelterRecipe::result),
             ItemStack.CODEC.optionalFieldOf("byproduct", ItemStack.EMPTY).forGetter(SmelterRecipe::byproduct),
@@ -44,15 +48,27 @@ public record SmelterRecipe(Station station, SizedIngredient primary, Optional<S
             .apply(instance, SmelterRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, SmelterRecipe> STREAM_CODEC =
-            NeoForgeStreamCodecs.composite(
-            Station.STREAM_CODEC, SmelterRecipe::station,
-            SizedIngredient.STREAM_CODEC, SmelterRecipe::primary,
-            ByteBufCodecs.optional(SizedIngredient.STREAM_CODEC), SmelterRecipe::secondary,
-            ItemStack.STREAM_CODEC, SmelterRecipe::result,
-            ItemStack.OPTIONAL_STREAM_CODEC, SmelterRecipe::byproduct,
-            ByteBufCodecs.VAR_INT, SmelterRecipe::time,
-            StarRule.STREAM_CODEC, SmelterRecipe::star,
-            SmelterRecipe::new);
+            StreamCodec.of(SmelterRecipe::write, SmelterRecipe::read);
+    private static final StreamCodec<RegistryFriendlyByteBuf, Optional<SizedFluidIngredient>> MOLTEN_STREAM_CODEC =
+            ByteBufCodecs.optional(SizedFluidIngredient.STREAM_CODEC);
+    private static final StreamCodec<RegistryFriendlyByteBuf, Optional<SizedIngredient>> SECONDARY_STREAM_CODEC =
+            ByteBufCodecs.optional(SizedIngredient.STREAM_CODEC);
+
+    /**
+     * Creates a recipe that takes its first input only as items.
+     *
+     * @param station furnace the recipe runs in
+     * @param primary ingredient and count one run consumes from the first input slot
+     * @param secondary ingredient and count one run consumes from the second input slot, empty if it needs none
+     * @param result item produced by one run
+     * @param byproduct second item produced by one run, or an empty stack
+     * @param time duration of one run in ticks
+     * @param star what a nether star in the furnace changes
+     */
+    public SmelterRecipe(Station station, SizedIngredient primary, Optional<SizedIngredient> secondary,
+            ItemStack result, ItemStack byproduct, int time, StarRule star) {
+        this(station, primary, Optional.empty(), secondary, result, byproduct, time, star);
+    }
 
     /** Serializer of {@link SmelterRecipe}. */
     public static final class Serializer implements RecipeSerializer<SmelterRecipe> {
@@ -68,6 +84,64 @@ public record SmelterRecipe(Station station, SizedIngredient primary, Optional<S
     }
 
     /**
+     * Writes the recipe for the client.
+     *
+     * @param buffer target
+     * @param recipe the recipe
+     */
+    private static void write(RegistryFriendlyByteBuf buffer, SmelterRecipe recipe) {
+        Station.STREAM_CODEC.encode(buffer, recipe.station);
+        SizedIngredient.STREAM_CODEC.encode(buffer, recipe.primary);
+        MOLTEN_STREAM_CODEC.encode(buffer, recipe.primaryMolten);
+        SECONDARY_STREAM_CODEC.encode(buffer, recipe.secondary);
+        ItemStack.STREAM_CODEC.encode(buffer, recipe.result);
+        ItemStack.OPTIONAL_STREAM_CODEC.encode(buffer, recipe.byproduct);
+        buffer.writeVarInt(recipe.time);
+        StarRule.STREAM_CODEC.encode(buffer, recipe.star);
+    }
+
+    /**
+     * Reads a recipe on the client.
+     *
+     * @param buffer source
+     * @return the recipe
+     */
+    private static SmelterRecipe read(RegistryFriendlyByteBuf buffer) {
+        return new SmelterRecipe(Station.STREAM_CODEC.decode(buffer), SizedIngredient.STREAM_CODEC.decode(buffer),
+                MOLTEN_STREAM_CODEC.decode(buffer), SECONDARY_STREAM_CODEC.decode(buffer),
+                ItemStack.STREAM_CODEC.decode(buffer), ItemStack.OPTIONAL_STREAM_CODEC.decode(buffer),
+                buffer.readVarInt(), StarRule.STREAM_CODEC.decode(buffer));
+    }
+
+    /**
+     * Gives how long the furnace melts.
+     *
+     * @return ticks of a run until the metal is liquid, two fifths of the whole time
+     */
+    public int meltingTime() {
+        return Math.max(1, time * 2 / 5);
+    }
+
+    /**
+     * Gives how long the metal cools in the furnace.
+     *
+     * @return the rest of the time of a run in ticks
+     */
+    public int coolingTime() {
+        return time - meltingTime();
+    }
+
+    /**
+     * Tells whether a liquid can take the place of the first input.
+     *
+     * @param molten the liquid
+     * @return true if it is the right one and enough
+     */
+    boolean takes(FluidStack molten) {
+        return primaryMolten.map(ingredient -> ingredient.test(molten)).orElse(false);
+    }
+
+    /**
      * Gives what one run yields.
      *
      * @param netherStar whether a nether star is in the furnace
@@ -79,7 +153,8 @@ public record SmelterRecipe(Station station, SizedIngredient primary, Optional<S
 
     @Override
     public boolean matches(SmelterInput input, Level level) {
-        return station == input.station() && (input.netherStar() || !star.needed()) && primary.test(input.primary())
+        return station == input.station() && (input.netherStar() || !star.needed())
+                && (takes(input.molten()) || primary.test(input.primary()))
                 && secondary.map(ingredient -> ingredient.test(input.secondary())).orElse(true);
     }
 
