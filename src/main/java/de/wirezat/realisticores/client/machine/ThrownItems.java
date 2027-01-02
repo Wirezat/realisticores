@@ -3,6 +3,7 @@ package de.wirezat.realisticores.client.machine;
 import com.mojang.blaze3d.systems.RenderSystem;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.machine.MachineRun;
+import de.wirezat.realisticores.smelter.SmelterMenu;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
@@ -15,7 +16,8 @@ import net.minecraft.world.item.Items;
 /** The four ores that jump from the input slots of the phlegethon forge into its pan and burn there. */
 public final class ThrownItems {
     private static final float[][] PLACES = {{-6, 0}, {6, 0}, {0, 1}, {0, -4}};
-    private static final float[][] SLOTS = {{18, 26}, {18, 49}};
+    static final float[][] SLOTS = {{SmelterMenu.INPUT_X + 8, SmelterMenu.PRIMARY_Y + 8},
+            {SmelterMenu.INPUT_X + 8, SmelterMenu.SECONDARY_Y + 8}};
     private static final float[] ARCS = {34, 68};
     private static final float FIRST_LANDING = 0.07F;
     private static final float GAP = 0.03F;

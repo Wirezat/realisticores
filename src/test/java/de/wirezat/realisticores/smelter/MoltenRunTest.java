@@ -363,6 +363,9 @@ class MoltenRunTest {
                 .toList());
         assertEquals(List.of(false, true), bronze.variants().stream().map(way -> way.primaryMolten().isPresent())
                 .toList());
+        SmelterRecipe shaft = new SmelterRecipe(Station.SHAFT_FURNACE, bronze.primary(), bronze.primaryMolten(),
+                bronze.secondary(), bronze.result(), bronze.byproduct(), 200, StarRule.NONE);
+        assertEquals(List.of(false), shaft.variants().stream().map(way -> way.primaryMolten().isPresent()).toList());
         ItemStack tin = new ItemStack(Items.CLAY_BALL);
         assertTrue(bronze.matches(copper(270, tin), null));
         assertTrue(!bronze.matches(copper(260, tin), null) && !bronze.matches(copper(270, ItemStack.EMPTY), null));

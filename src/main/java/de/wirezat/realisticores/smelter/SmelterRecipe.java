@@ -147,12 +147,16 @@ public record SmelterRecipe(Station station, SizedIngredient primary, Optional<S
     /**
      * Lists the ways to feed the recipe, for recipe viewers.
      *
-     * @return the recipe with items only and, if it takes a liquid, a second one with the liquid instead
+     * @return the recipe with items only and, if the furnace can take a liquid for it, a second one with the
+     *         liquid
      */
     public List<SmelterRecipe> variants() {
         SmelterRecipe solid = new SmelterRecipe(station, primary, secondary, result, byproduct, time, star);
-        return primaryMolten.isEmpty() ? List.of(this) : List.of(solid, new SmelterRecipe(station,
-                new SizedIngredient(Ingredient.EMPTY, 1), primaryMolten, secondary, result, byproduct, time, star));
+        if (primaryMolten.isEmpty() || !station.hasInlet()) {
+            return List.of(solid);
+        }
+        return List.of(solid, new SmelterRecipe(station, new SizedIngredient(Ingredient.EMPTY, 1), primaryMolten,
+                secondary, result, byproduct, time, star));
     }
 
     /**

@@ -21,13 +21,13 @@ import net.neoforged.neoforge.items.SlotItemHandler;
 /** Menu of the smelters: two inputs, fuel, two outputs, the player inventory and the nether star of the forge. */
 public class SmelterMenu extends AbstractContainerMenu implements MachineMenu {
     public static final int INPUT_X = 10;
-    public static final int MOLTEN_INPUT_X = 30;
+    public static final int MOLTEN_INPUT_X = 28;
     public static final int PRIMARY_Y = 18;
-    public static final int SECONDARY_Y = 41;
+    public static final int SECONDARY_Y = 36;
     public static final int FUEL_Y = 64;
     public static final int MOLTEN_OUTPUT_X = 130;
-    public static final int OUTPUT_X = 150;
-    public static final int RESULT_Y = 41;
+    public static final int OUTPUT_X = 148;
+    public static final int RESULT_Y = 46;
     public static final int BYPRODUCT_Y = 64;
     public static final int SWITCH_X = MOLTEN_OUTPUT_X - 1;
     public static final int SWITCH_Y = PRIMARY_Y - 1;

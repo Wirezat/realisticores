@@ -23,6 +23,7 @@ class MeltingItemsTest {
         ThrownItems.Thrown start = MeltingItems.CRUCIBLE.at(0.0051F, true, false).getFirst();
         assertEquals(18, start.x(), 0.5F);
         assertEquals(26, start.y(), 0.5F);
+        assertEquals(44, MeltingItems.CRUCIBLE.at(0.0051F, false, true).getFirst().y(), 0.5F);
         ThrownItems.Thrown landed = MeltingItems.CRUCIBLE.at(0.2F, true, false).getFirst();
         assertEquals(89.5F, landed.x(), 0.01F);
         assertEquals(41, landed.y(), 0.01F);

@@ -17,7 +17,6 @@ enum MeltingItems {
 
     static final int COUNT = 4;
     private static final int SECOND = 2;
-    private static final float[][] SLOTS = {{18, 26}, {18, 49}};
     private static final float[] ARCS = {30, 70};
     private static final float MOUTH = 0.72F;
     private static final float HOTTEST = 0.72F;
@@ -119,10 +118,10 @@ enum MeltingItems {
             float fall = Math.max(0, (fly - MOUTH) / (1 - MOUTH));
             float end = MachineLayout.SMELTER.pictureY() + places[item][1]
                     + sinking * Math.max(0, time - ThrownItems.landing(item));
-            float y = Mth.lerp(over, SLOTS[input][1], mouth) - ARCS[input] * over * (1 - over)
+            float y = Mth.lerp(over, ThrownItems.SLOTS[input][1], mouth) - ARCS[input] * over * (1 - over)
                     + (end - mouth) * fall * fall;
-            found.add(new ThrownItems.Thrown(input, Mth.lerp(over, SLOTS[input][0], middle + places[item][0]), y,
-                    (ICON - 6 * over) * left));
+            float x = Mth.lerp(over, ThrownItems.SLOTS[input][0], middle + places[item][0]);
+            found.add(new ThrownItems.Thrown(input, x, y, (ICON - 6 * over) * left));
         }
         return found;
     }

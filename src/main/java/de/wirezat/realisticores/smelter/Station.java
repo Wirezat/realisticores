@@ -33,6 +33,15 @@ public enum Station implements StringRepresentable {
         return this != SHAFT_FURNACE;
     }
 
+    /**
+     * Tells whether the furnace takes a liquid as its first ingredient from above.
+     *
+     * @return true for the crucible and the phlegethon forge
+     */
+    public boolean hasInlet() {
+        return this != SHAFT_FURNACE;
+    }
+
     @Override
     public String getSerializedName() {
         return name().toLowerCase(Locale.ROOT);

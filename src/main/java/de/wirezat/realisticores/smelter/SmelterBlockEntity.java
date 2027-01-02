@@ -313,7 +313,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      */
     @Nullable
     IFluidHandler fluidHandler(@Nullable Direction side) {
-        if (side == Direction.UP && station() != Station.SHAFT_FURNACE) {
+        if (side == Direction.UP && station().hasInlet()) {
             return molten;
         }
         return side == SmelterSides.outlet(getBlockState().getValue(SmelterBlock.FACING)) ? outlet : null;
