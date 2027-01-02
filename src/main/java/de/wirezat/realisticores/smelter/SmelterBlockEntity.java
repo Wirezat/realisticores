@@ -7,7 +7,9 @@ import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.press.PressCycle;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -33,6 +35,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -60,6 +63,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "fuel/phlegethon_forge"));
     private static final String NETHER_STAR = "NetherStar";
     private static final String MOLTEN = "Molten";
+    private static final String RESTS = "Rests";
     private static final String SMELTS = "Smelts";
     private static final String RECYCLES = "Recycles";
     private static final List<String> PRODUCTS = List.of("Metal", "Byproduct");
@@ -115,7 +119,8 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         }
     };
 
-    private final List<Product> products = List.of(new Product(), new Product());
+    private final Map<Fluid, Integer> rests = new HashMap<>();
+    private final List<Product> products = List.of(new Product(rests), new Product(rests));
     private final MoltenOutput outlet = new MoltenOutput(products, this::setChanged);
     private final PressCycle cycle = new PressCycle();
     private Optional<SmelterRecipe> melting = Optional.empty();
@@ -187,8 +192,10 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         Product product = place == 0 ? null : products.get(place - 1);
         Optional<SmelterRecipe> coming = place == 0 || cycle.progress() == 0 ? Optional.empty() : melting;
         FluidStack liquid = product == null ? molten.getFluid()
-                : coming.map(recipe -> place == 1 ? recipe.result(hasStar()) : recipe.byproduct()).flatMap(Melt::of)
-                        .map(Melt::liquid).orElseGet(product::liquid);
+                : coming.map(recipe -> place == 1 ? recipe.result(hasStar()) : recipe.byproduct())
+                        .flatMap(SmelterRecipe::melt).map(Melt::liquid).map(melt -> melt.copyWithAmount(
+                                melt.getAmount() + rests.getOrDefault(melt.getFluid(), 0)))
+                        .orElseGet(product::liquid);
         return switch (value) {
             case 0 -> BuiltInRegistries.FLUID.getId(liquid.getFluid());
             case 1 -> liquid.getAmount();
@@ -601,13 +608,16 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
             tag.put(NETHER_STAR, star.getStackInSlot(0).save(registries));
         }
         for (int index = 0; index < products.size(); index++) {
-            if (products.get(index).hasContent()) {
+            if (!products.get(index).isEmpty()) {
                 tag.put(PRODUCTS.get(index), products.get(index).save(registries));
             }
         }
         if (!molten.isEmpty()) {
             tag.put(MOLTEN, molten.writeToNBT(registries, new CompoundTag()));
         }
+        CompoundTag kept = new CompoundTag();
+        rests.forEach((fluid, rest) -> kept.putInt(BuiltInRegistries.FLUID.getKey(fluid).toString(), rest));
+        tag.put(RESTS, kept);
         tag.putBoolean(SMELTS, smelts);
         tag.putBoolean(RECYCLES, recycles);
         tag.putInt("LitTime", cycle.litTime());
@@ -621,9 +631,14 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         super.loadAdditional(tag, registries);
         inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
         star.setStackInSlot(0, ItemStack.parseOptional(registries, tag.getCompound(NETHER_STAR)));
+        rests.clear();
         for (int index = 0; index < products.size(); index++) {
             products.get(index).load(tag.getCompound(PRODUCTS.get(index)), registries);
         }
+        CompoundTag kept = tag.getCompound(RESTS);
+        kept.getAllKeys().forEach(key -> Optional.ofNullable(ResourceLocation.tryParse(key))
+                .flatMap(BuiltInRegistries.FLUID::getOptional)
+                .ifPresent(fluid -> rests.put(fluid, kept.getInt(key))));
         molten.readFromNBT(registries, tag.getCompound(MOLTEN));
         smelts = tag.getBoolean(SMELTS);
         recycles = tag.getBoolean(RECYCLES);

@@ -1,12 +1,11 @@
 package de.wirezat.realisticores.smelter;
 
 import de.wirezat.realisticores.casting.Melt;
-import java.util.HashMap;
+import de.wirezat.realisticores.casting.MoltenMetals;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -22,13 +21,22 @@ final class Product {
     private static final TagKey<Item> SLAG =
             TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "slag"));
 
-    private final Map<Fluid, Integer> rests = new HashMap<>();
+    private final Map<Fluid, Integer> rests;
     private ItemStack stack = ItemStack.EMPTY;
     private Optional<Melt> melt = Optional.empty();
     private int amount;
     private int waited;
     private int cooled;
     private int duration;
+
+    /**
+     * Creates an empty place.
+     *
+     * @param rests what runs have left because it was too little for an item, in mB; shared by all places of a furnace
+     */
+    Product(Map<Fluid, Integer> rests) {
+        this.rests = rests;
+    }
 
     /**
      * Takes in what a run yields and adds what earlier runs have left of the same metal.
@@ -58,15 +66,6 @@ final class Product {
      */
     boolean isEmpty() {
         return stack.isEmpty();
-    }
-
-    /**
-     * Tells whether there is anything to save.
-     *
-     * @return true with a product or with metal earlier runs have left
-     */
-    boolean hasContent() {
-        return !isEmpty() || !rests.isEmpty();
     }
 
     /**
@@ -190,7 +189,7 @@ final class Product {
             int used = connected || amount < full.amount()
                     ? amount / full.metal().step() * full.metal().step() : full.amount();
             if (amount > used) {
-                rests.put(full.metal().source().get(), amount - used);
+                rests.merge(full.metal().source().get(), amount - used, Integer::sum);
             }
         });
         clear();
@@ -209,9 +208,7 @@ final class Product {
         tag.putInt("Waited", waited);
         tag.putInt("Cooled", cooled);
         tag.putInt("Duration", duration);
-        CompoundTag kept = new CompoundTag();
-        rests.forEach((fluid, rest) -> kept.putInt(BuiltInRegistries.FLUID.getKey(fluid).toString(), rest));
-        tag.put("Rests", kept);
+        melt.ifPresent(full -> tag.put("Liquid", full.liquid().save(registries)));
         return tag;
     }
 
@@ -222,13 +219,12 @@ final class Product {
      * @param registries registry lookup
      */
     void load(CompoundTag tag, HolderLookup.Provider registries) {
-        rests.clear();
         set(ItemStack.parseOptional(registries, tag.getCompound("Stack")), tag.getInt("Duration"));
+        FluidStack liquid = FluidStack.parseOptional(registries, tag.getCompound("Liquid"));
+        melt = tag.getInt("Amount") == 0 ? Optional.empty() : MoltenMetals.of(liquid.getFluid())
+                .map(metal -> new Melt(metal, liquid.getAmount())).or(() -> melt);
         amount = melt.isPresent() ? tag.getInt("Amount") : 0;
         waited = tag.getInt("Waited");
         cooled = tag.getInt("Cooled");
-        CompoundTag kept = tag.getCompound("Rests");
-        kept.getAllKeys().forEach(key -> BuiltInRegistries.FLUID.getOptional(ResourceLocation.parse(key))
-                .ifPresent(fluid -> rests.put(fluid, kept.getInt(key))));
     }
 }

@@ -295,6 +295,42 @@ class MoltenRunTest {
     }
 
     @Test
+    void aRestOfTheByproductJoinsTheNextRunOfThatMetal() {
+        load(4);
+        FluidTank odd = new FluidTank(15, stack -> stack.is(molten("silver"))) {
+            @Override
+            public int fill(FluidStack resource, FluidAction action) {
+                return action.simulate() && isFluidValid(resource) && isEmpty() ? resource.getAmount()
+                        : super.fill(resource, action);
+            }
+        };
+        ItemStack silver = new ItemStack(Metal.SILVER.nugget().get(), 2);
+        run(220, recipe(new ItemStack(Items.GOLD_INGOT, 4), silver), odd);
+        assertEquals(15, odd.getFluidAmount());
+        load(4);
+        FluidTank tank = new FluidTank(1000);
+        run(10, recipe(silver, ItemStack.EMPTY), tank);
+        assertEquals(25, SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.RESULT).stack().getAmount());
+        run(70, recipe(silver, ItemStack.EMPTY), tank);
+        assertEquals(25, tank.getFluidAmount());
+    }
+
+    @Test
+    void whatWasDrainedDoesNotComeBackWhenTheTagIsGoneAfterLoading() {
+        load(4);
+        run(90, recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY), null);
+        smelter.fluidHandler(Direction.WEST).drain(100, FluidAction.EXECUTE);
+        CompoundTag saved = smelter.saveWithoutMetadata(REGISTRIES);
+        BuiltInRegistries.ITEM.bindTags(Map.of());
+        try {
+            smelter = loaded(saved);
+            assertEquals(260, smelter.fluidHandler(Direction.WEST).getFluidInTank(0).getAmount());
+        } finally {
+            bindTags();
+        }
+    }
+
+    @Test
     void metalThatLosesItsTagInTheFurnaceCanStillBeDrained() {
         load(4);
         run(90, recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY), null);
