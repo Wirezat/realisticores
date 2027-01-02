@@ -21,6 +21,27 @@ To forge, put iron bloom or raw meteoric iron alone into the left slot of any an
 
 The shaft furnace leaves slag. Right-click a water cauldron with it to quench it into sand, one for one; the water stays.
 
+## Casting
+
+The furnaces melt a load in 4 seconds and let it cool for another 6. Draw the metal off while it is liquid, and the next load starts at once. That gives no extra metal, only speed.
+
+A **tundish** to the right of the furnace, as you look at its front, takes the metal without a pump and holds one bucket. It pours into the mold below it. Hoppers can pass items through it from above, and pipes of other mods fill and drain it.
+
+| Mold | Needs | Makes | Time | Beside water |
+| --- | --- | --- | --- | --- |
+| Nugget mold | up to 90 mB | 1 nugget per 10 mB | 2 s | 1.5 s |
+| Ingot mold | 90 mB | 1 ingot | 2 s | 1.5 s |
+| Block mold | 810 mB | 1 block | 18 s | 13.5 s |
+| Bucket mold | 1000 mB, 1 empty bucket | 1 full bucket | 22 s | 17 s |
+
+Take the cast out by hand or with a hopper below the mold.
+
+**One metal, one tundish.** An ore that gives two metals needs a second tundish to the right of the first. Foreign metal is passed on. If no tundish can take it, the last one clogs and holds only slag until you break it. Galena in the shaft furnace needs three, or water beside the molds.
+
+Tungsten, molybdenum, manganese, chromium and arsenic always stay solid, and so does slag.
+
+Sides of a furnace for hoppers and pipes, as seen from the front: ingredients from above, fuel from the left, molten metal out to the right, solid products and empty buckets out below. The crucible also takes molten copper for bronze from above.
+
 ## Phlegethon forge
 
 The last furnace. Four ores give four ingots, raw or roasted, without sand or coal. It only burns blaze rods; one lasts for 12 runs.

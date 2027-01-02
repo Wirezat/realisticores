@@ -1,0 +1,26 @@
+{
+  "parent": "realisticores:iron",
+  "criteria": {
+    "casting": {
+      "trigger": "realisticores:cast_ingot"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.realisticores.casting.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "realisticores:ingot_mold"
+    },
+    "title": {
+      "translate": "advancements.realisticores.casting.title"
+    }
+  },
+  "requirements": [
+    [
+      "casting"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

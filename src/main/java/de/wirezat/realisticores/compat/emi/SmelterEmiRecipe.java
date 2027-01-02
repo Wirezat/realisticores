@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.compat.emi;
 
+import de.wirezat.realisticores.casting.Melt;
 import de.wirezat.realisticores.smelter.SmelterBlockEntity;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.StarRule;
@@ -11,6 +12,9 @@ import dev.emi.emi.api.stack.EmiIngredient;
 import dev.emi.emi.api.stack.EmiStack;
 import dev.emi.emi.api.widget.SlotWidget;
 import dev.emi.emi.api.widget.WidgetHolder;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Stream;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
@@ -20,7 +24,9 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 public class SmelterEmiRecipe extends BasicEmiRecipe {
     private final int time;
     private final StarRule star;
-    private final EmiIngredient fuel;
+    private final int solids;
+    private final EmiIngredient below;
+    private final List<EmiStack> molten;
 
     /**
      * Creates the view.
@@ -30,11 +36,18 @@ public class SmelterEmiRecipe extends BasicEmiRecipe {
      * @param recipe the smelter recipe
      */
     public SmelterEmiRecipe(EmiRecipeCategory category, ResourceLocation id, SmelterRecipe recipe) {
-        super(category, id, 104, 40);
+        super(category, id, 124, 40);
         this.time = recipe.time();
         this.star = recipe.star();
-        this.fuel = recipe.station() == Station.PHLEGETHON_FORGE
-                ? EmiIngredient.of(SmelterBlockEntity.PHLEGETHON_FUEL) : EmiStack.EMPTY;
+        EmiIngredient liquid = recipe.primaryMolten().map(sized -> EmiIngredient.of(Arrays.stream(sized.getFluids())
+                .map(stack -> EmiStack.of(stack.getFluid(), stack.getAmount())).toList())).orElse(EmiStack.EMPTY);
+        this.below = recipe.station() == Station.PHLEGETHON_FORGE
+                ? EmiIngredient.of(SmelterBlockEntity.PHLEGETHON_FUEL) : liquid;
+        this.molten = Stream.of(recipe.result(), recipe.byproduct()).map(product -> Melt.of(product)
+                .map(melt -> EmiStack.of(melt.metal().source().get(), melt.amount())).orElse(EmiStack.EMPTY)).toList();
+        if (!liquid.isEmpty()) {
+            catalysts.add(liquid);
+        }
         inputs.add(ingredient(recipe.primary()));
         recipe.secondary().ifPresent(secondary -> inputs.add(ingredient(secondary)));
         if (star.needed()) {
@@ -44,6 +57,8 @@ public class SmelterEmiRecipe extends BasicEmiRecipe {
         if (!recipe.byproduct().isEmpty()) {
             outputs.add(EmiStack.of(recipe.byproduct()));
         }
+        solids = outputs.size();
+        molten.stream().filter(stack -> !stack.isEmpty()).forEach(outputs::add);
     }
 
     /**
@@ -61,23 +76,26 @@ public class SmelterEmiRecipe extends BasicEmiRecipe {
         for (int index = 0; index < inputs.size(); index++) {
             widgets.addSlot(inputs.get(index), index * 20, 0);
         }
-        for (EmiIngredient catalyst : catalysts) {
-            widgets.addSlot(catalyst, 32, 20).catalyst(true);
+        if (star.needed()) {
+            widgets.addSlot(catalysts.getLast(), 32, 20).catalyst(true);
         }
-        if (!fuel.isEmpty()) {
-            widgets.addSlot(fuel, 0, 20);
+        if (!below.isEmpty()) {
+            widgets.addSlot(below, 0, 20);
         }
-        int flame = fuel.isEmpty() ? 12 : 18;
+        int flame = below.isEmpty() ? 12 : 18;
         widgets.addTexture(EmiTexture.EMPTY_FLAME, flame, 22);
         widgets.addAnimatedTexture(EmiTexture.FULL_FLAME, flame, 22, 4000, false, true, true);
         widgets.addFillingArrow(48, 1, time * 50);
         widgets.addText(Component.translatable("gui.realisticores.smelter.time", time / 20),
-                fuel.isEmpty() ? 50 : 52, 24, 0xFF404040, false);
-        for (int index = 0; index < outputs.size(); index++) {
-            SlotWidget slot = widgets.addSlot(outputs.get(index), 84, index * 20).recipeContext(this);
+                below.isEmpty() ? 50 : 52, 24, 0xFF404040, false);
+        for (int index = 0; index < solids; index++) {
+            SlotWidget slot = widgets.addSlot(outputs.get(index), 104, index * 20).recipeContext(this);
             if (index == 0) {
                 star.count().ifPresent(count -> slot.appendTooltip(
                         Component.translatable("gui.realisticores.smelter.nether_star_count", count)));
+            }
+            if (!molten.get(index).isEmpty()) {
+                widgets.addSlot(molten.get(index), 84, index * 20).recipeContext(this);
             }
         }
     }

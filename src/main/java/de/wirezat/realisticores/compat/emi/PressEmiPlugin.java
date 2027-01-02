@@ -3,6 +3,7 @@ package de.wirezat.realisticores.compat.emi;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.casting.MoldRecipe;
 import de.wirezat.realisticores.forge.Forging;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.press.PressRecipe;
@@ -24,7 +25,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.material.Fluids;
 
-/** EMI plugin of the crystal press, the smelters and forging. */
+/** EMI plugin of the crystal press, the smelters, the molds and forging. */
 @EmiEntrypoint
 public class PressEmiPlugin implements EmiPlugin {
     public static final ResourceLocation CATEGORY_ID =
@@ -43,6 +44,7 @@ public class PressEmiPlugin implements EmiPlugin {
         for (Station station : Station.values()) {
             registerSmelter(registry, station);
         }
+        registerCasting(registry);
         for (ItemLike anvil : List.of(ModBlocks.BRONZE_ANVIL, ModBlocks.CHIPPED_BRONZE_ANVIL,
                 ModBlocks.DAMAGED_BRONZE_ANVIL)) {
             registry.addWorkstation(VanillaEmiRecipeCategories.ANVIL_REPAIRING, EmiStack.of(anvil));
@@ -55,6 +57,21 @@ public class PressEmiPlugin implements EmiPlugin {
                 .rightInput(EmiStack.of(Items.CAULDRON), true)
                 .rightInput(EmiStack.of(Fluids.WATER), true)
                 .output(EmiStack.of(Items.SAND)).build());
+    }
+
+    /**
+     * Adds the category of the molds with every metal.
+     *
+     * @param registry the EMI registry
+     */
+    private static void registerCasting(EmiRegistry registry) {
+        EmiStack icon = EmiStack.of(ModBlocks.TUNDISH);
+        EmiRecipeCategory category = new EmiRecipeCategory(
+                ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "casting"), icon);
+        registry.addCategory(category);
+        registry.addWorkstation(category, icon);
+        ModBlocks.MOLDS.values().forEach(mold -> registry.addWorkstation(category, EmiStack.of(mold)));
+        MoldRecipe.all().forEach(recipe -> registry.addRecipe(new CastingEmiRecipe(category, recipe)));
     }
 
     /**

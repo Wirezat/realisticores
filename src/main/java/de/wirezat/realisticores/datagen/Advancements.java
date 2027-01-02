@@ -8,6 +8,7 @@ import de.wirezat.realisticores.advancement.MinedBlockTrigger;
 import de.wirezat.realisticores.advancement.ModTriggers;
 import de.wirezat.realisticores.beachplacer.BeachPlacer;
 import de.wirezat.realisticores.bogiron.BogIronDeposit;
+import de.wirezat.realisticores.casting.Mold;
 import de.wirezat.realisticores.coal.CoalBasin;
 import de.wirezat.realisticores.evaporite.EvaporiteBasin;
 import de.wirezat.realisticores.greisen.GraniteGreisen;
@@ -103,6 +104,7 @@ public final class Advancements implements AdvancementProvider.AdvancementGenera
             AdvancementHolder bogIron = deposit("bog_iron", furnace, ModBlocks.BOG_IRON_ORE, BogIronDeposit.ID);
             AdvancementHolder iron = goal("iron", bogIron, Items.IRON_INGOT, done(ModTriggers.FORGED_IRON));
 
+            task("casting", iron, ModBlocks.MOLDS.get(Mold.INGOT), done(ModTriggers.CAST_INGOT));
             AdvancementHolder formation = deposit("iron_formation", iron, ModBlocks.HEMATITE_ORE,
                     IronFormationDeposit.ID);
             task("tigers_eye", formation, ModBlocks.TIGERS_EYE_ORE, mined(ModBlocks.TIGERS_EYE_ORE));

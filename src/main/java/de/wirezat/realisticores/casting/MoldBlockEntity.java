@@ -1,10 +1,12 @@
 package de.wirezat.realisticores.casting;
 
+import de.wirezat.realisticores.advancement.ModTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -17,6 +19,8 @@ import net.neoforged.neoforge.items.IItemHandler;
 
 /** Block entity of a mold: draws metal from the tundish above and holds one cast. */
 public class MoldBlockEntity extends BlockEntity {
+    private static final int WATCH_DISTANCE = 16;
+
     private final Cast cast;
     private final IItemHandler items = new Slot();
 
@@ -131,6 +135,10 @@ public class MoldBlockEntity extends BlockEntity {
         }
         if (mold.cast.isCasting() != wasCasting) {
             mold.update();
+            if (mold.cast.isFinished() && ((MoldBlock) state.getBlock()).mold() == Mold.INGOT) {
+                ((ServerLevel) level).getPlayers(player -> pos.closerToCenterThan(player.position(), WATCH_DISTANCE))
+                        .forEach(ModTriggers.CAST_INGOT.get()::trigger);
+            }
         }
         if (tundish != null && mold.cast.isBusy()) {
             tundish.passOn(mold.cast.needed());

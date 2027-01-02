@@ -4,6 +4,7 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.OreConfig;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.casting.MoldRecipe;
 import de.wirezat.realisticores.client.CrystalPressScreen;
 import de.wirezat.realisticores.client.SmelterScreen;
 import de.wirezat.realisticores.client.book.RecipeLookup;
@@ -46,7 +47,7 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.ItemLike;
 import net.neoforged.neoforge.registries.DeferredItem;
 
-/** JEI plugin: recipes of the press, the smelters and forging, deposits, their trails and info pages. */
+/** JEI plugin: recipes of the press, the smelters, the molds and forging, deposits, their trails and info pages. */
 @JeiPlugin
 public class PressJeiPlugin implements IModPlugin {
     @Override
@@ -58,7 +59,7 @@ public class PressJeiPlugin implements IModPlugin {
     public void registerCategories(IRecipeCategoryRegistration registration) {
         IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
         registration.addRecipeCategories(new PressCategory(helper), new ProspectingCategory(helper),
-                new DepositCategory(helper));
+                new DepositCategory(helper), new CastingCategory(helper));
         for (Station station : Station.values()) {
             registration.addRecipeCategories(new SmelterCategory(helper, station));
         }
@@ -75,6 +76,7 @@ public class PressJeiPlugin implements IModPlugin {
             registration.addRecipes(SmelterCategory.type(station),
                     smelting.stream().filter(recipe -> recipe.station() == station).toList());
         }
+        registration.addRecipes(CastingCategory.TYPE, MoldRecipe.all());
         registration.addRecipes(RecipeTypes.ANVIL, Forging.all().entrySet().stream()
                 .map(entry -> registration.getVanillaRecipeFactory().createAnvilRecipe(new ItemStack(entry.getKey()),
                         List.of(), List.of(new ItemStack(entry.getValue())), BuiltInRegistries.ITEM
@@ -103,6 +105,9 @@ public class PressJeiPlugin implements IModPlugin {
         for (Station station : Station.values()) {
             registration.addRecipeCatalyst(new ItemStack(ModSmelter.block(station)), SmelterCategory.type(station));
         }
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.TUNDISH), CastingCategory.TYPE);
+        ModBlocks.MOLDS.values().forEach(mold ->
+                registration.addRecipeCatalyst(new ItemStack(mold), CastingCategory.TYPE));
         for (ItemLike anvil : List.of(ModBlocks.BRONZE_ANVIL, ModBlocks.CHIPPED_BRONZE_ANVIL,
                 ModBlocks.DAMAGED_BRONZE_ANVIL)) {
             registration.addRecipeCatalyst(new ItemStack(anvil), RecipeTypes.ANVIL);

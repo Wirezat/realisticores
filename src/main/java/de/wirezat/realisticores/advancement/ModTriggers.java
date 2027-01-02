@@ -23,6 +23,8 @@ public final class ModTriggers {
             TRIGGERS.register("forged_iron", PlayerTrigger::new);
     public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> PRESSED_DIAMOND =
             TRIGGERS.register("pressed_diamond", PlayerTrigger::new);
+    public static final DeferredHolder<CriterionTrigger<?>, PlayerTrigger> CAST_INGOT =
+            TRIGGERS.register("cast_ingot", PlayerTrigger::new);
 
     private ModTriggers() {
     }

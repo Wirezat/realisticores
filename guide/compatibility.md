@@ -34,6 +34,30 @@ The crucible, the shaft furnace, the phlegethon forge and the crystal press glow
 
 `melt` is the liquid, `glow` the light, flames and sparks above it. In the three furnaces, enter the result and the byproduct; in the press, the catalyst and the seed crystal.
 
+## Molten metals
+
+Every metal of this mod that melts has a liquid, `realisticores:molten_<metal>`, with the tag `c:molten_<metal>`. 10 mB are a nugget, 90 mB an ingot, 810 mB a block. A furnace gives a product out as a liquid if the item carries the tag `c:ingots/<metal>`, `c:nuggets/<metal>` or `c:storage_blocks/<metal>`, from any mod.
+
+The molds make the items of this mod. To cast those of another mod, name them in `data/realisticores/data_maps/fluid/cast_items.json`:
+
+```json
+{
+  "values": {
+    "realisticores:molten_silver": {
+      "nugget": "othermod:silver_nugget",
+      "ingot": "othermod:silver_ingot",
+      "block": "othermod:silver_block"
+    }
+  }
+}
+```
+
+A recipe of the type `realisticores:smelter` can take a liquid in place of its first ingredient. `primary_molten` names it with its amount in mB; the crucible is the only furnace with an inlet for it:
+
+```json
+"primary_molten": {"tag": "c:molten_copper", "amount": 270}
+```
+
 ## Phlegethon forge
 
 Recipes of the type `realisticores:smelter` run in the phlegethon forge with `"station": "phlegethon_forge"`. Two optional fields deal with the nether star:

@@ -11,8 +11,6 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * @param changed runs after every change
  */
 record MoltenOutput(List<Product> products, Runnable changed) implements IFluidHandler {
-    private static final int CAPACITY = 360;
-
     @Override
     public int getTanks() {
         return products.size();
@@ -25,7 +23,7 @@ record MoltenOutput(List<Product> products, Runnable changed) implements IFluidH
 
     @Override
     public int getTankCapacity(int tank) {
-        return CAPACITY;
+        return SmelterBlockEntity.MOLTEN_CAPACITY;
     }
 
     @Override

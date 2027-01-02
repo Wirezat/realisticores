@@ -16,6 +16,7 @@ RealisticOres replaces scattered ore blobs with **deposits**: bodies of rock wit
 - **Read the land.** Stained soil, loose ore pieces and bare rock give a deposit away.
 - **Pan the rivers.** Deposits shed grains that lead upstream to their source.
 - **Work the ore.** Roast it, smelt it in the crucible, the shaft furnace or the phlegethon forge, forge it on the anvil.
+- **Cast the metal.** A tundish takes it from the furnace while it is liquid and pours it into molds for nuggets, ingots, blocks and buckets.
 - **Set it up your way.** Every deposit and every ore has a switch.
 
 ## Deposits
@@ -41,9 +42,9 @@ RealisticOres replaces scattered ore blobs with **deposits**: bodies of rock wit
 ## Guide
 
 - [Prospecting](guide/prospecting.md): pans, placers, survey maps, field book
-- [Metals and crystal press](guide/metals.md): from ore to ingot, synthetic diamonds
+- [Metals and crystal press](guide/metals.md): from ore to ingot, casting, synthetic diamonds
 - [Configuration and commands](guide/configuration.md)
-- [Compatibility](guide/compatibility.md): other mods, tags, modpacks
+- [Compatibility](guide/compatibility.md): other mods, tags, molten metals, modpacks
 
 ## Building
 

@@ -74,6 +74,17 @@ public final class Cast {
     }
 
     /**
+     * Gives how long a cast takes.
+     *
+     * @param amount metal of the cast in mB
+     * @param water whether water cools the mold
+     * @return time in ticks
+     */
+    static int time(int amount, boolean water) {
+        return Math.ceilDiv(amount * PARTS, water ? SPEED_BESIDE_WATER : SPEED);
+    }
+
+    /**
      * Gives how far the cast is after another tick.
      *
      * @param water whether water cools the mold

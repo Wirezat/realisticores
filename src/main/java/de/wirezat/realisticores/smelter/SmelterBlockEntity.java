@@ -60,7 +60,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     private static final String NETHER_STAR = "NetherStar";
     private static final String MOLTEN = "Molten";
     private static final List<String> PRODUCTS = List.of("Metal", "Byproduct");
-    private static final int MOLTEN_CAPACITY = 360;
+    public static final int MOLTEN_CAPACITY = 360;
 
     private final ItemStackHandler inventory = new ItemStackHandler(SLOTS) {
         @Override

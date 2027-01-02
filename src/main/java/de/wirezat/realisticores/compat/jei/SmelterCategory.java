@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.compat.jei;
 
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.casting.Melt;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.smelter.ModSmelter;
 import de.wirezat.realisticores.smelter.SmelterBlockEntity;
@@ -13,6 +14,7 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -93,6 +95,11 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
                 .addSlot(RecipeIngredientRole.INPUT, SmelterMenu.INPUT_X - MachineCard.ORIGIN_X,
                         SmelterMenu.SECONDARY_Y - MachineCard.ORIGIN_Y)
                 .addItemStacks(List.of(secondary.getItems())));
+        recipe.primaryMolten().ifPresent(liquid -> {
+            IRecipeSlotBuilder slot = liquid(builder, RecipeIngredientRole.INPUT, SmelterMenu.MOLTEN_INPUT_X,
+                    SmelterMenu.PRIMARY_Y);
+            Arrays.stream(liquid.getFluids()).forEach(stack -> slot.addFluidStack(stack.getFluid(), liquid.amount()));
+        });
         if (station == Station.PHLEGETHON_FORGE) {
             builder.addSlot(RecipeIngredientRole.RENDER_ONLY, SmelterMenu.INPUT_X - MachineCard.ORIGIN_X,
                     SmelterMenu.FUEL_Y - MachineCard.ORIGIN_Y)
@@ -113,6 +120,34 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
                     SmelterMenu.BYPRODUCT_Y - MachineCard.ORIGIN_Y)
                     .addItemStack(recipe.byproduct());
         }
+        molten(builder, recipe.result(), SmelterMenu.RESULT_Y);
+        molten(builder, recipe.byproduct(), SmelterMenu.BYPRODUCT_Y);
+    }
+
+    /**
+     * Adds what a product is before it cools down.
+     *
+     * @param builder layout of the recipe
+     * @param product the solid product, may be empty
+     * @param y row in the window
+     */
+    private static void molten(IRecipeLayoutBuilder builder, ItemStack product, int y) {
+        Melt.of(product).ifPresent(melt -> liquid(builder, RecipeIngredientRole.OUTPUT, SmelterMenu.MOLTEN_OUTPUT_X, y)
+                .addFluidStack(melt.metal().source().get(), melt.amount()));
+    }
+
+    /**
+     * Adds an empty place for molten metal.
+     *
+     * @param builder layout of the recipe
+     * @param role whether the metal goes in or comes out
+     * @param x column in the window
+     * @param y row in the window
+     * @return the place
+     */
+    private static IRecipeSlotBuilder liquid(IRecipeLayoutBuilder builder, RecipeIngredientRole role, int x, int y) {
+        return builder.addSlot(role, x - MachineCard.ORIGIN_X, y - MachineCard.ORIGIN_Y)
+                .setFluidRenderer(SmelterBlockEntity.MOLTEN_CAPACITY, false, 16, 16);
     }
 
     @Override
