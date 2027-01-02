@@ -57,8 +57,9 @@ class RecyclingTest {
     @BeforeAll
     static void bindTags() {
         BuiltInRegistries.ITEM.bindTags(Map.ofEntries(ingots("lead", LEAD), ingots("iron", Items.IRON_INGOT),
-                ingots("copper", Items.COPPER_INGOT), ingots("tin", TIN),
-                ingots("bronze", Metal.BRONZE.ingot().get()), ingots(Metal.ADAMANTITE.tag(), ADAMANTITE),
+                ingots("copper", Items.COPPER_INGOT), ingots(TestMetals.FOREIGN.tag(), Items.NETHER_BRICK),
+                ingots("tin", TIN), ingots("bronze", Metal.BRONZE.ingot().get()),
+                ingots(Metal.ADAMANTITE.tag(), ADAMANTITE),
                 Map.entry(Recycling.equipment("iron"),
                         List.of(BuiltInRegistries.ITEM.wrapAsHolder(Items.IRON_CHESTPLATE)))));
     }
@@ -134,9 +135,19 @@ class RecyclingTest {
         }
         assertEquals(Map.of(Station.SHAFT_FURNACE, Map.of(),
                 Station.CRUCIBLE, Map.of("tin", false, "bronze", false, "lead", false),
-                Station.PHLEGETHON_FORGE, Map.of("iron", false, "adamantite", true, "lead", true)), found);
+                Station.PHLEGETHON_FORGE, Map.of("iron", false, "adamantite", true, "lead", true,
+                        "foreign", false)), found);
         assertTrue(MeltsIn.CODEC.parse(JsonOps.INSTANCE,
                 JsonParser.parseString("{\"crucible\": {\"nether_star\": true}}")).isError());
+    }
+
+    @Test
+    void aMetalOfAnotherModMeltsInTheForgeUnlessARecipeMakesIt() {
+        assertTrue(find(Station.PHLEGETHON_FORGE, Items.NETHER_BRICK, 1, false, false).isPresent());
+        assertTrue(find(Station.CRUCIBLE, Items.NETHER_BRICK, 1, false, false).isEmpty());
+        List<SmelterRecipe> recipes = List.of(recipe(Station.CRUCIBLE, Items.RAW_GOLD, Items.NETHER_BRICK, false));
+        assertTrue(Recycling.of(Station.PHLEGETHON_FORGE, recipes, metal -> null).metals().isEmpty());
+        assertEquals(1, Recycling.of(Station.CRUCIBLE, recipes, metal -> null).metals().size());
     }
 
     @Test

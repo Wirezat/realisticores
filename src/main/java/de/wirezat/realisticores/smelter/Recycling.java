@@ -10,9 +10,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -25,7 +27,8 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 /**
- * Melts ingots and equipment of the metals a furnace also wins from ore, unless a data pack names other furnaces.
+ * Melts ingots and equipment of the metals a furnace also wins from ore, unless a data pack names other furnaces. The
+ * Phlegethon Forge also melts metals of other mods that no furnace makes.
  *
  * @param station the furnace
  * @param recipes recipes of the furnace
@@ -44,21 +47,35 @@ public record Recycling(Station station, List<SmelterRecipe> recipes, Map<Molten
      * @param station the furnace
      * @param all smelter recipes of every furnace
      * @param named gives the furnaces a data pack names for a metal, null without an entry
-     * @return the metals of its products and those named for it
+     * @return the metals of its products, those named for it and in the Phlegethon Forge those of other mods that no
+     *         recipe makes
      */
     static Recycling of(Station station, Collection<SmelterRecipe> all, Function<MoltenMetal, MeltsIn> named) {
         List<SmelterRecipe> recipes = all.stream().filter(recipe -> recipe.station() == station).toList();
         Map<MoltenMetal, Boolean> metals = new LinkedHashMap<>();
-        recipes.forEach(recipe -> Stream.of(recipe.result(), recipe.byproduct()).flatMap(made -> Melt.of(made).stream())
-                .forEach(melt -> metals.merge(melt.metal(), recipe.star().needed(), Boolean::logicalAnd)));
+        recipes.forEach(recipe -> products(recipe)
+                .forEach(metal -> metals.merge(metal, recipe.star().needed(), Boolean::logicalAnd)));
+        Set<MoltenMetal> made = all.stream().flatMap(Recycling::products).collect(Collectors.toSet());
         for (MoltenMetal metal : MoltenMetals.all()) {
             MeltsIn entry = named.apply(metal);
             if (entry != null) {
                 metals.remove(metal);
                 Optional.ofNullable(entry.stations().get(station)).ifPresent(star -> metals.put(metal, star));
+            } else if (station == Station.PHLEGETHON_FORGE && !MoltenMetals.isOurs(metal) && !made.contains(metal)) {
+                metals.put(metal, false);
             }
         }
         return new Recycling(station, recipes, metals);
+    }
+
+    /**
+     * Finds the metals a recipe makes.
+     *
+     * @param recipe the recipe
+     * @return metals of its result and its byproduct
+     */
+    private static Stream<MoltenMetal> products(SmelterRecipe recipe) {
+        return Stream.of(recipe.result(), recipe.byproduct()).flatMap(made -> Melt.of(made).stream()).map(Melt::metal);
     }
 
     /**

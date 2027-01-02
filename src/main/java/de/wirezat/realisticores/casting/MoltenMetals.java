@@ -228,12 +228,12 @@ public final class MoltenMetals {
     }
 
     /**
-     * Tells whether the liquid of a metal is from this mod.
+     * Tells whether the main liquid of a metal is from this mod.
      *
      * @param metal the metal
      * @return true for ours
      */
-    private static boolean isOurs(MoltenMetal metal) {
+    public static boolean isOurs(MoltenMetal metal) {
         return BuiltInRegistries.FLUID.getKey(metal.source().get()).getNamespace().equals(RealisticOres.MOD_ID);
     }
 
