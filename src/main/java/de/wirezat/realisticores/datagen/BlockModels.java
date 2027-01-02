@@ -2,6 +2,7 @@ package de.wirezat.realisticores.datagen;
 
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.fantasy.PrometheumTuberBlock;
 import java.util.List;
 import java.util.Set;
@@ -18,8 +19,8 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 /**
- * Block states and models of cube blocks, machines, the bronze anvil, morkite crystals and prometheum tubers, and item
- * models of block items.
+ * Block states and models of cube blocks, machines, the bronze anvil, morkite crystals, prometheum tubers and molten
+ * metals, and item models of block items.
  */
 final class BlockModels extends BlockStateProvider {
     private static final List<DeferredBlock<? extends Block>> BUDDING =
@@ -69,6 +70,8 @@ final class BlockModels extends BlockStateProvider {
         }
         getVariantBuilder(ModBlocks.PROMETHEUM_TUBER.get()).forAllStates(state ->
                 ConfiguredModel.builder().modelFile(tuber[state.getValue(PrometheumTuberBlock.AGE)]).build());
+        ModelFile molten = models().getBuilder("molten_metal").texture("particle", modLoc("block/molten_still"));
+        ModCasting.METALS.forEach(metal -> simpleBlock(metal.block().get(), molten));
         Set<Block> handled = Stream.of(BUDDING, BUDS, MACHINES).flatMap(List::stream).map(DeferredBlock::get)
                 .collect(Collectors.toSet());
         BuiltInRegistries.ITEM.entrySet().stream()

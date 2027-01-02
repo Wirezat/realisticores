@@ -3,6 +3,7 @@ package de.wirezat.realisticores.client;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.ModParticles;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.client.book.BookClient;
 import de.wirezat.realisticores.client.book.BookContent;
 import de.wirezat.realisticores.client.machine.CrucibleRenderer;
@@ -118,7 +119,7 @@ public final class ClientSetup {
     }
 
     /**
-     * Registers how the pans are held.
+     * Registers how the pans are held and how molten metals look.
      *
      * @param event the client extension registration event
      */
@@ -126,6 +127,7 @@ public final class ClientSetup {
     public static void registerExtensions(RegisterClientExtensionsEvent event) {
         PanItemExtensions extensions = new PanItemExtensions();
         ModItems.PANS.forEach(pan -> event.registerItem(extensions, pan.get()));
+        ModCasting.METALS.forEach(metal -> event.registerFluidType(new MoltenLook(metal), metal.type().get()));
     }
 
     /**

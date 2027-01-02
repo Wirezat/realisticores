@@ -40,6 +40,8 @@ public final class DataGenerators {
                 new ModBlockTags(output, event.getLookupProvider(), event.getExistingFileHelper()));
         generator.addProvider(event.includeServer(), new ModItemTags(output, event.getLookupProvider(),
                 blockTags.contentsGetter(), event.getExistingFileHelper()));
+        generator.addProvider(event.includeServer(),
+                new ModFluidTags(output, event.getLookupProvider(), event.getExistingFileHelper()));
         generator.addProvider(event.includeServer(), new DatapackBuiltinEntriesProvider(output,
                 event.getLookupProvider(),
                 new RegistrySetBuilder().add(Registries.TRIM_MATERIAL, TrimMaterials::bootstrap),

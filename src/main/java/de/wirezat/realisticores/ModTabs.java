@@ -2,6 +2,7 @@ package de.wirezat.realisticores;
 
 import de.dafuqs.fractal.api.CreativeSubTab;
 import de.dafuqs.fractal.interfaces.ICreativeTabParent;
+import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.indicator.PanEnchantments;
 import de.wirezat.realisticores.metal.Metal;
 import de.wirezat.realisticores.survey.SurveyMaps;
@@ -83,6 +84,7 @@ public final class ModTabs {
         for (Metal metal : Metal.values()) {
             metals.addAll(stacks(metal.ingot(), metal.nugget(), metal.block()));
         }
+        ModCasting.METALS.forEach(metal -> metals.add(new ItemStack(metal.bucket().get())));
         sections.put("metals", metals);
         sections.put("kimberlite", stacks(ModBlocks.KIMBERLITE, ModBlocks.KIMBERLITE_BRECCIA,
                 ModBlocks.VOLCANICLASTIC_KIMBERLITE, ModBlocks.WEATHERED_KIMBERLITE, ModBlocks.SERPENTINIZED_KIMBERLITE,

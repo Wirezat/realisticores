@@ -2,13 +2,14 @@ package de.wirezat.realisticores.datagen;
 
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
+import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.metal.Metal;
 import java.util.List;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
-/** Flat item models of the gems, raw materials, smelting products, ingots, nuggets and pans. */
+/** Flat item models of the gems, raw materials, smelting products, ingots, nuggets, buckets and pans. */
 final class ItemModels extends ItemModelProvider {
     /**
      * Creates the provider.
@@ -34,6 +35,7 @@ final class ItemModels extends ItemModelProvider {
                 ModItems.ROASTED_COBALTITE).forEach(item -> basicItem(item.get()));
         basicItem(ModItems.UNOBTAINIUM.get());
         basicItem(ModItems.FIELD_BOOK.get());
+        ModCasting.METALS.forEach(metal -> basicItem(metal.bucket().get()));
         ModItems.PANS.forEach(pan -> basicItem(pan.get()));
     }
 }

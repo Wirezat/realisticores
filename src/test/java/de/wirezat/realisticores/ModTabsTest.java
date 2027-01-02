@@ -3,6 +3,7 @@ package de.wirezat.realisticores;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import de.wirezat.realisticores.casting.ModCasting;
 import java.util.List;
 import java.util.stream.Stream;
 import net.minecraft.data.registries.VanillaRegistries;
@@ -15,8 +16,9 @@ class ModTabsTest {
     void everyModItemAppearsOnceInTheCreativeTab() {
         List<Item> shown = ModTabs.sections(VanillaRegistries.createLookup()).values().stream()
                 .flatMap(List::stream).map(ItemStack::getItem).toList();
-        List<Item> registered = Stream.concat(ModBlocks.blockItems().stream(), ModItems.items().stream())
-                .map(holder -> (Item) holder.get()).toList();
+        List<Item> registered = Stream.concat(Stream.concat(ModBlocks.blockItems().stream(),
+                ModItems.items().stream()).map(holder -> (Item) holder.get()),
+                ModCasting.METALS.stream().map(metal -> metal.bucket().get())).toList();
         assertEquals(registered.stream().sorted(ModTabsTest::byId).toList(),
                 shown.stream().sorted(ModTabsTest::byId).toList());
     }

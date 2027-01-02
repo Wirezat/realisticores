@@ -3,6 +3,7 @@ package de.wirezat.realisticores;
 import de.wirezat.realisticores.advancement.AdvancementEvents;
 import de.wirezat.realisticores.advancement.ModTriggers;
 import de.wirezat.realisticores.book.ModBook;
+import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.coal.PlacePieces;
 import de.wirezat.realisticores.forge.ForgingEvents;
 import de.wirezat.realisticores.indicator.ModPan;
@@ -54,6 +55,7 @@ public class RealisticOres {
         ModTriggers.register(modBus);
         ModPress.register(modBus);
         ModSmelter.register(modBus);
+        ModCasting.register(modBus);
         ForgingEvents.register(modBus);
         ModPan.register(modBus);
         ModBook.register(modBus);
