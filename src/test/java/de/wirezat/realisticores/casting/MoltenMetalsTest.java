@@ -173,8 +173,16 @@ class MoltenMetalsTest {
     }
 
     @Test
+    void netheriteMeltsIfAModMakesItsLiquid() {
+        BuiltInRegistries.ITEM.bindTags(Map.ofEntries(tag("ingots/netherite", Items.NETHERITE_INGOT)));
+        assertFalse(isMetal("netherite"));
+        TestMetals.withTags(Map.of("molten_netherite", List.of(Fluids.LAVA)),
+                () -> assertEquals(Items.NETHERITE_INGOT, metal("netherite").castItems().ingot()));
+    }
+
+    @Test
     void someMetalsAlwaysStaySolid() {
-        List<String> solid = List.of("tungsten", "netherite", "unobtainium");
+        List<String> solid = List.of("tungsten", "unobtainium");
         BuiltInRegistries.ITEM.bindTags(solid.stream().map(name -> tag("ingots/" + name, Items.BRICK))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
         solid.forEach(name -> TestMetals.withTags(Map.of("molten_" + name, List.of(Fluids.LAVA)),

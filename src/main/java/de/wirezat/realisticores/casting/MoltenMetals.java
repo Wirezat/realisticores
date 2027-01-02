@@ -38,7 +38,7 @@ public final class MoltenMetals {
     static final Set<Metal> SOLID =
             Set.of(Metal.TUNGSTEN, Metal.MOLYBDENUM, Metal.MANGANESE, Metal.CHROMIUM, Metal.ARSENIC);
     private static final Set<String> SOLID_NAMES = Stream.concat(SOLID.stream().map(Metal::tag),
-            Stream.of("netherite", "unobtainium")).collect(Collectors.toUnmodifiableSet());
+            Stream.of("unobtainium")).collect(Collectors.toUnmodifiableSet());
     private static volatile List<MoltenMetal> made = List.of();
     private static volatile List<MoltenMetal> all = List.of();
     private static volatile boolean closed;
