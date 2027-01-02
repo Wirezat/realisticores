@@ -188,8 +188,7 @@ class MetalRecipesTest {
             "ancient_debris, 4 minecraft:ancient_debris, 4 #c:ingots/gold, 1 minecraft:netherite_ingot, "
                     + "1 minecraft:netherite_scrap, false",
             "netherite_scrap, 4 minecraft:netherite_scrap, 4 #c:ingots/gold, 1 minecraft:netherite_ingot, -, false",
-            "slag, 4 slag, -, 3 minecraft:iron_nugget, -, false",
-            "quadrillum_ingot, 1 #c:ingots/quadrillum, 1 manganese_flakes, 2 mythicmetals:durasteel_ingot, -, false"
+            "slag, 4 slag, -, 3 minecraft:iron_nugget, -, false"
     })
     void phlegethonForgeYieldsWholeIngots(String name, String primary, String secondary, String result,
             String byproduct, boolean star) throws IOException, URISyntaxException {
@@ -341,7 +340,7 @@ class MetalRecipesTest {
                 assertTrue(seen.add(recipe.get("station") + input.substring(input.indexOf(' '))), name);
             }
         });
-        assertEquals(91, seen.size());
+        assertEquals(90, seen.size());
     }
 
     @Test

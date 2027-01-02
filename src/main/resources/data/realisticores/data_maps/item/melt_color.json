@@ -69,10 +69,6 @@
     "realisticores:iridium_ingot": {"melt": "#d8d0e0", "glow": "#f4e8ff"},
     "realisticores:uranium_ingot": {"melt": "#7a9a58", "glow": "#a8f070"},
     "realisticores:chromium_chunk": {"melt": "#a8c0b8", "glow": "#c8ffe0"},
-    "mythicmetals:durasteel_ingot": {
-      "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mythicmetals"}],
-      "value": {"melt": "#7c8a8c", "glow": "#b0e0e4"}
-    },
     "mythicmetals:aquarium_nugget": {
       "neoforge:conditions": [{"type": "neoforge:mod_loaded", "modid": "mythicmetals"}],
       "value": {"melt": "#3f8fe8", "glow": "#7fe8ff"}
