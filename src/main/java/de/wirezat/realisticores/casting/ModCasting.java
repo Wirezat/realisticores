@@ -6,8 +6,10 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.metal.Metal;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
@@ -29,6 +31,8 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 /** Registries of the molten metals and of the tundish and its molds. */
 public final class ModCasting {
+    private static final Set<Metal> SOLID =
+            EnumSet.of(Metal.TUNGSTEN, Metal.MOLYBDENUM, Metal.MANGANESE, Metal.CHROMIUM, Metal.ARSENIC);
     private static final MoltenRegister MOLTEN = new MoltenRegister(RealisticOres.MOD_ID);
 
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
@@ -61,9 +65,10 @@ public final class ModCasting {
                         () -> new CastItems(Items.GOLD_NUGGET, Items.GOLD_INGOT, Items.GOLD_BLOCK)),
                 MOLTEN.metal("iron", "iron",
                         () -> new CastItems(Items.IRON_NUGGET, Items.IRON_INGOT, Items.IRON_BLOCK)),
-                MOLTEN.metal("netherite", "netherite", () -> new CastItems(Optional.empty(), Items.NETHERITE_INGOT,
+                MOLTEN.metal("netherite", "netherite", () -> new CastItems(
+                        MoltenMetals.tagged("nuggets/", "netherite", RealisticOres.MOD_ID), Items.NETHERITE_INGOT,
                         Optional.of(Items.NETHERITE_BLOCK)))));
-        Arrays.stream(Metal.values()).filter(metal -> !MoltenMetals.SOLID.contains(metal))
+        Arrays.stream(Metal.values()).filter(metal -> !SOLID.contains(metal))
                 .map(metal -> MOLTEN.metal(metal.id(), metal.tag(), () -> new CastItems(metal.nugget().get(),
                         metal.ingot().get(), metal.block().asItem()))).forEach(metals::add);
         metals.forEach(MoltenMetals::join);

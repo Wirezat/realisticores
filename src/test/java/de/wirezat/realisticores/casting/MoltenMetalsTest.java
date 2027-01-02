@@ -4,18 +4,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.lang.reflect.Field;
+import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.metal.Metal;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -24,8 +26,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.registries.BaseMappedRegistry;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import org.junit.jupiter.api.Test;
 
 class MoltenMetalsTest {
@@ -102,6 +104,12 @@ class MoltenMetalsTest {
     @Test
     void aMadeMetalWithoutIngotIsLeftOut() {
         assertTrue(MoltenMetals.find(List.of(made("a", Fluids.LAVA, Items.AIR))).isEmpty());
+        List<MoltenMetal> found = MoltenMetals.find(
+                List.of(made("a", Fluids.LAVA, Items.AIR), made("b", Fluids.WATER, Items.BRICK)));
+        assertEquals(List.of(Fluids.WATER, Fluids.LAVA), found.getFirst().liquids());
+        BuiltInRegistries.ITEM.bindTags(Map.ofEntries(tag("ingots/test_brass", Items.BRICK)));
+        assertEquals(Items.BRICK,
+                MoltenMetals.find(List.of(made("a", Fluids.LAVA, Items.AIR))).getFirst().castItems().ingot());
     }
 
     @Test
@@ -145,20 +153,10 @@ class MoltenMetalsTest {
     }
 
     @Test
-    @SuppressWarnings("unchecked")
-    void aDataPackNamesOtherItems() throws ReflectiveOperationException {
+    void aDataPackNamesOtherItems() {
         CastItems named = new CastItems(Items.FLINT, Items.BRICK, Items.STONE);
-        Field field = BaseMappedRegistry.class.getDeclaredField("dataMaps");
-        field.setAccessible(true);
-        var dataMaps = (Map<DataMapType<Fluid, ?>, Map<ResourceKey<Fluid>, ?>>) field.get(BuiltInRegistries.FLUID);
-        withSteel(() -> {
-            dataMaps.put(ModCasting.CAST_ITEMS, Map.of(Fluids.LAVA.builtInRegistryHolder().key(), named));
-            try {
-                assertEquals(named, metal("steel").castItems());
-            } finally {
-                dataMaps.remove(ModCasting.CAST_ITEMS);
-            }
-        });
+        withSteel(() -> TestMetals.withEntry(ModCasting.CAST_ITEMS, Fluids.LAVA, named,
+                () -> assertEquals(named, metal("steel").castItems())));
     }
 
     @Test
@@ -173,11 +171,60 @@ class MoltenMetalsTest {
     }
 
     @Test
-    void someMetalsAlwaysStaySolid() {
+    void ourItemsGoFirstAndNetheriteTakesTheNuggetOfAnotherMod() {
+        Item ours = Metal.TUNGSTEN.ingot().get();
+        BuiltInRegistries.ITEM.bindTags(Map.of(tag("nuggets/netherite", Items.FLINT).getKey(),
+                List.of(BuiltInRegistries.ITEM.wrapAsHolder(Items.FLINT)), tag("ingots/tungsten", ours).getKey(),
+                List.of(BuiltInRegistries.ITEM.wrapAsHolder(Items.BRICK), BuiltInRegistries.ITEM.wrapAsHolder(ours))));
+        TestMetals.withTags(Map.of("molten_tungsten", List.of(Fluids.LAVA)), () -> {
+            assertEquals(ours, metal("tungsten").castItems().ingot());
+            assertEquals(Optional.of(Items.FLINT), metal("netherite").castItems().nugget());
+        });
+        BuiltInRegistries.ITEM.bindTags(Map.of());
+        MoltenMetals.find();
+    }
+
+    @Test
+    void metalsWithoutALiquidOfOursMeltIfAModMakesOne() {
         List<String> solid = List.of("tungsten", "unobtainium");
         BuiltInRegistries.ITEM.bindTags(solid.stream().map(name -> tag("ingots/" + name, Items.BRICK))
                 .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue)));
-        solid.forEach(name -> TestMetals.withTags(Map.of("molten_" + name, List.of(Fluids.LAVA)),
-                () -> assertFalse(isMetal(name), name)));
+        solid.forEach(name -> {
+            assertFalse(isMetal(name), name);
+            TestMetals.withTags(Map.of("molten_" + name, List.of(Fluids.LAVA)), () -> assertTrue(isMetal(name), name));
+        });
+    }
+
+    @Test
+    void aSavedCastOfAnotherModBecomesOurs() {
+        CompoundTag saved = new CompoundTag();
+        for (String key : List.of("Metal", "Rest")) {
+            saved.put(key, new FluidStack(Fluids.LAVA, 90).save(REGISTRIES));
+        }
+        withSteel(() -> {
+            Cast cast = new Cast(Mold.INGOT);
+            cast.load(saved, REGISTRIES);
+            CompoundTag tag = new CompoundTag();
+            cast.save(tag, REGISTRIES);
+            for (String key : List.of("Metal", "Rest")) {
+                assertEquals("realisticores:molten_steel", tag.getCompound(key).getString("id"));
+            }
+        });
+    }
+
+    @Test
+    void aTundishGivesOutOnlyTheLiquidThatIsInIt() {
+        TundishBlockEntity tundish =
+                new TundishBlockEntity(BlockPos.ZERO, ModBlocks.TUNDISH.get().defaultBlockState());
+        CompoundTag tag = new CompoundTag();
+        tag.put("Metal", new FluidStack(Fluids.LAVA, 90).save(REGISTRIES));
+        withSteel(() -> {
+            tundish.loadWithComponents(tag, REGISTRIES);
+            IFluidHandler tank = tundish.fluidHandler(Direction.UP);
+            FluidStack ours = new FluidStack(metal("steel").source().get(), 90);
+            assertTrue(tank.drain(new FluidStack(Fluids.LAVA, 90), FluidAction.SIMULATE).isEmpty());
+            assertTrue(FluidStack.matches(ours, tank.drain(ours, FluidAction.SIMULATE)));
+            assertTrue(FluidStack.matches(ours, tank.drain(90, FluidAction.SIMULATE)));
+        });
     }
 }

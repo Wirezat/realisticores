@@ -2,7 +2,6 @@ package de.wirezat.realisticores.casting;
 
 import com.mojang.logging.LogUtils;
 import de.wirezat.realisticores.RealisticOres;
-import de.wirezat.realisticores.metal.Metal;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
@@ -14,7 +13,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -35,10 +33,6 @@ import org.slf4j.Logger;
 public final class MoltenMetals {
     private static final Logger LOGGER = LogUtils.getLogger();
     private static final String MOLTEN = "molten_";
-    static final Set<Metal> SOLID =
-            Set.of(Metal.TUNGSTEN, Metal.MOLYBDENUM, Metal.MANGANESE, Metal.CHROMIUM, Metal.ARSENIC);
-    private static final Set<String> SOLID_NAMES = Stream.concat(SOLID.stream().map(Metal::tag),
-            Stream.of("unobtainium")).collect(Collectors.toUnmodifiableSet());
     private static volatile List<MoltenMetal> made = List.of();
     private static volatile List<MoltenMetal> all = List.of();
     private static volatile boolean closed;
@@ -119,10 +113,8 @@ public final class MoltenMetals {
      */
     static List<MoltenMetal> find(Collection<MoltenMetal> made) {
         Map<Fluid, String> names = new HashMap<>();
-        made.stream().filter(metal -> !SOLID_NAMES.contains(metal.tag()))
-                .forEach(metal -> names.putIfAbsent(metal.source().get(), metal.tag()));
-        Set<String> order = new LinkedHashSet<>(made.stream().map(MoltenMetal::tag)
-                .filter(name -> !SOLID_NAMES.contains(name)).toList());
+        made.forEach(metal -> names.putIfAbsent(metal.source().get(), metal.tag()));
+        Set<String> order = new LinkedHashSet<>(made.stream().map(MoltenMetal::tag).toList());
         taggedLiquids().forEach((name, liquids) -> {
             if (!order.contains(name) && tagged("ingots/", name, "").isEmpty()) {
                 return;
@@ -140,16 +132,18 @@ public final class MoltenMetals {
             List<Fluid> liquids = names.entrySet().stream().filter(entry -> entry.getValue().equals(name))
                     .map(Map.Entry::getKey).sorted(Comparator.comparing(MoltenMetals::key)).toList();
             Optional<MoltenMetal> own = made.stream().filter(metal -> metal.tag().equals(name))
-                    .min(Comparator.comparing((MoltenMetal metal) -> !isOurs(metal))
+                    .min(Comparator.comparing((MoltenMetal metal) -> metal.ownItems().get().ingot() == Items.AIR)
+                            .thenComparing(metal -> !isOurs(metal))
                             .thenComparing(metal -> key(metal.source().get())));
             if (own.isPresent() || !liquids.isEmpty()) {
-                MoltenMetal main = own.orElseGet(() -> foreign(name, liquids.getFirst()));
-                CastItems items = main.ownItems().get();
-                if (items.ingot() != Items.AIR) {
-                    found.add(new MoltenMetal(main.id(), name, () -> items, main.source(),
-                            liquids.stream().filter(liquid -> liquid != main.source().get()).toList()));
-                } else if (own.isPresent()) {
-                    LOGGER.warn("Molten metal {} is left out, it has no ingot", main.id());
+                Fluid main = own.<Fluid>map(metal -> metal.source().get()).orElseGet(liquids::getFirst);
+                CastItems items = own.map(metal -> metal.ownItems().get()).filter(each -> each.ingot() != Items.AIR)
+                        .orElseGet(() -> tagged(name, BuiltInRegistries.FLUID.getKey(main).getNamespace()));
+                if (items.ingot() == Items.AIR) {
+                    LOGGER.warn("Molten metal {} is left out, it has no ingot", name);
+                } else {
+                    found.add(new MoltenMetal(own.map(MoltenMetal::id).orElse(name), name, () -> items, () -> main,
+                            liquids.stream().filter(liquid -> liquid != main).toList()));
                 }
             }
         }
@@ -157,7 +151,7 @@ public final class MoltenMetals {
     }
 
     /**
-     * Collects the resting liquids with a tag of a metal that may melt.
+     * Collects the resting liquids with a tag of a molten metal.
      *
      * @return liquids by name of the metal, both in alphabetical order
      */
@@ -166,7 +160,7 @@ public final class MoltenMetals {
         BuiltInRegistries.FLUID.getTags().forEach(entry -> {
             ResourceLocation tag = entry.getFirst().location();
             String name = tag.getPath().substring(tag.getPath().startsWith(MOLTEN) ? MOLTEN.length() : 0);
-            if (tag.getNamespace().equals("c") && tag.getPath().startsWith(MOLTEN) && !SOLID_NAMES.contains(name)) {
+            if (tag.getNamespace().equals("c") && tag.getPath().startsWith(MOLTEN)) {
                 found.put(name, entry.getSecond().stream().filter(holder -> holder.is(entry.getFirst()))
                         .map(holder -> holder.value())
                         .filter(liquid -> liquid.isSource(liquid.defaultFluidState()))
@@ -177,22 +171,10 @@ public final class MoltenMetals {
     }
 
     /**
-     * Describes a metal that only has liquids of other mods.
-     *
-     * @param name name of the metal in the common tags
-     * @param liquid its main liquid
-     * @return the metal
-     */
-    private static MoltenMetal foreign(String name, Fluid liquid) {
-        return new MoltenMetal(name, name,
-                () -> tagged(name, BuiltInRegistries.FLUID.getKey(liquid).getNamespace()), () -> liquid);
-    }
-
-    /**
      * Finds the items of a metal by the common tags.
      *
      * @param name name of the metal in the common tags
-     * @param modId mod whose items go first
+     * @param modId mod whose items go first after ours
      * @return the items, with air as the ingot if there is none
      */
     private static CastItems tagged(String name, String modId) {
@@ -205,16 +187,27 @@ public final class MoltenMetals {
      *
      * @param form start of the tag
      * @param name name of the metal in the common tags
-     * @param modId mod whose items go first
+     * @param modId mod whose items go first after ours
      * @return the first item in alphabetical order, empty if the tag has none
      */
-    private static Optional<Item> tagged(String form, String name, String modId) {
+    static Optional<Item> tagged(String form, String name, String modId) {
         TagKey<Item> tag = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", form + name));
         return BuiltInRegistries.ITEM.getTag(tag).stream().flatMap(HolderSet::stream)
                 .filter(holder -> holder.is(tag)).map(holder -> holder.value())
-                .min(Comparator.comparing((Item item) ->
-                                !BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(modId))
+                .min(Comparator.comparing((Item item) -> !isFrom(item, RealisticOres.MOD_ID))
+                        .thenComparing(item -> !isFrom(item, modId))
                         .thenComparing(item -> BuiltInRegistries.ITEM.getKey(item).toString()));
+    }
+
+    /**
+     * Tells whether an item is from a mod.
+     *
+     * @param item the item
+     * @param modId namespace of the mod
+     * @return true if it is
+     */
+    private static boolean isFrom(Item item, String modId) {
+        return BuiltInRegistries.ITEM.getKey(item).getNamespace().equals(modId);
     }
 
     /**

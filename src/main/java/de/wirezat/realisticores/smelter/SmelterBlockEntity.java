@@ -2,6 +2,7 @@ package de.wirezat.realisticores.smelter;
 
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.casting.Melt;
+import de.wirezat.realisticores.casting.MoltenMetal;
 import de.wirezat.realisticores.casting.MoltenMetals;
 import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
@@ -125,6 +126,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     };
 
     private final Map<Fluid, Integer> rests = new HashMap<>();
+    private List<MoltenMetal> metals = MoltenMetals.all();
     private final List<Product> products = List.of(new Product(rests), new Product(rests));
     private final MoltenOutput outlet = new MoltenOutput(products, this::setChanged);
     private final PressCycle cycle = new PressCycle();
@@ -305,8 +307,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     private boolean isMoltenIngredient(FluidStack stack) {
         return level != null && level.getRecipeManager().getAllRecipesFor(ModSmelter.SMELTER_TYPE.get()).stream()
                 .map(RecipeHolder::value).filter(recipe -> recipe.station() == station())
-                .anyMatch(recipe -> recipe.primaryMolten()
-                        .map(ingredient -> ingredient.ingredient().test(stack)).orElse(false));
+                .anyMatch(recipe -> recipe.accepts(stack));
     }
 
     /**
@@ -346,6 +347,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      * @param smelter the block entity
      */
     public static void tick(Level level, BlockPos pos, BlockState state, SmelterBlockEntity smelter) {
+        smelter.refresh(level.registryAccess());
         SmelterInput input = smelter.input();
         boolean wasLit = smelter.cycle.isLit();
         IFluidHandler neighbor = smelter.neighbor();
@@ -607,6 +609,19 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), stack);
     }
 
+    /**
+     * Turns the metal in the furnace into the metals known now, once they have changed.
+     *
+     * @param registries registry lookup
+     */
+    void refresh(HolderLookup.Provider registries) {
+        if (metals != MoltenMetals.all()) {
+            CompoundTag tag = new CompoundTag();
+            saveAdditional(tag, registries);
+            loadAdditional(tag, registries);
+        }
+    }
+
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
@@ -638,6 +653,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         super.loadAdditional(tag, registries);
         inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
         star.setStackInSlot(0, ItemStack.parseOptional(registries, tag.getCompound(NETHER_STAR)));
+        metals = MoltenMetals.all();
         rests.clear();
         for (int index = 0; index < products.size(); index++) {
             products.get(index).load(tag.getCompound(PRODUCTS.get(index)), registries);

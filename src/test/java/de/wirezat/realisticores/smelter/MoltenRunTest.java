@@ -27,6 +27,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -53,7 +54,8 @@ class MoltenRunTest {
     static void bindTags() {
         BuiltInRegistries.ITEM.bindTags(Map.ofEntries(tag("nuggets/gold", Items.GOLD_NUGGET),
                 tag("ingots/gold", Items.GOLD_INGOT), tag("nuggets/silver", Metal.SILVER.nugget().get()),
-                tag("ingots/" + TestMetals.FOREIGN.tag(), Items.NETHER_BRICK), tag("slag", ModItems.SLAG.get())));
+                tag("ingots/" + TestMetals.FOREIGN.tag(), Items.NETHER_BRICK),
+                tag("ingots/test_tin", Items.BRICK), tag("slag", ModItems.SLAG.get())));
     }
 
     private static SmelterBlockEntity smelter(int litTime) {
@@ -118,6 +120,20 @@ class MoltenRunTest {
         run(90, recipe(new ItemStack(Items.NETHER_BRICK, 4), ItemStack.EMPTY), null);
         assertTrue(FluidStack.matches(TestMetals.water(360),
                 SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.RESULT).stack()));
+    }
+
+    @Test
+    void aProductStaysWhenItsMetalIsGoneAfterAReload() {
+        load(4);
+        Optional<SmelterRecipe> recipe = recipe(new ItemStack(Items.BRICK, 4), ItemStack.EMPTY);
+        TestMetals.withTags(Map.of("molten_test_tin", List.of(Fluids.LAVA)), () -> {
+            run(90, recipe, null);
+            assertEquals(360, SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.RESULT).stack().getAmount());
+        });
+        smelter.refresh(REGISTRIES);
+        assertTrue(SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.RESULT).stack().isEmpty());
+        run(110, recipe, null);
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.BRICK, 4);
     }
 
     private MachineRun.State state(boolean connected) {

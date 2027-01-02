@@ -224,6 +224,10 @@ final class Product {
         melt = tag.getInt("Amount") == 0 ? Optional.empty() : MoltenMetals.of(liquid.getFluid())
                 .map(metal -> new Melt(metal, liquid.getAmount())).or(() -> melt);
         amount = melt.isPresent() ? tag.getInt("Amount") : 0;
+        if (melt.isEmpty() && tag.getInt("Amount") > 0) {
+            int full = Math.max(1, tag.getCompound("Liquid").getInt("amount"));
+            stack.setCount(Math.min(stack.getCount(), stack.getCount() * tag.getInt("Amount") / full));
+        }
         waited = tag.getInt("Waited");
         cooled = tag.getInt("Cooled");
     }

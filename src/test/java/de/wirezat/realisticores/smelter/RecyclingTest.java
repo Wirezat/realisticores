@@ -12,9 +12,11 @@ import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.casting.MoltenMetal;
+import de.wirezat.realisticores.casting.MoltenMetals;
 import de.wirezat.realisticores.casting.TestMetals;
 import de.wirezat.realisticores.metal.Metal;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -32,6 +34,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
@@ -58,7 +61,8 @@ class RecyclingTest {
     static void bindTags() {
         BuiltInRegistries.ITEM.bindTags(Map.ofEntries(ingots("lead", LEAD), ingots("iron", Items.IRON_INGOT),
                 ingots("copper", Items.COPPER_INGOT), ingots(TestMetals.FOREIGN.tag(), Items.NETHER_BRICK),
-                ingots("tin", TIN), ingots("bronze", Metal.BRONZE.ingot().get()),
+                ingots("tin", TIN), ingots("test_tin", Items.BRICK),
+                ingots("bronze", Metal.BRONZE.ingot().get()),
                 ingots(Metal.ADAMANTITE.tag(), ADAMANTITE),
                 Map.entry(Recycling.equipment("iron"),
                         List.of(BuiltInRegistries.ITEM.wrapAsHolder(Items.IRON_CHESTPLATE)))));
@@ -262,5 +266,60 @@ class RecyclingTest {
             forge.loadWithComponents(saved, REGISTRIES);
             assertTrue(FluidStack.matches(new FluidStack(gold, 360), top.getFluidInTank(0)));
         });
+    }
+
+    @Test
+    void aRecipeTakesEveryLiquidOfTheMetalItNames() {
+        SmelterRecipe recipe = new SmelterRecipe(Station.CRUCIBLE, SizedIngredient.of(Items.GOLD_INGOT, 4),
+                Optional.of(SizedFluidIngredient.of(Fluids.LAVA, 360)), Optional.empty(), new ItemStack(TIN),
+                ItemStack.EMPTY, 200, StarRule.NONE);
+        TestMetals.withTags(Map.of("molten_gold", List.of(Fluids.LAVA)), () -> {
+            FluidStack gold = MoltenMetals.main(new FluidStack(Fluids.LAVA, 360));
+            assertFalse(gold.is(Fluids.LAVA));
+            assertTrue(recipe.takes(gold));
+            assertTrue(recipe.accepts(gold.copyWithAmount(1)));
+            assertFalse(recipe.takes(gold.copyWithAmount(359)));
+            assertFalse(recipe.takes(TestMetals.water(360)));
+        });
+    }
+
+    @Test
+    void restsOfTheSameMetalAreAddedUpOnceItsLiquidsAreJoined() {
+        CompoundTag rests = new CompoundTag();
+        rests.putInt("minecraft:lava", 30);
+        rests.putInt("realisticores:molten_gold", 40);
+        CompoundTag saved = new CompoundTag();
+        saved.put("Rests", rests);
+        SmelterBlockEntity crucible = furnace(Station.CRUCIBLE, Items.AIR, 1, Items.AIR);
+        crucible.loadWithComponents(saved, REGISTRIES);
+        TestMetals.withTags(Map.of("molten_gold", List.of(Fluids.LAVA)), () -> {
+            crucible.refresh(REGISTRIES);
+            CompoundTag joined = crucible.saveWithoutMetadata(REGISTRIES).getCompound("Rests");
+            assertEquals(70, joined.getInt("realisticores:molten_gold"));
+            assertEquals(1, joined.size());
+        });
+    }
+
+    @Test
+    void onlyWhatWasNotDrainedIsLeftOfAMetalNobodyKnowsAnyMore() {
+        CompoundTag saved = new CompoundTag();
+        TestMetals.withTags(Map.of("molten_test_tin", List.of(Fluids.LAVA)), () -> {
+            Product product = new Product(new HashMap<>());
+            product.set(new ItemStack(Items.BRICK, 4), 120);
+            assertEquals(270, product.drain(270, false));
+            saved.merge(product.save(REGISTRIES));
+        });
+        Product product = new Product(new HashMap<>());
+        product.load(saved, REGISTRIES);
+        assertTrue(product.liquid().isEmpty());
+        assertTrue(ItemStack.matches(new ItemStack(Items.BRICK), product.solid(false)));
+    }
+
+    @Test
+    void furnacesMayBeNamedForAnyLiquidOfAMetal() {
+        TestMetals.withTags(Map.of("molten_steel", List.of(Fluids.LAVA)), () -> TestMetals.withEntry(
+                ModSmelter.MELTS_IN, Fluids.LAVA, new MeltsIn(Map.of(Station.SHAFT_FURNACE, false)),
+                () -> assertTrue(Recycling.of(Station.SHAFT_FURNACE, new RecipeManager(REGISTRIES)).metals().keySet()
+                        .stream().anyMatch(metal -> metal.tag().equals("steel")))));
     }
 }

@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import de.wirezat.realisticores.casting.Melt;
+import de.wirezat.realisticores.casting.MoltenMetals;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
@@ -21,6 +22,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.crafting.FluidIngredient;
 import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 
 /**
@@ -166,7 +168,22 @@ public record SmelterRecipe(Station station, SizedIngredient primary, Optional<S
      * @return true if it is the right one and enough
      */
     boolean takes(FluidStack molten) {
-        return primaryMolten.map(ingredient -> ingredient.test(molten)).orElse(false);
+        return accepts(molten) && molten.getAmount() >= primaryMolten.orElseThrow().amount();
+    }
+
+    /**
+     * Tells whether a liquid is the one that can take the place of the first input.
+     *
+     * @param molten the liquid in any amount
+     * @return true if the recipe names it or another liquid of the same metal
+     */
+    boolean accepts(FluidStack molten) {
+        if (primaryMolten.isEmpty() || molten.isEmpty()) {
+            return false;
+        }
+        FluidIngredient named = primaryMolten.get().ingredient();
+        return named.test(molten) || MoltenMetals.of(molten.getFluid()).stream()
+                .flatMap(metal -> metal.liquids().stream()).anyMatch(liquid -> named.test(new FluidStack(liquid, 1)));
     }
 
     /**
