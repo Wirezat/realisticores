@@ -21,10 +21,10 @@ class MeltingItemsTest {
     void itemsFlyFromTheirSlotToTheirPlace() {
         ThrownItems.Thrown start = MeltingItems.CRUCIBLE.at(0.0051F, false).getFirst();
         assertEquals(18, start.x(), 0.5F);
-        assertEquals(28, start.y(), 0.5F);
+        assertEquals(26, start.y(), 0.5F);
         ThrownItems.Thrown landed = MeltingItems.CRUCIBLE.at(0.2F, false).getFirst();
-        assertEquals(93.5F, landed.x(), 0.01F);
-        assertEquals(39, landed.y(), 0.01F);
+        assertEquals(89.5F, landed.x(), 0.01F);
+        assertEquals(41, landed.y(), 0.01F);
         assertEquals(10, landed.size(), 0.01F);
     }
 

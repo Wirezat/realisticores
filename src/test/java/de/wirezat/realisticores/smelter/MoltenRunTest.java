@@ -96,6 +96,19 @@ class MoltenRunTest {
     }
 
     @Test
+    void theMenuKnowsMetalAmountAndCooling() {
+        load(4);
+        run(90, recipe(new ItemStack(Items.GOLD_INGOT, 4), new ItemStack(Metal.SILVER.nugget().get(), 3)), null);
+        SmelterMenu.Molten metal = SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.RESULT);
+        assertTrue(metal.stack().is(molten("gold")));
+        assertEquals(360, metal.stack().getAmount());
+        assertEquals(110, metal.left());
+        assertEquals(120, metal.total());
+        assertEquals(30, SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.BYPRODUCT).stack().getAmount());
+        assertTrue(SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.INPUT).stack().isEmpty());
+    }
+
+    @Test
     void withoutNeighborARunYieldsTheRecipeAfterItsWholeTime() {
         load(8);
         Optional<SmelterRecipe> recipe = recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY);

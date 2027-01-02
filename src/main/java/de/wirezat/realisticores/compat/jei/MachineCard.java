@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.compat.jei;
 
+import de.wirezat.realisticores.client.machine.MachineLayout;
 import de.wirezat.realisticores.client.machine.MachinePicture;
 import de.wirezat.realisticores.client.machine.MachineWindow;
 import de.wirezat.realisticores.machine.MachineRun;
@@ -15,8 +16,7 @@ final class MachineCard {
     static final int ORIGIN_X = 7;
     static final int ORIGIN_Y = 14;
     static final int WIDTH = 162;
-    static final int HEIGHT = 76;
-    private static final int WINDOW_HEIGHT = 66;
+    private static final int TEXT_HEIGHT = 10;
     private static final int RUN_TICKS = 200;
     private static final int TICK_MILLIS = 50;
     private static final int FLAME = 14;
@@ -24,6 +24,7 @@ final class MachineCard {
 
     private final IDrawable background;
     private final MachinePicture picture;
+    private final MachineLayout layout;
 
     /**
      * Creates the card.
@@ -32,8 +33,19 @@ final class MachineCard {
      * @param machine block id of the machine
      */
     MachineCard(IGuiHelper helper, String machine) {
-        background = helper.createDrawable(MachineWindow.sheet(machine), ORIGIN_X, ORIGIN_Y, WIDTH, WINDOW_HEIGHT);
+        layout = MachineLayout.of(machine);
+        background = helper.createDrawable(MachineWindow.sheet(machine), ORIGIN_X, ORIGIN_Y, WIDTH,
+                layout.bottom() - ORIGIN_Y);
         picture = new MachinePicture(machine, "jei");
+    }
+
+    /**
+     * Gives the height of the card with the line of text below the window.
+     *
+     * @return height in pixels
+     */
+    int height() {
+        return layout.bottom() - ORIGIN_Y + TEXT_HEIGHT;
     }
 
     /**
@@ -47,7 +59,7 @@ final class MachineCard {
         int progress = (int) Math.floorMod(Util.getMillis() / TICK_MILLIS, (long) RUN_TICKS);
         background.draw(graphics);
         MachineWindow.draw(graphics, -ORIGIN_X, -ORIGIN_Y, picture, run.at(progress, RUN_TICKS), FLAME);
-        graphics.drawString(Minecraft.getInstance().font, time, MachineWindow.PICTURE_X - ORIGIN_X, WINDOW_HEIGHT + 1,
-                TEXT_COLOR, false);
+        graphics.drawString(Minecraft.getInstance().font, time, layout.pictureX() - ORIGIN_X,
+                layout.bottom() - ORIGIN_Y + 1, TEXT_COLOR, false);
     }
 }

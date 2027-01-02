@@ -11,14 +11,14 @@ import net.minecraft.world.item.Items;
 
 /** The four real items that jump into a crucible or a shaft furnace, glow and melt there. */
 enum MeltingItems {
-    CRUCIBLE(98, 10, 0, new float[][] {{-4.5F, 22}, {4.5F, 22}, {-4.5F, 16}, {4, 15}}, 0.16F, 0.42F, 0.24F, 0.26F,
+    CRUCIBLE(94, 12, 0, new float[][] {{-4.5F, 22}, {4.5F, 22}, {-4.5F, 16}, {4, 15}}, 0.16F, 0.42F, 0.24F, 0.26F,
             0.03F),
-    SHAFT_FURNACE(95.5F, 12, 30, new float[][] {{-8, 8}, {8, 8}, {-1, 7}, {3, 8}}, 0.14F, 0.5F, 0.36F, 0.2F, 0.05F);
+    SHAFT_FURNACE(91.5F, 14, 30, new float[][] {{-8, 8}, {8, 8}, {-1, 7}, {3, 8}}, 0.14F, 0.5F, 0.36F, 0.2F, 0.05F);
 
     static final int COUNT = 4;
     private static final int SECOND = 2;
-    private static final float[][] SLOTS = {{18, 28}, {44, 28}};
-    private static final float[] ARCS = {30, 18};
+    private static final float[][] SLOTS = {{18, 26}, {18, 49}};
+    private static final float[] ARCS = {30, 70};
     private static final float MOUTH = 0.72F;
     private static final float HOTTEST = 0.72F;
     private static final int ICON = 16;
@@ -115,7 +115,7 @@ enum MeltingItems {
             int input = input(item, two);
             float over = Math.min(1, fly / MOUTH);
             float fall = Math.max(0, (fly - MOUTH) / (1 - MOUTH));
-            float end = MachineWindow.PICTURE_Y + places[item][1]
+            float end = MachineLayout.SMELTER.pictureY() + places[item][1]
                     + sinking * Math.max(0, time - ThrownItems.landing(item));
             float y = Mth.lerp(over, SLOTS[input][1], mouth) - ARCS[input] * over * (1 - over)
                     + (end - mouth) * fall * fall;
@@ -150,8 +150,8 @@ enum MeltingItems {
         graphics.setColor(brightness, brightness, brightness, COVER);
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, COVER_HEIGHT);
-        picture.cover(graphics, left + MachineWindow.PICTURE_X, top + MachineWindow.PICTURE_Y, 0, picture.surface(),
-                MachineWindow.PICTURE_SIZE);
+        picture.cover(graphics, left + MachineLayout.SMELTER.pictureX(), top + MachineLayout.SMELTER.pictureY(), 0,
+                picture.surface(), MachineLayout.PICTURE_SIZE);
         graphics.pose().popPose();
         graphics.setColor(1, 1, 1, 1);
     }

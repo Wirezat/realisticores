@@ -4,6 +4,7 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.smelter.ModSmelter;
 import de.wirezat.realisticores.smelter.SmelterBlockEntity;
+import de.wirezat.realisticores.smelter.SmelterMenu;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.Station;
 import java.util.Arrays;
@@ -75,7 +76,7 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
 
     @Override
     public int getHeight() {
-        return MachineCard.HEIGHT;
+        return card.height();
     }
 
     @Override
@@ -85,25 +86,31 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, SmelterRecipe recipe, IFocusGroup focuses) {
-        builder.addSlot(RecipeIngredientRole.INPUT, 10 - MachineCard.ORIGIN_X, 20 - MachineCard.ORIGIN_Y)
+        builder.addSlot(RecipeIngredientRole.INPUT, SmelterMenu.INPUT_X - MachineCard.ORIGIN_X,
+                SmelterMenu.PRIMARY_Y - MachineCard.ORIGIN_Y)
                 .addItemStacks(List.of(recipe.primary().getItems()));
         recipe.secondary().ifPresent(secondary -> builder
-                .addSlot(RecipeIngredientRole.INPUT, 36 - MachineCard.ORIGIN_X, 20 - MachineCard.ORIGIN_Y)
+                .addSlot(RecipeIngredientRole.INPUT, SmelterMenu.INPUT_X - MachineCard.ORIGIN_X,
+                        SmelterMenu.SECONDARY_Y - MachineCard.ORIGIN_Y)
                 .addItemStacks(List.of(secondary.getItems())));
         if (station == Station.PHLEGETHON_FORGE) {
-            builder.addSlot(RecipeIngredientRole.RENDER_ONLY, 36 - MachineCard.ORIGIN_X, 58 - MachineCard.ORIGIN_Y)
+            builder.addSlot(RecipeIngredientRole.RENDER_ONLY, SmelterMenu.INPUT_X - MachineCard.ORIGIN_X,
+                    SmelterMenu.FUEL_Y - MachineCard.ORIGIN_Y)
                     .addIngredients(Ingredient.of(SmelterBlockEntity.PHLEGETHON_FUEL));
         }
         if (recipe.star().needed()) {
-            builder.addSlot(RecipeIngredientRole.CATALYST, 71 - MachineCard.ORIGIN_X, 55 - MachineCard.ORIGIN_Y)
+            builder.addSlot(RecipeIngredientRole.CATALYST, SmelterMenu.STAR_X - MachineCard.ORIGIN_X,
+                    SmelterMenu.STAR_Y - MachineCard.ORIGIN_Y)
                     .addItemStack(new ItemStack(Items.NETHER_STAR));
         }
-        builder.addSlot(RecipeIngredientRole.OUTPUT, 150 - MachineCard.ORIGIN_X, 32 - MachineCard.ORIGIN_Y)
+        builder.addSlot(RecipeIngredientRole.OUTPUT, SmelterMenu.OUTPUT_X - MachineCard.ORIGIN_X,
+                SmelterMenu.RESULT_Y - MachineCard.ORIGIN_Y)
                 .addItemStack(recipe.result()).addRichTooltipCallback((slot, tooltip) -> recipe.star().count()
                         .ifPresent(count -> tooltip.add(Component.translatable(
                                 "gui.realisticores.smelter.nether_star_count", count))));
         if (!recipe.byproduct().isEmpty()) {
-            builder.addSlot(RecipeIngredientRole.OUTPUT, 150 - MachineCard.ORIGIN_X, 58 - MachineCard.ORIGIN_Y)
+            builder.addSlot(RecipeIngredientRole.OUTPUT, SmelterMenu.OUTPUT_X - MachineCard.ORIGIN_X,
+                    SmelterMenu.BYPRODUCT_Y - MachineCard.ORIGIN_Y)
                     .addItemStack(recipe.byproduct());
         }
     }

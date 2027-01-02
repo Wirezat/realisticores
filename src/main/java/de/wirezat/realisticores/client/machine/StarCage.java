@@ -14,8 +14,8 @@ import org.joml.Matrix4f;
 public final class StarCage {
     static final int SPARK = 0xFFE3D6;
     private static final ResourceLocation STAR = ResourceLocation.withDefaultNamespace("textures/item/nether_star.png");
-    private static final int X = 71;
-    private static final int Y = 55;
+    private static final int X = 67;
+    private static final int Y = 57;
     private static final int ICON = 16;
     private static final int LENGTH = 18;
     private static final float HINT = 0.35F;

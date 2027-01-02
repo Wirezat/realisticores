@@ -76,11 +76,12 @@ public final class MachinePicture implements AutoCloseable {
      * @param graphics graphics to draw with
      * @param x left edge
      * @param y top edge
+     * @param width columns to show
      * @param run what the machine does
      * @param progress share of the run that is done, 0 to 1
      * @param lit whether fuel burns
      */
-    void draw(GuiGraphics graphics, int x, int y, MachineRun run, float progress, boolean lit) {
+    void draw(GuiGraphics graphics, int x, int y, int width, MachineRun run, float progress, boolean lit) {
         Shown now = look(run, progress, lit);
         if (texture == null) {
             texture = new DynamicTexture(MachineSheets.WIDTH, MachineSheets.HEIGHT, false);
@@ -97,7 +98,7 @@ public final class MachinePicture implements AutoCloseable {
         }
         float brightness = brightness(run);
         graphics.setColor(brightness, brightness, brightness, 1);
-        graphics.blit(place, x, y, 0, 0, MachineSheets.WIDTH, MachineSheets.HEIGHT, MachineSheets.WIDTH,
+        graphics.blit(place, x, y, 0, 0, width, MachineSheets.HEIGHT, MachineSheets.WIDTH,
                 MachineSheets.HEIGHT);
         graphics.setColor(1, 1, 1, 1);
     }

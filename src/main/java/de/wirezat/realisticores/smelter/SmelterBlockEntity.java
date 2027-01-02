@@ -11,6 +11,7 @@ import java.util.Optional;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -49,7 +50,9 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     public static final int RESULT_SLOT = 3;
     public static final int BYPRODUCT_SLOT = 4;
     public static final int SLOTS = 5;
-    public static final int DATA_VALUES = 4;
+    static final int CYCLE_VALUES = 4;
+    public static final int DATA_VALUES =
+            CYCLE_VALUES + SmelterMenu.MoltenPlace.values().length * SmelterMenu.MoltenPlace.VALUES;
 
     public static final TagKey<Item> PHLEGETHON_FUEL = TagKey.create(Registries.ITEM,
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "fuel/phlegethon_forge"));
@@ -121,7 +124,9 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
                 case 0 -> cycle.litTime();
                 case 1 -> cycle.litDuration();
                 case 2 -> cycle.progress();
-                default -> cycle.total();
+                case 3 -> cycle.total();
+                default -> molten((index - CYCLE_VALUES) / SmelterMenu.MoltenPlace.VALUES,
+                        (index - CYCLE_VALUES) % SmelterMenu.MoltenPlace.VALUES);
             };
         }
 
@@ -152,6 +157,33 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      */
     public ItemStackHandler inventory() {
         return inventory;
+    }
+
+    /**
+     * Gives the values the menu synchronizes.
+     *
+     * @return burn and progress values, then four values for each place with molten metal
+     */
+    ContainerData data() {
+        return data;
+    }
+
+    /**
+     * Gives a synchronized value of a place with molten metal.
+     *
+     * @param place number of the place: liquid input, metal, byproduct
+     * @param value 0 for the id of the liquid, 1 for mB, 2 for the ticks until it is solid, 3 for those of the whole
+     *              cooling
+     * @return the value
+     */
+    private int molten(int place, int value) {
+        FluidStack liquid = place == 0 ? molten.getFluid() : products.get(place - 1).liquid();
+        return switch (value) {
+            case 0 -> BuiltInRegistries.FLUID.getId(liquid.getFluid());
+            case 1 -> liquid.getAmount();
+            case 2 -> place == 0 ? 0 : products.get(place - 1).left();
+            default -> place == 0 ? 0 : products.get(place - 1).duration();
+        };
     }
 
     /**

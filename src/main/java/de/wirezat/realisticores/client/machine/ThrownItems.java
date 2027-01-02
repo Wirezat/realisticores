@@ -15,12 +15,13 @@ import net.minecraft.world.item.Items;
 /** The four ores that jump from the input slots of the phlegethon forge into its pan and burn there. */
 public final class ThrownItems {
     private static final float[][] PLACES = {{-6, 0}, {6, 0}, {0, 1}, {0, -4}};
-    private static final float[][] SLOTS = {{18, 28}, {44, 28}};
+    private static final float[][] SLOTS = {{18, 26}, {18, 49}};
+    private static final float[] ARCS = {34, 68};
     private static final float FIRST_LANDING = 0.07F;
     private static final float GAP = 0.03F;
     private static final float FLIGHT = 0.065F;
     private static final float BURNT = 0.44F;
-    private static final float PAN_X = 100;
+    private static final float PAN_X = 96;
     private static final int ICON = 16;
     private static final int ICON_HEIGHT = -60;
     private static final int COVER_HEIGHT = 110;
@@ -82,14 +83,14 @@ public final class ThrownItems {
     static List<Thrown> at(float time, boolean two) {
         List<Thrown> found = new ArrayList<>();
         float left = left(time);
-        float rim = 32 + Math.round(24 * MachineRenderer.part(time, 0.17F, 0.27F));
+        float rim = 34 + Math.round(24 * MachineRenderer.part(time, 0.17F, 0.27F));
         for (int item = 0; item < PLACES.length; item++) {
             float fly = flight(time, item);
             if (left <= 0 || fly <= 0) {
                 continue;
             }
             int input = two ? item % 2 : 0;
-            float arc = 34 * fly * (1 - fly) * (input == 0 ? 1 : 0.7F);
+            float arc = ARCS[input] * fly * (1 - fly);
             found.add(new Thrown(input, Mth.lerp(fly, SLOTS[input][0], PAN_X + PLACES[item][0]),
                     Mth.lerp(fly, SLOTS[input][1], rim + PLACES[item][1]) - arc, (ICON - 8 * fly) * left));
         }
@@ -124,7 +125,7 @@ public final class ThrownItems {
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, COVER_HEIGHT);
         RenderSystem.enableBlend();
-        graphics.blit(cover, left + MachineWindow.PICTURE_X, top + MachineWindow.PICTURE_Y,
+        graphics.blit(cover, left + MachineLayout.SMELTER.pictureX(), top + MachineLayout.SMELTER.pictureY(),
                 frame % COLUMNS * MachineSheets.WIDTH, frame / COLUMNS * MachineSheets.HEIGHT, MachineSheets.WIDTH,
                 MachineSheets.HEIGHT, COLUMNS * MachineSheets.WIDTH, COVER_FRAMES / COLUMNS * MachineSheets.HEIGHT);
         RenderSystem.disableBlend();

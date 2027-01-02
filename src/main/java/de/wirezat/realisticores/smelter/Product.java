@@ -60,6 +60,24 @@ final class Product {
     }
 
     /**
+     * Gives how long the product still has to cool.
+     *
+     * @return ticks until it is solid
+     */
+    int left() {
+        return Math.max(0, duration - cooled);
+    }
+
+    /**
+     * Gives how long the whole cooling takes.
+     *
+     * @return ticks, 0 for slag
+     */
+    int duration() {
+        return duration;
+    }
+
+    /**
      * Gives the metal that can be drained.
      *
      * @return the liquid, empty for a solid

@@ -57,7 +57,7 @@ public class PressCategory implements IRecipeCategory<PressRecipe> {
 
     @Override
     public int getHeight() {
-        return MachineCard.HEIGHT;
+        return card.height();
     }
 
     @Override

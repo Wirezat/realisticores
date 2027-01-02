@@ -152,8 +152,8 @@ final class PressCore {
         if (grown == 1) {
             return;
         }
-        int pictureLeft = left + MachineWindow.PICTURE_X;
-        int pictureTop = top + MachineWindow.PICTURE_Y;
+        int pictureLeft = left + MachineLayout.PRESS.pictureX();
+        int pictureTop = top + MachineLayout.PRESS.pictureY();
         float x = pictureLeft + middle(t) + 0.5F;
         float y = pictureTop + height(t, many(run)) + 0.5F;
         float half = half(done);

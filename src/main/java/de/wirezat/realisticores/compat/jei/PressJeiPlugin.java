@@ -7,6 +7,7 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.client.CrystalPressScreen;
 import de.wirezat.realisticores.client.SmelterScreen;
 import de.wirezat.realisticores.client.book.RecipeLookup;
+import de.wirezat.realisticores.client.machine.MachineLayout;
 import de.wirezat.realisticores.client.machine.MachineWindow;
 import de.wirezat.realisticores.forge.Forging;
 import de.wirezat.realisticores.press.ModPress;
@@ -140,8 +141,8 @@ public class PressJeiPlugin implements IModPlugin {
         registration.addGuiContainerHandler(window, new IGuiContainerHandler<T>() {
             @Override
             public Collection<IGuiClickableArea> getGuiClickableAreas(T screen, double x, double y) {
-                return List.of(IGuiClickableArea.createBasic(MachineWindow.PICTURE_X, MachineWindow.PICTURE_Y,
-                        MachineWindow.PICTURE_SIZE, MachineWindow.PICTURE_SIZE, type.apply(screen)));
+                return List.of(IGuiClickableArea.createBasic(screen.layout().pictureX(), screen.layout().pictureY(),
+                        MachineLayout.PICTURE_SIZE, MachineLayout.PICTURE_SIZE, type.apply(screen)));
             }
         });
     }
