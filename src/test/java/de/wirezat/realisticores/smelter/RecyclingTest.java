@@ -1,0 +1,164 @@
+package de.wirezat.realisticores.smelter;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import de.wirezat.realisticores.ModBlocks;
+import de.wirezat.realisticores.ModItems;
+import de.wirezat.realisticores.metal.Metal;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.neoforged.neoforge.common.crafting.SizedIngredient;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+class RecyclingTest {
+    private static final RegistryAccess REGISTRIES =
+            RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY);
+    private static final Item LEAD = Metal.LEAD.ingot().get();
+    private static final Item TIN = Metal.TIN.ingot().get();
+    private static final Item ADAMANTITE = Metal.ADAMANTITE.ingot().get();
+
+    private static Map.Entry<TagKey<Item>, List<Holder<Item>>> ingots(String metal, Item item) {
+        return Map.entry(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "ingots/" + metal)),
+                List.of(BuiltInRegistries.ITEM.wrapAsHolder(item)));
+    }
+
+    @BeforeAll
+    static void bindTags() {
+        BuiltInRegistries.ITEM.bindTags(Map.ofEntries(ingots("lead", LEAD), ingots("iron", Items.IRON_INGOT),
+                ingots("copper", Items.COPPER_INGOT), ingots("tin", TIN),
+                ingots("bronze", Metal.BRONZE.ingot().get()), ingots(Metal.ADAMANTITE.tag(), ADAMANTITE),
+                Map.entry(Recycling.equipment("iron"),
+                        List.of(BuiltInRegistries.ITEM.wrapAsHolder(Items.IRON_CHESTPLATE)))));
+    }
+
+    private static SmelterRecipe recipe(Station station, Item ore, Item made, boolean star) {
+        return new SmelterRecipe(station, SizedIngredient.of(ore, 4), Optional.empty(), new ItemStack(made),
+                ItemStack.EMPTY, 200, new StarRule(star, Optional.empty()));
+    }
+
+    private static final List<SmelterRecipe> RECIPES = List.of(
+            recipe(Station.SHAFT_FURNACE, Items.RAW_COPPER, LEAD, false),
+            recipe(Station.SHAFT_FURNACE, Items.RAW_IRON, ModItems.IRON_BLOOM.get(), false),
+            recipe(Station.CRUCIBLE, Items.RAW_COPPER, Items.COPPER_INGOT, false),
+            recipe(Station.CRUCIBLE, Items.RAW_IRON, TIN, false),
+            new SmelterRecipe(Station.CRUCIBLE, SizedIngredient.of(Items.COPPER_INGOT, 3),
+                    Optional.of(SizedIngredient.of(TIN, 1)), new ItemStack(Metal.BRONZE.ingot().get(), 4),
+                    ItemStack.EMPTY, 200, StarRule.NONE),
+            recipe(Station.PHLEGETHON_FORGE, Items.RAW_IRON, Items.IRON_INGOT, false),
+            recipe(Station.PHLEGETHON_FORGE, Items.RAW_GOLD, ADAMANTITE, true));
+
+    private static Optional<SmelterRecipe> find(Station station, Item item, int count, boolean smelts, boolean star) {
+        return Recycling.of(station, RECIPES).find(new SmelterInput(station, new ItemStack(item, count),
+                ItemStack.EMPTY, FluidStack.EMPTY, star), smelts);
+    }
+
+    private static SmelterBlockEntity furnace(Station station, Item first, int count, Item second) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("LitTime", 10_000);
+        SmelterBlockEntity smelter = new SmelterBlockEntity(BlockPos.ZERO, (switch (station) {
+            case CRUCIBLE -> ModBlocks.CRUCIBLE;
+            case SHAFT_FURNACE -> ModBlocks.SHAFT_FURNACE;
+            case PHLEGETHON_FORGE -> ModBlocks.PHLEGETHON_FORGE;
+        }).get().defaultBlockState());
+        smelter.loadWithComponents(tag, REGISTRIES);
+        smelter.inventory().setStackInSlot(SmelterBlockEntity.PRIMARY_SLOT, new ItemStack(first, count));
+        smelter.inventory().setStackInSlot(SmelterBlockEntity.SECONDARY_SLOT, new ItemStack(second));
+        return smelter;
+    }
+
+    private static void run(SmelterBlockEntity smelter, int ticks, IFluidHandler neighbor) {
+        Recycling recycling = Recycling.of(smelter.station(), RECIPES);
+        for (int tick = 0; tick < ticks; tick++) {
+            SmelterInput input = smelter.input();
+            Optional<SmelterRecipe> found =
+                    RECIPES.stream().filter(recipe -> recipe.matches(input, null)).findFirst();
+            smelter.advance(smelter.choose(found, input, recycling, neighbor), neighbor);
+        }
+    }
+
+    private static ItemStack content(SmelterBlockEntity smelter, int slot) {
+        return smelter.inventory().getStackInSlot(slot);
+    }
+
+    @Test
+    void aFurnaceMeltsOnlyIngotsOfTheMetalsItWinsFromOre() {
+        assertEquals(1, find(Station.SHAFT_FURNACE, LEAD, 1, false, false).orElseThrow().result().getCount());
+        assertEquals(4, find(Station.SHAFT_FURNACE, LEAD, 64, false, false).orElseThrow().result().getCount());
+        assertTrue(find(Station.SHAFT_FURNACE, Items.IRON_INGOT, 4, false, false).isEmpty());
+    }
+
+    @Test
+    void metalsThatNeedTheStarNeedItHereToo() {
+        assertTrue(find(Station.PHLEGETHON_FORGE, ADAMANTITE, 1, false, false).isEmpty());
+        assertTrue(find(Station.PHLEGETHON_FORGE, ADAMANTITE, 1, false, true).isPresent());
+    }
+
+    @Test
+    void ingotsOfAnAlloyWaitForEachOtherUnlessTheSwitchIsOnSmelt() {
+        assertTrue(find(Station.CRUCIBLE, Items.COPPER_INGOT, 4, false, false).isEmpty());
+        assertTrue(find(Station.CRUCIBLE, Items.COPPER_INGOT, 4, true, false).isPresent());
+        assertTrue(find(Station.CRUCIBLE, Metal.BRONZE.ingot().get(), 4, false, false).isPresent());
+        SmelterBlockEntity crucible = furnace(Station.CRUCIBLE, Items.COPPER_INGOT, 3, TIN);
+        run(crucible, 200, null);
+        assertTrue(content(crucible, SmelterBlockEntity.RESULT_SLOT).is(Metal.BRONZE.ingot().get()));
+        crucible = furnace(Station.CRUCIBLE, Items.COPPER_INGOT, 3, TIN);
+        crucible.setSmelts(true);
+        run(crucible, 200, null);
+        assertEquals(3, content(crucible, SmelterBlockEntity.PRIMARY_SLOT).getCount());
+        FluidTank tank = new FluidTank(1000);
+        run(crucible, 80, tank);
+        assertEquals(270, tank.getFluidAmount());
+        tank.setFluid(FluidStack.EMPTY);
+        run(crucible, 80, tank);
+        assertEquals(90, tank.getFluidAmount());
+        assertTrue(content(crucible, SmelterBlockEntity.SECONDARY_SLOT).isEmpty());
+    }
+
+    @Test
+    void ingotsMeltOnlyIntoSomethingThatTakesTheMetal() {
+        SmelterBlockEntity furnace = furnace(Station.SHAFT_FURNACE, LEAD, 1, Items.AIR);
+        run(furnace, 300, null);
+        run(furnace, 300, new FluidTank(0));
+        assertEquals(1, content(furnace, SmelterBlockEntity.PRIMARY_SLOT).getCount());
+        FluidTank tank = new FluidTank(1000);
+        run(furnace, 80, tank);
+        assertEquals(90, tank.getFluidAmount());
+    }
+
+    @Test
+    void wornEquipmentGivesOneIngot() {
+        SmelterBlockEntity forge = furnace(Station.PHLEGETHON_FORGE, Items.IRON_CHESTPLATE, 1, Items.AIR);
+        content(forge, SmelterBlockEntity.PRIMARY_SLOT).setDamageValue(200);
+        run(forge, 200, null);
+        assertTrue(ItemStack.matches(new ItemStack(Items.IRON_INGOT), content(forge, SmelterBlockEntity.RESULT_SLOT)));
+        assertTrue(content(forge, SmelterBlockEntity.PRIMARY_SLOT).isEmpty());
+    }
+
+    @Test
+    void theSwitchIsOnMixAtFirstAndSurvivesSaving() {
+        SmelterBlockEntity crucible = furnace(Station.CRUCIBLE, Items.AIR, 1, Items.AIR);
+        assertFalse(crucible.smelts());
+        crucible.setSmelts(true);
+        SmelterBlockEntity loaded = furnace(Station.CRUCIBLE, Items.AIR, 1, Items.AIR);
+        loaded.loadWithComponents(crucible.saveWithoutMetadata(REGISTRIES), REGISTRIES);
+        assertTrue(loaded.smelts());
+    }
+}

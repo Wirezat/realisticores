@@ -110,11 +110,13 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
                     SmelterMenu.STAR_Y - MachineCard.ORIGIN_Y)
                     .addItemStack(new ItemStack(Items.NETHER_STAR));
         }
-        builder.addSlot(RecipeIngredientRole.OUTPUT, SmelterMenu.OUTPUT_X - MachineCard.ORIGIN_X,
-                SmelterMenu.RESULT_Y - MachineCard.ORIGIN_Y)
-                .addItemStack(recipe.result()).addRichTooltipCallback((slot, tooltip) -> recipe.star().count()
-                        .ifPresent(count -> tooltip.add(Component.translatable(
-                                "gui.realisticores.smelter.nether_star_count", count))));
+        if (!recipe.onlyMelts()) {
+            builder.addSlot(RecipeIngredientRole.OUTPUT, SmelterMenu.OUTPUT_X - MachineCard.ORIGIN_X,
+                    SmelterMenu.RESULT_Y - MachineCard.ORIGIN_Y)
+                    .addItemStack(recipe.result()).addRichTooltipCallback((slot, tooltip) -> recipe.star().count()
+                            .ifPresent(count -> tooltip.add(Component.translatable(
+                                    "gui.realisticores.smelter.nether_star_count", count))));
+        }
         if (!recipe.byproduct().isEmpty()) {
             builder.addSlot(RecipeIngredientRole.OUTPUT, SmelterMenu.OUTPUT_X - MachineCard.ORIGIN_X,
                     SmelterMenu.BYPRODUCT_Y - MachineCard.ORIGIN_Y)

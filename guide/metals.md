@@ -38,6 +38,10 @@ Take the cast out by hand or with a hopper below the mold.
 
 **One metal, one tundish.** An ore that gives two metals needs a second tundish to the right of the first. Foreign metal is passed on. If no tundish can take it, the last one clogs and holds only slag until you break it. Galena in the shaft furnace needs three, or water beside the molds.
 
+The furnaces also melt ingots and equipment of every metal they win from ore, and the crucible bronze and steel. Up to four ingots go into a load, but only while something on the right takes the metal. A piece of iron or gold armor, a tool or a weapon gives one ingot, however worn it is.
+
+The switch in the window of the crucible and the phlegethon forge decides about ingots that also belong to an alloy, such as copper and tin: **Mix** lets them wait for each other, **Smelt** melts them at once.
+
 Tungsten, molybdenum, manganese, chromium and arsenic always stay solid, and so does slag.
 
 Sides of a furnace for hoppers and pipes, as seen from the front: ingredients from above, fuel from the left, molten metal out to the right, solid products and empty buckets out below. The crucible also takes molten copper for bronze from above.

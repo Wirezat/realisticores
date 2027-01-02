@@ -24,6 +24,15 @@ public enum Station implements StringRepresentable {
         return this == PHLEGETHON_FORGE;
     }
 
+    /**
+     * Tells whether the furnace has the switch between mixing and melting ingots.
+     *
+     * @return true for the crucible and the phlegethon forge
+     */
+    public boolean hasSwitch() {
+        return this != SHAFT_FURNACE;
+    }
+
     @Override
     public String getSerializedName() {
         return name().toLowerCase(Locale.ROOT);

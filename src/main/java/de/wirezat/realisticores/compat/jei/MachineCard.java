@@ -4,6 +4,7 @@ import de.wirezat.realisticores.client.machine.MachineLayout;
 import de.wirezat.realisticores.client.machine.MachinePicture;
 import de.wirezat.realisticores.client.machine.MachineWindow;
 import de.wirezat.realisticores.machine.MachineRun;
+import de.wirezat.realisticores.smelter.SmelterMenu;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.helpers.IGuiHelper;
 import net.minecraft.Util;
@@ -16,6 +17,10 @@ final class MachineCard {
     static final int ORIGIN_X = 7;
     static final int ORIGIN_Y = 14;
     static final int WIDTH = 162;
+    private static final int SWITCH_X = SmelterMenu.SWITCH_X - 2 - ORIGIN_X;
+    private static final int SWITCH_Y = SmelterMenu.SWITCH_Y - 2 - ORIGIN_Y;
+    private static final int SWITCH_HEIGHT = 22;
+    private static final int PANEL = 0xFFC6C6C6;
     private static final int TEXT_HEIGHT = 10;
     private static final int RUN_TICKS = 200;
     private static final int MELTING_TICKS = 80;
@@ -67,6 +72,9 @@ final class MachineCard {
                     : run.cooling(progress - MELTING_TICKS, RUN_TICKS - MELTING_TICKS);
         }
         background.draw(graphics);
+        if (smelts) {
+            graphics.fill(SWITCH_X, SWITCH_Y, WIDTH, SWITCH_Y + SWITCH_HEIGHT, PANEL);
+        }
         MachineWindow.draw(graphics, -ORIGIN_X, -ORIGIN_Y, picture, now, FLAME);
         graphics.drawString(Minecraft.getInstance().font, time, layout.pictureX() - ORIGIN_X,
                 layout.bottom() - ORIGIN_Y + 1, TEXT_COLOR, false);

@@ -29,6 +29,11 @@ public class SmelterMenu extends AbstractContainerMenu implements MachineMenu {
     public static final int OUTPUT_X = 150;
     public static final int RESULT_Y = 41;
     public static final int BYPRODUCT_Y = 64;
+    public static final int SWITCH_X = MOLTEN_OUTPUT_X - 1;
+    public static final int SWITCH_Y = PRIMARY_Y - 1;
+    public static final int SWITCH_STEP = OUTPUT_X - MOLTEN_OUTPUT_X;
+    public static final int MIX = 0;
+    public static final int SMELT = 1;
     public static final int STAR_X = 67;
     public static final int STAR_Y = 57;
     private static final int PLAYER_END = SmelterBlockEntity.SLOTS + 36;
@@ -179,6 +184,24 @@ public class SmelterMenu extends AbstractContainerMenu implements MachineMenu {
      */
     public Station station() {
         return smelter.station();
+    }
+
+    /**
+     * Tells which side the switch is on.
+     *
+     * @return true for Smelt, false for Mix
+     */
+    public boolean smelts() {
+        return smelter.smelts();
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int button) {
+        if (!station().hasSwitch() || button != MIX && button != SMELT) {
+            return false;
+        }
+        smelter.setSmelts(button == SMELT);
+        return true;
     }
 
     @Override

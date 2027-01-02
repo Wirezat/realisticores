@@ -13,6 +13,7 @@ import de.wirezat.realisticores.client.machine.MachineWindow;
 import de.wirezat.realisticores.forge.Forging;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
+import de.wirezat.realisticores.smelter.Recycling;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.Station;
 import de.wirezat.realisticores.survey.SurveyMaps;
@@ -75,6 +76,8 @@ public class PressJeiPlugin implements IModPlugin {
         for (Station station : Station.values()) {
             registration.addRecipes(SmelterCategory.type(station),
                     smelting.stream().filter(recipe -> recipe.station() == station).toList());
+            registration.addRecipes(SmelterCategory.type(station), List.copyOf(Recycling.of(station,
+                    Minecraft.getInstance().level.getRecipeManager()).all().values()));
         }
         registration.addRecipes(CastingCategory.TYPE, MoldRecipe.all());
         registration.addRecipes(RecipeTypes.ANVIL, Forging.all().entrySet().stream()

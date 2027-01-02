@@ -18,6 +18,7 @@ import de.wirezat.realisticores.client.machine.SmelterRenderer;
 import de.wirezat.realisticores.indicator.PanTooltip;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
+import de.wirezat.realisticores.smelter.Recycling;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
@@ -26,6 +27,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RecipesUpdatedEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
@@ -145,6 +147,16 @@ public final class ClientSetup {
         event.registerReloadListener((ResourceManagerReloadListener) manager -> PanMotions.forgetColors());
         event.registerReloadListener((ResourceManagerReloadListener) manager -> MachineSheets.forget());
         event.registerReloadListener((ResourceManagerReloadListener) BookContent::load);
+    }
+
+    /**
+     * Forgets what the furnaces melt down whenever the server sends its recipes.
+     *
+     * @param event the recipe event
+     */
+    @SubscribeEvent
+    public static void forgetRecipes(RecipesUpdatedEvent event) {
+        Recycling.forget();
     }
 
     /**

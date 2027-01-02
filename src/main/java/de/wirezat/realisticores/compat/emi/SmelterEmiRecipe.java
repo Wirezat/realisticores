@@ -24,7 +24,7 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 public class SmelterEmiRecipe extends BasicEmiRecipe {
     private final int time;
     private final StarRule star;
-    private final int solids;
+    private final List<EmiStack> solid;
     private final EmiIngredient below;
     private final List<EmiStack> molten;
 
@@ -53,12 +53,9 @@ public class SmelterEmiRecipe extends BasicEmiRecipe {
         if (star.needed()) {
             catalysts.add(EmiStack.of(Items.NETHER_STAR));
         }
-        outputs.add(EmiStack.of(recipe.result()));
-        if (!recipe.byproduct().isEmpty()) {
-            outputs.add(EmiStack.of(recipe.byproduct()));
-        }
-        solids = outputs.size();
-        molten.stream().filter(stack -> !stack.isEmpty()).forEach(outputs::add);
+        this.solid = List.of(recipe.onlyMelts() ? EmiStack.EMPTY : EmiStack.of(recipe.result()),
+                EmiStack.of(recipe.byproduct()));
+        Stream.of(solid, molten).flatMap(List::stream).filter(stack -> !stack.isEmpty()).forEach(outputs::add);
     }
 
     /**
@@ -88,14 +85,16 @@ public class SmelterEmiRecipe extends BasicEmiRecipe {
         widgets.addFillingArrow(48, 1, time * 50);
         widgets.addText(Component.translatable("gui.realisticores.smelter.time", time / 20),
                 below.isEmpty() ? 50 : 52, 24, 0xFF404040, false);
-        for (int index = 0; index < solids; index++) {
-            SlotWidget slot = widgets.addSlot(outputs.get(index), 104, index * 20).recipeContext(this);
-            if (index == 0) {
-                star.count().ifPresent(count -> slot.appendTooltip(
-                        Component.translatable("gui.realisticores.smelter.nether_star_count", count)));
+        for (int row = 0; row < solid.size(); row++) {
+            if (!solid.get(row).isEmpty()) {
+                SlotWidget slot = widgets.addSlot(solid.get(row), 104, row * 20).recipeContext(this);
+                if (row == 0) {
+                    star.count().ifPresent(count -> slot.appendTooltip(
+                            Component.translatable("gui.realisticores.smelter.nether_star_count", count)));
+                }
             }
-            if (!molten.get(index).isEmpty()) {
-                widgets.addSlot(molten.get(index), 84, index * 20).recipeContext(this);
+            if (!molten.get(row).isEmpty()) {
+                widgets.addSlot(molten.get(row), 84, row * 20).recipeContext(this);
             }
         }
     }

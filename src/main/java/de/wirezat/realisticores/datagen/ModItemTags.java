@@ -4,6 +4,7 @@ import de.wirezat.realisticores.ForeignCooking;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.metal.Metal;
+import de.wirezat.realisticores.smelter.Recycling;
 import de.wirezat.realisticores.smelter.SmelterBlockEntity;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -82,6 +83,13 @@ final class ModItemTags extends ItemTagsProvider {
         tag(common("slag")).add(ModItems.SLAG.get());
         tag(common("salts")).add(ModItems.SALT.get());
         tag(SmelterBlockEntity.PHLEGETHON_FUEL).add(Items.BLAZE_ROD);
+        tag(Recycling.equipment("iron")).add(Items.IRON_HELMET, Items.IRON_CHESTPLATE, Items.IRON_LEGGINGS,
+                Items.IRON_BOOTS, Items.CHAINMAIL_HELMET, Items.CHAINMAIL_CHESTPLATE, Items.CHAINMAIL_LEGGINGS,
+                Items.CHAINMAIL_BOOTS, Items.IRON_HORSE_ARMOR, Items.IRON_SWORD, Items.IRON_PICKAXE, Items.IRON_AXE,
+                Items.IRON_SHOVEL, Items.IRON_HOE);
+        tag(Recycling.equipment("gold")).add(Items.GOLDEN_HELMET, Items.GOLDEN_CHESTPLATE, Items.GOLDEN_LEGGINGS,
+                Items.GOLDEN_BOOTS, Items.GOLDEN_HORSE_ARMOR, Items.GOLDEN_SWORD, Items.GOLDEN_PICKAXE,
+                Items.GOLDEN_AXE, Items.GOLDEN_SHOVEL, Items.GOLDEN_HOE);
         addOwnCookingOnly();
         ModItems.PANS.forEach(pan -> tag(PANS).add(pan.get()));
         tag(ItemTags.MINING_ENCHANTABLE).addTag(PANS);

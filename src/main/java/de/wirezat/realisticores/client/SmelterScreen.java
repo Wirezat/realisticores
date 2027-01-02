@@ -3,6 +3,7 @@ package de.wirezat.realisticores.client;
 import de.wirezat.realisticores.client.machine.MachineWindow;
 import de.wirezat.realisticores.client.machine.MoltenSlot;
 import de.wirezat.realisticores.smelter.SmelterMenu;
+import java.util.function.BooleanSupplier;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -19,6 +20,28 @@ public class SmelterScreen extends MachineWindow<SmelterMenu> {
      */
     public SmelterScreen(SmelterMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, menu.station().getSerializedName());
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        if (menu.station().hasSwitch()) {
+            addSwitch("mix", SmelterMenu.MIX, () -> !menu.smelts());
+            addSwitch("smelt", SmelterMenu.SMELT, menu::smelts);
+        }
+    }
+
+    /**
+     * Adds one of the two buttons of the switch.
+     *
+     * @param mode name of the mode
+     * @param button number of the button in the menu and its place from the left
+     * @param chosen tells whether the mode is on
+     */
+    private void addSwitch(String mode, int button, BooleanSupplier chosen) {
+        addRenderableWidget(new ModeButton(leftPos + SmelterMenu.SWITCH_X + button * SmelterMenu.SWITCH_STEP,
+                topPos + SmelterMenu.SWITCH_Y, menu.station().getSerializedName(), mode, chosen,
+                () -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, button)));
     }
 
     @Override

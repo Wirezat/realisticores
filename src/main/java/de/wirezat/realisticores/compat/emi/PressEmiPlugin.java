@@ -8,6 +8,7 @@ import de.wirezat.realisticores.forge.Forging;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.press.PressRecipe;
 import de.wirezat.realisticores.smelter.ModSmelter;
+import de.wirezat.realisticores.smelter.Recycling;
 import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.Station;
 import dev.emi.emi.api.EmiEntrypoint;
@@ -92,5 +93,7 @@ public class PressEmiPlugin implements EmiPlugin {
                 registry.addRecipe(new SmelterEmiRecipe(category, holder.id(), holder.value()));
             }
         }
+        Recycling.of(station, registry.getRecipeManager()).all().forEach((name, recipe) -> registry.addRecipe(
+                new SmelterEmiRecipe(category, category.getId().withPath(path -> "/" + path + "/" + name), recipe)));
     }
 }

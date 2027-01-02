@@ -14,6 +14,7 @@ import de.wirezat.realisticores.ore.Deposits;
 import de.wirezat.realisticores.placer.PlacerTrails;
 import de.wirezat.realisticores.press.ModPress;
 import de.wirezat.realisticores.smelter.ModSmelter;
+import de.wirezat.realisticores.smelter.Recycling;
 import de.wirezat.realisticores.smelter.SlagQuenching;
 import de.wirezat.realisticores.survey.SurveyEvents;
 import net.neoforged.bus.api.EventPriority;
@@ -25,6 +26,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 @Mod(RealisticOres.MOD_ID)
@@ -71,6 +73,7 @@ public class RealisticOres {
         NeoForge.EVENT_BUS.addListener(SurveyEvents::onLoot);
         NeoForge.EVENT_BUS.addListener(ForeignCooking::onReload);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ForeignCooking::onTagsUpdated);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (TagsUpdatedEvent event) -> Recycling.forget());
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
                 LocateDepositCommand.register(event.getDispatcher()));
     }

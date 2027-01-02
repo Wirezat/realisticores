@@ -3,6 +3,8 @@ package de.wirezat.realisticores.smelter;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import de.wirezat.realisticores.casting.Melt;
+import java.util.Arrays;
 import java.util.Optional;
 import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
@@ -139,6 +141,16 @@ public record SmelterRecipe(Station station, SizedIngredient primary, Optional<S
      */
     boolean takes(FluidStack molten) {
         return primaryMolten.map(ingredient -> ingredient.test(molten)).orElse(false);
+    }
+
+    /**
+     * Tells whether the recipe only makes ingots liquid, so nothing but the liquid is new.
+     *
+     * @return true if the first input is the same metal in the same amount as the result
+     */
+    public boolean onlyMelts() {
+        return Melt.of(result).isPresent()
+                && Arrays.stream(primary.getItems()).anyMatch(stack -> Melt.of(stack).equals(Melt.of(result)));
     }
 
     /**

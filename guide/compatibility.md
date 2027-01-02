@@ -52,6 +52,8 @@ The molds make the items of this mod. To cast those of another mod, name them in
 }
 ```
 
+Equipment melts into one ingot if it is in the item tag `realisticores:equipment/<metal>`. By default, that is the vanilla equipment of iron and gold. Each furnace melts the metals its own recipes make.
+
 A recipe of the type `realisticores:smelter` can take a liquid in place of its first ingredient. `primary_molten` names it with its amount in mB; the crucible is the only furnace with an inlet for it:
 
 ```json
