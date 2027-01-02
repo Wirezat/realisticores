@@ -1,5 +1,6 @@
 package de.wirezat.realisticores.casting;
 
+import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.metal.Metal;
@@ -16,11 +17,14 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidInteractionRegistry;
 import net.neoforged.neoforge.fluids.FluidType;
@@ -32,7 +36,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
-/** Registries of the molten metals. */
+/** Registries of the molten metals and of the tundish. */
 public final class ModCasting {
     private static final DeferredRegister<FluidType> TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, RealisticOres.MOD_ID);
@@ -43,6 +47,12 @@ public final class ModCasting {
     private static final Set<Metal> SOLID =
             EnumSet.of(Metal.TUNGSTEN, Metal.MOLYBDENUM, Metal.MANGANESE, Metal.CHROMIUM, Metal.ARSENIC);
 
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, RealisticOres.MOD_ID);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TundishBlockEntity>> TUNDISH_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("tundish", () -> BlockEntityType.Builder.of(TundishBlockEntity::new,
+                    ModBlocks.TUNDISH.get()).build(null));
     public static final DataMapType<Fluid, CastItems> CAST_ITEMS = DataMapType.builder(
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "cast_items"), Registries.FLUID,
             CastItems.CODEC).synced(CastItems.CODEC, true).build();
@@ -110,7 +120,7 @@ public final class ModCasting {
     }
 
     /**
-     * Registers the molten metals on the mod event bus.
+     * Registers the molten metals and the tundish with its item and fluid handlers on the mod event bus.
      *
      * @param modBus the mod event bus
      */
@@ -119,6 +129,13 @@ public final class ModCasting {
         FLUIDS.register(modBus);
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        modBus.addListener((RegisterCapabilitiesEvent event) -> {
+            event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, TUNDISH_BLOCK_ENTITY.get(),
+                    TundishBlockEntity::fluidHandler);
+            event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, TUNDISH_BLOCK_ENTITY.get(),
+                    TundishBlockEntity::itemHandler);
+        });
         modBus.addListener((RegisterDataMapTypesEvent event) -> event.register(CAST_ITEMS));
         modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ModCasting::addInteractions));
     }

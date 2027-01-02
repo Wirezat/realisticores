@@ -2,6 +2,7 @@ package de.wirezat.realisticores;
 
 import de.wirezat.realisticores.bogiron.BogOreBlock;
 import de.wirezat.realisticores.bogiron.IronSheenBlock;
+import de.wirezat.realisticores.casting.TundishBlock;
 import de.wirezat.realisticores.coal.BurningSeamBlock;
 import de.wirezat.realisticores.coal.CoalPiecesBlock;
 import de.wirezat.realisticores.coal.CoalyDirtBlock;
@@ -640,6 +641,9 @@ public final class ModBlocks {
             MapColor.COLOR_RED, SoundType.STONE);
     public static final DeferredBlock<SmelterBlock> PHLEGETHON_FORGE = smelter("phlegethon_forge",
             Station.PHLEGETHON_FORGE, MapColor.NETHER, SoundType.NETHER_BRICKS);
+    public static final DeferredBlock<TundishBlock> TUNDISH = withItem("tundish", TundishBlock::new,
+            BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).mapColor(MapColor.COLOR_BROWN)
+                    .sound(SoundType.COPPER).noOcclusion());
     public static final DeferredBlock<AnvilBlock> BRONZE_ANVIL = bronzeAnvil("bronze_anvil");
     public static final DeferredBlock<AnvilBlock> CHIPPED_BRONZE_ANVIL = bronzeAnvil("chipped_bronze_anvil");
     public static final DeferredBlock<AnvilBlock> DAMAGED_BRONZE_ANVIL = bronzeAnvil("damaged_bronze_anvil");

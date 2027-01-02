@@ -1,0 +1,234 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "realisticores:block/tundish"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_lining"
+      },
+      "when": {
+        "facing": "north",
+        "intake": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_gate_left"
+      },
+      "when": {
+        "facing": "north",
+        "gate_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_gate_right"
+      },
+      "when": {
+        "facing": "north",
+        "gate_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_bypass_gate_left"
+      },
+      "when": {
+        "bypass_left": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_bypass_gate_right"
+      },
+      "when": {
+        "bypass_right": "false",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish",
+        "y": 90
+      },
+      "when": {
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_lining",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "intake": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_gate_left",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "gate_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_gate_right",
+        "y": 90
+      },
+      "when": {
+        "facing": "east",
+        "gate_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_bypass_gate_left",
+        "y": 90
+      },
+      "when": {
+        "bypass_left": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_bypass_gate_right",
+        "y": 90
+      },
+      "when": {
+        "bypass_right": "false",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish",
+        "y": 180
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_lining",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "intake": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_gate_left",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "gate_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_gate_right",
+        "y": 180
+      },
+      "when": {
+        "facing": "south",
+        "gate_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_bypass_gate_left",
+        "y": 180
+      },
+      "when": {
+        "bypass_left": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_bypass_gate_right",
+        "y": 180
+      },
+      "when": {
+        "bypass_right": "false",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish",
+        "y": 270
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_lining",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "intake": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_gate_left",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "gate_left": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_gate_right",
+        "y": 270
+      },
+      "when": {
+        "facing": "west",
+        "gate_right": "false"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_bypass_gate_left",
+        "y": 270
+      },
+      "when": {
+        "bypass_left": "false",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "realisticores:block/tundish_bypass_gate_right",
+        "y": 270
+      },
+      "when": {
+        "bypass_right": "false",
+        "facing": "west"
+      }
+    }
+  ]
+}

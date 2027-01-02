@@ -1,0 +1,140 @@
+package de.wirezat.realisticores.client.casting;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.FaceInfo;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.Sheets;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.Direction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.fluids.FluidStack;
+
+/**
+ * Draws molten metal in a block. Coordinates are pixels as seen from the front: x runs to the right, y up and z into
+ * the block.
+ *
+ * @param <T> block entity with the metal
+ */
+abstract class CastingRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
+    private static final Direction[] UPRIGHT = Direction.Plane.HORIZONTAL.stream().toArray(Direction[]::new);
+
+    private PoseStack.Pose pose;
+    private MultiBufferSource buffers;
+    private int light;
+
+    /**
+     * Draws the metal.
+     *
+     * @param block block entity with the metal
+     * @param partialTick part of the tick that has passed
+     */
+    protected abstract void draw(T block, float partialTick);
+
+    @Override
+    public void render(T block, float partialTick, PoseStack stack, MultiBufferSource source, int packedLight,
+            int overlay) {
+        stack.pushPose();
+        stack.translate(0.5F, 0, 0.5F);
+        stack.mulPose(Axis.YP.rotationDegrees(
+                180 - block.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot()));
+        stack.translate(-0.5F, 0, -0.5F);
+        stack.scale(1 / 16F, 1 / 16F, 1 / 16F);
+        pose = stack.last();
+        buffers = source;
+        light = packedLight;
+        draw(block, partialTick);
+        stack.popPose();
+    }
+
+    /**
+     * Gives the colour of a metal.
+     *
+     * @param metal the metal
+     * @return the colour as 0xAARRGGBB
+     */
+    protected static int color(FluidStack metal) {
+        return IClientFluidTypeExtensions.of(metal.getFluid()).getTintColor(metal);
+    }
+
+    /**
+     * Draws the level surface of a resting metal.
+     *
+     * @param metal the metal
+     * @param x0 left end
+     * @param z0 front end
+     * @param x1 right end
+     * @param z1 back end
+     * @param y height
+     * @param argb colour the texture is multiplied with
+     * @param glowing whether it shines by itself
+     */
+    protected void surface(FluidStack metal, float x0, float z0, float x1, float z1, float y, int argb,
+            boolean glowing) {
+        VertexConsumer target = on(IClientFluidTypeExtensions.of(metal.getFluid()).getStillTexture(metal));
+        float[][] corners = {{x1, z0}, {x1, z1}, {x0, z1}, {x0, z0}};
+        for (float[] corner : corners) {
+            corner(target, corner[0], y, corner[1], corner[0] / 16, corner[1] / 16, argb, glowing);
+        }
+    }
+
+    /**
+     * Draws the four sides of a falling stream.
+     *
+     * @param metal the metal
+     * @param from left and front end
+     * @param to right and back end
+     * @param bottom lower end
+     * @param top upper end
+     */
+    protected void stream(FluidStack metal, float from, float to, float bottom, float top) {
+        VertexConsumer target = on(IClientFluidTypeExtensions.of(metal.getFluid()).getFlowingTexture(metal));
+        float length = Math.min(1, (top - bottom) / 16);
+        for (Direction side : UPRIGHT) {
+            for (int corner = 0; corner < 4; corner++) {
+                FaceInfo.VertexInfo ends = FaceInfo.fromFacing(side).getVertexInfo(corner);
+                corner(target, ends.xFace == FaceInfo.Constants.MAX_X ? from : to,
+                        ends.yFace == FaceInfo.Constants.MAX_Y ? top : bottom,
+                        ends.zFace == FaceInfo.Constants.MAX_Z ? to : from, corner < 2 ? 0 : (to - from) / 16,
+                        corner % 3 == 0 ? 0 : length, color(metal), true);
+            }
+        }
+    }
+
+    /**
+     * Starts drawing with a texture of the block atlas.
+     *
+     * @param texture place of the texture
+     * @return target for corners with texture places from 0 to 1
+     */
+    private VertexConsumer on(ResourceLocation texture) {
+        return Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture)
+                .wrap(buffers.getBuffer(Sheets.cutoutBlockSheet()));
+    }
+
+    /**
+     * Draws one corner of a quad.
+     *
+     * @param target target of the corners
+     * @param x place from the left
+     * @param y height
+     * @param z depth
+     * @param u column in the texture, 0 to 1
+     * @param v row in the texture, 0 to 1
+     * @param argb colour the texture is multiplied with
+     * @param glowing whether it shines by itself
+     */
+    private void corner(VertexConsumer target, float x, float y, float z, float u, float v, int argb,
+            boolean glowing) {
+        target.addVertex(pose, 16 - x, y, z).setColor(argb).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
+                .setLight(glowing ? LightTexture.FULL_BRIGHT : light).setNormal(pose, 0, 1, 0);
+    }
+}

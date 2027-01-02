@@ -75,8 +75,8 @@ public final class ModTabs {
         prospecting.addAll(trailSenseBooks(holders));
         sections.put("prospecting", prospecting);
         sections.put("smelting", stacks(ModBlocks.CRUCIBLE, ModBlocks.SHAFT_FURNACE, ModBlocks.PHLEGETHON_FORGE,
-                ModBlocks.BRONZE_ANVIL, ModBlocks.CHIPPED_BRONZE_ANVIL, ModBlocks.DAMAGED_BRONZE_ANVIL,
-                ModItems.ROASTED_CHALCOCITE, ModItems.ROASTED_CHALCOPYRITE,
+                ModBlocks.TUNDISH, ModBlocks.BRONZE_ANVIL, ModBlocks.CHIPPED_BRONZE_ANVIL,
+                ModBlocks.DAMAGED_BRONZE_ANVIL, ModItems.ROASTED_CHALCOCITE, ModItems.ROASTED_CHALCOPYRITE,
                 ModItems.ROASTED_LIMONITE, ModItems.ROASTED_SIDERITE, ModItems.ROASTED_GALENA,
                 ModItems.ROASTED_SPHALERITE, ModItems.ROASTED_PENTLANDITE, ModItems.ROASTED_COBALTITE,
                 ModItems.IRON_BLOOM, ModItems.SLAG));

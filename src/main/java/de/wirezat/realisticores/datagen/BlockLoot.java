@@ -56,6 +56,7 @@ final class BlockLoot extends BlockLootSubProvider {
         dropSelf(ModBlocks.CRUCIBLE.get());
         dropSelf(ModBlocks.SHAFT_FURNACE.get());
         dropSelf(ModBlocks.PHLEGETHON_FORGE.get());
+        dropSelf(ModBlocks.TUNDISH.get());
         dropSelf(ModBlocks.BRONZE_ANVIL.get());
         dropSelf(ModBlocks.CHIPPED_BRONZE_ANVIL.get());
         dropSelf(ModBlocks.DAMAGED_BRONZE_ANVIL.get());

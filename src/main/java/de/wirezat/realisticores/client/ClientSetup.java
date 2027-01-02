@@ -6,6 +6,7 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.client.book.BookClient;
 import de.wirezat.realisticores.client.book.BookContent;
+import de.wirezat.realisticores.client.casting.TundishRenderer;
 import de.wirezat.realisticores.client.machine.CrucibleRenderer;
 import de.wirezat.realisticores.client.machine.CrystalPressRenderer;
 import de.wirezat.realisticores.client.machine.MachineEffects;
@@ -49,7 +50,7 @@ public final class ClientSetup {
     }
 
     /**
-     * Registers the renderers of the machines.
+     * Registers the renderers of the machines and of the tundish.
      *
      * @param event the renderer registration event
      */
@@ -57,6 +58,7 @@ public final class ClientSetup {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModSmelter.SMELTER_BLOCK_ENTITY.get(), context -> new SmelterRenderer());
         event.registerBlockEntityRenderer(ModPress.PRESS_BLOCK_ENTITY.get(), context -> new CrystalPressRenderer());
+        event.registerBlockEntityRenderer(ModCasting.TUNDISH_BLOCK_ENTITY.get(), context -> new TundishRenderer());
     }
 
     /**
