@@ -6,7 +6,11 @@
   },
   "primary": {
     "count": 4,
-    "item": "minecraft:ancient_debris"
+    "tag": "c:ingots/gold"
+  },
+  "primary_molten": {
+    "amount": 360,
+    "tag": "c:molten_gold"
   },
   "result": {
     "count": 1,
@@ -14,7 +18,7 @@
   },
   "secondary": {
     "count": 4,
-    "tag": "c:ingots/gold"
+    "item": "minecraft:ancient_debris"
   },
   "station": "phlegethon_forge",
   "time": 200

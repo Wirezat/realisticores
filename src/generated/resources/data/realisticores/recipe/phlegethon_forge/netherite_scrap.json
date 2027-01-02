@@ -2,7 +2,11 @@
   "type": "realisticores:smelter",
   "primary": {
     "count": 4,
-    "item": "minecraft:netherite_scrap"
+    "tag": "c:ingots/gold"
+  },
+  "primary_molten": {
+    "amount": 360,
+    "tag": "c:molten_gold"
   },
   "result": {
     "count": 1,
@@ -10,7 +14,7 @@
   },
   "secondary": {
     "count": 4,
-    "tag": "c:ingots/gold"
+    "item": "minecraft:netherite_scrap"
   },
   "station": "phlegethon_forge",
   "time": 200

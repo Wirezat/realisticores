@@ -2,12 +2,15 @@ package de.wirezat.realisticores.smelter;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
+import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.casting.MoltenMetal;
 import de.wirezat.realisticores.metal.Metal;
 import java.util.EnumMap;
@@ -17,6 +20,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -27,10 +31,12 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -195,5 +201,37 @@ class RecyclingTest {
         SmelterBlockEntity loaded = furnace(Station.CRUCIBLE, Items.AIR, 1, Items.AIR);
         loaded.loadWithComponents(crucible.saveWithoutMetadata(REGISTRIES), REGISTRIES);
         assertTrue(loaded.smelts());
+    }
+
+    @Test
+    void theForgeMakesNetheriteFromMoltenGoldAndLeavesTheIngots() {
+        Fluid gold = ModCasting.METALS.stream().filter(metal -> metal.id().equals("gold")).findFirst().orElseThrow()
+                .source().get();
+        SmelterRecipe netherite = new SmelterRecipe(Station.PHLEGETHON_FORGE, SizedIngredient.of(Items.GOLD_INGOT, 4),
+                Optional.of(SizedFluidIngredient.of(gold, 360)),
+                Optional.of(SizedIngredient.of(Items.NETHERITE_SCRAP, 1)), new ItemStack(Items.NETHERITE_INGOT),
+                ItemStack.EMPTY, 200, StarRule.NONE);
+        CompoundTag tag = furnace(Station.PHLEGETHON_FORGE, Items.GOLD_INGOT, 4, Items.NETHERITE_SCRAP)
+                .saveWithoutMetadata(REGISTRIES);
+        CompoundTag fluid = new CompoundTag();
+        fluid.put("Fluid", new FluidStack(gold, 360).save(REGISTRIES));
+        tag.put("Molten", fluid);
+        SmelterBlockEntity forge = furnace(Station.PHLEGETHON_FORGE, Items.AIR, 1, Items.AIR);
+        forge.loadWithComponents(tag, REGISTRIES);
+        IFluidHandler top = forge.fluidHandler(Direction.UP);
+        assertNotNull(top);
+        assertEquals(360, top.getFluidInTank(0).getAmount());
+        for (int tick = 0; tick < 200; tick++) {
+            forge.advance(Optional.of(netherite).filter(recipe -> recipe.matches(forge.input(), null)), null);
+            if (tick == 10) {
+                assertEquals(List.of(Items.AIR, Items.NETHERITE_SCRAP),
+                        List.of(forge.run(false).primary(), forge.run(false).secondary()));
+            }
+        }
+        assertTrue(top.getFluidInTank(0).isEmpty());
+        assertEquals(4, content(forge, SmelterBlockEntity.PRIMARY_SLOT).getCount());
+        assertTrue(content(forge, SmelterBlockEntity.SECONDARY_SLOT).isEmpty());
+        assertTrue(content(forge, SmelterBlockEntity.RESULT_SLOT).is(Items.NETHERITE_INGOT));
+        assertNull(furnace(Station.SHAFT_FURNACE, Items.AIR, 1, Items.AIR).fluidHandler(Direction.UP));
     }
 }

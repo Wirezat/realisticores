@@ -23,7 +23,7 @@ import net.neoforged.neoforge.common.crafting.SizedIngredient;
 public class SmelterEmiRecipe extends BasicEmiRecipe {
     private final int time;
     private final StarRule star;
-    private final List<EmiIngredient> items;
+    private final List<EmiIngredient> ingredients;
     private final List<EmiStack> solid;
     private final EmiIngredient below;
     private final List<EmiStack> molten;
@@ -42,12 +42,13 @@ public class SmelterEmiRecipe extends BasicEmiRecipe {
         EmiIngredient liquid = recipe.primaryMolten().map(sized -> EmiIngredient.of(Arrays.stream(sized.getFluids())
                 .map(stack -> EmiStack.of(stack.getFluid(), stack.getAmount())).toList())).orElse(EmiStack.EMPTY);
         this.below = recipe.station() == Station.PHLEGETHON_FORGE
-                ? EmiIngredient.of(SmelterBlockEntity.PHLEGETHON_FUEL) : liquid;
+                ? EmiIngredient.of(SmelterBlockEntity.PHLEGETHON_FUEL) : EmiStack.EMPTY;
         this.molten = Stream.of(recipe.result(), recipe.byproduct()).map(product -> SmelterRecipe.melt(product)
                 .map(melt -> EmiStack.of(melt.metal().source().get(), melt.amount())).orElse(EmiStack.EMPTY)).toList();
-        this.items = Stream.concat(Stream.of(recipe.primary()), recipe.secondary().stream())
-                .map(SmelterEmiRecipe::ingredient).filter(input -> !input.isEmpty()).toList();
-        Stream.concat(Stream.of(liquid), items.stream()).filter(input -> !input.isEmpty()).forEach(inputs::add);
+        this.ingredients = Stream.concat(Stream.of(liquid), Stream.concat(Stream.of(recipe.primary()),
+                recipe.secondary().stream()).map(SmelterEmiRecipe::ingredient)).filter(input -> !input.isEmpty())
+                .toList();
+        inputs.addAll(ingredients);
         if (star.needed()) {
             catalysts.add(EmiStack.of(Items.NETHER_STAR));
         }
@@ -68,8 +69,8 @@ public class SmelterEmiRecipe extends BasicEmiRecipe {
 
     @Override
     public void addWidgets(WidgetHolder widgets) {
-        for (int index = 0; index < items.size(); index++) {
-            widgets.addSlot(items.get(index), index * 20, 0);
+        for (int index = 0; index < ingredients.size(); index++) {
+            widgets.addSlot(ingredients.get(index), index * 20, 0);
         }
         if (star.needed()) {
             widgets.addSlot(catalysts.getLast(), 32, 20).catalyst(true);

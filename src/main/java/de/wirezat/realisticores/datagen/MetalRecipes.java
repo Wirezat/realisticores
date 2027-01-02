@@ -127,12 +127,9 @@ final class MetalRecipes {
         crucible(output, ModItems.PYROLUSITE, coal, Metal.MANGANESE.nugget(), 16);
         crucible(output, ModItems.BRAUNITE, coal, Metal.MANGANESE.nugget(), 16);
         crucible(output, ModItems.WAD, coal, Metal.MANGANESE.nugget(), 12);
-        TagKey<Fluid> moltenCopper = FluidTags.create(ResourceLocation.fromNamespaceAndPath("c", "molten_copper"));
-        output.accept(Recipes.id("crucible/copper_ingot"), new SmelterRecipe(Station.CRUCIBLE,
-                SizedIngredient.of(Tags.Items.INGOTS_COPPER, 3),
-                Optional.of(SizedFluidIngredient.of(moltenCopper, 3 * Melt.INGOT)),
-                Optional.of(SizedIngredient.of(Recipes.tag("c:ingots/tin"), 1)),
-                new ItemStack(Metal.BRONZE.ingot().get(), 4), ItemStack.EMPTY, RUN_TIME, StarRule.NONE), null);
+        alloy(output, Station.CRUCIBLE, "copper_ingot", "copper", 3,
+                SizedIngredient.of(Recipes.tag("c:ingots/tin"), 1), new ItemStack(Metal.BRONZE.ingot().get(), 4),
+                ItemStack.EMPTY);
         smelter(output, Station.CRUCIBLE, "iron_ingot", SizedIngredient.of(Tags.Items.INGOTS_IRON, 4), coal,
                 new ItemStack(Metal.STEEL.ingot().get(), 4), ItemStack.EMPTY);
         smelter(output, Station.CRUCIBLE, "stibnite", ores(ModItems.STIBNITE),
@@ -226,13 +223,33 @@ final class MetalRecipes {
         forge(output, true, Metal.ADAMANTITE.ingot(), null, ModItems.RAW_ADAMANTITE);
         forge(output, true, Metal.ORICHALCUM.ingot(), null, ModItems.RAW_ORICHALCUM);
         forge(output, true, ModItems.UNOBTAINIUM, null, ModItems.RAW_UNOBTAINIUM);
-        SizedIngredient gold = SizedIngredient.of(Tags.Items.INGOTS_GOLD, 4);
-        smelter(output, Station.PHLEGETHON_FORGE, "ancient_debris", ores(Items.ANCIENT_DEBRIS), gold,
+        alloy(output, Station.PHLEGETHON_FORGE, "ancient_debris", "gold", 4, ores(Items.ANCIENT_DEBRIS),
                 new ItemStack(Items.NETHERITE_INGOT), new ItemStack(Items.NETHERITE_SCRAP));
-        smelter(output, Station.PHLEGETHON_FORGE, "netherite_scrap", ores(Items.NETHERITE_SCRAP), gold,
+        alloy(output, Station.PHLEGETHON_FORGE, "netherite_scrap", "gold", 4, ores(Items.NETHERITE_SCRAP),
                 new ItemStack(Items.NETHERITE_INGOT), ItemStack.EMPTY);
         smelter(output, Station.PHLEGETHON_FORGE, "slag", ores(ModItems.SLAG), null,
                 new ItemStack(Items.IRON_NUGGET, 3), ItemStack.EMPTY);
+    }
+
+    /**
+     * Adds an alloy whose first metal goes in as ingots or molten.
+     *
+     * @param output recipe output
+     * @param station the furnace
+     * @param source name of the recipe
+     * @param metal name of the first metal in the common tags
+     * @param ingots ingots of the first metal one run takes
+     * @param secondary second ingredient
+     * @param result the alloy
+     * @param byproduct second result, or an empty stack
+     */
+    private static void alloy(RecipeOutput output, Station station, String source, String metal, int ingots,
+            SizedIngredient secondary, ItemStack result, ItemStack byproduct) {
+        TagKey<Fluid> molten = FluidTags.create(ResourceLocation.fromNamespaceAndPath("c", "molten_" + metal));
+        output.accept(Recipes.id(station.getSerializedName() + "/" + source), new SmelterRecipe(station,
+                SizedIngredient.of(Recipes.tag("c:ingots/" + metal), ingots),
+                Optional.of(SizedFluidIngredient.of(molten, ingots * Melt.INGOT)), Optional.of(secondary), result,
+                byproduct, RUN_TIME, StarRule.NONE), null);
     }
 
     /**

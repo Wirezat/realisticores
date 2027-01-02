@@ -52,7 +52,7 @@ The molds make the items of this mod. To cast those of another mod, name them in
 }
 ```
 
-`nugget` and `block` may be missing. The metal then has no such cast, and items with its tag for that form do not melt. Without a nugget, it leaves a furnace only in steps of 90 mB, so what stays behind cools down to whole ingots. Less than an ingot of it in the inlet of a crucible is lost when you break the block.
+`nugget` and `block` may be missing. The metal then has no such cast, and items with its tag for that form do not melt. Without a nugget, it leaves a furnace only in steps of 90 mB, so what stays behind cools down to whole ingots. Less than an ingot of it in the inlet of a furnace is lost when you break the block.
 
 Equipment melts into one ingot if it is in the item tag `realisticores:equipment/<metal>`, for example `realisticores:equipment/iron`. By default, that is the vanilla equipment of iron and gold.
 
@@ -69,7 +69,7 @@ Each furnace melts ingots and equipment of the metals its own recipes make. To n
 
 An entry replaces everything the recipes say about that metal; `{}` means that no furnace melts it. Only the phlegethon forge can ask for a nether star.
 
-A recipe of the type `realisticores:smelter` can take a liquid in place of its first ingredient. `primary_molten` names it with its amount in mB; the crucible is the only furnace with an inlet for it:
+A recipe of the type `realisticores:smelter` can take a liquid in place of its first ingredient. `primary_molten` names it with its amount in mB; the crucible and the phlegethon forge have an inlet for it on top, the shaft furnace has none:
 
 ```json
 "primary_molten": {"tag": "c:molten_copper", "amount": 270}

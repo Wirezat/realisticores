@@ -185,9 +185,9 @@ class MetalRecipesTest {
             "raw_adamantite, 4 raw_adamantite, -, 4 adamantite_ingot, -, true",
             "raw_orichalcum, 4 raw_orichalcum, -, 4 orichalcum_ingot, -, true",
             "raw_unobtainium, 4 raw_unobtainium, -, 4 unobtainium, -, true",
-            "ancient_debris, 4 minecraft:ancient_debris, 4 #c:ingots/gold, 1 minecraft:netherite_ingot, "
+            "ancient_debris, 4 #c:ingots/gold, 4 minecraft:ancient_debris, 1 minecraft:netherite_ingot, "
                     + "1 minecraft:netherite_scrap, false",
-            "netherite_scrap, 4 minecraft:netherite_scrap, 4 #c:ingots/gold, 1 minecraft:netherite_ingot, -, false",
+            "netherite_scrap, 4 #c:ingots/gold, 4 minecraft:netherite_scrap, 1 minecraft:netherite_ingot, -, false",
             "slag, 4 slag, -, 3 minecraft:iron_nugget, -, false"
     })
     void phlegethonForgeYieldsWholeIngots(String name, String primary, String secondary, String result,
@@ -195,6 +195,15 @@ class MetalRecipesTest {
         smelterRunsTheRecipeTable("phlegethon_forge/" + name, primary, secondary, result, byproduct, 200);
         JsonObject recipe = recipe("phlegethon_forge/" + name);
         assertEquals(star, recipe.has("nether_star") && recipe.get("nether_star").getAsBoolean());
+    }
+
+    @ParameterizedTest
+    @CsvSource({"crucible/copper_ingot, copper, 270", "phlegethon_forge/netherite_scrap, gold, 360",
+            "phlegethon_forge/ancient_debris, gold, 360"})
+    void alloysTakeTheirFirstMetalMolten(String name, String metal, int amount) throws IOException, URISyntaxException {
+        JsonObject molten = recipe(name).getAsJsonObject("primary_molten");
+        assertEquals("c:molten_" + metal, molten.get("tag").getAsString());
+        assertEquals(amount, molten.get("amount").getAsInt());
     }
 
     @Test
@@ -336,7 +345,7 @@ class MetalRecipesTest {
         Set<String> seen = new HashSet<>();
         recipes().forEach((name, recipe) -> {
             if (type(recipe).equals("realisticores:smelter")) {
-                String input = stack(recipe, "primary");
+                String input = stack(recipe, "primary") + stack(recipe, "secondary");
                 assertTrue(seen.add(recipe.get("station") + input.substring(input.indexOf(' '))), name);
             }
         });

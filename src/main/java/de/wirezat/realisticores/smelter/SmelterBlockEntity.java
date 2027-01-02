@@ -308,11 +308,12 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      * Gives the liquids a face of the furnace lets in or out.
      *
      * @param side the face, or null for none in particular
-     * @return the metal of the furnace on the right, the liquid input on top of the crucible, null elsewhere
+     * @return the metal of the furnace on the right, the liquid input on top unless it is a shaft furnace, null
+     *         elsewhere
      */
     @Nullable
     IFluidHandler fluidHandler(@Nullable Direction side) {
-        if (side == Direction.UP && station() == Station.CRUCIBLE) {
+        if (side == Direction.UP && station() != Station.SHAFT_FURNACE) {
             return molten;
         }
         return side == SmelterSides.outlet(getBlockState().getValue(SmelterBlock.FACING)) ? outlet : null;
@@ -515,7 +516,8 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         int first = primarySlot(current);
         return new MachineRun(state, cycle.progress(), cycle.total(), current.result(hasStar()).getItem(),
                 current.byproduct().getItem(), Items.AIR, 0)
-                .withInputs(first == PRIMARY_SLOT ? inventory.getStackInSlot(PRIMARY_SLOT).getItem() : Items.AIR,
+                .withInputs(first == PRIMARY_SLOT && !current.takes(molten.getFluid())
+                                ? inventory.getStackInSlot(PRIMARY_SLOT).getItem() : Items.AIR,
                         first == SECONDARY_SLOT || current.secondary().isPresent()
                                 ? inventory.getStackInSlot(SECONDARY_SLOT).getItem() : Items.AIR);
     }
