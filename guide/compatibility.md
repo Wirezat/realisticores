@@ -52,13 +52,41 @@ The molds make the items of this mod. To cast those of another mod, name them in
 }
 ```
 
-Equipment melts into one ingot if it is in the item tag `realisticores:equipment/<metal>`, for example `realisticores:equipment/iron`. By default, that is the vanilla equipment of iron and gold. Each furnace melts the metals its own recipes make.
+`nugget` and `block` may be missing. The metal then has no such cast, and items with its tag for that form do not melt. Without a nugget, it leaves a furnace only in steps of 90 mB, so what stays behind cools down to whole ingots.
+
+Equipment melts into one ingot if it is in the item tag `realisticores:equipment/<metal>`, for example `realisticores:equipment/iron`. By default, that is the vanilla equipment of iron and gold.
+
+Each furnace melts ingots and equipment of the metals its own recipes make. To name the furnaces of a metal yourself, use `data/realisticores/data_maps/fluid/melts_in.json`:
+
+```json
+{
+  "values": {
+    "realisticores:molten_runite": {"phlegethon_forge": {"nether_star": true}},
+    "realisticores:molten_lead": {"crucible": {}, "shaft_furnace": {}}
+  }
+}
+```
+
+An entry replaces everything the recipes say about that metal; `{}` means that no furnace melts it. Only the phlegethon forge can ask for a nether star.
 
 A recipe of the type `realisticores:smelter` can take a liquid in place of its first ingredient. `primary_molten` names it with its amount in mB; the crucible is the only furnace with an inlet for it:
 
 ```json
 "primary_molten": {"tag": "c:molten_copper", "amount": 270}
 ```
+
+### Metals of other mods
+
+A mod adds its own metals in its constructor. It needs a dependency on `realisticores` with the ordering `AFTER`.
+
+```java
+MoltenMetals.create(modBus, "othermod", "brass", "brass",
+        () -> new CastItems(BRASS_NUGGET.get(), BRASS_INGOT.get(), BRASS_BLOCK.get()));
+MoltenMetals.add("cast_iron", "cast_iron",
+        () -> new CastItems(Optional.empty(), CAST_IRON_INGOT.get(), Optional.empty()), () -> MOLTEN_CAST_IRON.get());
+```
+
+`create` makes the liquid `othermod:molten_brass` with its block and bucket, which look and behave like ours. Names, block state, bucket model and the tag `c:molten_brass` come from the other mod, and so does the colour of the ingot in `melt_color`. `add` takes a liquid that exists already and leaves it as it is. The second name is the one in the common tags; two metals with the same one stop the game at the start. A metal whose ingot or liquid does not exist is left out with a warning in the log.
 
 ## Phlegethon forge
 

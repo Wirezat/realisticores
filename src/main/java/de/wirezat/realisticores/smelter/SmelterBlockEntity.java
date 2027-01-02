@@ -2,7 +2,8 @@ package de.wirezat.realisticores.smelter;
 
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.casting.Melt;
-import de.wirezat.realisticores.casting.ModCasting;
+import de.wirezat.realisticores.casting.MoltenMetal;
+import de.wirezat.realisticores.casting.MoltenMetals;
 import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.press.PressCycle;
@@ -431,7 +432,8 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      * @return true if it fits into the slot or the neighbour takes some of it
      */
     private boolean leaves(int slot, ItemStack made, @Nullable IFluidHandler neighbor) {
-        ItemStack solid = neighbor == null ? made : SmelterRecipe.melt(made).map(Product::nuggets).orElse(made);
+        ItemStack solid = neighbor == null ? made : SmelterRecipe.melt(made)
+                .map(melt -> melt.metal().cooled(melt.amount())).orElse(made);
         return SmelterOutputs.fits(inventory.getStackInSlot(slot), solid) || runsOut(made, neighbor);
     }
 
@@ -440,12 +442,12 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      *
      * @param made the product, may be empty
      * @param neighbor what is connected to the outlet, null without it
-     * @return true if it is a metal that melts and there is room for a nugget
+     * @return true if it is a metal that melts and there is room for the smallest amount it leaves in
      */
     private static boolean runsOut(ItemStack made, @Nullable IFluidHandler neighbor) {
         return neighbor != null && SmelterRecipe.melt(made)
-                .map(melt -> neighbor.fill(new FluidStack(melt.metal().source().get(), Melt.NUGGET),
-                        FluidAction.SIMULATE) == Melt.NUGGET).orElse(false);
+                .map(melt -> new Melt(melt.metal(), melt.metal().step()).liquid())
+                .filter(step -> neighbor.fill(step, FluidAction.SIMULATE) == step.getAmount()).isPresent();
     }
 
     /**
@@ -463,7 +465,8 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
                 int room = product.drain(neighbor.fill(liquid, FluidAction.SIMULATE), true);
                 if (room > 0) {
                     int filled = neighbor.fill(liquid.copyWithAmount(room), FluidAction.EXECUTE);
-                    product.drain(Math.ceilDiv(filled, Melt.NUGGET) * Melt.NUGGET, false);
+                    int step = MoltenMetals.of(liquid.getFluid()).map(MoltenMetal::step).orElse(Melt.NUGGET);
+                    product.drain(Math.ceilDiv(filled, step) * step, false);
                     setChanged();
                 }
             }
@@ -580,8 +583,8 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         drop(star.getStackInSlot(0));
         boolean connected = neighbor() != null;
         products.stream().filter(product -> !product.isEmpty()).forEach(product -> drop(product.solid(connected)));
-        ModCasting.metalOf(molten.getFluid().getFluid()).ifPresent(metal -> drop(
-                new ItemStack(metal.castItems().nugget(), molten.getFluidAmount() / Melt.NUGGET)));
+        MoltenMetals.of(molten.getFluid().getFluid())
+                .ifPresent(metal -> drop(metal.cooled(molten.getFluidAmount())));
     }
 
     /**

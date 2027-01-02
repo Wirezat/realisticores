@@ -22,12 +22,13 @@ public final class MoldRenderer extends CastingRenderer<MoldBlockEntity> {
         Cast cast = entity.cast();
         Mold mold = ((MoldBlock) entity.getBlockState().getBlock()).mold();
         if (cast.isCasting()) {
-            metal(mold, cast.share(), color(cast.metal()), true);
+            metal(mold, cast.share(), Look.molten(cast.metal()));
         } else if (cast.isFinished() && cast.item().getItem() instanceof BucketItem bucket) {
-            metal(mold, 1, color(new FluidStack(bucket.content, 1)), true);
+            metal(mold, 1, Look.molten(new FluidStack(bucket.content, 1)));
         } else if (cast.isFinished()) {
             int melt = 0xFF000000 | MeltColor.of(cast.item().getItem()).melt();
-            metal(mold, 1, FastColor.ARGB32.multiply(FastColor.ARGB32.lerp(DULLNESS, melt, DULL), SHADE), false);
+            metal(mold, 1, Look.solid(
+                    FastColor.ARGB32.multiply(FastColor.ARGB32.lerp(DULLNESS, melt, DULL), SHADE)));
         }
     }
 
@@ -36,32 +37,31 @@ public final class MoldRenderer extends CastingRenderer<MoldBlockEntity> {
      *
      * @param mold the mold
      * @param share how full it is, 0 to 1
-     * @param argb colour of the metal
-     * @param glowing whether it shines by itself
+     * @param look texture, colour and glow
      */
-    private void metal(Mold mold, float share, int argb, boolean glowing) {
+    private void metal(Mold mold, float share, Look look) {
         switch (mold) {
             case NUGGET -> {
                 for (int x : PITS) {
                     for (int z : PITS) {
-                        surface(x, z, x + 2, z + 2, 3 + (2 - GAP) * share, argb, glowing);
+                        surface(x, z, x + 2, z + 2, 3 + (2 - GAP) * share, look);
                     }
                 }
             }
             case INGOT -> {
                 float level = 2 + (3 - GAP) * share;
                 int shelf = level > 4 ? 1 : 0;
-                surface(4 - shelf, 6 - shelf, 12 + shelf, 10 + shelf, level, argb, glowing);
+                surface(4 - shelf, 6 - shelf, 12 + shelf, 10 + shelf, level, look);
             }
-            case BLOCK -> surface(3, 3, 13, 13, 2 + (10 - GAP) * share, argb, glowing);
+            case BLOCK -> surface(3, 3, 13, 13, 2 + (10 - GAP) * share, look);
             case BUCKET -> {
                 float level = 3 + 8 * share;
-                surface(6, 6, 10, 10, level, argb, glowing);
+                surface(6, 6, 10, 10, level, look);
                 if (level > 6) {
-                    surface(5, 6, 6, 10, level, argb, glowing);
-                    surface(10, 6, 11, 10, level, argb, glowing);
-                    surface(6, 5, 10, 6, level, argb, glowing);
-                    surface(6, 10, 10, 11, level, argb, glowing);
+                    surface(5, 6, 6, 10, level, look);
+                    surface(10, 6, 11, 10, level, look);
+                    surface(6, 5, 10, 6, level, look);
+                    surface(6, 10, 10, 11, level, look);
                 }
             }
         }

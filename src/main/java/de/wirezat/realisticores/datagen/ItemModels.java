@@ -35,7 +35,7 @@ final class ItemModels extends ItemModelProvider {
                 ModItems.ROASTED_COBALTITE).forEach(item -> basicItem(item.get()));
         basicItem(ModItems.UNOBTAINIUM.get());
         basicItem(ModItems.FIELD_BOOK.get());
-        ModCasting.METALS.forEach(metal -> basicItem(metal.bucket().get()));
+        ModCasting.METALS.forEach(metal -> basicItem(metal.bucket()));
         ModItems.PANS.forEach(pan -> basicItem(pan.get()));
     }
 }

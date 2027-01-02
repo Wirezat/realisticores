@@ -18,7 +18,7 @@ class ModTabsTest {
                 .flatMap(List::stream).map(ItemStack::getItem).toList();
         List<Item> registered = Stream.concat(Stream.concat(ModBlocks.blockItems().stream(),
                 ModItems.items().stream()).map(holder -> (Item) holder.get()),
-                ModCasting.METALS.stream().map(metal -> metal.bucket().get())).toList();
+                ModCasting.METALS.stream().map(metal -> metal.bucket())).toList();
         assertEquals(registered.stream().sorted(ModTabsTest::byId).toList(),
                 shown.stream().sorted(ModTabsTest::byId).toList());
     }

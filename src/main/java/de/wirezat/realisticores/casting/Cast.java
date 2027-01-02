@@ -49,7 +49,8 @@ public final class Cast {
         }
         if (!isCasting()) {
             int amount = isFinished() || mold == Mold.BUCKET && item.isEmpty() ? 0
-                    : mold.take(basin.amount(), rest(basin.metal()));
+                    : MoltenMetals.of(basin.metal().getFluid()).filter(mold::casts)
+                            .map(molten -> mold.take(basin.amount(), rest(basin.metal()))).orElse(0);
             if (amount == 0) {
                 return 0;
             }
@@ -66,7 +67,7 @@ public final class Cast {
         done = now;
         if (done == metal.getAmount() * PARTS) {
             int used = metal.getAmount() + rest(metal);
-            item = mold.result(ModCasting.metalOf(metal.getFluid()).orElseThrow(), used);
+            item = mold.result(MoltenMetals.of(metal.getFluid()).orElseThrow(), used);
             rest = metal.copyWithAmount(used % Melt.NUGGET);
             metal = FluidStack.EMPTY;
         }

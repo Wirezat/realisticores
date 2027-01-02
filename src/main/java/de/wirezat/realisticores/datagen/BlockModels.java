@@ -79,7 +79,8 @@ final class BlockModels extends BlockStateProvider {
         getVariantBuilder(ModBlocks.PROMETHEUM_TUBER.get()).forAllStates(state ->
                 ConfiguredModel.builder().modelFile(tuber[state.getValue(PrometheumTuberBlock.AGE)]).build());
         ModelFile molten = models().getBuilder("molten_metal").texture("particle", modLoc("block/molten_still"));
-        ModCasting.METALS.forEach(metal -> simpleBlock(metal.block().get(), molten));
+        ModCasting.METALS.forEach(metal -> simpleBlock(
+                metal.source().get().defaultFluidState().createLegacyBlock().getBlock(), molten));
         tundish();
         ModBlocks.MOLDS.forEach((mold, block) -> horizontalBlock(block.get(),
                 state -> models().getExistingFile(modLoc("block/" + block.getId().getPath()

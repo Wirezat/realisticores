@@ -4,6 +4,8 @@ import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.ModParticles;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.casting.ModCasting;
+import de.wirezat.realisticores.casting.MoltenMetal;
+import de.wirezat.realisticores.casting.MoltenMetals;
 import de.wirezat.realisticores.client.book.BookClient;
 import de.wirezat.realisticores.client.book.BookContent;
 import de.wirezat.realisticores.client.casting.MoldRenderer;
@@ -133,7 +135,8 @@ public final class ClientSetup {
     public static void registerExtensions(RegisterClientExtensionsEvent event) {
         PanItemExtensions extensions = new PanItemExtensions();
         ModItems.PANS.forEach(pan -> event.registerItem(extensions, pan.get()));
-        ModCasting.METALS.forEach(metal -> event.registerFluidType(new MoltenLook(metal), metal.type().get()));
+        MoltenMetals.all().stream().filter(MoltenMetal::isMade).forEach(metal ->
+                event.registerFluidType(new MoltenLook(metal), metal.source().get().getFluidType()));
     }
 
     /**

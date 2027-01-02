@@ -46,7 +46,7 @@ class CastTest {
             case NUGGET -> new ItemStack(Items.GOLD_NUGGET, 9);
             case INGOT -> new ItemStack(Items.GOLD_INGOT);
             case BLOCK -> new ItemStack(Items.GOLD_BLOCK);
-            case BUCKET -> new ItemStack(GOLD.bucket().get());
+            case BUCKET -> new ItemStack(GOLD.bucket());
         };
         assertTrue(ItemStack.matches(made, cast.extract(64, false)));
         assertEquals(wet, ticks(cast(mold), gold(1000), true));

@@ -4,12 +4,18 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonParser;
+import com.mojang.serialization.JsonOps;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
+import de.wirezat.realisticores.casting.MoltenMetal;
 import de.wirezat.realisticores.metal.Metal;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
@@ -66,7 +72,7 @@ class RecyclingTest {
             recipe(Station.PHLEGETHON_FORGE, Items.RAW_GOLD, ADAMANTITE, true));
 
     private static Optional<SmelterRecipe> find(Station station, Item item, int count, boolean smelts, boolean star) {
-        return Recycling.of(station, RECIPES).find(new SmelterInput(station, new ItemStack(item, count),
+        return Recycling.of(station, RECIPES, metal -> null).find(new SmelterInput(station, new ItemStack(item, count),
                 ItemStack.EMPTY, FluidStack.EMPTY, star), smelts);
     }
 
@@ -85,7 +91,7 @@ class RecyclingTest {
     }
 
     private static void run(SmelterBlockEntity smelter, int ticks, IFluidHandler neighbor) {
-        Recycling recycling = Recycling.of(smelter.station(), RECIPES);
+        Recycling recycling = Recycling.of(smelter.station(), RECIPES, metal -> null);
         for (int tick = 0; tick < ticks; tick++) {
             SmelterInput input = smelter.input();
             Optional<SmelterRecipe> found =
@@ -103,6 +109,26 @@ class RecyclingTest {
         assertEquals(1, find(Station.SHAFT_FURNACE, LEAD, 1, false, false).orElseThrow().result().getCount());
         assertEquals(4, find(Station.SHAFT_FURNACE, LEAD, 64, false, false).orElseThrow().result().getCount());
         assertTrue(find(Station.SHAFT_FURNACE, Items.IRON_INGOT, 4, false, false).isEmpty());
+    }
+
+    @Test
+    void aDataPackNamesTheFurnacesOfAMetal() {
+        Map<String, String> entries = Map.of(
+                "lead", "{\"phlegethon_forge\": {\"nether_star\": true}, \"crucible\": {}}",
+                "copper", "{}");
+        Function<MoltenMetal, MeltsIn> named = metal -> Optional.ofNullable(entries.get(metal.id()))
+                .map(json -> MeltsIn.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(json)).getOrThrow())
+                .orElse(null);
+        Map<Station, Map<String, Boolean>> found = new EnumMap<>(Station.class);
+        for (Station station : Station.values()) {
+            found.put(station, Recycling.of(station, RECIPES, named).metals().entrySet().stream()
+                    .collect(Collectors.toMap(entry -> entry.getKey().id(), Map.Entry::getValue)));
+        }
+        assertEquals(Map.of(Station.SHAFT_FURNACE, Map.of(),
+                Station.CRUCIBLE, Map.of("tin", false, "bronze", false, "lead", false),
+                Station.PHLEGETHON_FORGE, Map.of("iron", false, "adamantite", true, "lead", true)), found);
+        assertTrue(MeltsIn.CODEC.parse(JsonOps.INSTANCE,
+                JsonParser.parseString("{\"crucible\": {\"nether_star\": true}}")).isError());
     }
 
     @Test

@@ -20,11 +20,12 @@ public record MoldRecipe(MoltenMetal metal, Mold mold) {
     /**
      * Lists every cast.
      *
-     * @return one recipe per metal and mold
+     * @return one recipe per metal and mold that can cast it
      */
     public static List<MoldRecipe> all() {
-        return ModCasting.METALS.stream()
-                .flatMap(metal -> Arrays.stream(Mold.values()).map(mold -> new MoldRecipe(metal, mold))).toList();
+        return MoltenMetals.all().stream()
+                .flatMap(metal -> Arrays.stream(Mold.values()).filter(mold -> mold.casts(metal))
+                        .map(mold -> new MoldRecipe(metal, mold))).toList();
     }
 
     /**

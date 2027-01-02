@@ -1,6 +1,7 @@
 package de.wirezat.realisticores.casting;
 
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /** What a mold casts. */
 public enum Mold {
@@ -42,6 +43,21 @@ public enum Mold {
     }
 
     /**
+     * Tells whether the mold can cast a metal.
+     *
+     * @param metal the metal
+     * @return false if the metal has no such item
+     */
+    boolean casts(MoltenMetal metal) {
+        return switch (this) {
+            case NUGGET -> metal.castItems().nugget().isPresent();
+            case INGOT -> true;
+            case BLOCK -> metal.castItems().block().isPresent();
+            case BUCKET -> metal.bucket() != Items.AIR;
+        };
+    }
+
+    /**
      * Gives how much metal the next cast uses up. The nugget mold also takes the rest that is too little for a nugget.
      *
      * @param available amount in the tundish in mB
@@ -60,14 +76,14 @@ public enum Mold {
      *
      * @param metal the metal
      * @param used metal of the cast in mB
-     * @return the finished item
+     * @return the finished item, empty if a data pack has taken it away during the cast
      */
     ItemStack result(MoltenMetal metal, int used) {
         return switch (this) {
-            case NUGGET -> new ItemStack(metal.castItems().nugget(), used / Melt.NUGGET);
+            case NUGGET -> new ItemStack(metal.castItems().nugget().orElse(Items.AIR), used / Melt.NUGGET);
             case INGOT -> new ItemStack(metal.castItems().ingot());
-            case BLOCK -> new ItemStack(metal.castItems().block());
-            case BUCKET -> new ItemStack(metal.bucket().get());
+            case BLOCK -> new ItemStack(metal.castItems().block().orElse(Items.AIR));
+            case BUCKET -> new ItemStack(metal.bucket());
         };
     }
 }

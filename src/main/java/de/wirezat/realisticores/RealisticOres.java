@@ -28,6 +28,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.registries.datamaps.DataMapsUpdatedEvent;
 
 @Mod(RealisticOres.MOD_ID)
 public class RealisticOres {
@@ -74,6 +75,7 @@ public class RealisticOres {
         NeoForge.EVENT_BUS.addListener(ForeignCooking::onReload);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ForeignCooking::onTagsUpdated);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (TagsUpdatedEvent event) -> Recycling.forget());
+        NeoForge.EVENT_BUS.addListener((DataMapsUpdatedEvent event) -> Recycling.forget());
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent event) ->
                 LocateDepositCommand.register(event.getDispatcher()));
     }

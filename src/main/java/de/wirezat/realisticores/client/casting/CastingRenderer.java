@@ -57,13 +57,33 @@ abstract class CastingRenderer<T extends BlockEntity> implements BlockEntityRend
     }
 
     /**
-     * Gives the colour of a metal.
+     * How the surface of a metal looks.
      *
-     * @param metal the metal
-     * @return the colour as 0xAARRGGBB
+     * @param texture place of the texture in the block atlas
+     * @param argb colour the texture is multiplied with
+     * @param glowing whether it shines by itself
      */
-    protected static int color(FluidStack metal) {
-        return IClientFluidTypeExtensions.of(metal.getFluid()).getTintColor(metal);
+    protected record Look(ResourceLocation texture, int argb, boolean glowing) {
+        /**
+         * Gives the look of a resting liquid.
+         *
+         * @param metal the liquid
+         * @return its own texture and colour, glowing
+         */
+        static Look molten(FluidStack metal) {
+            IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(metal.getFluid());
+            return new Look(look.getStillTexture(metal), look.getTintColor(metal), true);
+        }
+
+        /**
+         * Gives the look of something that has become solid.
+         *
+         * @param argb its colour
+         * @return our grey texture in that colour, dull
+         */
+        static Look solid(int argb) {
+            return new Look(MoltenLook.STILL, argb, false);
+        }
     }
 
     /**
@@ -74,14 +94,14 @@ abstract class CastingRenderer<T extends BlockEntity> implements BlockEntityRend
      * @param x1 right end
      * @param z1 back end
      * @param y height
-     * @param argb colour the texture is multiplied with
-     * @param glowing whether it shines by itself
+     * @param look texture, colour and glow
      */
-    protected void surface(float x0, float z0, float x1, float z1, float y, int argb, boolean glowing) {
-        VertexConsumer target = on(MoltenLook.STILL);
+    protected void surface(float x0, float z0, float x1, float z1, float y, Look look) {
+        VertexConsumer target = on(look.texture());
         float[][] corners = {{x1, z0}, {x1, z1}, {x0, z1}, {x0, z0}};
         for (float[] corner : corners) {
-            corner(target, corner[0], y, corner[1], corner[0] / 16, corner[1] / 16, argb, glowing);
+            corner(target, corner[0], y, corner[1], corner[0] / 16, corner[1] / 16, look.argb(),
+                    look.glowing());
         }
     }
 
@@ -95,7 +115,8 @@ abstract class CastingRenderer<T extends BlockEntity> implements BlockEntityRend
      * @param top upper end
      */
     protected void stream(FluidStack metal, float from, float to, float bottom, float top) {
-        VertexConsumer target = on(MoltenLook.FLOWING);
+        IClientFluidTypeExtensions look = IClientFluidTypeExtensions.of(metal.getFluid());
+        VertexConsumer target = on(look.getFlowingTexture(metal));
         float length = Math.min(1, (top - bottom) / 16);
         for (Direction side : UPRIGHT) {
             for (int corner = 0; corner < 4; corner++) {
@@ -103,7 +124,7 @@ abstract class CastingRenderer<T extends BlockEntity> implements BlockEntityRend
                 corner(target, ends.xFace == FaceInfo.Constants.MAX_X ? from : to,
                         ends.yFace == FaceInfo.Constants.MAX_Y ? top : bottom,
                         ends.zFace == FaceInfo.Constants.MAX_Z ? to : from, corner < 2 ? 0 : (to - from) / 16,
-                        corner % 3 == 0 ? 0 : length, color(metal), true);
+                        corner % 3 == 0 ? 0 : length, look.getTintColor(metal), true);
             }
         }
     }

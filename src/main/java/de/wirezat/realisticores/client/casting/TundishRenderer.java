@@ -23,9 +23,9 @@ public final class TundishRenderer extends CastingRenderer<TundishBlockEntity> {
         FluidStack metal = basin.metal();
         if (!metal.isEmpty()) {
             float level = FLOOR + (CHANNEL + FILM - FLOOR) * basin.amount() / Basin.CAPACITY;
-            int argb = basin.isClogged() ? SLAG : color(metal);
-            surface(2, 2, 9, 10, level, argb, !basin.isClogged());
-            surface(9, 6, 14, 10, level, argb, !basin.isClogged());
+            Look look = basin.isClogged() ? Look.solid(SLAG) : Look.molten(metal);
+            surface(2, 2, 9, 10, level, look);
+            surface(9, 6, 14, 10, level, look);
         }
         BlockState state = tundish.getBlockState();
         FluidStack passing = tundish.passing();
@@ -70,7 +70,7 @@ public final class TundishRenderer extends CastingRenderer<TundishBlockEntity> {
      * @param z1 back end
      */
     private void channel(FluidStack metal, float x0, float x1, float z0, float z1) {
-        surface(x0, z0, x1, z1, CHANNEL + FILM, color(metal), true);
+        surface(x0, z0, x1, z1, CHANNEL + FILM, Look.molten(metal));
     }
 
     @Override

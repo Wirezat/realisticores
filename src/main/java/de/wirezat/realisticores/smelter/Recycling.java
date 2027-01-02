@@ -3,6 +3,7 @@ package de.wirezat.realisticores.smelter;
 import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.casting.Melt;
 import de.wirezat.realisticores.casting.MoltenMetal;
+import de.wirezat.realisticores.casting.MoltenMetals;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -11,6 +12,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import java.util.stream.Stream;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -23,7 +25,7 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.neoforged.neoforge.common.crafting.SizedIngredient;
 
 /**
- * Melts ingots and equipment of the metals a furnace also wins from ore.
+ * Melts ingots and equipment of the metals a furnace also wins from ore, unless a data pack names other furnaces.
  *
  * @param station the furnace
  * @param recipes recipes of the furnace
@@ -41,18 +43,26 @@ public record Recycling(Station station, List<SmelterRecipe> recipes, Map<Molten
      *
      * @param station the furnace
      * @param all smelter recipes of every furnace
-     * @return the metals of its products
+     * @param named gives the furnaces a data pack names for a metal, null without an entry
+     * @return the metals of its products and those named for it
      */
-    static Recycling of(Station station, Collection<SmelterRecipe> all) {
+    static Recycling of(Station station, Collection<SmelterRecipe> all, Function<MoltenMetal, MeltsIn> named) {
         List<SmelterRecipe> recipes = all.stream().filter(recipe -> recipe.station() == station).toList();
         Map<MoltenMetal, Boolean> metals = new LinkedHashMap<>();
         recipes.forEach(recipe -> Stream.of(recipe.result(), recipe.byproduct()).flatMap(made -> Melt.of(made).stream())
                 .forEach(melt -> metals.merge(melt.metal(), recipe.star().needed(), Boolean::logicalAnd)));
+        for (MoltenMetal metal : MoltenMetals.all()) {
+            MeltsIn entry = named.apply(metal);
+            if (entry != null) {
+                metals.remove(metal);
+                Optional.ofNullable(entry.stations().get(station)).ifPresent(star -> metals.put(metal, star));
+            }
+        }
         return new Recycling(station, recipes, metals);
     }
 
     /**
-     * Finds out what a furnace melts and remembers it until recipes or tags are loaded again.
+     * Finds out what a furnace melts and remembers it until recipes, tags or data maps are loaded again.
      *
      * @param station the furnace
      * @param manager recipes of the world
@@ -64,7 +74,8 @@ public record Recycling(Station station, List<SmelterRecipe> recipes, Map<Molten
                     .map(RecipeHolder::value).toList();
             Map<Station, Recycling> found = new LinkedHashMap<>();
             for (Station each : Station.values()) {
-                found.put(each, of(each, all));
+                found.put(each, of(each, all,
+                        metal -> metal.source().get().builtInRegistryHolder().getData(ModSmelter.MELTS_IN)));
             }
             return found;
         }).get(station);

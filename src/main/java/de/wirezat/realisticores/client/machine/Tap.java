@@ -1,8 +1,8 @@
 package de.wirezat.realisticores.client.machine;
 
-import de.wirezat.realisticores.casting.Melt;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.smelter.SmelterMenu.MoltenPlace;
+import de.wirezat.realisticores.smelter.SmelterRecipe;
 import de.wirezat.realisticores.smelter.Station;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -53,7 +53,7 @@ enum Tap {
      * @return true for a metal that stays solid
      */
     static boolean holdsBack(MachineRun run) {
-        return run.tint() != Items.AIR && Melt.of(new ItemStack(run.tint())).isEmpty();
+        return run.tint() != Items.AIR && SmelterRecipe.melt(new ItemStack(run.tint())).isEmpty();
     }
 
     /**

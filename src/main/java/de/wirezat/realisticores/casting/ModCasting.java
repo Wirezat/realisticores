@@ -8,19 +8,13 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
-import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.BucketItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -28,23 +22,15 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.fluids.FluidInteractionRegistry;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 
 /** Registries of the molten metals and of the tundish and its molds. */
 public final class ModCasting {
-    private static final DeferredRegister<FluidType> TYPES =
-            DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, RealisticOres.MOD_ID);
-    private static final DeferredRegister<Fluid> FLUIDS =
-            DeferredRegister.create(Registries.FLUID, RealisticOres.MOD_ID);
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(RealisticOres.MOD_ID);
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(RealisticOres.MOD_ID);
+    private static final MoltenRegister MOLTEN = new MoltenRegister(RealisticOres.MOD_ID);
     private static final Set<Metal> SOLID =
             EnumSet.of(Metal.TUNGSTEN, Metal.MOLYBDENUM, Metal.MANGANESE, Metal.CHROMIUM, Metal.ARSENIC);
 
@@ -72,55 +58,27 @@ public final class ModCasting {
      */
     private static List<MoltenMetal> metals() {
         List<MoltenMetal> metals = new ArrayList<>(List.of(
-                metal("copper", "copper",
+                MOLTEN.metal("copper", "copper",
                         () -> new CastItems(ModItems.COPPER_NUGGET.get(), Items.COPPER_INGOT, Items.COPPER_BLOCK)),
-                metal("gold", "gold", () -> new CastItems(Items.GOLD_NUGGET, Items.GOLD_INGOT, Items.GOLD_BLOCK)),
-                metal("iron", "iron", () -> new CastItems(Items.IRON_NUGGET, Items.IRON_INGOT, Items.IRON_BLOCK))));
+                MOLTEN.metal("gold", "gold",
+                        () -> new CastItems(Items.GOLD_NUGGET, Items.GOLD_INGOT, Items.GOLD_BLOCK)),
+                MOLTEN.metal("iron", "iron",
+                        () -> new CastItems(Items.IRON_NUGGET, Items.IRON_INGOT, Items.IRON_BLOCK))));
         Arrays.stream(Metal.values()).filter(metal -> !SOLID.contains(metal))
-                .map(metal -> metal(metal.id(), metal.tag(), () -> new CastItems(metal.nugget().get(),
+                .map(metal -> MOLTEN.metal(metal.id(), metal.tag(), () -> new CastItems(metal.nugget().get(),
                         metal.ingot().get(), metal.block().asItem()))).forEach(metals::add);
+        metals.forEach(MoltenMetals::join);
         return List.copyOf(metals);
     }
 
-    /**
-     * Registers type, liquids, block and bucket of a metal.
-     *
-     * @param id name of the metal
-     * @param tag name of the metal in the common tags
-     * @param items items it turns into
-     * @return the metal
-     */
-    private static MoltenMetal metal(String id, String tag, Supplier<CastItems> items) {
-        String name = "molten_" + id;
-        MoltenMetal[] self = new MoltenMetal[1];
-        DeferredHolder<FluidType, FluidType> type = TYPES.register(name,
-                () -> new MoltenFluidType("block." + RealisticOres.MOD_ID + "." + name));
-        DeferredHolder<Fluid, FlowingFluid> source = FLUIDS.register(name, () -> new MoltenFluid.Source(() -> self[0]));
-        DeferredHolder<Fluid, FlowingFluid> flowing =
-                FLUIDS.register("flowing_" + name, () -> new MoltenFluid.Flowing(() -> self[0]));
-        DeferredBlock<MoltenBlock> block = BLOCKS.register(name,
-                () -> new MoltenBlock(source.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA)));
-        DeferredItem<BucketItem> bucket = ITEMS.register(name + "_bucket", () -> new BucketItem(source.get(),
-                new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)));
-        self[0] = new MoltenMetal(id, tag, items, type, source, flowing, block, bucket);
-        return self[0];
-    }
-
-    /**
-     * Finds the metal of a liquid.
-     *
-     * @param fluid resting liquid
-     * @return the metal, empty for any other liquid
-     */
-    public static Optional<MoltenMetal> metalOf(Fluid fluid) {
-        return METALS.stream().filter(metal -> metal.source().get() == fluid).findFirst();
-    }
-
-    /** Lets every molten metal turn to stone in water like lava. */
-    private static void addInteractions() {
-        METALS.forEach(metal -> FluidInteractionRegistry.addInteraction(metal.type().get(),
+    /** Ends the registration of metals and lets those with our liquids turn to stone in water like lava. */
+    private static void finishMetals() {
+        MoltenMetals.close();
+        FluidInteractionRegistry.InteractionInformation stone =
                 new FluidInteractionRegistry.InteractionInformation(NeoForgeMod.WATER_TYPE.value(),
-                        state -> (state.isSource() ? Blocks.OBSIDIAN : Blocks.COBBLESTONE).defaultBlockState())));
+                        state -> (state.isSource() ? Blocks.OBSIDIAN : Blocks.COBBLESTONE).defaultBlockState());
+        MoltenMetals.all().stream().filter(MoltenMetal::isMade).forEach(metal ->
+                FluidInteractionRegistry.addInteraction(metal.source().get().getFluidType(), stone));
     }
 
     /**
@@ -129,10 +87,7 @@ public final class ModCasting {
      * @param modBus the mod event bus
      */
     public static void register(IEventBus modBus) {
-        TYPES.register(modBus);
-        FLUIDS.register(modBus);
-        BLOCKS.register(modBus);
-        ITEMS.register(modBus);
+        MOLTEN.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         modBus.addListener((RegisterCapabilitiesEvent event) -> {
             event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, TUNDISH_BLOCK_ENTITY.get(),
@@ -143,6 +98,6 @@ public final class ModCasting {
                     (mold, side) -> mold.items());
         });
         modBus.addListener((RegisterDataMapTypesEvent event) -> event.register(CAST_ITEMS));
-        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ModCasting::addInteractions));
+        modBus.addListener((FMLCommonSetupEvent event) -> event.enqueueWork(ModCasting::finishMetals));
     }
 }

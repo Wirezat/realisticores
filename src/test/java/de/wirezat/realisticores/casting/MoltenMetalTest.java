@@ -22,6 +22,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.FlowingFluid;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -86,18 +87,19 @@ class MoltenMetalTest {
         JsonObject german = json("assets/realisticores/lang/de_de");
         for (MoltenMetal metal : ModCasting.METALS) {
             CastItems items = metal.castItems();
-            for (Item item : List.of(items.nugget(), items.ingot(), items.block(), metal.bucket().get())) {
+            for (Item item : List.of(items.nugget().orElseThrow(), items.ingot(), items.block().orElseThrow(),
+                    metal.bucket())) {
                 assertNotEquals(Items.AIR, item, metal.id());
             }
             assertTrue(colors.has(BuiltInRegistries.ITEM.getKey(items.ingot()).toString()), metal.id());
             assertTrue(json("data/c/tags/fluid/molten_" + metal.tag()).toString()
                     .contains("realisticores:molten_" + metal.id()), metal.id());
             for (JsonObject names : List.of(english, german)) {
-                assertTrue(names.has(metal.block().get().getDescriptionId()), metal.id());
-                assertTrue(names.has(metal.bucket().get().getDescriptionId()), metal.id());
+                assertTrue(names.has(metal.source().get().getFluidType().getDescriptionId()), metal.id());
+                assertTrue(names.has(metal.bucket().getDescriptionId()), metal.id());
             }
-            assertEquals(metal.source().get(), metal.flowing().get().getSource());
-            assertEquals(metal.bucket().get(), metal.source().get().getBucket());
+            FlowingFluid liquid = (FlowingFluid) metal.source().get();
+            assertEquals(liquid, ((FlowingFluid) liquid.getFlowing()).getSource());
         }
     }
 }

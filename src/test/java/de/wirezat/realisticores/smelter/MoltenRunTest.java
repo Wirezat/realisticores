@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.casting.ModCasting;
+import de.wirezat.realisticores.casting.TestMetals;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.metal.Metal;
 import java.util.List;
@@ -50,7 +51,7 @@ class MoltenRunTest {
     static void bindTags() {
         BuiltInRegistries.ITEM.bindTags(Map.ofEntries(tag("nuggets/gold", Items.GOLD_NUGGET),
                 tag("ingots/gold", Items.GOLD_INGOT), tag("nuggets/silver", Metal.SILVER.nugget().get()),
-                tag("slag", ModItems.SLAG.get())));
+                tag("ingots/" + TestMetals.FOREIGN.tag(), Items.NETHER_BRICK), tag("slag", ModItems.SLAG.get())));
     }
 
     private static SmelterBlockEntity smelter(int litTime) {
@@ -173,6 +174,15 @@ class MoltenRunTest {
         assertTrue(output(SmelterBlockEntity.RESULT_SLOT).isEmpty());
         run(1, recipe, tank);
         assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.GOLD_NUGGET, 16);
+    }
+
+    @Test
+    void metalWithoutANuggetLeavesInWholeIngots() {
+        load(4);
+        FluidTank tank = new FluidTank(200);
+        run(80 + 140, recipe(new ItemStack(Items.NETHER_BRICK, 4), ItemStack.EMPTY), tank);
+        assertEquals(180, tank.getFluidAmount());
+        assertOutput(SmelterBlockEntity.RESULT_SLOT, Items.NETHER_BRICK, 2);
     }
 
     @Test

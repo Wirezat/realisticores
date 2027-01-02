@@ -75,7 +75,7 @@ public class TundishBlockEntity extends BlockEntity {
 
         @Override
         public boolean isFluidValid(int tank, FluidStack stack) {
-            return ModCasting.metalOf(stack.getFluid()).isPresent();
+            return MoltenMetals.of(stack.getFluid()).isPresent();
         }
 
         @Override

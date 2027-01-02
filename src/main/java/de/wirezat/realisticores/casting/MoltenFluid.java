@@ -12,40 +12,40 @@ import net.neoforged.neoforge.fluids.FluidType;
 
 /** Molten metal that runs and sets fire like lava. */
 abstract class MoltenFluid extends LavaFluid {
-    private final Supplier<MoltenMetal> metal;
+    private final Supplier<MoltenRegister.Parts> parts;
 
     /**
      * Creates the fluid.
      *
-     * @param metal gives the metal once everything is registered
+     * @param parts gives what belongs to the metal once everything is registered
      */
-    MoltenFluid(Supplier<MoltenMetal> metal) {
-        this.metal = metal;
+    MoltenFluid(Supplier<MoltenRegister.Parts> parts) {
+        this.parts = parts;
     }
 
     @Override
     public FluidType getFluidType() {
-        return metal.get().type().get();
+        return parts.get().type().get();
     }
 
     @Override
     public Fluid getFlowing() {
-        return metal.get().flowing().get();
+        return parts.get().flowing().get();
     }
 
     @Override
     public Fluid getSource() {
-        return metal.get().source().get();
+        return parts.get().source().get();
     }
 
     @Override
     public Item getBucket() {
-        return metal.get().bucket().get();
+        return parts.get().bucket().get();
     }
 
     @Override
     public BlockState createLegacyBlock(FluidState state) {
-        return metal.get().block().get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
+        return parts.get().block().get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
     }
 
     @Override
@@ -58,10 +58,10 @@ abstract class MoltenFluid extends LavaFluid {
         /**
          * Creates the fluid.
          *
-         * @param metal gives the metal once everything is registered
+         * @param parts gives what belongs to the metal once everything is registered
          */
-        Source(Supplier<MoltenMetal> metal) {
-            super(metal);
+        Source(Supplier<MoltenRegister.Parts> parts) {
+            super(parts);
         }
 
         @Override
@@ -80,10 +80,10 @@ abstract class MoltenFluid extends LavaFluid {
         /**
          * Creates the fluid.
          *
-         * @param metal gives the metal once everything is registered
+         * @param parts gives what belongs to the metal once everything is registered
          */
-        Flowing(Supplier<MoltenMetal> metal) {
-            super(metal);
+        Flowing(Supplier<MoltenRegister.Parts> parts) {
+            super(parts);
         }
 
         @Override

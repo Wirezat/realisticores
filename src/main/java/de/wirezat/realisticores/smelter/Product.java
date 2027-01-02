@@ -99,14 +99,15 @@ final class Product {
     }
 
     /**
-     * Drains metal in steps of one nugget and lets the cooling start anew.
+     * Drains metal in steps of one nugget, or of one ingot if the metal has no nugget, and lets the cooling start anew.
      *
      * @param most largest amount to drain in mB
      * @param simulate true to change nothing
      * @return drained amount in mB
      */
     int drain(int most, boolean simulate) {
-        int taken = Math.min(most, amount) / Melt.NUGGET * Melt.NUGGET;
+        int step = melt.map(full -> full.metal().step()).orElse(Melt.NUGGET);
+        int taken = Math.min(most, amount) / step * step;
         if (!simulate && taken > 0) {
             amount -= taken;
             waited = 0;
@@ -145,21 +146,11 @@ final class Product {
      * Gives the items the product turns into.
      *
      * @param connected whether something that takes liquids is next to the furnace
-     * @return the stack of the recipe if nobody could drain it, nuggets otherwise
+     * @return the stack of the recipe if nobody could drain it, nuggets or ingots otherwise
      */
     ItemStack solid(boolean connected) {
         return melt.filter(full -> connected || amount < full.amount())
-                .map(full -> nuggets(new Melt(full.metal(), amount))).orElseGet(stack::copy);
-    }
-
-    /**
-     * Gives the nuggets a rest of metal turns into.
-     *
-     * @param rest metal and amount
-     * @return one nugget for each 10 mB
-     */
-    static ItemStack nuggets(Melt rest) {
-        return new ItemStack(rest.metal().castItems().nugget(), rest.amount() / Melt.NUGGET);
+                .map(full -> full.metal().cooled(amount)).orElseGet(stack::copy);
     }
 
     /**

@@ -87,7 +87,7 @@ public final class ModTabs {
         for (Metal metal : Metal.values()) {
             metals.addAll(stacks(metal.ingot(), metal.nugget(), metal.block()));
         }
-        ModCasting.METALS.forEach(metal -> metals.add(new ItemStack(metal.bucket().get())));
+        ModCasting.METALS.forEach(metal -> metals.add(new ItemStack(metal.bucket())));
         sections.put("metals", metals);
         sections.put("kimberlite", stacks(ModBlocks.KIMBERLITE, ModBlocks.KIMBERLITE_BRECCIA,
                 ModBlocks.VOLCANICLASTIC_KIMBERLITE, ModBlocks.WEATHERED_KIMBERLITE, ModBlocks.SERPENTINIZED_KIMBERLITE,

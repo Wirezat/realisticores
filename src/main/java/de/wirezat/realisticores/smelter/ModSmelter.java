@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -45,6 +46,9 @@ public final class ModSmelter {
     public static final DataMapType<Item, MeltColor> MELT_COLORS = DataMapType.builder(
             ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "melt_color"), Registries.ITEM, MeltColor.CODEC)
             .synced(MeltColor.CODEC, true).build();
+    public static final DataMapType<Fluid, MeltsIn> MELTS_IN = DataMapType.builder(
+            ResourceLocation.fromNamespaceAndPath(RealisticOres.MOD_ID, "melts_in"), Registries.FLUID, MeltsIn.CODEC)
+            .synced(MeltsIn.CODEC, true).build();
 
     private ModSmelter() {
     }
@@ -64,7 +68,7 @@ public final class ModSmelter {
     }
 
     /**
-     * Registers the smelter registries, the melt colours and the item and fluid handlers on the mod event bus.
+     * Registers the smelter registries, the data maps and the item and fluid handlers on the mod event bus.
      *
      * @param modBus the mod event bus
      */
@@ -73,7 +77,10 @@ public final class ModSmelter {
         MENUS.register(modBus);
         RECIPE_TYPES.register(modBus);
         RECIPE_SERIALIZERS.register(modBus);
-        modBus.addListener((RegisterDataMapTypesEvent event) -> event.register(MELT_COLORS));
+        modBus.addListener((RegisterDataMapTypesEvent event) -> {
+            event.register(MELT_COLORS);
+            event.register(MELTS_IN);
+        });
         modBus.addListener((RegisterCapabilitiesEvent event) -> {
             event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SMELTER_BLOCK_ENTITY.get(),
                     (smelter, side) -> SmelterSides.handlerFor(smelter.inventory(), side,
