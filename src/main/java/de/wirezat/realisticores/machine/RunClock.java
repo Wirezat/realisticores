@@ -59,7 +59,7 @@ public final class RunClock {
      * @return ticks the run has taken, at most its total
      */
     public float progress(long gameTime, float partialTick) {
-        if (run.state() != MachineRun.State.RUNNING) {
+        if (run.state() != MachineRun.State.RUNNING && run.state() != MachineRun.State.COOLING) {
             return run.progress();
         }
         return Mth.clamp(run.progress() + (gameTime - since) + partialTick, 0, run.total());

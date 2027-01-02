@@ -38,6 +38,18 @@ class RunSignalTest {
     }
 
     @Test
+    void theStartOfTheCoolingIsSentAndItsInterruption() {
+        RunSignal signal = new RunSignal();
+        MachineRun run = run(RUNNING, 80, Items.IRON_INGOT);
+        signal.changed(run);
+        assertTrue(signal.changed(run.cooling(0, 0)));
+        assertFalse(signal.changed(run.cooling(0, 0)));
+        assertTrue(signal.changed(run.cooling(1, 120)));
+        assertFalse(signal.changed(run.cooling(2, 120)));
+        assertTrue(signal.changed(run.cooling(0, 0)));
+    }
+
+    @Test
     void clientsHearAboutStarRedstoneAndOtherOres() {
         RunSignal signal = new RunSignal();
         assertTrue(signal.changed(IDLE.withStar(true)));

@@ -64,6 +64,23 @@ public final class MoltenSlot {
     }
 
     /**
+     * Gives what is in a place, while a run melts only what has already run out of the furnace.
+     *
+     * @param menu menu of the furnace
+     * @param place the place
+     * @return metal, amount and cooling
+     */
+    public static SmelterMenu.Molten shown(SmelterMenu menu, SmelterMenu.MoltenPlace place) {
+        SmelterMenu.Molten metal = menu.molten(place);
+        if (place == SmelterMenu.MoltenPlace.INPUT || menu.progress() == 0) {
+            return metal;
+        }
+        float arrived = Tap.of(menu.station()).arrived(place, (float) menu.progress() / menu.total());
+        int amount = Math.round(metal.stack().getAmount() * arrived);
+        return new SmelterMenu.Molten(metal.stack().copyWithAmount(amount), metal.left(), metal.total());
+    }
+
+    /**
      * Draws the metal and, while it cools down, a sinking bar.
      *
      * @param graphics graphics to draw with

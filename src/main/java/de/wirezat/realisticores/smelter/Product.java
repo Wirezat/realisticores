@@ -60,6 +60,15 @@ final class Product {
     }
 
     /**
+     * Gives what the run has made.
+     *
+     * @return the item of the recipe, air without a product
+     */
+    Item item() {
+        return stack.getItem();
+    }
+
+    /**
      * Gives how long the product still has to cool.
      *
      * @return ticks until it is solid
@@ -107,12 +116,22 @@ final class Product {
     }
 
     /**
+     * Tells whether the product stays hot for now because it may still be drained.
+     *
+     * @param connected whether something that takes liquids is next to the furnace
+     * @return true until nobody has drained anything for a while
+     */
+    boolean isWaiting(boolean connected) {
+        return connected && amount > 0 && cooled == 0 && waited < PATIENCE;
+    }
+
+    /**
      * Cools the product for one tick.
      *
      * @param connected whether something that takes liquids is next to the furnace
      */
     void tick(boolean connected) {
-        if (connected && amount > 0 && cooled == 0 && waited < PATIENCE) {
+        if (isWaiting(connected)) {
             waited++;
         } else if (!isCold()) {
             cooled++;

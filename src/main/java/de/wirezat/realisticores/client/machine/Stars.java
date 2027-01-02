@@ -3,7 +3,6 @@ package de.wirezat.realisticores.client.machine;
 import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.WeakHashMap;
@@ -13,8 +12,6 @@ import net.minecraft.core.GlobalPos;
 final class Stars {
     private static final int FRESH_TICKS = 2;
     private static final int FORGOTTEN_TICKS = 20;
-    private static final List<StarScene.Cue> WIRED_TOIL_CUES =
-            StarGrateScenes.join(StarGrateScenes.TOIL_CUES, StarGrateScenes.TOIL_SHOCK_CUES);
     private static final Map<MachineBlockEntity, Alive> ALIVE = new WeakHashMap<>();
     private static final Map<GlobalPos, Visit> VISITS = new HashMap<>();
 
@@ -42,7 +39,7 @@ final class Stars {
     static void tick(MachineBlockEntity machine, GlobalPos place, long gameTime, double distance, boolean enabled) {
         MachineRun run = machine.clock().run();
         boolean welcome = VISITS.computeIfAbsent(place, key -> new Visit())
-                .welcome(gameTime, distance, run.star(), run.state() == MachineRun.State.RUNNING);
+                .welcome(gameTime, distance, run.star(), StarMind.works(run));
         if (!enabled || !run.star()) {
             ALIVE.remove(machine);
             return;
@@ -50,9 +47,9 @@ final class Stars {
         Alive alive = ALIVE.get(machine);
         StarMind mind = alive == null || gameTime - alive.gameTime() > FORGOTTEN_TICKS
                 ? new StarMind(Math::random) : alive.mind();
-        mind.tick(run, run.total() == 0 ? 0 : machine.clock().progress(gameTime, 0) / run.total(), welcome);
+        mind.tick(run, share(machine, gameTime, 0), welcome);
         ALIVE.put(machine, new Alive(mind, gameTime));
-        speak(machine, mind, run.powered());
+        speak(machine, mind);
     }
 
     /**
@@ -60,16 +57,10 @@ final class Stars {
      *
      * @param machine the phlegethon forge
      * @param mind what the star does
-     * @param powered whether the grate is charged
      */
-    private static void speak(MachineBlockEntity machine, StarMind mind, boolean powered) {
+    private static void speak(MachineBlockEntity machine, StarMind mind) {
         StarScene.Mood mood = mind.scene().mood();
-        List<StarScene.Cue> cues = mind.cues();
-        if (mood == StarScene.Mood.TOIL) {
-            cues = mind.spaced((powered ? WIRED_TOIL_CUES : StarGrateScenes.TOIL_CUES).stream()
-                    .filter(cue -> machine.clock().passed(cue.at())).toList());
-        }
-        for (StarScene.Cue cue : cues) {
+        for (StarScene.Cue cue : mind.cues()) {
             StarVoice.play(machine, cue, () -> mind.scene().mood() == mood
                     && of(machine, machine.getLevel().getGameTime()).isPresent());
         }
@@ -86,6 +77,32 @@ final class Stars {
         return Optional.ofNullable(ALIVE.get(machine))
                 .filter(alive -> !machine.isRemoved() && gameTime - alive.gameTime() <= FRESH_TICKS)
                 .map(Alive::mind);
+    }
+
+    /**
+     * Gives how the moving star of a forge looks.
+     *
+     * @param machine the phlegethon forge
+     * @param partialTick part of the current tick, 0 to 1
+     * @return the pose, empty if the star hangs still or there is none
+     */
+    static Optional<StarPose> pose(MachineBlockEntity machine, float partialTick) {
+        long gameTime = machine.getLevel().getGameTime();
+        return of(machine, gameTime).map(mind -> mind.pose(machine.clock().run(),
+                share(machine, gameTime, partialTick), partialTick));
+    }
+
+    /**
+     * Gives how much of the melting or of the cooling has passed.
+     *
+     * @param machine the phlegethon forge
+     * @param gameTime current game time in ticks
+     * @param partialTick part of the current tick, 0 to 1
+     * @return share from 0 to 1, 0 without a run
+     */
+    private static float share(MachineBlockEntity machine, long gameTime, float partialTick) {
+        int total = machine.clock().run().total();
+        return total == 0 ? 0 : machine.clock().progress(gameTime, partialTick) / total;
     }
 
     /** Forgets all stars and visits. */

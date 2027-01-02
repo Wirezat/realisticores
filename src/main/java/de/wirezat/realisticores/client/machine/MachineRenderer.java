@@ -7,6 +7,7 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.machine.MeltColor;
+import de.wirezat.realisticores.smelter.SmelterBlockEntity;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.FaceInfo;
 import net.minecraft.client.renderer.LightTexture;
@@ -72,12 +73,13 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
     /**
      * Gives the point in the run.
      *
+     * @param run what the machine does
      * @param progress ticks the run has taken so far
-     * @param total ticks the run needs
      * @return point from 0 to 1
      */
-    protected float time(float progress, int total) {
-        return total == 0 ? 0 : progress / total;
+    protected float time(MachineRun run, float progress) {
+        float share = run.total() == 0 ? 0 : progress / run.total();
+        return machine instanceof SmelterBlockEntity smelter ? Tap.of(smelter.station()).point(run, share) : share;
     }
 
     @Override
@@ -98,7 +100,7 @@ public abstract class MachineRenderer<T extends MachineBlockEntity> implements B
         stack.mulPose(Axis.YP.rotationDegrees(180 - facing.toYRot()));
         stack.translate(-0.5F, 0, -0.5F);
         stack.scale(1 / 16F, 1 / 16F, 1 / 16F);
-        draw(run, time(machine.clock().progress(gameTime, partialTick), run.total()),
+        draw(run, time(run, machine.clock().progress(gameTime, partialTick)),
                 state.getValue(BlockStateProperties.LIT));
         stack.popPose();
         this.machine = null;

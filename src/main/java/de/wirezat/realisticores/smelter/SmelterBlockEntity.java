@@ -6,6 +6,7 @@ import de.wirezat.realisticores.casting.ModCasting;
 import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.press.PressCycle;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import net.minecraft.core.BlockPos;
@@ -114,6 +115,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     private final List<Product> products = List.of(new Product(), new Product());
     private final MoltenOutput outlet = new MoltenOutput(products, this::setChanged);
     private final PressCycle cycle = new PressCycle();
+    private Optional<SmelterRecipe> melting = Optional.empty();
     private final RecipeManager.CachedCheck<SmelterInput, SmelterRecipe> recipeCheck =
             RecipeManager.createCheck(ModSmelter.SMELTER_TYPE.get());
 
@@ -169,7 +171,7 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     }
 
     /**
-     * Gives a synchronized value of a place with molten metal.
+     * Gives a synchronized value of a place with molten metal. While a run melts, that is what it will yield.
      *
      * @param place number of the place: liquid input, metal, byproduct
      * @param value 0 for the id of the liquid, 1 for mB, 2 for the ticks until it is solid, 3 for those of the whole
@@ -177,12 +179,16 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      * @return the value
      */
     private int molten(int place, int value) {
-        FluidStack liquid = place == 0 ? molten.getFluid() : products.get(place - 1).liquid();
+        Product product = place == 0 ? null : products.get(place - 1);
+        Optional<SmelterRecipe> coming = place == 0 || cycle.progress() == 0 ? Optional.empty() : melting;
+        FluidStack liquid = product == null ? molten.getFluid()
+                : coming.map(recipe -> place == 1 ? recipe.result(hasStar()) : recipe.byproduct()).flatMap(Melt::of)
+                        .map(Melt::liquid).orElseGet(product::liquid);
         return switch (value) {
             case 0 -> BuiltInRegistries.FLUID.getId(liquid.getFluid());
             case 1 -> liquid.getAmount();
-            case 2 -> place == 0 ? 0 : products.get(place - 1).left();
-            default -> place == 0 ? 0 : products.get(place - 1).duration();
+            case 2 -> product == null ? 0 : coming.map(SmelterRecipe::coolingTime).orElseGet(product::left);
+            default -> product == null ? 0 : coming.map(SmelterRecipe::coolingTime).orElseGet(product::duration);
         };
     }
 
@@ -288,14 +294,14 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
         SmelterInput input = new SmelterInput(smelter.station(), smelter.inventory.getStackInSlot(PRIMARY_SLOT),
                 smelter.inventory.getStackInSlot(SECONDARY_SLOT), smelter.molten.getFluid(), smelter.hasStar());
         boolean wasLit = smelter.cycle.isLit();
-        Optional<SmelterRecipe> running = smelter.advance(
-                smelter.recipeCheck.getRecipeFor(input, level).map(RecipeHolder::value), smelter.neighbor());
+        IFluidHandler neighbor = smelter.neighbor();
+        smelter.advance(smelter.recipeCheck.getRecipeFor(input, level).map(RecipeHolder::value), neighbor);
         boolean lit = smelter.cycle.isLit();
         if (wasLit != lit) {
             level.setBlockAndUpdate(pos, state.setValue(SmelterBlock.LIT, lit));
             smelter.setChanged();
         }
-        smelter.report(smelter.run(running).withStar(smelter.hasStar())
+        smelter.report(smelter.run(neighbor != null).withStar(smelter.hasStar())
                 .withPowered(smelter.station().holdsStar() && level.hasNeighborSignal(pos)));
     }
 
@@ -304,19 +310,18 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
      *
      * @param recipe the recipe the inputs match, empty without one
      * @param neighbor what is connected to the outlet, null without it
-     * @return the recipe that melts, empty if none does
      */
-    Optional<SmelterRecipe> advance(Optional<SmelterRecipe> recipe, @Nullable IFluidHandler neighbor) {
+    void advance(Optional<SmelterRecipe> recipe, @Nullable IFluidHandler neighbor) {
         ItemStack fuel = inventory.getStackInSlot(FUEL_SLOT);
-        Optional<SmelterRecipe> running = Optional.empty();
+        melting = Optional.empty();
         boolean burnFuel;
         if (products.stream().allMatch(Product::isEmpty)) {
-            running = recipe.filter(found -> cycle.progress() > 0 || canStart(found, neighbor));
-            PressCycle.Result result = cycle.tick(running.isPresent(), burnTicks(fuel),
-                    running.map(SmelterRecipe::meltingTime).orElse(1));
+            melting = recipe.filter(found -> cycle.progress() > 0 || canStart(found, neighbor));
+            PressCycle.Result result = cycle.tick(melting.isPresent(), burnTicks(fuel),
+                    melting.map(SmelterRecipe::meltingTime).orElse(1));
             burnFuel = result.burnFuel();
             if (result.craft()) {
-                running.ifPresent(this::craft);
+                melting.ifPresent(this::craft);
                 pour(neighbor);
                 settle(neighbor != null);
             }
@@ -324,6 +329,9 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
             products.forEach(product -> product.tick(neighbor != null));
             pour(neighbor);
             settle(neighbor != null);
+            if (products.stream().allMatch(Product::isEmpty)) {
+                melting = recipe.filter(found -> canStart(found, neighbor));
+            }
             boolean hot = products.stream().anyMatch(product -> !product.isEmpty() && !product.isCold());
             burnFuel = cycle.keepLit(hot ? burnTicks(fuel) : 0);
         }
@@ -335,7 +343,6 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
             }
             setChanged();
         }
-        return running;
     }
 
     /**
@@ -407,19 +414,38 @@ public class SmelterBlockEntity extends MachineBlockEntity implements MenuProvid
     /**
      * Describes the current run for clients.
      *
-     * @param recipe the recipe that melts, empty if none does
-     * @return the run
+     * @param connected whether something that takes liquids is next to the outlet
+     * @return the run, whose time is 0 as long as the products are not cooling yet
      */
-    private MachineRun run(Optional<SmelterRecipe> recipe) {
-        MachineRun.State state = MachineRun.state(recipe.isPresent(), cycle.isLit(), cycle.progress());
+    MachineRun run(boolean connected) {
+        if (products.stream().anyMatch(product -> !product.isEmpty())) {
+            return products.stream().filter(product -> !product.isCold()).max(Comparator.comparingInt(Product::left))
+                    .map(hottest -> cooling(hottest, connected)).orElse(MachineRun.IDLE);
+        }
+        MachineRun.State state = MachineRun.state(melting.isPresent(), cycle.isLit(), cycle.progress());
         if (state == MachineRun.State.IDLE) {
             return MachineRun.IDLE;
         }
-        SmelterRecipe current = recipe.orElseThrow();
+        SmelterRecipe current = melting.orElseThrow();
         return new MachineRun(state, cycle.progress(), cycle.total(), current.result(hasStar()).getItem(),
                 current.byproduct().getItem(), Items.AIR, 0)
                 .withInputs(inventory.getStackInSlot(PRIMARY_SLOT).getItem(), current.secondary().isPresent()
                         ? inventory.getStackInSlot(SECONDARY_SLOT).getItem() : Items.AIR);
+    }
+
+    /**
+     * Describes the cooling for clients.
+     *
+     * @param hottest the product that needs the longest
+     * @param connected whether something that takes liquids is next to the outlet
+     * @return the run
+     */
+    private MachineRun cooling(Product hottest, boolean connected) {
+        Product metal = products.getFirst().isEmpty() ? hottest : products.getFirst();
+        Item byproduct = products.getFirst().isEmpty() ? Items.AIR : products.getLast().item();
+        int total = hottest.isWaiting(connected) ? 0 : hottest.duration();
+        return new MachineRun(MachineRun.State.COOLING, total == 0 ? 0 : total - hottest.left(), total, metal.item(),
+                byproduct, Items.AIR, 0);
     }
 
     /**

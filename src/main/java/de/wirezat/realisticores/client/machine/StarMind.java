@@ -27,6 +27,12 @@ final class StarMind {
     private static final float CLEAN = 0.05F;
     private static final float SHOCK_FROM = 0.165F;
     private static final float SHOCK_TO = 0.26F;
+    private static final float SPENT = 0.7F;
+    private static final float REVIVES = 0.85F;
+    private static final float REST = 0.75F;
+    private static final float SHAKEN = 0.97F;
+    private static final List<Cue> WIRED_TOIL_CUES =
+            StarGrateScenes.join(StarGrateScenes.TOIL_CUES, StarGrateScenes.TOIL_SHOCK_CUES);
     private static final Set<Mood> WIRED = Set.of(Mood.SHOCK, Mood.SAFE, Mood.FLEE);
     private static final List<Mood> AT_THE_GRATE = List.of(Mood.SAD, Mood.RAGE, Mood.DISGUST, Mood.TIRED);
     private static final List<Mood> ANYWHERE = List.of(Mood.SAD, Mood.RAGE, Mood.DISGUST, Mood.TIRED, Mood.DIVE,
@@ -53,6 +59,8 @@ final class StarMind {
     private final Map<StarVoice.Role, Integer> spoken = new EnumMap<>(StarVoice.Role.class);
     private float washed;
     private float soot;
+    private float suffered;
+    private boolean spent;
 
     /**
      * Creates a star that stands at the grate.
@@ -100,7 +108,7 @@ final class StarMind {
     /**
      * Gives what the scene lets one hear.
      *
-     * @return the sounds of the last tick, none while the forge runs
+     * @return the sounds of the last tick
      */
     List<Cue> cues() {
         return cues;
@@ -135,7 +143,7 @@ final class StarMind {
         clock = (clock + 1) % CLOCK;
         elapsed++;
         denBefore = den;
-        boolean running = run.state() == MachineRun.State.RUNNING;
+        boolean running = works(run);
         awaitsJoy = !running && (awaitsJoy || welcome);
         if (run.powered() != powered) {
             powered = run.powered();
@@ -144,15 +152,60 @@ final class StarMind {
         if (running) {
             work(run, share);
         } else {
+            spent = false;
+            suffered = 0;
             rest(run.state() == MachineRun.State.PAUSED);
         }
-        if (scene != TOIL) {
-            settle();
+        if (scene == TOIL) {
+            suffer(run, share);
+            return;
         }
+        settle();
         float now = elapsed / TICKS;
         float from = heard;
         cues = scene.cues().stream().filter(cue -> cue.at() > from && cue.at() <= now).toList();
         heard = now;
+    }
+
+    /**
+     * Tells whether the star has to suffer.
+     *
+     * @param run what the forge does
+     * @return true while it melts and until its products are cold
+     */
+    static boolean works(MachineRun run) {
+        return run.state() == MachineRun.State.RUNNING || run.state() == MachineRun.State.COOLING;
+    }
+
+    /**
+     * Gives how far the suffering has come. Melting ends in exhaustion, which lasts until the star can recover while
+     * the products cool.
+     *
+     * @param run what the forge does
+     * @param share point in the melting or cooling, 0 to 1
+     * @return point in the movement of the star, 0 to 1
+     */
+    private float suffering(MachineRun run, float share) {
+        if (run.state() == MachineRun.State.COOLING) {
+            return share < REST ? Mth.lerp(share / REST, SPENT, REVIVES)
+                    : Mth.lerp((share - REST) / (1 - REST), REVIVES, 1);
+        }
+        return spent ? SPENT : Math.min(share, SPENT);
+    }
+
+    /**
+     * Remembers whether the star is exhausted and finds what it lets one hear.
+     *
+     * @param run what the forge does
+     * @param share point in the melting or cooling, 0 to 1
+     */
+    private void suffer(MachineRun run, float share) {
+        float from = suffered;
+        float to = suffering(run, share);
+        suffered = to;
+        spent = to >= SPENT && to < SHAKEN;
+        cues = spaced((run.powered() ? WIRED_TOIL_CUES : StarGrateScenes.TOIL_CUES).stream()
+                .filter(cue -> cue.at() > from && cue.at() <= to).toList());
     }
 
     /**
@@ -178,7 +231,7 @@ final class StarMind {
             }
         }
         if (scene == TOIL) {
-            StarPose pose = toil(share, 0);
+            StarPose pose = toil(suffering(run, share), 0);
             soot = pose.soot;
             den = new float[] {Mth.lerp(0.35F, den[0], pose.flee[0]), Mth.lerp(0.35F, den[1], pose.flee[1])};
         }
@@ -297,8 +350,9 @@ final class StarMind {
     StarPose pose(MachineRun run, float share, float partialTick) {
         StarPose pose;
         if (scene == TOIL) {
-            pose = toil(share, partialTick);
-            if (run.powered() && share > SHOCK_FROM && share < SHOCK_TO) {
+            float point = suffering(run, share);
+            pose = toil(point, partialTick);
+            if (run.powered() && point > SHOCK_FROM && point < SHOCK_TO) {
                 StarGrateScenes.zapped(pose, seconds(partialTick), 1);
             }
         } else {
@@ -324,7 +378,7 @@ final class StarMind {
     /**
      * Shows the star while the forge runs, at first still shaking off its soot.
      *
-     * @param share point in the run, 0 to 1
+     * @param share point in the movement, 0 to 1
      * @param partialTick part of the current tick, 0 to 1
      * @return a new pose
      */

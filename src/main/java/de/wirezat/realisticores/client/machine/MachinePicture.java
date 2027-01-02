@@ -6,6 +6,7 @@ import de.wirezat.realisticores.RealisticOres;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.machine.MeltColor;
 import de.wirezat.realisticores.machine.PressPhase;
+import java.util.Locale;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -173,11 +174,13 @@ public final class MachinePicture implements AutoCloseable {
      */
     private Shown look(MachineRun run, float progress, boolean lit) {
         boolean press = machine.equals(PRESS);
-        if (run.state() == MachineRun.State.IDLE && machine.equals(FORGE)) {
+        boolean idle = run.state() == MachineRun.State.IDLE
+                || run.state() == MachineRun.State.COOLING && !Tap.holdsBack(run);
+        if (idle && machine.equals(FORGE)) {
             return new Shown(fire(machine, run) + (lit ? "_ready" : "_idle"), clock() % IDLE_FRAMES, MachineRun.IDLE,
                     0);
         }
-        if (run.state() == MachineRun.State.IDLE) {
+        if (idle) {
             return new Shown(machine + "_idle", lit && !press ? 1 + clock() % IDLE_FRAMES : 0, MachineRun.IDLE, 0);
         }
         boolean twice = (machine.equals("crucible") || machine.equals(FORGE)) && run.byproduct() != Items.AIR;
@@ -320,15 +323,17 @@ public final class MachinePicture implements AutoCloseable {
     /**
      * Gives how a crystal press moves or a smelter runs at some progress.
      *
-     * @param progress ticks the run has taken so far
-     * @param total ticks the run needs
+     * @param run what the machine does, with the progress to show
      * @return share of the picture sheet that has passed, 0 to 1
      */
-    float share(int progress, int total) {
-        if (total == 0) {
+    float share(MachineRun run) {
+        int progress = run.progress();
+        int total = run.total();
+        if (total == 0 && run.state() != MachineRun.State.COOLING) {
             return 0;
         }
-        return machine.equals(PRESS) ? PressPhase.of(progress, total) : (float) progress / total;
+        return machine.equals(PRESS) ? PressPhase.of(progress, total)
+                : Tap.valueOf(machine.toUpperCase(Locale.ROOT)).point(run, total == 0 ? 0 : (float) progress / total);
     }
 
     /**

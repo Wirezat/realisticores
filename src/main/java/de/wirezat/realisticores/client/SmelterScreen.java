@@ -25,7 +25,8 @@ public class SmelterScreen extends MachineWindow<SmelterMenu> {
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         super.renderBg(graphics, partialTick, mouseX, mouseY);
         for (SmelterMenu.MoltenPlace place : SmelterMenu.MoltenPlace.values()) {
-            MoltenSlot.draw(graphics, leftPos + place.x(), topPos + place.y(), menu.molten(place), menu.station());
+            MoltenSlot.draw(graphics, leftPos + place.x(), topPos + place.y(), MoltenSlot.shown(menu, place),
+                    menu.station());
         }
     }
 
@@ -33,7 +34,7 @@ public class SmelterScreen extends MachineWindow<SmelterMenu> {
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         for (SmelterMenu.MoltenPlace place : SmelterMenu.MoltenPlace.values()) {
-            SmelterMenu.Molten metal = menu.molten(place);
+            SmelterMenu.Molten metal = MoltenSlot.shown(menu, place);
             if (!metal.stack().isEmpty() && isHovering(place.x(), place.y(), 16, 16, mouseX, mouseY)) {
                 graphics.renderComponentTooltip(font, MoltenSlot.tooltip(metal), mouseX, mouseY);
             }

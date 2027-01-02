@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import de.wirezat.realisticores.ModBlocks;
 import de.wirezat.realisticores.ModItems;
 import de.wirezat.realisticores.casting.ModCasting;
+import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.metal.Metal;
 import java.util.List;
 import java.util.Map;
@@ -106,6 +107,34 @@ class MoltenRunTest {
         assertEquals(120, metal.total());
         assertEquals(30, SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.BYPRODUCT).stack().getAmount());
         assertTrue(SmelterMenu.molten(smelter.data(), SmelterMenu.MoltenPlace.INPUT).stack().isEmpty());
+    }
+
+    private MachineRun.State state(boolean connected) {
+        return smelter.run(connected).state();
+    }
+
+    @Test
+    void aRunMeltsThenCoolsAndTheNextOneFollowsAtOnce() {
+        load(8);
+        Optional<SmelterRecipe> recipe = recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY);
+        run(79, recipe, null);
+        assertEquals(MachineRun.State.RUNNING, state(false));
+        run(1, recipe, null);
+        assertEquals(MachineRun.State.COOLING, state(false));
+        run(60, recipe, null);
+        assertEquals(60, smelter.run(false).progress());
+        assertEquals(120, smelter.run(false).total());
+        run(60, recipe, null);
+        assertEquals(MachineRun.State.RUNNING, state(false));
+    }
+
+    @Test
+    void metalThatWaitsForATundishDoesNotCoolYet() {
+        load(4);
+        FluidTank full = new FluidTank(0);
+        run(90, recipe(new ItemStack(Items.GOLD_INGOT, 4), ItemStack.EMPTY), full);
+        assertEquals(MachineRun.State.COOLING, state(true));
+        assertEquals(0, smelter.run(true).total());
     }
 
     @Test

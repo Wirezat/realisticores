@@ -64,8 +64,7 @@ public class PhlegethonForgeRenderer extends MachineRenderer<SmelterBlockEntity>
                 * (1 - part(time, 0.94F, 1)) : 0;
         sin = Mth.sin(angle);
         cos = Mth.cos(angle);
-        star = Stars.of(machine, machine.getLevel().getGameTime())
-                .map(mind -> mind.pose(run, time, partialTick)).orElse(null);
+        star = Stars.pose(machine, partialTick).orElse(null);
         river(run.star(), lit);
         model(lit ? HOT_GRATE : GRATE);
         bars(run, lit);

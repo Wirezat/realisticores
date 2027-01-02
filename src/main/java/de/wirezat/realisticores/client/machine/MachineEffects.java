@@ -83,7 +83,8 @@ public final class MachineEffects {
         if (run.state() != MachineRun.State.RUNNING) {
             return;
         }
-        if (machine.clock().passed(0.755F)) {
+        boolean pours = !Tap.holdsBack(run);
+        if (pours && machine.clock().passed(0.755F)) {
             play(machine, SoundEvents.BUCKET_EMPTY_LAVA, 0.25F);
         }
         float time = machine.clock().progress(machine.getLevel().getGameTime(), 0) / run.total();
@@ -118,7 +119,7 @@ public final class MachineEffects {
         if (run.state() != MachineRun.State.RUNNING) {
             return;
         }
-        if (run.byproduct() != Items.AIR && machine.clock().passed(0.86F)) {
+        if (run.byproduct() != Items.AIR && !Tap.holdsBack(run) && machine.clock().passed(0.86F)) {
             play(machine, SoundEvents.LAVA_EXTINGUISH, 0.15F);
         }
         int color = MeltColor.of(run.tint()).glow();
@@ -185,10 +186,11 @@ public final class MachineEffects {
         if (machine.clock().passed(0.21F)) {
             play(machine, run.star() ? SoundEvents.RESPAWN_ANCHOR_CHARGE : SoundEvents.BUCKET_FILL_LAVA, 0.2F);
         }
-        if (machine.clock().passed(0.705F)) {
+        boolean pours = !Tap.holdsBack(run);
+        if (pours && machine.clock().passed(0.705F)) {
             play(machine, SoundEvents.BUCKET_EMPTY_LAVA, 0.3F);
         }
-        if (run.byproduct() != Items.AIR && machine.clock().passed(0.87F)) {
+        if (pours && run.byproduct() != Items.AIR && machine.clock().passed(0.87F)) {
             play(machine, SoundEvents.LAVA_EXTINGUISH, 0.15F);
         }
         if (!run.star()) {
@@ -206,7 +208,7 @@ public final class MachineEffects {
     }
 
     /**
-     * Tells whether a forge runs with or without a star.
+     * Tells whether a forge runs or cools over its fire, with or without a star.
      *
      * @param machine the phlegethon forge
      * @param star whether there has to be a nether star
@@ -214,7 +216,9 @@ public final class MachineEffects {
      */
     private static boolean burns(MachineBlockEntity machine, boolean star) {
         MachineRun run = machine.clock().run();
-        return !machine.isRemoved() && run.state() == MachineRun.State.RUNNING && run.star() == star;
+        boolean cools = run.state() == MachineRun.State.COOLING
+                && machine.getBlockState().getValue(BlockStateProperties.LIT);
+        return !machine.isRemoved() && (cools || run.state() == MachineRun.State.RUNNING) && run.star() == star;
     }
 
     /**

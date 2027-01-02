@@ -45,7 +45,7 @@ public class SmelterCategory implements IRecipeCategory<SmelterRecipe> {
      */
     public SmelterCategory(IGuiHelper helper, Station station) {
         this.station = station;
-        this.card = new MachineCard(helper, station.getSerializedName());
+        this.card = new MachineCard(helper, station.getSerializedName(), true);
         this.icon = helper.createDrawableItemLike(ModSmelter.block(station));
     }
 

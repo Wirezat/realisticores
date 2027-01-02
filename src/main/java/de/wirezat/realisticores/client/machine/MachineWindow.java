@@ -1,7 +1,6 @@
 package de.wirezat.realisticores.client.machine;
 
 import de.wirezat.realisticores.RealisticOres;
-import de.wirezat.realisticores.machine.MachineBlockEntity;
 import de.wirezat.realisticores.machine.MachineMenu;
 import de.wirezat.realisticores.machine.MachineRun;
 import de.wirezat.realisticores.machine.MeltColor;
@@ -120,7 +119,7 @@ public abstract class MachineWindow<T extends AbstractContainerMenu & MachineMen
     static void draw(GuiGraphics graphics, int left, int top, MachinePicture picture, MachineRun run, int flame,
             Optional<StarPose> star) {
         MachineLayout layout = MachineLayout.of(picture.machine());
-        float time = picture.share(run.progress(), run.total());
+        float time = picture.share(run);
         picture.draw(graphics, left + layout.pictureX(), top + layout.pictureY(), layout.pictureWidth(), run,
                 time, flame > 0);
         if (picture.machine().equals(MachinePicture.FORGE)) {
@@ -151,7 +150,8 @@ public abstract class MachineWindow<T extends AbstractContainerMenu & MachineMen
                         0xFF000000 | MachineRenderer.mix(color.melt(), color.hot(), 0.5F), 0xFF000000 | color.hot()};
             }
             bar(graphics, left + layout.barX(), top + layout.pictureY(), layout.barWidth(),
-                    barHeight(run.progress(), run.total()), tones);
+                    run.state() == MachineRun.State.COOLING ? BAR_HEIGHT : barHeight(run.progress(), run.total()),
+                    tones);
         }
     }
 
@@ -184,7 +184,8 @@ public abstract class MachineWindow<T extends AbstractContainerMenu & MachineMen
      * @return the run
      */
     protected MachineRun run() {
-        return menu.machine().clock().run().at(menu.progress(), menu.total());
+        MachineRun run = menu.machine().clock().run();
+        return run.state() == MachineRun.State.COOLING ? run : run.at(menu.progress(), menu.total());
     }
 
     @Override
@@ -199,12 +200,7 @@ public abstract class MachineWindow<T extends AbstractContainerMenu & MachineMen
      * @return the pose, empty if the star hangs still or there is none
      */
     private Optional<StarPose> star() {
-        MachineBlockEntity machine = menu.machine();
-        MachineRun run = machine.clock().run();
-        long gameTime = machine.getLevel().getGameTime();
-        float partialTick = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
-        float share = run.total() == 0 ? 0 : machine.clock().progress(gameTime, partialTick) / run.total();
-        return Stars.of(machine, gameTime).map(mind -> mind.pose(run, share, partialTick));
+        return Stars.pose(menu.machine(), Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false));
     }
 
     @Override
@@ -213,7 +209,8 @@ public abstract class MachineWindow<T extends AbstractContainerMenu & MachineMen
         renderTooltip(graphics, mouseX, mouseY);
         MachineRun run = run();
         MachineLayout layout = layout();
-        if (run.state() != MachineRun.State.IDLE && isHovering(layout.barX(), layout.pictureY(), layout.barWidth(),
+        if (run.state() != MachineRun.State.IDLE && run.state() != MachineRun.State.COOLING
+                && isHovering(layout.barX(), layout.pictureY(), layout.barWidth(),
                 MachineLayout.PICTURE_SIZE, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.translatable("gui.realisticores.machine.time_left",
                     remaining(run.progress(), run.total())), mouseX, mouseY);

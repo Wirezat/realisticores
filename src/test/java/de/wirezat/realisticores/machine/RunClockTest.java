@@ -23,6 +23,15 @@ class RunClockTest {
     }
 
     @Test
+    void clockCountsTheCoolingOnceItHasBegun() {
+        RunClock clock = new RunClock();
+        clock.set(run(MachineRun.State.RUNNING, 200).cooling(0, 0), 1000);
+        assertEquals(0F, clock.progress(1015, 0.5F));
+        clock.set(run(MachineRun.State.RUNNING, 200).cooling(0, 120), 1000);
+        assertEquals(15.5F, clock.progress(1015, 0.5F));
+    }
+
+    @Test
     void pointInTheRunIsPassedOnceAndNotWhenItWasAlreadyOver() {
         RunClock clock = new RunClock();
         clock.set(run(MachineRun.State.RUNNING, 98), 1000);

@@ -25,9 +25,9 @@ public record MachineRun(State state, int progress, int total, Item tint, Item b
         Item primary, Item secondary, boolean star, boolean powered) {
     public static final MachineRun IDLE = new MachineRun(State.IDLE, 0, 0, Items.AIR, Items.AIR, Items.AIR, 0);
 
-    /** Whether a machine works, waits for fuel in the middle of a run or has nothing to do. */
+    /** Whether a machine works, waits for fuel in the middle of a run, lets its products cool or has nothing to do. */
     public enum State {
-        IDLE, RUNNING, PAUSED
+        IDLE, RUNNING, PAUSED, COOLING
     }
 
     /**
@@ -89,6 +89,18 @@ public record MachineRun(State state, int progress, int total, Item tint, Item b
     public MachineRun at(int progress, int total) {
         return new MachineRun(state, progress, total, tint, byproduct, seed, crystals, primary, secondary, star,
                 powered);
+    }
+
+    /**
+     * Lets the products cool.
+     *
+     * @param progress ticks the cooling has taken so far
+     * @param total ticks the cooling takes, 0 as long as it has not begun
+     * @return the changed run
+     */
+    public MachineRun cooling(int progress, int total) {
+        return new MachineRun(State.COOLING, progress, total, tint, byproduct, seed, crystals, primary, secondary,
+                star, powered);
     }
 
     /**

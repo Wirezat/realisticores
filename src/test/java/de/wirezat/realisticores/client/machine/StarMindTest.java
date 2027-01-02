@@ -107,6 +107,27 @@ class StarMindTest {
         assertTrue(Collections.disjoint(moods, Set.of(Mood.DIVE, Mood.SWIM, Mood.BATH)));
     }
 
+    private static float soot(StarMind mind, MachineRun run, int from, int to, int total) {
+        for (int tick = from; tick <= to; tick++) {
+            mind.tick(run, (float) tick / total, false);
+        }
+        return mind.pose(run, (float) to / total, 0).soot;
+    }
+
+    @Test
+    void withoutAPauseHeStaysExhaustedUntilTheProductsCool() {
+        StarMind mind = new StarMind(HALF);
+        MachineRun melting = run(State.RUNNING, 80, false);
+        assertEquals(0, soot(mind, melting, 1, 20, 80));
+        assertTrue(soot(mind, melting, 21, 80, 80) > 0.7F);
+        assertTrue(soot(mind, melting, 1, 20, 80) > 0.7F);
+        soot(mind, melting, 21, 80, 80);
+        MachineRun cooling = run(State.COOLING, 120, false);
+        assertTrue(soot(mind, cooling, 0, 90, 120) > 0.7F);
+        assertEquals(0, soot(mind, cooling, 91, 119, 120), 0.01F);
+        assertEquals(0, soot(mind, melting, 1, 20, 80));
+    }
+
     @Test
     void rejoicesWhenThePlayerComesBack() {
         StarMind mind = new StarMind(HALF);
@@ -172,10 +193,7 @@ class StarMindTest {
         int screams = 0;
         for (int tick = 0; tick < total; tick++) {
             mind.tick(run(State.RUNNING, total, false), (float) tick / total, false);
-            float from = (tick - 1F) / total;
-            float to = (float) tick / total;
-            screams += (int) mind.spaced(StarGrateScenes.TOIL_CUES.stream()
-                    .filter(cue -> cue.at() > from && cue.at() <= to).toList()).stream()
+            screams += (int) mind.cues().stream()
                     .filter(cue -> cue.role() == StarVoice.Role.SCREAM).count();
         }
         return screams;

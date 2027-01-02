@@ -39,8 +39,8 @@ public class CrystalPressRenderer extends MachineRenderer<CrystalPressBlockEntit
     private float heat;
 
     @Override
-    protected float time(float progress, int total) {
-        return total == 0 ? 0 : PressPhase.of(progress, total);
+    protected float time(MachineRun run, float progress) {
+        return run.total() == 0 ? 0 : PressPhase.of(progress, run.total());
     }
 
     @Override

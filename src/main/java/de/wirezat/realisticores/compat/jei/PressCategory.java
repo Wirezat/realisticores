@@ -36,7 +36,7 @@ public class PressCategory implements IRecipeCategory<PressRecipe> {
      * @param helper JEI drawing helper
      */
     public PressCategory(IGuiHelper helper) {
-        this.card = new MachineCard(helper, "crystal_press");
+        this.card = new MachineCard(helper, "crystal_press", false);
         this.icon = helper.createDrawableItemLike(ModBlocks.CRYSTAL_PRESS.get());
     }
 
